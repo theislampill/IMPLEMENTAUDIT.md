@@ -34,6 +34,25 @@ prepared_step=1
 helper_api=v2
 
 fail() { printf 'observation-bound-mutation-integrity: %s\n' "$*" >&2; exit 1; }
+# Reach the real argument parser with a nonworking first interpreter.
+# An unknown operand keeps both probes strictly before any mutation.
+(
+  tools="$tmp/interpreters"
+  mkdir "$tools"
+  printf '#!/bin/sh\nexit 71\n' > "$tools/python3"
+  chmod +x "$tools/python3"
+  ln -s "$(command -v "$python_bin")" "$tools/python"
+  probe=(bash "$canonical_helper" --repo-root "$tmp" --run-root "$tmp" --phase 1 --step 1 --unknown)
+  rc=0
+  output=$(PATH="$tools:$PATH" "${probe[@]}" 2>&1) || rc=$?
+  [[ $rc == 64 && $output == *"unknown arguments"* ]] || fail "interpreter fallback: $rc $output"
+  mv "$tools/python" "$tools/working"
+  cp "$tools/python3" "$tools/python"
+  cp "$tools/python3" "$tools/py"
+  rc=0
+  output=$(PATH="$tools:$PATH" "${probe[@]}" 2>&1) || rc=$?
+  [[ $rc == 77 && $output == *"Python 3 is required"* ]] || fail "interpreter refusal: $rc $output"
+)
 status_exit() { case "$1" in COMMITTED|NO_CHANGE) echo 0;; REJECTED_NO_MUTATION) echo 64;; CONFLICT_REBASE) echo 65;; MUTATION_FAILED_NO_STATE_CHANGE) echo 70;; MUTATION_FAILED_ROLLED_BACK) echo 71;; POST_STATE_MISMATCH_ROLLED_BACK) echo 72;; RECOVERY_REQUIRED) echo 73;; ROLLBACK_CONFLICT) echo 74;; ROLLBACK_FAILED_WITH_RESIDUE) echo 75;; POST_COMMIT_DRIFT) echo 76;; UNSUPPORTED_OWNER_DECISION) echo 77;; *) fail "unknown status $1";; esac; }
 wait_bounded() { local pid="$1" label="$2" ticks=0; while kill -0 "$pid" 2>/dev/null && [ "$ticks" -lt 500 ]; do sleep .02; ticks=$((ticks+1)); done; if kill -0 "$pid" 2>/dev/null; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fail "$label timed out"; fi; wait "$pid" || true; }
 
@@ -157,10 +176,24 @@ scope=json.dumps({'in':paths,'out':['README.md']},separators=(',',':'))
 text=text.replace('In scope: src/routes/settings.ts, tests/settings.test.ts, src/app.ts','In scope: R0024 fixture mutation evidence\nMutation scope: '+scope)
 Path(out).write_text(text,encoding='utf-8')
 PY
-  if [ "$prepared_phase" = 1 ]; then
-    sed -i '/^| 1 | Receive verified fresh custody and perform the declared receiving task |/d' "$run_root/ROADMAP.md"
-  fi
-  printf '| %s | R0024 observation-bound mutation fixture |\n' "$prepared_phase" >> "$run_root/ROADMAP.md"
+  # Populate the actual phase table. The last table in the full template
+  # is the scope-creep register and its numbers are unrelated.
+  "$python_bin" - "$run_root/ROADMAP.md" "$prepared_phase" <<'PY'
+from pathlib import Path
+import sys
+path=Path(sys.argv[1])
+number=sys.argv[2]
+lines=path.read_text(encoding='utf-8').splitlines(keepends=True)
+header,=[i for i,line in enumerate(lines) if line.startswith(('| Phase | Objective |','| # | Phase |'))]
+end=header+2
+if number=='1' and lines[end].startswith('| 1 | Receive verified fresh custody and perform the declared receiving task |'):
+    del lines[end]
+while end<len(lines) and lines[end].startswith('|'):
+    end+=1
+tail='none | open' if lines[header].startswith('| # |') else ' | - |  |  |  | open'
+lines.insert(end,f'| {number} | R0024 observation-bound mutation fixture | {tail} |\n')
+path.write_text(''.join(lines),encoding='utf-8')
+PY
   if [ -f "$run_root/.controller" ]; then
     local controller epoch receipt
     controller="$(sed -n 's/^controller_id=//p' "$run_root/.controller")"
@@ -261,6 +294,12 @@ window_interlock_heldouts() {
   setup; write_window_intent closed target
   pre="$(artifact window-closed-pre 4142434445)"; cand="$(artifact window-closed-candidate 4e4557)"
   invoke R36-WINDOW-closed COMMITTED replace target - "$cand" 4e4557 --preimage "$pre" --candidate "$cand"
+
+  setup; write_window_intent closed fixture-seed
+  printf 'later ordinary edit\n' > "$fixture_repo/fixture-seed"
+  pre="$(artifact window-later-pre 4142434445)"; cand="$(artifact window-later-candidate 4e4557)"
+  invoke R36-WINDOW-later-disjoint COMMITTED replace target - "$cand" 4e4557 --preimage "$pre" --candidate "$cand"
+  grep -Fxq 'later ordinary edit' "$fixture_repo/fixture-seed" || fail 'later disjoint edit lost'
 
   setup; mkdir -p "$run_root/background/window-chain"; printf 'verification_window: malformed\n' >"$run_root/background/window-chain/launch-intent.md"
   pre="$(artifact window-malformed-pre 4142434445)"; cand="$(artifact window-malformed-candidate 4e4557)"
@@ -2414,7 +2453,7 @@ def fixture(name, controller=False):
         for name in ['STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md', 'sidecars.md', 'tools.md', 'context.md']:
             shutil.copyfile(root / 'skills/implementaudit/templates' / name, run / name)
         roadmap = run / 'ROADMAP.md'
-        roadmap.write_text(roadmap.read_text().replace('| 1 |  |  | - |  |  |  | open |\n', '') + '| 1 | Replacement preflight |\n')
+        roadmap.write_text(roadmap.read_text().replace('| 1 |  |  | - |  |  |  | open |', '| 1 | Replacement preflight |  | - |  |  |  | open |'))
     phase = (root / 'fixtures/phase-validation/valid-full-spec.md').read_text()
     phase = phase.replace('Phase: 1 of 3', 'Phase: 1 of 1').replace('Run root: .IMPLEMENTAUDIT/runs/add-settings-Xy9Zq1', 'Run root: ' + run_rel)
     phase = phase.replace('Baseline ref: abc123def456', 'Baseline ref: HEAD').replace('Owner/source: src/routes/settings.ts', 'Owner/source: issue:#200 replacement preflight')
@@ -2735,7 +2774,7 @@ def fixture(name):
     for promised in ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md', 'sidecars.md', 'tools.md', 'context.md'):
         shutil.copyfile(root / 'skills/implementaudit/templates' / promised, run / promised)
     roadmap = run / 'ROADMAP.md'
-    roadmap.write_text(roadmap.read_text().replace('| 1 |  |  | - |  |  |  | open |\n', '') + '| 1 | R0030 ordered consumer fixture |\n')
+    roadmap.write_text(roadmap.read_text().replace('| 1 |  |  | - |  |  |  | open |', '| 1 | R0030 ordered consumer fixture |  | - |  |  |  | open |'))
     phase = (root / 'fixtures/phase-validation/valid-full-spec.md').read_text()
     phase = phase.replace('Phase: 1 of 3', 'Phase: 1 of 1').replace('Run root: .IMPLEMENTAUDIT/runs/add-settings-Xy9Zq1', 'Run root: ' + run_rel)
     phase = phase.replace('Baseline ref: abc123def456', 'Baseline ref: HEAD').replace('Owner/source: src/routes/settings.ts', 'Owner/source: issue:#200 ordinary ordered consumer')

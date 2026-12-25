@@ -25,6 +25,147 @@ read_omitted_history = run_path(str(Path(__file__).with_name("retained_history_f
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "skills/implementaudit/scripts"
 PEER = ROOT / "source-peers/native-runtime/skills/implementaudit/scripts"
+_commission03_fixture = run_path(str(Path(__file__).with_name("commission03_source_fixture.py")))
+COMPLEMENTARY_PROFILE = "dg18-complementary-adopted-v1"
+NATIVE_COMPATIBILITY_PROFILE = "dg18-native-compatibility-v1"
+_compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibility_source_fixture.py")))
+
+MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
+_managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
+
+RECORD_STRUCTURE_PROFILE = 'dg18-record-structure-v10'
+RECORD_RECEIVING_PROFILE = 'dg18-record-receiving-v1'
+RECORD_GRAMMAR_PROFILE = 'dg18-record-grammar-v1'
+RECORD_NARROW_PROFILE = 'dg18-record-narrow-v1'
+RECORD_INPUT_PROFILE = 'dg18-record-input-v1'
+RECORD_DOMAIN_PROFILE = 'dg18-record-domain-v1'
+CHAIN_SCOPE_PROFILE = 'dg18-chain-scope-v1'
+LESSON_PROOF_PROFILE = 'dg18-lesson-proof-v1'
+RECORD_OWNER_PROFILE = 'dg18-record-owner-v1'
+RECORD_BINDING_PROFILE = 'dg18-record-binding-v1'
+LIVE_LINE_PROFILE = 'dg18-live-line-v1'
+ANDON_LAYOUT_PROFILE = 'dg18-andon-layout-v1'
+PHASE_RECORD_PROFILE = 'dg18-phase-record-v1'
+SELECTOR_SCOPE_PROFILE = 'dg18-selector-scope-v1'
+LIVE_PHASE_PROFILE = 'dg18-live-phase-v1'
+PHYSICAL_MEMBER_PROFILE = 'dg18-physical-member-v1'
+RETAINED_IDENTITY_PROFILE = 'dg18-retained-identity-v1'
+BANK_DISCOVERY_PROFILE = 'dg18-bank-discovery-v1'
+PHASE_CUSTODY_PROFILE = 'dg18-phase-custody-v1'
+BATTERY_CORRECTIVE_PROFILE = 'dg18-battery-corrective-v1'
+SCALAR_PRODUCER_PROFILE = 'dg18-scalar-producer-v1'
+APOSTROPHE_ALIAS_PROFILE = 'dg18-apostrophe-alias-v1'
+ALIAS_BOUNDARY_PROFILE = 'dg18-alias-boundary-v1'
+QUOTE_WRAPPER_PROFILE = 'dg18-quote-wrapper-v1'
+STAGE_READING_PROFILE = 'dg18-stage-reading-v1'
+POSITIVE_DOMAIN_PROFILE = 'dg18-positive-domain-v1'
+FIELD_OWNERSHIP_PROFILE = 'dg18-field-ownership-v1'
+WRITER_EFFECTS_PROFILE = 'dg18-writer-effects-v1'
+INVOCATION_ROLES_PROFILE = 'dg18-invocation-roles-v1'
+EXPANSION_EXTENT_PROFILE = 'dg18-expansion-extent-v1'
+COMMENT_BOUNDARY_PROFILE = 'dg18-comment-boundary-v1'
+DECLARATION_SYNTAX_PROFILE = 'dg18-declaration-syntax-v1'
+STREAM_IDENTITY_PROFILE = 'dg18-stream-identity-v1'
+CAPTURE_BANK_PROFILE = 'dg18-capture-bank-v1'
+FENCE_BOUNDARY_PROFILE = 'dg18-fence-boundary-v1'
+HANDOFF_EXCLUSIVE_PROFILE = 'dg18-handoff-exclusive-v1'
+PHASE_OBSERVATION_PROFILE = 'dg18-phase-observation-v1'
+DISCOVERY_PROFILE = 'dg18-discovery-v1'
+EPOCH_SCOPE_PROFILE = 'dg18-epoch-scope-v1'
+RECORD_SELECTION_PROFILE = 'dg18-record-selection-v1'
+PHASE_MEMBERSHIP_PROFILE = 'dg18-phase-membership-v1'
+PHASE_SELECTION_PROFILE = 'dg18-phase-selection-v1'
+PHASE_SCOPE_PROFILE = 'dg18-phase-scope-v1'
+PHASE_RECEIVING_PROFILE = 'dg18-phase-receiving-v1'
+PHASE_BOUNDARY_PROFILE = 'dg18-phase-boundary-v1'
+PHASE_DECLARATION_PROFILE = 'dg18-phase-declaration-v1'
+PHASE_PHYSICAL_PROFILE = 'dg18-phase-physical-v1'
+PHASE_LIVE_PROFILE = 'dg18-phase-live-v1'
+PHASE_INTERVAL_PROFILE = 'dg18-phase-interval-v1'
+PHASE_OUTCOME_PROFILE = 'dg18-phase-outcome-v1'
+PHASE_ADMISSION_PROFILE = 'dg18-phase-admission-v1'
+PHASE_STATUS_PROFILE = 'dg18-phase-status-v1'
+PHASE_FIELDS_PROFILE = 'dg18-phase-fields-v1'
+PHASE_EVIDENCE_PROFILE = 'dg18-phase-evidence-v1'
+JOIN_REUSE_PROFILE = 'dg18-join-reuse-v1'
+RECOVERY_FENCE_PROFILE = 'dg18-recovery-fence-v1'
+HEAP_PROFILE = 'dg18-owner-heap-v1'
+CLOSING_PROFILE = 'dg18-retention-close-v1'
+REVIEW_PROFILE = 'dg18-review-binding-v1'
+COUNTER_PROFILE = 'dg18-counter-v1'
+BRACKET_PROFILE = 'dg18-bracket-v1'
+DISCHARGE_PROFILE = 'dg18-discharge-v1'
+WINDOW_V2_PROFILE = 'dg18-window-v2-projection-v1'
+LIFECYCLE_PROFILE = 'dg18-lifecycle-v1'
+RECEIVING_PROFILE = 'dg18-receiving-v1'
+SERIAL_ARCHIVE_PROFILE = 'dg18-serial-archive-v1'
+SELECTED_ACTION_PROFILE = 'dg18-selected-action-v1'
+TYPED_CONTINUITY_PROFILE = 'dg18-typed-continuity-v1'
+ORDINARY_PROGRESS_PROFILE = 'dg18-ordinary-progress-final-integration-v1'
+FINAL_ADMISSION_PROFILE = 'dg18-final-admission-final-integration-v1'
+REALHOST_0175_PROFILE = 'dg18-realhost-0175-final-integration-v1'
+_realhost_0175_fixture = run_path(str(Path(__file__).with_name("realhost_0175_source_fixture.py")))
+_final_admission_fixture = run_path(str(Path(__file__).with_name("final_admission_source_fixture.py")))
+_ordinary_progress_fixture = run_path(str(Path(__file__).with_name("ordinary_progress_source_fixture.py")))
+_typed_continuity_fixture = run_path(str(Path(__file__).with_name("typed_continuity_source_fixture.py")))
+_selected_action_fixture = run_path(str(Path(__file__).with_name("selected_action_source_fixture.py")))
+_serial_archive_fixture = run_path(str(Path(__file__).with_name("serial_archive_source_fixture.py")))
+_receiving_fixture = run_path(str(Path(__file__).with_name("receiving_source_fixture.py")))
+_lifecycle_fixture = run_path(str(Path(__file__).with_name("lifecycle_source_fixture.py")))
+_dg21_fixture = run_path(str(Path(__file__).with_name("dg21_source_fixture.py")))
+
+
+def retained_managed_named_subject(method):
+    """Keep original V46 assertions on their exact source context."""
+    from functools import wraps
+    @wraps(method)
+    def retained(self):
+        checkout = ROOT
+        with tempfile.TemporaryDirectory(prefix="managed-named-retained-source-") as directory:
+            subject = _realhost_0175_fixture["materialize"](checkout, Path(directory), "composite")
+            with mock.patch.dict(method.__globals__, ROOT=subject, CORE=subject / "skills/implementaudit/scripts"):
+                return method(self)
+    return retained
+
+
+def retained_realhost_0175_subject(method):
+    """Keep original V47 assertions on their exact source context."""
+    from functools import wraps
+    @wraps(method)
+    def retained(self):
+        checkout = ROOT
+        with tempfile.TemporaryDirectory(prefix="realhost-0175-retained-source-") as directory:
+            subject = _final_admission_fixture["materialize"](checkout, Path(directory), "composite")
+            with mock.patch.dict(method.__globals__, ROOT=subject, CORE=subject / "skills/implementaudit/scripts"):
+                return method(self)
+    return retained
+
+
+def retained_native_compatibility_subject(method):
+    """Keep original V45 assertions on their exact original 77 context."""
+    from functools import wraps
+    @wraps(method)
+    def retained(self):
+        checkout = ROOT
+        with tempfile.TemporaryDirectory(prefix="native-compatibility-retained-source-") as directory:
+            subject = _managed_named_fixture["materialize"](checkout, Path(directory), "composite")
+            with mock.patch.dict(method.__globals__, ROOT=subject, CORE=subject / "skills/implementaudit/scripts"):
+                return method(self)
+    return retained
+
+
+def retained_complementary_subject(method):
+    """Keep original V44 assertions on their exact original local Git context."""
+    from functools import wraps
+    @wraps(method)
+    def retained(self):
+        checkout = ROOT
+        with tempfile.TemporaryDirectory(prefix="complementary-retained-source-") as directory:
+            subject = _compatibility_fixture["materialize"](checkout, Path(directory), "composite")
+            with mock.patch.dict(method.__globals__, ROOT=subject, CORE=subject / "skills/implementaudit/scripts"):
+                return method(self)
+    return retained
+
 
 
 def load(name, path):
@@ -35,6 +176,14 @@ def load(name, path):
 
 
 def historical_fixture_bytes(path, expected_sha256=None):
+    # The historical Windows profiles selected this exact pre-update custody module.
+    if (path == CORE / "canonical_custody.py" and
+            expected_sha256 == "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"):
+        read = run_path(str(Path(__file__).with_name("retained_history_fixture.py")))["_git"]
+        raw = read(ROOT, "show", "d2397406d51aa080209caa16897283b2e9cb5b61:skills/implementaudit/scripts/canonical_custody.py")
+        if hashlib.sha256(raw).hexdigest() != expected_sha256:
+            raise ValueError("historical Windows custody changed")
+        return raw
     try:
         return path.read_bytes()
     except FileNotFoundError:
@@ -98,6 +247,37 @@ def kernel_export_fixture(root, name, raw, ident='1'):
 
 
 class CompositeSourceCases(unittest.TestCase):
+    def commission03_binding_root(self):
+        temporary = tempfile.TemporaryDirectory(prefix="commission03-binding-history-")
+        self.addCleanup(temporary.cleanup)
+        core = "skills/implementaudit/scripts/"
+        names = {core + name for name in ("claim-run.sh", "validate-run-root.sh", "claim-run-rotation.py",
+                 "rotate-canonical-state.py", "canonical_hot_projection.py", "canonical_custody.py",
+                 "canonical_rotation_inputs.py", "read-canonical-pair.py", "compile-work-graph.py")}
+        names.update(("scripts/work-graph-continuity-transport.py", "scripts/operational-evidence.py",
+                      "scripts/operational_query_policy.py",
+                      "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+                      "source-peers/route-graph/skills/implementaudit/scripts/route_request_policy.py",
+                      "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py"))
+        return _commission03_fixture["materialize"](ROOT, Path(temporary.name), names)
+
+    def commission03_original14_directory(self, transport):
+        profile = transport.SOURCE_PROFILES_V1["composite-20261120-native-owner-profile-v1-original14"]
+        names = {name: ("skills/implementaudit/scripts/" if name in ("canonical_custody.py", "read-canonical-pair.py")
+                       else "source-peers/native-runtime/skills/implementaudit/scripts/") + name
+                 for name, _, _, _ in profile}
+        received = _commission03_fixture["read_members"](ROOT, names.values())
+        temporary = tempfile.TemporaryDirectory(prefix="commission03-original14-history-")
+        self.addCleanup(temporary.cleanup)
+        directory = Path(temporary.name)
+        for name, size, digest, _ in profile:
+            raw, mode = received[names[name]]
+            self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()), (size, digest), name)
+            path = directory / name
+            path.write_bytes(raw)
+            path.chmod(mode)
+        return directory
+
     def assert_route_fingerprint(self, subject):
         scripts = subject / "skills/implementaudit/scripts"
         reference = scripts.parent / "references/route-obligations.md"
@@ -1804,6 +1984,10 @@ class CompositeSourceCases(unittest.TestCase):
             members.update(name for name, _ in getattr(live_loader, attr).values())
         for name in sorted(members):
             data, mode = archive[name] if name in archive else fixture.read_member(ROOT, name, include_omitted=True)
+            predecessor = ROOT / "test-support/v041-predecessor" / name
+            if name not in archive and predecessor.is_file():
+                # Retained loaders predate runtime 0.4.1; they select the exact predecessor bytes.
+                data = predecessor.read_bytes()
             target = historical / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
@@ -1812,9 +1996,13 @@ class CompositeSourceCases(unittest.TestCase):
         with mock.patch("subprocess.Popen", side_effect=AssertionError("source loading dispatched a producer")):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
+            self.assertEqual(set(selected.SOURCES),
+                             {live_loader.LOADER, *live_loader.R5_DG18_STRUCTURE96_PINS})
+            self.assertEqual(selected.SPEC["selection_origins"],
+                             dict(live_loader.R5_DG18_BUDGET10_ORIGINS))
             for name in (loader.COMPILER, loader.COMPLETION, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_R0010_RELEASE_IDENTITY_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_R0010_RELEASE_IDENTITY_EXECUTION_SELECTION):
+                         live_loader.R5_DG18_BUDGET10_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_DG18_BUDGET10_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
@@ -1830,6 +2018,282 @@ class CompositeSourceCases(unittest.TestCase):
                 self.assertEqual(retained_canonical02.SOURCES[name][0], (ROOT / name).read_bytes())
             builder = "scripts/package-contract.py"
             self.assertEqual(selected.B.SPEC["programs"][builder], hashlib.sha256((ROOT / builder).read_bytes()).hexdigest())
+            historical_v56 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_BUDGET8_SOURCE_REVISION).load()
+            budget8_programs = {**selected.B.SPEC["programs"],
+                                builder: "b21ca35ff020d2b458a49fa529744116d8aa7251705cad52417571bf7723e684"}
+            self.assertNotEqual(budget8_programs[builder], selected.B.SPEC["programs"][builder])
+            self.assertEqual(historical_v56.SPEC["selection_origins"],
+                             dict(live_loader.R5_DG18_BUDGET8_ORIGINS))
+            self.assertEqual(historical_v56.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v56.Q.LOADED_COMPILER).hexdigest(),
+                             "20b11b468aa0de7a1b1034c70063993ea4eb02f5f5ccc4538a3571c4d2173c0c")
+            self.assertNotEqual(historical_v56.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v57 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_DISCOVERY_SOURCE_REVISION).load()
+            self.assertEqual(historical_v57.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v57.Q.LOADED_COMPILER).hexdigest(),
+                             "26154ad4f6d795fe7d39308706b99c211bcd0b4f100b97c272022c7be456f857")
+            self.assertNotEqual(historical_v57.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v58 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_PROJECTION_SOURCE_REVISION).load()
+            self.assertEqual(historical_v58.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v58.Q.LOADED_COMPILER).hexdigest(),
+                             "e2913d6500b37fde7875097b9443eefb2cb840d80f49aef334a366e04f5c6dfc")
+            self.assertNotEqual(historical_v58.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v59 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_EXCLUSIVE_SOURCE_REVISION).load()
+            self.assertEqual(historical_v59.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v59.Q.LOADED_COMPILER).hexdigest(),
+                             "a29e0c789da24c0d44a766c239c9e524f965773c45b09abb830d0bc317f2ff25")
+            self.assertNotEqual(historical_v59.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v60 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_FENCE_BOUNDARY_SOURCE_REVISION).load()
+            self.assertEqual(historical_v60.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v60.Q.LOADED_COMPILER).hexdigest(),
+                             "79fae033ce8ba96be13bb7f88c06c44c63292897641d9ccde36d88dac0b41231")
+            self.assertNotEqual(historical_v60.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v61 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_CAPTURE_SOURCE_REVISION).load()
+            self.assertEqual(historical_v61.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v61.Q.LOADED_COMPILER).hexdigest(),
+                             "951dca58d900f8139056df16813868ca2e00147d85d8c72f8d306228ff985d25")
+            self.assertNotEqual(historical_v61.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v62 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_STREAM_SOURCE_REVISION).load()
+            self.assertEqual(historical_v62.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v62.Q.LOADED_COMPILER).hexdigest(),
+                             "d86b0d38500aab80b05d794500122d17ed6e15ad22a0cb3062497be19aee5a72")
+            self.assertNotEqual(historical_v62.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v63 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_DECLARATION_SOURCE_REVISION).load()
+            self.assertEqual(historical_v63.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v63.Q.LOADED_COMPILER).hexdigest(),
+                             "5c3933ec796875e60661981a7c813b16f43f9c247925d062734a1d2daa04c039")
+            self.assertNotEqual(historical_v63.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v64 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_COMMENT_SOURCE_REVISION).load()
+            self.assertEqual(historical_v64.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v64.Q.LOADED_COMPILER).hexdigest(),
+                             "cc0970452e0b0151e593526ff96e53b254bbd0406eefd770e6184929f62c16b1")
+            self.assertNotEqual(historical_v64.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v65 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_EXTENT_SOURCE_REVISION).load()
+            self.assertEqual(historical_v65.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v65.Q.LOADED_COMPILER).hexdigest(),
+                             "4cf18098fe8a06152114d9d7fb4b5db8f71eaa75833660777bc7884b61acfd44")
+            self.assertNotEqual(historical_v65.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v66 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_INVOCATION_SOURCE_REVISION).load()
+            self.assertEqual(historical_v66.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v66.Q.LOADED_COMPILER).hexdigest(),
+                             "e704f8e405ce9ee468cb3e2367ead2fc0f462676b0b55ce8f4617587860a89ef")
+            self.assertNotEqual(historical_v66.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v67 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_WRITERS_SOURCE_REVISION).load()
+            self.assertEqual(historical_v67.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v67.Q.LOADED_COMPILER).hexdigest(),
+                             "9ffc3ab649174397aec05fa069d6108175af257eb1303f8f65c557ca9b169518")
+            self.assertNotEqual(historical_v67.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v74 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_SCALAR_SOURCE_REVISION).load()
+            self.assertEqual(historical_v74.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v74.Q.LOADED_COMPILER).hexdigest(),
+                             "96c2ff41861a50173def3942eaeb9d0201f9e19ac521bc56a47e57007773ec26")
+            self.assertNotEqual(historical_v74.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v75 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_BATTERY_SOURCE_REVISION).load()
+            self.assertEqual(historical_v75.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v75.Q.LOADED_COMPILER).hexdigest(),
+                             "01f8b6bb1fdf2b46674208d2c41a51df419aa4b2499ebf01211deb6bf97de815")
+            self.assertNotEqual(historical_v75.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v78 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_CUSTODY_SOURCE_REVISION).load()
+            self.assertEqual(historical_v78.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v78.Q.LOADED_COMPILER).hexdigest(),
+                             "480dbd7347d69f0557e79d2d338b09c4a4cb71ab5898075ec33424925ebdcf2e")
+            self.assertNotEqual(historical_v78.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v79 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_DISCOVERY79_SOURCE_REVISION).load()
+            self.assertEqual(historical_v79.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v79.Q.LOADED_COMPILER).hexdigest(),
+                             "bc44768baa84a70f26290453cfc804eac4c5ad219060eb328ead457b9124d5bf")
+            self.assertNotEqual(historical_v79.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v80 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_SNAPSHOT80_SOURCE_REVISION).load()
+            self.assertEqual(historical_v80.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v80.Q.LOADED_COMPILER).hexdigest(),
+                             "1b063297e298094fcea26971462aa903234e0b3661eada535563d11e57380e49")
+            self.assertNotEqual(historical_v80.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v81 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_MEMBER81_SOURCE_REVISION).load()
+            self.assertEqual(historical_v81.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v81.Q.LOADED_COMPILER).hexdigest(),
+                             "3d78f9f2310c87ab53a28661849324e640e7aac0b416bfbaee8194af92563c14")
+            self.assertNotEqual(historical_v81.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v82 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_LIVE82_SOURCE_REVISION).load()
+            self.assertEqual(historical_v82.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v82.Q.LOADED_COMPILER).hexdigest(),
+                             "d10aa6b3c9b0adcba61a37e933f9dbb0f282b15ada2defdcd2b4eaae947a706e")
+            self.assertNotEqual(historical_v82.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v83 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_SCOPE83_SOURCE_REVISION).load()
+            self.assertEqual(historical_v83.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v83.Q.LOADED_COMPILER).hexdigest(),
+                             "6df6238326b26e8d3ce8481fcb8465bba9024fdbe45708babeba01a00357b082")
+            self.assertNotEqual(historical_v83.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v84 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_RECORD84_SOURCE_REVISION).load()
+            self.assertEqual(historical_v84.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v84.Q.LOADED_COMPILER).hexdigest(),
+                             "77360b31a89c0065434761ea514df8c66ce84c87f701c828bf17bbfc3c096979")
+            self.assertNotEqual(historical_v84.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v85 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_LAYOUT85_SOURCE_REVISION).load()
+            self.assertEqual(historical_v85.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v85.Q.LOADED_COMPILER).hexdigest(),
+                             "66e1c04f00392075f3ebcf88fe36ed7be3d627226460cee4b62efb0c2ea572bb")
+            self.assertNotEqual(historical_v85.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v86 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_LINE86_SOURCE_REVISION).load()
+            self.assertEqual(historical_v86.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v86.Q.LOADED_COMPILER).hexdigest(),
+                             "ae5c00edc1baba90cfc423ccfa30649395d472eab89d92df1a2937e29759d022")
+            self.assertNotEqual(historical_v86.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v87 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_BIND87_SOURCE_REVISION).load()
+            self.assertEqual(historical_v87.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v87.Q.LOADED_COMPILER).hexdigest(),
+                             "47c2065cd1145911a837a4d7841a9ffd64bfd8b9dd722111d4bf9bce9bb8b83c")
+            self.assertNotEqual(historical_v87.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v88 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_OWNER88_SOURCE_REVISION).load()
+            self.assertEqual(historical_v88.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v88.Q.LOADED_COMPILER).hexdigest(),
+                             "40e7e779f4bbdf2085d6c53fb2542fe65170e45374f12acb680d9e77f3a00d1c")
+            self.assertNotEqual(historical_v88.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v89 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_PROOF89_SOURCE_REVISION).load()
+            self.assertEqual(historical_v89.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v89.Q.LOADED_COMPILER).hexdigest(),
+                             "1578f91f7871fcc6d7e02ea0002d1e5c5dcc2edaee29f856da6cf5b36d463960")
+            self.assertNotEqual(historical_v89.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v90 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_CHAIN90_SOURCE_REVISION).load()
+            self.assertEqual(historical_v90.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v90.Q.LOADED_COMPILER).hexdigest(),
+                             "5d1616b1c7cc92a0d4ec7d5e8f3c879ba18137c0b132c6e2740991b1c598312d")
+            self.assertNotEqual(historical_v90.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v91 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_DOMAIN91_SOURCE_REVISION).load()
+            self.assertEqual(historical_v91.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v91.Q.LOADED_COMPILER).hexdigest(),
+                             "caf8c86721a00b93247ce14e7f064eb1876ee3575e3a71264e04a7e3b0e64a67")
+            self.assertNotEqual(historical_v91.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v92 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_INPUT92_SOURCE_REVISION).load()
+            self.assertEqual(historical_v92.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v92.Q.LOADED_COMPILER).hexdigest(),
+                             "7397a41be28ab9929290a0aa76cbea0bd5ef9c448233d228fd1f4c48dc248aa8")
+            self.assertNotEqual(historical_v92.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v93 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_NARROW93_SOURCE_REVISION).load()
+            self.assertEqual(historical_v93.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v93.Q.LOADED_COMPILER).hexdigest(),
+                             "01504daf58da78d84731787798903c0676beb3750ce71d6b854fa4cf8e40982d")
+            self.assertNotEqual(historical_v93.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v94 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_GRAMMAR94_SOURCE_REVISION).load()
+            self.assertEqual(historical_v94.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v94.Q.LOADED_COMPILER).hexdigest(),
+                             "1fb9c2e0b1c203912c69a1c5f4f4104b264c3bd7707d946f9313feb3da31c456")
+            self.assertNotEqual(historical_v94.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v95 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_RECEIVING95_SOURCE_REVISION).load()
+            self.assertEqual(historical_v95.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v95.Q.LOADED_COMPILER).hexdigest(),
+                             "2488d12c294f44065b976e8b367ce9ad0255ea9a1bd3a501d2b6772d0b67a901")
+            self.assertNotEqual(historical_v95.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v73 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_APOSTROPHE_SOURCE_REVISION).load()
+            self.assertEqual(historical_v73.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v73.Q.LOADED_COMPILER).hexdigest(),
+                             "534a00c54708d2a6d130eb4ac181f19a5b844c800dd9eb0da3f8b82785cd41cd")
+            self.assertNotEqual(historical_v73.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v72 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_ALIAS_SOURCE_REVISION).load()
+            self.assertEqual(historical_v72.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v72.Q.LOADED_COMPILER).hexdigest(),
+                             "f4a10bde994bdb997521d75b2acbc09ac64f8b3c4233f13899e0a78e177a9809")
+            self.assertNotEqual(historical_v72.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v71 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_WRAPPER_SOURCE_REVISION).load()
+            self.assertEqual(historical_v71.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v71.Q.LOADED_COMPILER).hexdigest(),
+                             "f604fd4ece54d3a170113d7273cf08abf28c3269c9a3b7c60f8422ce8f21a61d")
+            self.assertNotEqual(historical_v71.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v70 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_READING_SOURCE_REVISION).load()
+            self.assertEqual(historical_v70.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v70.Q.LOADED_COMPILER).hexdigest(),
+                             "175df22a7c1a321990c6d14c2304f95dc313de6881dab0252bc2fc760b2cb0a8")
+            self.assertNotEqual(historical_v70.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v69 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_DOMAIN_SOURCE_REVISION).load()
+            self.assertEqual(historical_v69.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v69.Q.LOADED_COMPILER).hexdigest(),
+                             "9947a15c59b906f16e6b764b99f82450cce0e6b500fc73c051911201b6f79e02")
+            self.assertNotEqual(historical_v69.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v68 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_OWNERSHIP_SOURCE_REVISION).load()
+            self.assertEqual(historical_v68.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v68.Q.LOADED_COMPILER).hexdigest(),
+                             "9e7f59a77b1449534c3ed98bc032017bd8464357d253e321310b52872a4ed294")
+            self.assertNotEqual(historical_v68.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v55 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG21_COMPOSED_SOURCE_REVISION).load()
+            self.assertEqual(historical_v55.B.SPEC["programs"][builder],
+                             "687b6ae588708b90b074abca94c9cd7717e80aff86214261787fe792f1c8f5d4")
+            self.assertNotEqual(historical_v55.B.SPEC["programs"][builder], selected.B.SPEC["programs"][builder])
+            self.assertNotEqual(historical_v55.B.SPEC["programs"][builder], budget8_programs[builder])
+            self.assertEqual(historical_v95.SPEC["selection_origins"],
+                             dict(live_loader.R5_DG18_BUDGET8_ORIGINS))
+            self.assertEqual(selected.B.SPEC["programs"],
+                             {**historical_v95.B.SPEC["programs"], builder: hashlib.sha256((ROOT / builder).read_bytes()).hexdigest()})
+            self.assertNotIn(live_loader.R5_DG18_BUDGET8_BASE_SELECTION, selected.SOURCES)
+            self.assertNotIn(live_loader.R5_DG18_BUDGET8_EXECUTION_SELECTION, selected.SOURCES)
+            self.assertEqual({k:v for k,v in historical_v55.B.SPEC["programs"].items() if k != builder},
+                             {k:v for k,v in selected.B.SPEC["programs"].items() if k != builder})
+            # Exchange just one observed member, leaving the selected pins
+            # and physical observation of every other dependency untouched.
+            capture = live_loader._read
+            for member, predecessor_member in (
+                    (live_loader.R5_DG18_BUDGET8_BASE_SELECTION, live_loader.R5_DG21_COMPOSED_BASE_SELECTION),
+                    (live_loader.R5_DG18_BUDGET8_EXECUTION_SELECTION, live_loader.R5_DG21_COMPOSED_EXECUTION_SELECTION)):
+                def mixed(name, profile, source_revision):
+                    data, identity, ancestors = capture(name, profile, source_revision)
+                    if name == member:
+                        data = historical_v55.SOURCES[predecessor_member][0]
+                    return data, identity, ancestors
+                with self.subTest(member=member), mock.patch.object(live_loader, "_read", mixed):
+                    with self.assertRaises(ValueError) as refusal:
+                        live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                            source_revision=live_loader.R5_DG18_BUDGET8_SOURCE_REVISION)
+                    self.assertEqual(str(refusal.exception), "Unsupported fixed C5 execution member: " + member)
+            for member, predecessor_member in (
+                    (live_loader.R5_DG18_BUDGET10_BASE_SELECTION, live_loader.R5_DG18_BUDGET8_BASE_SELECTION),
+                    (live_loader.R5_DG18_BUDGET10_EXECUTION_SELECTION, live_loader.R5_DG18_BUDGET8_EXECUTION_SELECTION)):
+                def mixed(name, profile, source_revision):
+                    data, identity, ancestors = capture(name, profile, source_revision)
+                    if name == member:
+                        data = historical_v95.SOURCES[predecessor_member][0]
+                    return data, identity, ancestors
+                with self.subTest(member=member), mock.patch.object(live_loader, "_read", mixed):
+                    with self.assertRaises(ValueError) as refusal:
+                        live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                            source_revision=live_loader.R5_DG18_STRUCTURE96_SOURCE_REVISION)
+                    self.assertEqual(str(refusal.exception), "Unsupported fixed C5 execution member: " + member)
             wrapper = "scripts/build-release-asset.sh"
             self.assertEqual(selected.B.SPEC["programs"][wrapper], hashlib.sha256((ROOT / wrapper).read_bytes()).hexdigest())
             predecessor = loader._Engine(loader.R5_HOSTED_PROFILE,
@@ -2047,30 +2511,6 @@ class CompositeSourceCases(unittest.TestCase):
                 finally:
                     session.close()
 
-    def retained_shared_core_files(self, names):
-        """Materialize only the selected cfd7 shared fixture dependencies."""
-        pins = {
-            'canonical_custody.py': (36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
-            'read-canonical-pair.py': (27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
-        }
-        self.assertTrue(names)
-        self.assertEqual(len(names), len(set(names)))
-        self.assertLessEqual(set(names), set(pins))
-        history = run_path(str(Path(__file__).with_name("retained_history_fixture.py")))
-        temporary = tempfile.TemporaryDirectory(prefix="retained-cfd7-shared-fixture-")
-        self.addCleanup(temporary.cleanup)
-        destination = Path(temporary.name).resolve()
-        for name in names:
-            size, digest, mode = pins[name]
-            raw = history["_git"](ROOT, "show",
-                "cfd7a6523e49de3621b141bdfd6ec65f45c24bf6:skills/implementaudit/scripts/" + name)
-            self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()), (size, digest))
-            path = destination / name
-            path.write_bytes(raw)
-            path.chmod(mode)
-            self.assertEqual(path.read_bytes(), raw)
-        return destination
-
     def test_prior_windows_load_binding_profile_has_exact_physical_members(self):
         """Preserve the actual previous files; no native qualification transfer."""
         import ast
@@ -2091,8 +2531,6 @@ class CompositeSourceCases(unittest.TestCase):
                       **{name: prior_shared / name for name in ("rotate-canonical-state.py", "read-canonical-pair.py")},
                       # Retained pre-OR body; the OR core changed the live member.
                       "canonical_rotation_inputs.py": ROOT / "test-support/dg18-or-history/pre-or-source/skills/implementaudit/scripts/canonical_rotation_inputs.py"}
-        historical["canonical_custody.py"] = self.retained_shared_core_files(
-            ("canonical_custody.py",)) / "canonical_custody.py"
         overrides = {"claim-run.sh", "claim-run-rotation.py"}
         self.assertEqual({path.name for path in history.iterdir()}, overrides)
         for name, size, digest, mode in profile:
@@ -2126,8 +2564,6 @@ class CompositeSourceCases(unittest.TestCase):
                       **{name: prior_shared / name for name in ("rotate-canonical-state.py", "read-canonical-pair.py")},
                       # Retained pre-OR body; the OR core changed the live member.
                       "canonical_rotation_inputs.py": ROOT / "test-support/dg18-or-history/pre-or-source/skills/implementaudit/scripts/canonical_rotation_inputs.py"}
-        historical["canonical_custody.py"] = self.retained_shared_core_files(
-            ("canonical_custody.py",)) / "canonical_custody.py"
         overrides = {"claim-run.sh", "claim-run-rotation.py"}
         self.assertEqual({path.name for path in history.iterdir()}, overrides)
         self.assertEqual(profile[0][1:3],
@@ -2156,258 +2592,569 @@ class CompositeSourceCases(unittest.TestCase):
 
 
     def test_commission03_binding_chain_preserves_all_prior_source_maps(self):
-        with self.commission03_source_context() as (ROOT, CORE):
-            transport = load("commission03_transport", ROOT / "scripts/work-graph-continuity-transport.py")
-            owner = load("commission03_receiver", ROOT / "scripts/operational-evidence.py")
-            route = load("commission03_route", ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py")
-            digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-            profile = transport.SOURCE_PROFILES_V1["composite-20261208-commission03-closure-binding-v1-core"]
-            self.assertEqual(profile, tuple((name, len((CORE / name).read_bytes()),
-                             hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
-                             for name, _, _, mode in profile))
-            self.assertEqual(len(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1), 61)
-            self.assertEqual(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[-1], profile)
-            self.assertEqual(digest(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[:-1]), "271b3a76b3a092f7ea9c0cd7521de04c0f7a316b4b3a89222331d7a8509504ed")
-            self.assertNotIn(transport.SOURCE_PROFILES_V1["composite-20261123-dg18-a5-v1-original14"],
-                             owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
-            transport_raw = (ROOT / "scripts/work-graph-continuity-transport.py").read_bytes()
-            transport_sha = hashlib.sha256(transport_raw).hexdigest()
-            retained_transport = dict(owner._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1)
-            self.assertEqual(retained_transport.pop(transport_sha), len(transport_raw))
-            self.assertEqual(len(retained_transport), 43)
-            self.assertEqual(digest(retained_transport), "ada647488aa7da746788c1c343b37160193bfc038e5cefdf12866537c95761cd")
-            windows = {name: value for name, value in vars(transport).items()
-                       if name.startswith("_WINDOWS_") and name.endswith("_PAIR_V1")}
-            self.assertEqual(windows.pop("_WINDOWS_COMMISSION03_CLOSURE_CORE8_PAIR_V1"),
-                             (profile[0][2], profile[1][2]))
-            self.assertEqual(len(windows), 25)
-            self.assertEqual(digest(windows), "6caa571f07c2768cbb363454d07f37d8f02144c3e470b89a68895bc3138218cc")
-            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
-            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[-1], pair)
-            self.assertEqual(len(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1), 35)
-            self.assertEqual(digest(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[:-1]), "1b8659ca83cf2c7edcebb459e22feeb9b315bd129b0b585c447b2b713b0f85b4")
-            receiver_raw = (ROOT / "scripts/operational-evidence.py").read_bytes()
-            receiver_sha = hashlib.sha256(receiver_raw).hexdigest()
-            route_raw = (ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py").read_bytes()
-            route_sha = hashlib.sha256(route_raw).hexdigest()
-            for name, expected_owners, expected_routes in (
-                ("skills/implementaudit/scripts/compile-work-graph.py",
-                 "834e1cf0f161d1035e308bbb08c92756d5fa048ba6b956b05f7228b530d59cf8", "7abf0a309b6ce6633aeaec176ee7fab72a9c310186ee65f2d0fd0e147ce8c682"),
-                ("source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
-                 "834e1cf0f161d1035e308bbb08c92756d5fa048ba6b956b05f7228b530d59cf8", "b8a31c56bf76600b14e7113da51661783b3132c3ae47faa19ca89c7736f5ca90"),
-            ):
-                with self.subTest(compiler=name):
-                    compiler = load("commission03_compiler_" + name.replace("/", "_"), ROOT / name)
-                    self.assertLessEqual(len((ROOT / name).read_bytes()), 262144)
-                    self.assertEqual((compiler._NATIVE_STATIC_OWNER_BYTES, compiler._NATIVE_STATIC_OWNER_SHA256),
-                                     (len(receiver_raw), receiver_sha))
-                    self.assertEqual((compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES, compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256),
-                                     (len(transport_raw), transport_sha))
-                    owners = dict(compiler._NATIVE_STATIC_OWNER_PROFILES_V1)
-                    self.assertEqual(owners.pop(receiver_sha), len(receiver_raw))
-                    self.assertEqual(len(owners), 4)
-                    self.assertEqual(digest(owners), expected_owners)
-                    routes = dict(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
-                    self.assertEqual(routes.pop(route_sha), len(route_raw))
-                    self.assertEqual(len(routes), 39)
-                    self.assertEqual(digest(routes), expected_routes)
-
-
-    @contextlib.contextmanager
-    def commission03_source_context(self):
-        """Retain the V43 chain's exact source context; no native admission."""
-        history = run_path(str(Path(__file__).with_name("retained_history_fixture.py")))
-        with tempfile.TemporaryDirectory(prefix="commission03-v43-source-") as temporary:
-            frozen = Path(temporary).resolve()
-            for relative, size, digest, mode in (
-                ('skills/implementaudit/scripts/claim-run.sh', 32290, 'bd4e6a9c5f2eda56e970406de1cf8afadd54e1604fa486aeef749783d3084042', 420),
-                ('skills/implementaudit/scripts/validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420),
-                ('skills/implementaudit/scripts/claim-run-rotation.py', 292218, '04185eafee254da62cf4372b2d29420ec2dfa29374c5301ef6dd4c49031442fd', 420),
-                ('skills/implementaudit/scripts/rotate-canonical-state.py', 127141, '008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08', 493),
-                ('skills/implementaudit/scripts/canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
-                ('skills/implementaudit/scripts/canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
-                ('skills/implementaudit/scripts/canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
-                ('skills/implementaudit/scripts/read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
-                ('scripts/work-graph-continuity-transport.py', 118402, 'bdf5a0572b66bc600246ab4bdb3131ce527e440444c0181c08a8aea7cd607bd6', 420),
-                ('scripts/operational-evidence.py', 446781, 'e851734f2eefa852096891c1898952861fe67fddea1b89b297c3ab0433f9e9e4', 493),
-                ('source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py', 408832, '33145f3ef9e861c447b2ec8b3fec5eb874b2ddfcd06852450c900af95118948c', 493),
-                ('skills/implementaudit/scripts/compile-work-graph.py', 262017, '1295f98bc6989e80061f5d2451f094b43d761828d9d47f20c1942af3f7e0c5a8', 493),
-                ('source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py', 262017, 'd8e1ff021fd9c5a31696a403327ee4a1fee857f0d2701f93ad2a63fec68c1470', 420),
-                ('scripts/operational_query_policy.py', 208178, '709b8899c0348ac765331f20a56f3e0622d581f5586e3739c5b91cc1a5977ac2', 493),
-                ('source-peers/route-graph/skills/implementaudit/scripts/route_request_policy.py', 5191, 'ea69123930803e428630b51565b6c7f58d079262f3feda34d95c31f0fdd6375f', 493),
-            ):
-                raw = history["_git"](ROOT, "show", "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490:" + relative)
-                self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()), (size, digest))
-                path = frozen / relative
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(raw)
-                path.chmod(mode)
-                self.assertEqual(path.read_bytes(), raw)
-            yield frozen, frozen / "skills/implementaudit/scripts"
-
-
-    def test_posix_population_binding_chain_preserves_all_prior_source_maps(self):
-        with self.posix_population_source_context() as (ROOT, CORE):
-            transport = load("posix_population_transport", ROOT / "scripts/work-graph-continuity-transport.py")
-            owner = load("posix_population_receiver", ROOT / "scripts/operational-evidence.py")
-            route = load("posix_population_route", ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py")
-            digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-            profile = transport.SOURCE_PROFILES_V1["composite-20261209-commission03-posix-population-v1-core"]
-            previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != "composite-20261209-commission03-posix-population-v1-core"}
-            self.assertEqual(digest(previous), "e7dbcdfdf57557511751bd37e97fb680e1d4d62eb7b352c65f5e8d14764180bd")
-            self.assertEqual(digest(list(previous)), "b66ca6e1885abebcb62fac853c86af40cfd281ca55c80876ebd2a7da2468feb6")
-            self.assertEqual(profile, tuple((name, len((CORE / name).read_bytes()),
-                             hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
-                             for name, _, _, mode in profile))
-            self.assertEqual(len(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1), 62)
-            self.assertEqual(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[-1], profile)
-            self.assertEqual(digest(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[:-1]), "488c95ae51ab391ecadf6643c044771c8d074808e1fe9e2c442046a6b5c7bd7b")
-            self.assertNotIn(transport.SOURCE_PROFILES_V1["composite-20261123-dg18-a5-v1-original14"],
-                             owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
-            transport_raw = (ROOT / "scripts/work-graph-continuity-transport.py").read_bytes()
-            transport_sha = hashlib.sha256(transport_raw).hexdigest()
-            retained_transport = dict(owner._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1)
-            self.assertEqual(retained_transport.pop(transport_sha), len(transport_raw))
-            self.assertEqual(len(retained_transport), 44)
-            self.assertEqual(digest(retained_transport), "acbf2c630145f81669d0a9cb056524c15ece7b82ca27b7cc9f12b5fb9896531c")
-            self.assertEqual(digest(list(retained_transport)), "57c3436c666136dd767dd89af6022713ed3260d03da1ac330812103d437187b1")
-            windows = {name: value for name, value in vars(transport).items()
-                       if name.startswith("_WINDOWS_") and name.endswith("_PAIR_V1")}
-            self.assertEqual(windows.pop("_WINDOWS_COMMISSION03_POSIX_POPULATION_CORE8_PAIR_V1"),
-                             (profile[0][2], profile[1][2]))
-            self.assertEqual(len(windows), 26)
-            self.assertEqual(digest(windows), "507e4d3bf31808f48309edf7c561b56f1fb603ac4f271ad0b60d32e7618c944f")
-            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
-            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[-1], pair)
-            self.assertEqual(len(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1), 36)
-            self.assertEqual(digest(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[:-1]), "d9b6c76772c77b9c1eb6644f848b4abf626f28e7754d9c3067a1bb8a8a16ecdf")
-            receiver_raw = (ROOT / "scripts/operational-evidence.py").read_bytes()
-            receiver_sha = hashlib.sha256(receiver_raw).hexdigest()
-            route_raw = (ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py").read_bytes()
-            route_sha = hashlib.sha256(route_raw).hexdigest()
-            for name, expected_owners, expected_routes, expected_owner_order, expected_route_order in (
-                ("skills/implementaudit/scripts/compile-work-graph.py",
-                 "04fa55a67f68d3b98fd69930267c12856d2b4911487cbed550967e9a421833d5", "317d72a5d66964542489d869903c4f613af952850debad239b740854185737fe", "ff623eb58ac30c41a004c9680c4048d6b5756aecdf1fc390dfca113e4e1ba69a", "2671c92ee006c95c67e774c796306b0da0dd341ef707d9f89d9f3bda178f22ee"),
-                ("source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
-                 "04fa55a67f68d3b98fd69930267c12856d2b4911487cbed550967e9a421833d5", "03ee58e5cd916c3bda443545ee498ef28ad0cb67890a2b5f0ff907c4601e765e", "ff623eb58ac30c41a004c9680c4048d6b5756aecdf1fc390dfca113e4e1ba69a", "0208b9694503f7eb83a81df51ed02aa3297aa85976e32c5c516b4d07d340b1ba"),
-            ):
-                with self.subTest(compiler=name):
-                    compiler = load("posix_population_compiler_" + name.replace("/", "_"), ROOT / name)
-                    self.assertLessEqual(len((ROOT / name).read_bytes()), 262144)
-                    self.assertEqual((compiler._NATIVE_STATIC_OWNER_BYTES, compiler._NATIVE_STATIC_OWNER_SHA256),
-                                     (len(receiver_raw), receiver_sha))
-                    self.assertEqual((compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES, compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256),
-                                     (len(transport_raw), transport_sha))
-                    owners = dict(compiler._NATIVE_STATIC_OWNER_PROFILES_V1)
-                    self.assertEqual(owners.pop(receiver_sha), len(receiver_raw))
-                    self.assertEqual(len(owners), 5)
-                    self.assertEqual(digest(owners), expected_owners)
-                    self.assertEqual(digest(list(owners)), expected_owner_order)
-                    routes = dict(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
-                    self.assertEqual(routes.pop(route_sha), len(route_raw))
-                    self.assertEqual(len(routes), 40)
-                    self.assertEqual(digest(routes), expected_routes)
-                    self.assertEqual(digest(list(routes)), expected_route_order)
-
-
-    @contextlib.contextmanager
-    def posix_population_source_context(self):
-        """Retain the V44 chain's exact cfd7 context; no native admission."""
-        history = run_path(str(Path(__file__).with_name("retained_history_fixture.py")))
-        with tempfile.TemporaryDirectory(prefix="commission03-v44-source-") as temporary:
-            frozen = Path(temporary).resolve()
-            for relative, size, digest, mode in (
-                ('skills/implementaudit/scripts/claim-run.sh', 32290, 'bc232d2dd54bdd1b7c867cf801b294fff3c4abe6155fd3cb59211de13a146bb4', 420),
-                ('skills/implementaudit/scripts/validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420),
-                ('skills/implementaudit/scripts/claim-run-rotation.py', 292418, '55d1aab402cfb90bca359a8308e0802bc8741590ddd1435ed90f729a7bb03f3a', 420),
-                ('skills/implementaudit/scripts/rotate-canonical-state.py', 139564, '5d5df3b566313a6d392debfdbe6a589e62164ebb9d502ac5654804f95b5e292f', 493),
-                ('skills/implementaudit/scripts/canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
-                ('skills/implementaudit/scripts/canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
-                ('skills/implementaudit/scripts/canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
-                ('skills/implementaudit/scripts/read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
-                ('scripts/work-graph-continuity-transport.py', 119707, 'f2acede867ad4edc16b233722a5d96d350f1ab1b719114b694006fa51687505f', 420),
-                ('scripts/operational-evidence.py', 448057, '3c87383174afea7157a36dd280760ce64368853d65f9dbd14e05d9e745d06921', 493),
-                ('source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py', 409160, '21e3c68eef6cd508cb5e3e7298d09f12e88b62d7231326a786e2e097a51400f7', 493),
-                ('skills/implementaudit/scripts/compile-work-graph.py', 262144, '4320e7bc58621bd88f484c4fefac2861d32f03d4a1f7943e4f5f7377775f63b7', 493),
-                ('source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py', 262144, 'db6db0a32c5226040ce2988bdede765fe1828a147f6259d32a936b3e02f7f9d8', 420),
-                ('scripts/operational_query_policy.py', 208178, '709b8899c0348ac765331f20a56f3e0622d581f5586e3739c5b91cc1a5977ac2', 493),
-                ('source-peers/route-graph/skills/implementaudit/scripts/route_request_policy.py', 5191, 'ea69123930803e428630b51565b6c7f58d079262f3feda34d95c31f0fdd6375f', 493),
-            ):
-                raw = history["_git"](ROOT, "show", "cfd7a6523e49de3621b141bdfd6ec65f45c24bf6:" + relative)
-                self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()), (size, digest))
-                path = frozen / relative
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(raw)
-                path.chmod(mode)
-                self.assertEqual(path.read_bytes(), raw)
-            yield frozen, frozen / "skills/implementaudit/scripts"
-
-
-    def test_event_wait_binding_chain_preserves_all_prior_source_maps(self):
-        transport = load("event_wait_transport", ROOT / "scripts/work-graph-continuity-transport.py")
-        owner = load("event_wait_receiver", ROOT / "scripts/operational-evidence.py")
-        route = load("event_wait_route", ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py")
+        historical_root = self.commission03_binding_root()
+        historical_core = historical_root / "skills/implementaudit/scripts"
+        transport = load("commission03_transport", historical_root / "scripts/work-graph-continuity-transport.py")
+        owner = load("commission03_receiver", historical_root / "scripts/operational-evidence.py")
+        route = load("commission03_route", historical_root / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py")
         digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-        profile = transport.SOURCE_PROFILES_V1["composite-20261209-commission03-event-wait-v1-core"]
-        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != "composite-20261209-commission03-event-wait-v1-core"}
-        self.assertEqual(digest(previous), "d3481fcb99f96915fc98f0ec57a3af190b71501c96aea694af2ab9b7a668a663")
-        self.assertEqual(digest(list(previous)), "0236c61c0e1d476f3b65f6cc202ca8ecce4a6e437492ea6f739bd626f07d1e81")
-        self.assertEqual(profile, tuple((name, len((CORE / name).read_bytes()),
-                         hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
+        profile = transport.SOURCE_PROFILES_V1["composite-20261208-commission03-closure-binding-v1-core"]
+        self.assertEqual(profile, tuple((name, len((historical_core / name).read_bytes()),
+                         hashlib.sha256((historical_core / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in profile))
-        self.assertEqual(len(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1), 63)
+        self.assertEqual(len(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1), 61)
         self.assertEqual(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[-1], profile)
-        self.assertEqual(digest(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[:-1]), "202f9ab0baef731721195ca314c16abc18e837adf5d2dbabdb4dcb41a5bfea89")
+        self.assertEqual(digest(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[:-1]), "271b3a76b3a092f7ea9c0cd7521de04c0f7a316b4b3a89222331d7a8509504ed")
         self.assertNotIn(transport.SOURCE_PROFILES_V1["composite-20261123-dg18-a5-v1-original14"],
                          owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
-        transport_raw = (ROOT / "scripts/work-graph-continuity-transport.py").read_bytes()
+        transport_raw = (historical_root / "scripts/work-graph-continuity-transport.py").read_bytes()
         transport_sha = hashlib.sha256(transport_raw).hexdigest()
         retained_transport = dict(owner._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1)
         self.assertEqual(retained_transport.pop(transport_sha), len(transport_raw))
-        self.assertEqual(len(retained_transport), 45)
-        self.assertEqual(digest(retained_transport), "c4b0d73075c0668f4eecd4edc483b1c6328db3100155ba24b9c0be9e42a8c173")
-        self.assertEqual(digest(list(retained_transport)), "b2c0fc7136e62cc6058cd606fcb1ef8ad799fc1f848d8f790871d477081fda20")
+        self.assertEqual(len(retained_transport), 43)
+        self.assertEqual(digest(retained_transport), "ada647488aa7da746788c1c343b37160193bfc038e5cefdf12866537c95761cd")
         windows = {name: value for name, value in vars(transport).items()
                    if name.startswith("_WINDOWS_") and name.endswith("_PAIR_V1")}
-        self.assertEqual(windows.pop("_WINDOWS_COMMISSION03_EVENT_WAIT_CORE8_PAIR_V1"),
+        self.assertEqual(windows.pop("_WINDOWS_COMMISSION03_CLOSURE_CORE8_PAIR_V1"),
                          (profile[0][2], profile[1][2]))
-        self.assertEqual(len(windows), 27)
-        self.assertEqual(digest(windows), "ad286d349a8b93b80196df0800c99c22829855c56711f428a34123c4290e1531")
+        self.assertEqual(len(windows), 25)
+        self.assertEqual(digest(windows), "6caa571f07c2768cbb363454d07f37d8f02144c3e470b89a68895bc3138218cc")
         pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
         self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[-1], pair)
-        self.assertEqual(len(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1), 37)
-        self.assertEqual(digest(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[:-1]), "cc8d3c3317fece16507e957c6f0bc4581049d75f160f57bfdcfda4cd98ca1519")
-        receiver_raw = (ROOT / "scripts/operational-evidence.py").read_bytes()
+        self.assertEqual(len(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1), 35)
+        self.assertEqual(digest(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[:-1]), "1b8659ca83cf2c7edcebb459e22feeb9b315bd129b0b585c447b2b713b0f85b4")
+        receiver_raw = (historical_root / "scripts/operational-evidence.py").read_bytes()
         receiver_sha = hashlib.sha256(receiver_raw).hexdigest()
-        route_raw = (ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py").read_bytes()
+        route_raw = (historical_root / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py").read_bytes()
         route_sha = hashlib.sha256(route_raw).hexdigest()
-        for name, expected_owners, expected_routes, expected_owner_order, expected_route_order in (
+        for name, expected_owners, expected_routes in (
             ("skills/implementaudit/scripts/compile-work-graph.py",
-             "49cb40ba7fa8db745fd0b435c7af19936bf7479414d87039f68e7a5e56ea9c71", "72b9c9915de9ce689a526c0f5e3de34886118e86a7d7abc6778c0e2bfa247671", "76c7b0e2a5f1ebd4dcd44942d5bdf0733596c304fb77467e6798fb75cd6575f4", "42128c30d9ff912ccf0c89d282c6688267dd6e58828148f68d059e9bca2b140b"),
+             "834e1cf0f161d1035e308bbb08c92756d5fa048ba6b956b05f7228b530d59cf8", "7abf0a309b6ce6633aeaec176ee7fab72a9c310186ee65f2d0fd0e147ce8c682"),
             ("source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
-             "49cb40ba7fa8db745fd0b435c7af19936bf7479414d87039f68e7a5e56ea9c71", "77a0c3ec5d53a309993e4abbded553808e2370069aa2a24e14a1878c6e4d5140", "76c7b0e2a5f1ebd4dcd44942d5bdf0733596c304fb77467e6798fb75cd6575f4", "e0524c729db27503a015be5c945d42025a402187c6d0aebf151e906cbd499f54"),
+             "834e1cf0f161d1035e308bbb08c92756d5fa048ba6b956b05f7228b530d59cf8", "b8a31c56bf76600b14e7113da51661783b3132c3ae47faa19ca89c7736f5ca90"),
         ):
             with self.subTest(compiler=name):
-                compiler = load("event_wait_compiler_" + name.replace("/", "_"), ROOT / name)
-                self.assertLessEqual(len((ROOT / name).read_bytes()), 262144)
+                compiler = load("commission03_compiler_" + name.replace("/", "_"), historical_root / name)
+                self.assertLessEqual(len((historical_root / name).read_bytes()), 262144)
                 self.assertEqual((compiler._NATIVE_STATIC_OWNER_BYTES, compiler._NATIVE_STATIC_OWNER_SHA256),
                                  (len(receiver_raw), receiver_sha))
                 self.assertEqual((compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES, compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256),
                                  (len(transport_raw), transport_sha))
                 owners = dict(compiler._NATIVE_STATIC_OWNER_PROFILES_V1)
                 self.assertEqual(owners.pop(receiver_sha), len(receiver_raw))
-                self.assertEqual(len(owners), 6)
+                self.assertEqual(len(owners), 4)
                 self.assertEqual(digest(owners), expected_owners)
-                self.assertEqual(digest(list(owners)), expected_owner_order)
                 routes = dict(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
                 self.assertEqual(routes.pop(route_sha), len(route_raw))
-                self.assertEqual(len(routes), 41)
+                self.assertEqual(len(routes), 39)
                 self.assertEqual(digest(routes), expected_routes)
-                self.assertEqual(digest(list(routes)), expected_route_order)
 
+
+    @retained_complementary_subject
+    def test_complementary_current_tuple_closes_actual_sources_and_preserves_the_union(self):
+        transport_path = ROOT / "scripts/work-graph-continuity-transport.py"
+        receiver_path = ROOT / "scripts/operational-evidence.py"
+        route_path = ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+        transport = load("complementary_transport", transport_path)
+        owner = load("complementary_receiver", receiver_path)
+        route = load("complementary_route", route_path)
+        digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        profile = transport.SOURCE_PROFILES_V1[COMPLEMENTARY_PROFILE]
+        self.assertEqual(len(profile), 8)
+        observed = tuple((name, len((CORE / name).read_bytes()), hashlib.sha256((CORE / name).read_bytes()).hexdigest(),
+                          (CORE / name).stat().st_mode & 0o777) for name, _, _, _ in profile)
+        self.assertEqual(profile, observed)
+        self.assertEqual(self.selected_core_continuity_profile(transport), COMPLEMENTARY_PROFILE)
+        retained = dict(transport.SOURCE_PROFILES_V1)
+        self.assertEqual(retained.pop(COMPLEMENTARY_PROFILE), profile)
+        self.assertEqual((len(retained), digest(retained)), (69, '44cb73597201bfb0ebede1dbc6ae87a5c1a61b8c147b9f085267d43374e89975'))
+        self.assertEqual(transport._WINDOWS_DG18_COMPLEMENTARY_ADOPTED_PAIR_V1, (profile[0][2], profile[1][2]))
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        self.assert_windows_pair_selects_held_contract(COMPLEMENTARY_PROFILE)
+        windows = {name: value for name, value in vars(transport).items()
+                   if name.startswith("_WINDOWS_") and name.endswith("_PAIR_V1")}
+        self.assertEqual(windows.pop("_WINDOWS_DG18_COMPLEMENTARY_ADOPTED_PAIR_V1"), (profile[0][2], profile[1][2]))
+        self.assertEqual((len(windows), digest(windows)), (33, '7c45fd2aa837cc68867767f778410a64c2562dd4e2f091d046ca72fe7be0d586'))
+        self.assertEqual(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[-1], profile)
+        historical_profiles = owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[:-1]
+        self.assertEqual((len(historical_profiles), digest(historical_profiles)), (68, '3d1316cc1752dafbb12723efdfca044ef29bf7d570b85d2f7bfa96da0e1979eb'))
+        self.assertNotIn(transport.SOURCE_PROFILES_V1["composite-20261123-dg18-a5-v1-original14"],
+                         owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        transport_raw = transport_path.read_bytes()
+        transport_sha = hashlib.sha256(transport_raw).hexdigest()
+        transports = dict(owner._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1)
+        self.assertEqual(transports.pop(transport_sha), len(transport_raw))
+        self.assertEqual((len(transports), digest(transports)), (51, 'c86ea8f72f9bd713c2da4fd736eafe7e6b28d7300ddf9f3b21109a137f87ae83'))
+        pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+        self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[-1], pair)
+        historical_pairs = route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[:-1]
+        self.assertEqual((len(historical_pairs), digest(historical_pairs)), (42, '2bf77c766525667af5b3f027b8d2a4c5ea44c69b9f84fe3468e0bb52aae3f580'))
+        receiver_raw = receiver_path.read_bytes()
+        receiver_sha = hashlib.sha256(receiver_raw).hexdigest()
+        route_raw = route_path.read_bytes()
+        route_sha = hashlib.sha256(route_raw).hexdigest()
+        for name, expected_owners, expected_routes in (
+            ("skills/implementaudit/scripts/compile-work-graph.py", (12, 'f10ece15133c3e9f7c97eb660582dabb092da3822746ca26a0f60082dbcd8358'), (47, 'a62e777a0f5e43afa6398c6c0a8776eb5232ce2fcd1f9e595fe4a666238325a9')),
+            ("source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py", (12, 'f10ece15133c3e9f7c97eb660582dabb092da3822746ca26a0f60082dbcd8358'), (47, '7f0cb992a19e59e153f222d86db2699d0fc4791d5bbaa6136e31e611e042d188')),
+        ):
+            with self.subTest(compiler=name):
+                compiler = load("complementary_compiler_" + name.replace("/", "_"), ROOT / name)
+                self.assertLessEqual(len((ROOT / name).read_bytes()), 524288)
+                self.assertEqual((compiler._NATIVE_STATIC_OWNER_BYTES, compiler._NATIVE_STATIC_OWNER_SHA256),
+                                 (len(receiver_raw), receiver_sha))
+                self.assertEqual((compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES, compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256),
+                                 (len(transport_raw), transport_sha))
+                owners = dict(compiler._NATIVE_STATIC_OWNER_PROFILES_V1)
+                self.assertEqual(owners.pop(receiver_sha), len(receiver_raw))
+                self.assertEqual((len(owners), digest(owners)), expected_owners)
+                routes = dict(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
+                self.assertEqual(routes.pop(route_sha), len(route_raw))
+                self.assertEqual((len(routes), digest(routes)), expected_routes)
+
+
+    @retained_native_compatibility_subject
+    def test_native_compatibility_tuple_closes_actual_sources_and_preserves_all_predecessors(self):
+        transport_path = ROOT / "scripts/work-graph-continuity-transport.py"
+        receiver_path = ROOT / "scripts/operational-evidence.py"
+        route_path = ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+        transport = load("complementary_transport", transport_path)
+        owner = load("complementary_receiver", receiver_path)
+        route = load("complementary_route", route_path)
+        digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        profile = transport.SOURCE_PROFILES_V1[NATIVE_COMPATIBILITY_PROFILE]
+        self.assertEqual(len(profile), 8)
+        observed = tuple((name, len((CORE / name).read_bytes()), hashlib.sha256((CORE / name).read_bytes()).hexdigest(),
+                          (CORE / name).stat().st_mode & 0o777) for name, _, _, _ in profile)
+        self.assertEqual(profile, observed)
+        self.assertEqual(self.selected_core_continuity_profile(transport), NATIVE_COMPATIBILITY_PROFILE)
+        retained = dict(transport.SOURCE_PROFILES_V1)
+        self.assertEqual(retained.pop(NATIVE_COMPATIBILITY_PROFILE), profile)
+        self.assertEqual((len(retained), digest(retained)), (70, '23f2233521a68e92edd6ee28ab19465b4e0f5ccd74652e682601a8be7f23b32e'))
+        self.assertEqual(transport._WINDOWS_DG18_NATIVE_COMPATIBILITY_PAIR_V1, (profile[0][2], profile[1][2]))
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        self.assert_windows_pair_selects_held_contract(NATIVE_COMPATIBILITY_PROFILE)
+        windows = {name: value for name, value in vars(transport).items()
+                   if name.startswith("_WINDOWS_") and name.endswith("_PAIR_V1")}
+        self.assertEqual(windows.pop("_WINDOWS_DG18_NATIVE_COMPATIBILITY_PAIR_V1"), (profile[0][2], profile[1][2]))
+        self.assertEqual((len(windows), digest(windows)), (34, '8fe019bb4ddede2f2ac41c4d96fd51d9f86ec4f72abe9802c77966a9999794b9'))
+        self.assertEqual(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[-1], profile)
+        historical_profiles = owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[:-1]
+        self.assertEqual((len(historical_profiles), digest(historical_profiles)), (69, '2616e395e5dfafedf385959f3e8d7d50abe0b96963af70b082e0535b80c722c8'))
+        self.assertNotIn(transport.SOURCE_PROFILES_V1["composite-20261123-dg18-a5-v1-original14"],
+                         owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        transport_raw = transport_path.read_bytes()
+        transport_sha = hashlib.sha256(transport_raw).hexdigest()
+        transports = dict(owner._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1)
+        self.assertEqual(transports.pop(transport_sha), len(transport_raw))
+        self.assertEqual((len(transports), digest(transports)), (52, '2a39f8e929db6437df2adad7f62079f9570a2b23cda93b838f8b5e3863226a7c'))
+        pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+        self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[-1], pair)
+        historical_pairs = route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[:-1]
+        self.assertEqual((len(historical_pairs), digest(historical_pairs)), (43, 'b80b6f18ecb1ce165948eb5a105cd2935a475c367da55c037d8a245483057677'))
+        receiver_raw = receiver_path.read_bytes()
+        receiver_sha = hashlib.sha256(receiver_raw).hexdigest()
+        route_raw = route_path.read_bytes()
+        route_sha = hashlib.sha256(route_raw).hexdigest()
+        for name, expected_owners, expected_routes in (
+            ("skills/implementaudit/scripts/compile-work-graph.py", (13, 'aca6303650fc024a3f59dbb0882f9afbecc333f794dc872266a9380d45a517a4'), (48, 'c204c70ea416f0269c0d6c9525a4d8f0d8a1c58fd56a1b71fbb5df99c960b88b')),
+            ("source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py", (13, 'aca6303650fc024a3f59dbb0882f9afbecc333f794dc872266a9380d45a517a4'), (48, '3fdd3549014282e82338a76eb61a8af15c0a44c4a02fef855af4fbf505763a03')),
+        ):
+            with self.subTest(compiler=name):
+                compiler = load("complementary_compiler_" + name.replace("/", "_"), ROOT / name)
+                self.assertLessEqual(len((ROOT / name).read_bytes()), 524288)
+                self.assertEqual((compiler._NATIVE_STATIC_OWNER_BYTES, compiler._NATIVE_STATIC_OWNER_SHA256),
+                                 (len(receiver_raw), receiver_sha))
+                self.assertEqual((compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES, compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256),
+                                 (len(transport_raw), transport_sha))
+                owners = dict(compiler._NATIVE_STATIC_OWNER_PROFILES_V1)
+                self.assertEqual(owners.pop(receiver_sha), len(receiver_raw))
+                self.assertEqual((len(owners), digest(owners)), expected_owners)
+                routes = dict(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
+                self.assertEqual(routes.pop(route_sha), len(route_raw))
+                self.assertEqual((len(routes), digest(routes)), expected_routes)
+
+
+    @retained_managed_named_subject
+    def test_managed_named_tuple_closes_actual_sources_and_preserves_all_predecessors(self):
+        transport_path = ROOT / "scripts/work-graph-continuity-transport.py"
+        receiver_path = ROOT / "scripts/operational-evidence.py"
+        route_path = ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+        transport = load("complementary_transport", transport_path)
+        owner = load("complementary_receiver", receiver_path)
+        route = load("complementary_route", route_path)
+        digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        profile = transport.SOURCE_PROFILES_V1[MANAGED_NAMED_PROFILE]
+        self.assertEqual(len(profile), 8)
+        observed = tuple((name, len((CORE / name).read_bytes()), hashlib.sha256((CORE / name).read_bytes()).hexdigest(),
+                          (CORE / name).stat().st_mode & 0o777) for name, _, _, _ in profile)
+        self.assertEqual(profile, observed)
+        self.assertEqual(self.selected_core_continuity_profile(transport), MANAGED_NAMED_PROFILE)
+        retained = dict(transport.SOURCE_PROFILES_V1)
+        self.assertEqual(retained.pop(MANAGED_NAMED_PROFILE), profile)
+        self.assertEqual((len(retained), digest(retained)), (71, 'd21e6b16aae0cfc3717e656041b0e955cffb02c0cc39e45f52b55bddeeaea8ea'))
+        self.assertEqual(transport._WINDOWS_DG18_MANAGED_NAMED_PAIR_V1, (profile[0][2], profile[1][2]))
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        self.assert_windows_pair_selects_held_contract(MANAGED_NAMED_PROFILE)
+        windows = {name: value for name, value in vars(transport).items()
+                   if name.startswith("_WINDOWS_") and name.endswith("_PAIR_V1")}
+        self.assertEqual(windows.pop("_WINDOWS_DG18_MANAGED_NAMED_PAIR_V1"), (profile[0][2], profile[1][2]))
+        self.assertEqual((len(windows), digest(windows)), (35, 'bf6a42f2e2c4da1a6902b14ca1d33d9be4105d4a3596cc89afc4d2a7d5e51e85'))
+        self.assertEqual(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[-1], profile)
+        historical_profiles = owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[:-1]
+        self.assertEqual((len(historical_profiles), digest(historical_profiles)), (70, '07c89d4360e9f35da9e617a8ef5aab2b006cdd87b31e971985c1f2484df33246'))
+        self.assertNotIn(transport.SOURCE_PROFILES_V1["composite-20261123-dg18-a5-v1-original14"],
+                         owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        transport_raw = transport_path.read_bytes()
+        transport_sha = hashlib.sha256(transport_raw).hexdigest()
+        transports = dict(owner._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1)
+        self.assertEqual(transports.pop(transport_sha), len(transport_raw))
+        self.assertEqual((len(transports), digest(transports)), (53, '7280c57fc6a3d72901ec96cabd29a164462426523dcdfc7faaa854db4dcbadb0'))
+        pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+        self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[-1], pair)
+        historical_pairs = route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[:-1]
+        self.assertEqual((len(historical_pairs), digest(historical_pairs)), (44, '341ded261bbb2887b5e52a697574c75e06a8b40c452818eb743e443b56f6bb28'))
+        receiver_raw = receiver_path.read_bytes()
+        receiver_sha = hashlib.sha256(receiver_raw).hexdigest()
+        route_raw = route_path.read_bytes()
+        route_sha = hashlib.sha256(route_raw).hexdigest()
+        for name, expected_owners, expected_routes in (
+            ("skills/implementaudit/scripts/compile-work-graph.py", (14, '5085ce40d6b5f92bb6a8d0d41de55ed92163c170be23ddb020dcb3f5a8c01046'), (49, '547634fd8db8acab484012b544d5627efb4402e7ecc278e2f1674b0f5b772de7')),
+            ("source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py", (14, '5085ce40d6b5f92bb6a8d0d41de55ed92163c170be23ddb020dcb3f5a8c01046'), (49, 'b9ca083b86b36b4ddb246c3d611262159550960dbe8f36032ed321f59bdd0432')),
+        ):
+            with self.subTest(compiler=name):
+                compiler = load("complementary_compiler_" + name.replace("/", "_"), ROOT / name)
+                self.assertLessEqual(len((ROOT / name).read_bytes()), 524288)
+                self.assertEqual((compiler._NATIVE_STATIC_OWNER_BYTES, compiler._NATIVE_STATIC_OWNER_SHA256),
+                                 (len(receiver_raw), receiver_sha))
+                self.assertEqual((compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES, compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256),
+                                 (len(transport_raw), transport_sha))
+                owners = dict(compiler._NATIVE_STATIC_OWNER_PROFILES_V1)
+                self.assertEqual(owners.pop(receiver_sha), len(receiver_raw))
+                self.assertEqual((len(owners), digest(owners)), expected_owners)
+                routes = dict(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
+                self.assertEqual(routes.pop(route_sha), len(route_raw))
+                self.assertEqual((len(routes), digest(routes)), expected_routes)
+
+
+    @retained_realhost_0175_subject
+    def test_realhost_0175_tuple_closes_actual_sources_and_preserves_all_predecessors(self):
+        transport_path = ROOT / "scripts/work-graph-continuity-transport.py"
+        receiver_path = ROOT / "scripts/operational-evidence.py"
+        route_path = ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+        transport = load("complementary_transport", transport_path)
+        owner = load("complementary_receiver", receiver_path)
+        route = load("complementary_route", route_path)
+        digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        profile = transport.SOURCE_PROFILES_V1[REALHOST_0175_PROFILE]
+        self.assertEqual(len(profile), 8)
+        observed = tuple((name, len((CORE / name).read_bytes()), hashlib.sha256((CORE / name).read_bytes()).hexdigest(),
+                          (CORE / name).stat().st_mode & 0o777) for name, _, _, _ in profile)
+        self.assertEqual(profile, observed)
+        self.assertEqual(self.selected_core_continuity_profile(transport), REALHOST_0175_PROFILE)
+        retained = dict(transport.SOURCE_PROFILES_V1)
+        self.assertEqual(retained.pop(REALHOST_0175_PROFILE), profile)
+        self.assertEqual((len(retained), digest(retained)), (72, 'f2ba891b21cb077178cde41e2fa34f916a9646ef5afcdbfbdf9202da7ab1884f'))
+        self.assertEqual(transport._WINDOWS_DG18_REALHOST_0175_PAIR_V1, (profile[0][2], profile[1][2]))
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        self.assert_windows_pair_selects_held_contract(REALHOST_0175_PROFILE)
+        windows = {name: value for name, value in vars(transport).items()
+                   if name.startswith("_WINDOWS_") and name.endswith("_PAIR_V1")}
+        self.assertEqual(windows.pop("_WINDOWS_DG18_REALHOST_0175_PAIR_V1"), (profile[0][2], profile[1][2]))
+        self.assertEqual((len(windows), digest(windows)), (36, '5fd1622cdd64e8f33dd5f0c2964f99710f4833dd391d6f0ffec24fc9f39269df'))
+        self.assertEqual(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[-1], profile)
+        historical_profiles = owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[:-1]
+        self.assertEqual((len(historical_profiles), digest(historical_profiles)), (71, '16cec7ec2746bfe4c6f6daec0fe5faadbc39e9c60cad901bfcf9024533bc70ea'))
+        self.assertNotIn(transport.SOURCE_PROFILES_V1["composite-20261123-dg18-a5-v1-original14"],
+                         owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        transport_raw = transport_path.read_bytes()
+        transport_sha = hashlib.sha256(transport_raw).hexdigest()
+        transports = dict(owner._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1)
+        self.assertEqual(transports.pop(transport_sha), len(transport_raw))
+        self.assertEqual((len(transports), digest(transports)), (54, '0db5b1a7b68add59ccd172b0fbbe57332a19ad2b43b97b2286425af28c70e18e'))
+        pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+        self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[-1], pair)
+        historical_pairs = route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[:-1]
+        self.assertEqual((len(historical_pairs), digest(historical_pairs)), (45, '0adc62a49b44516350ad4d156648ed5dee3fe126f20edf3420102a095165c7d7'))
+        receiver_raw = receiver_path.read_bytes()
+        receiver_sha = hashlib.sha256(receiver_raw).hexdigest()
+        route_raw = route_path.read_bytes()
+        route_sha = hashlib.sha256(route_raw).hexdigest()
+        for name, expected_owners, expected_routes in (
+            ("skills/implementaudit/scripts/compile-work-graph.py", (15, 'd89eb744faef9e8772a668e22ce34a4ef1ec11f7be9eb46dd9b989c6ca934228'), (50, 'f3dd103a030ffb062165da29e91349814744a8f5faacff53cc9f683c5b1f3066')),
+            ("source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py", (15, 'd89eb744faef9e8772a668e22ce34a4ef1ec11f7be9eb46dd9b989c6ca934228'), (50, '86475e57667c511ca74e891883a8ef6ca1994fd507a382c66be8e9c9e74a7b13')),
+        ):
+            with self.subTest(compiler=name):
+                compiler = load("complementary_compiler_" + name.replace("/", "_"), ROOT / name)
+                self.assertLessEqual(len((ROOT / name).read_bytes()), 524288)
+                self.assertEqual((compiler._NATIVE_STATIC_OWNER_BYTES, compiler._NATIVE_STATIC_OWNER_SHA256),
+                                 (len(receiver_raw), receiver_sha))
+                self.assertEqual((compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES, compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256),
+                                 (len(transport_raw), transport_sha))
+                owners = dict(compiler._NATIVE_STATIC_OWNER_PROFILES_V1)
+                self.assertEqual(owners.pop(receiver_sha), len(receiver_raw))
+                self.assertEqual((len(owners), digest(owners)), expected_owners)
+                routes = dict(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
+                self.assertEqual(routes.pop(route_sha), len(route_raw))
+                self.assertEqual((len(routes), digest(routes)), expected_routes)
+
+    def test_final_admission_source_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            checkout = ROOT
+            retained = _ordinary_progress_fixture["materialize"](checkout, Path(td) / "v48", "composite")
+            self.enterContext(mock.patch.dict(globals(), ROOT=retained, CORE=retained / "skills/implementaudit/scripts"))
+            prior = _final_admission_fixture["materialize"](checkout, Path(td) / "v47", "composite")
+            def receive(path, key):
+                return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
+            transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
+            profiles = dict(transport.SOURCE_PROFILES_V1)
+            profile = profiles.pop(FINAL_ADMISSION_PROFILE)
+            self.assertEqual(profiles, old.SOURCE_PROFILES_V1)
+            self.assertEqual(self.selected_core_continuity_profile(transport), FINAL_ADMISSION_PROFILE)
+            self.assertTrue(transport._windows_core_profile_v1(profile))
+            self.assert_windows_pair_selects_held_contract(FINAL_ADMISSION_PROFILE)
+            self.assertEqual(profile, tuple((n, (CORE/n).stat().st_size, hashlib.sha256((CORE/n).read_bytes()).hexdigest(),
+                                             (CORE/n).stat().st_mode & 0o777) for n, *_ in profile))
+            receiver, before = receive("scripts/operational-evidence.py", "admission_receiver")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_SOURCE_PROFILES_V1, before._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 + (profile,))
+            route_path = "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+            route, original = receive(route_path, "admission_route")
+            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1, original._R0039_RETAINED_PREDECESSOR_OWNERS_V1 + (pair,))
+            def pin(path):
+                raw = (ROOT/path).read_bytes()
+                return {hashlib.sha256(raw).hexdigest(): len(raw)}
+            tr = pin("scripts/work-graph-continuity-transport.py")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1, dict(before._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1) | tr)
+            for prefix in ("", "source-peers/route-graph/"):
+                compiler, history = receive(prefix + "skills/implementaudit/scripts/compile-work-graph.py", "admission_compiler")
+                oe = pin("scripts/operational-evidence.py")
+                self.assertEqual({compiler._NATIVE_STATIC_OWNER_SHA256: compiler._NATIVE_STATIC_OWNER_BYTES}, oe)
+                self.assertEqual({compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256: compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES}, tr)
+                self.assertEqual(compiler._NATIVE_STATIC_OWNER_PROFILES_V1, dict(history._NATIVE_STATIC_OWNER_PROFILES_V1) | oe)
+                self.assertEqual(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1, dict(history._NATIVE_ROUTE_PRODUCER_PROFILES_V1) | pin(route_path))
+
+    def test_ordinary_progress_source_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            checkout = ROOT
+            retained = _typed_continuity_fixture["materialize"](checkout, Path(td) / "v49", "composite")
+            self.enterContext(mock.patch.dict(globals(), ROOT=retained, CORE=retained / "skills/implementaudit/scripts"))
+            prior = _ordinary_progress_fixture["materialize"](checkout, Path(td) / "v48", "composite")
+            def receive(path, key):
+                return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
+            transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
+            profiles = dict(transport.SOURCE_PROFILES_V1)
+            profile = profiles.pop(ORDINARY_PROGRESS_PROFILE)
+            self.assertEqual(profiles, old.SOURCE_PROFILES_V1)
+            self.assertEqual(self.selected_core_continuity_profile(transport), ORDINARY_PROGRESS_PROFILE)
+            self.assertTrue(transport._windows_core_profile_v1(profile))
+            self.assert_windows_pair_selects_held_contract(ORDINARY_PROGRESS_PROFILE)
+            self.assertEqual(profile, tuple((n, (CORE/n).stat().st_size, hashlib.sha256((CORE/n).read_bytes()).hexdigest(),
+                                             (CORE/n).stat().st_mode & 0o777) for n, *_ in profile))
+            receiver, before = receive("scripts/operational-evidence.py", "admission_receiver")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_SOURCE_PROFILES_V1, before._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 + (profile,))
+            route_path = "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+            route, original = receive(route_path, "admission_route")
+            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1, original._R0039_RETAINED_PREDECESSOR_OWNERS_V1 + (pair,))
+            def pin(path):
+                raw = (ROOT/path).read_bytes()
+                return {hashlib.sha256(raw).hexdigest(): len(raw)}
+            tr = pin("scripts/work-graph-continuity-transport.py")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1, dict(before._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1) | tr)
+            for prefix in ("", "source-peers/route-graph/"):
+                compiler, history = receive(prefix + "skills/implementaudit/scripts/compile-work-graph.py", "admission_compiler")
+                oe = pin("scripts/operational-evidence.py")
+                self.assertEqual({compiler._NATIVE_STATIC_OWNER_SHA256: compiler._NATIVE_STATIC_OWNER_BYTES}, oe)
+                self.assertEqual({compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256: compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES}, tr)
+                self.assertEqual(compiler._NATIVE_STATIC_OWNER_PROFILES_V1, dict(history._NATIVE_STATIC_OWNER_PROFILES_V1) | oe)
+                self.assertEqual(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1, dict(history._NATIVE_ROUTE_PRODUCER_PROFILES_V1) | pin(route_path))
+
+    def test_typed_continuity_source_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            checkout = ROOT
+            retained = _selected_action_fixture["materialize"](checkout, Path(td) / "v50", "composite")
+            self.enterContext(mock.patch.dict(globals(), ROOT=retained, CORE=retained / "skills/implementaudit/scripts"))
+            prior = _typed_continuity_fixture["materialize"](checkout, Path(td) / "v49", "composite")
+            def receive(path, key):
+                return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
+            transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
+            profiles = dict(transport.SOURCE_PROFILES_V1)
+            profile = profiles.pop(TYPED_CONTINUITY_PROFILE)
+            self.assertEqual(profiles, old.SOURCE_PROFILES_V1)
+            self.assertEqual(self.selected_core_continuity_profile(transport), TYPED_CONTINUITY_PROFILE)
+            self.assertTrue(transport._windows_core_profile_v1(profile))
+            self.assert_windows_pair_selects_held_contract(TYPED_CONTINUITY_PROFILE)
+            self.assertEqual(profile, tuple((n, (CORE/n).stat().st_size, hashlib.sha256((CORE/n).read_bytes()).hexdigest(),
+                                             (CORE/n).stat().st_mode & 0o777) for n, *_ in profile))
+            receiver, before = receive("scripts/operational-evidence.py", "admission_receiver")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_SOURCE_PROFILES_V1, before._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 + (profile,))
+            route_path = "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+            route, original = receive(route_path, "admission_route")
+            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1, original._R0039_RETAINED_PREDECESSOR_OWNERS_V1 + (pair,))
+            def pin(path):
+                raw = (ROOT/path).read_bytes()
+                return {hashlib.sha256(raw).hexdigest(): len(raw)}
+            tr = pin("scripts/work-graph-continuity-transport.py")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1, dict(before._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1) | tr)
+            for prefix in ("", "source-peers/route-graph/"):
+                compiler, history = receive(prefix + "skills/implementaudit/scripts/compile-work-graph.py", "admission_compiler")
+                oe = pin("scripts/operational-evidence.py")
+                self.assertEqual({compiler._NATIVE_STATIC_OWNER_SHA256: compiler._NATIVE_STATIC_OWNER_BYTES}, oe)
+                self.assertEqual({compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256: compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES}, tr)
+                self.assertEqual(compiler._NATIVE_STATIC_OWNER_PROFILES_V1, dict(history._NATIVE_STATIC_OWNER_PROFILES_V1) | oe)
+                self.assertEqual(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1, dict(history._NATIVE_ROUTE_PRODUCER_PROFILES_V1) | pin(route_path))
+
+    def test_selected_action_source_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            checkout = ROOT
+            retained = _serial_archive_fixture["materialize"](checkout, Path(td) / "v51", "composite")
+            self.enterContext(mock.patch.dict(globals(), ROOT=retained, CORE=retained / "skills/implementaudit/scripts"))
+            prior = _selected_action_fixture["materialize"](checkout, Path(td) / "v50", "composite")
+            def receive(path, key):
+                return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
+            transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
+            profiles = dict(transport.SOURCE_PROFILES_V1)
+            profile = profiles.pop(SELECTED_ACTION_PROFILE)
+            self.assertEqual(profiles, old.SOURCE_PROFILES_V1)
+            self.assertEqual(self.selected_core_continuity_profile(transport), SELECTED_ACTION_PROFILE)
+            self.assertTrue(transport._windows_core_profile_v1(profile))
+            self.assert_windows_pair_selects_held_contract(SELECTED_ACTION_PROFILE)
+            self.assertEqual(profile, tuple((n, (CORE/n).stat().st_size, hashlib.sha256((CORE/n).read_bytes()).hexdigest(),
+                                             (CORE/n).stat().st_mode & 0o777) for n, *_ in profile))
+            receiver, before = receive("scripts/operational-evidence.py", "admission_receiver")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_SOURCE_PROFILES_V1, before._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 + (profile,))
+            route_path = "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+            route, original = receive(route_path, "admission_route")
+            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1, original._R0039_RETAINED_PREDECESSOR_OWNERS_V1 + (pair,))
+            def pin(path):
+                raw = (ROOT/path).read_bytes()
+                return {hashlib.sha256(raw).hexdigest(): len(raw)}
+            tr = pin("scripts/work-graph-continuity-transport.py")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1, dict(before._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1) | tr)
+            for prefix in ("", "source-peers/route-graph/"):
+                compiler, history = receive(prefix + "skills/implementaudit/scripts/compile-work-graph.py", "admission_compiler")
+                oe = pin("scripts/operational-evidence.py")
+                self.assertEqual({compiler._NATIVE_STATIC_OWNER_SHA256: compiler._NATIVE_STATIC_OWNER_BYTES}, oe)
+                self.assertEqual({compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256: compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES}, tr)
+                self.assertEqual(compiler._NATIVE_STATIC_OWNER_PROFILES_V1, dict(history._NATIVE_STATIC_OWNER_PROFILES_V1) | oe)
+                self.assertEqual(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1, dict(history._NATIVE_ROUTE_PRODUCER_PROFILES_V1) | pin(route_path))
+
+    def test_serial_archive_source_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            checkout = ROOT
+            retained = _receiving_fixture["materialize"](checkout, Path(td) / "v52", "composite")
+            self.enterContext(mock.patch.dict(globals(), ROOT=retained, CORE=retained / "skills/implementaudit/scripts"))
+            prior = _serial_archive_fixture["materialize"](checkout, Path(td) / "v51", "composite")
+            def receive(path, key):
+                return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
+            transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
+            profiles = dict(transport.SOURCE_PROFILES_V1)
+            profile = profiles.pop(SERIAL_ARCHIVE_PROFILE)
+            self.assertEqual(profiles, old.SOURCE_PROFILES_V1)
+            self.assertEqual(self.selected_core_continuity_profile(transport), SERIAL_ARCHIVE_PROFILE)
+            self.assertTrue(transport._windows_core_profile_v1(profile))
+            self.assert_windows_pair_selects_held_contract(SERIAL_ARCHIVE_PROFILE)
+            self.assertEqual(profile, tuple((n, (CORE/n).stat().st_size, hashlib.sha256((CORE/n).read_bytes()).hexdigest(),
+                                             (CORE/n).stat().st_mode & 0o777) for n, *_ in profile))
+            receiver, before = receive("scripts/operational-evidence.py", "admission_receiver")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_SOURCE_PROFILES_V1, before._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 + (profile,))
+            route_path = "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+            route, original = receive(route_path, "admission_route")
+            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1, original._R0039_RETAINED_PREDECESSOR_OWNERS_V1 + (pair,))
+            def pin(path):
+                raw = (ROOT/path).read_bytes()
+                return {hashlib.sha256(raw).hexdigest(): len(raw)}
+            tr = pin("scripts/work-graph-continuity-transport.py")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1, dict(before._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1) | tr)
+            for prefix in ("", "source-peers/route-graph/"):
+                compiler, history = receive(prefix + "skills/implementaudit/scripts/compile-work-graph.py", "admission_compiler")
+                oe = pin("scripts/operational-evidence.py")
+                self.assertEqual({compiler._NATIVE_STATIC_OWNER_SHA256: compiler._NATIVE_STATIC_OWNER_BYTES}, oe)
+                self.assertEqual({compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256: compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES}, tr)
+                self.assertEqual(compiler._NATIVE_STATIC_OWNER_PROFILES_V1, dict(history._NATIVE_STATIC_OWNER_PROFILES_V1) | oe)
+                self.assertEqual(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1, dict(history._NATIVE_ROUTE_PRODUCER_PROFILES_V1) | pin(route_path))
+
+    def test_receiving_source_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            checkout = ROOT
+            retained = _lifecycle_fixture["materialize"](checkout, Path(td) / "v53", "composite")
+            self.enterContext(mock.patch.dict(globals(), ROOT=retained, CORE=retained / "skills/implementaudit/scripts"))
+            prior = _receiving_fixture["materialize"](checkout, Path(td) / "v52", "composite")
+            def receive(path, key):
+                return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
+            transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
+            profiles = dict(transport.SOURCE_PROFILES_V1)
+            profile = profiles.pop(RECEIVING_PROFILE)
+            self.assertEqual(profiles, old.SOURCE_PROFILES_V1)
+            self.assertEqual(self.selected_core_continuity_profile(transport), RECEIVING_PROFILE)
+            self.assertTrue(transport._windows_core_profile_v1(profile))
+            self.assert_windows_pair_selects_held_contract(RECEIVING_PROFILE)
+            self.assertEqual(profile, tuple((n, (CORE/n).stat().st_size, hashlib.sha256((CORE/n).read_bytes()).hexdigest(),
+                                             (CORE/n).stat().st_mode & 0o777) for n, *_ in profile))
+            receiver, before = receive("scripts/operational-evidence.py", "admission_receiver")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_SOURCE_PROFILES_V1, before._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 + (profile,))
+            route_path = "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+            route, original = receive(route_path, "admission_route")
+            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1, original._R0039_RETAINED_PREDECESSOR_OWNERS_V1 + (pair,))
+            def pin(path):
+                raw = (ROOT/path).read_bytes()
+                return {hashlib.sha256(raw).hexdigest(): len(raw)}
+            tr = pin("scripts/work-graph-continuity-transport.py")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1, dict(before._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1) | tr)
+            for prefix in ("", "source-peers/route-graph/"):
+                compiler, history = receive(prefix + "skills/implementaudit/scripts/compile-work-graph.py", "admission_compiler")
+                oe = pin("scripts/operational-evidence.py")
+                self.assertEqual({compiler._NATIVE_STATIC_OWNER_SHA256: compiler._NATIVE_STATIC_OWNER_BYTES}, oe)
+                self.assertEqual({compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256: compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES}, tr)
+                self.assertEqual(compiler._NATIVE_STATIC_OWNER_PROFILES_V1, dict(history._NATIVE_STATIC_OWNER_PROFILES_V1) | oe)
+                self.assertEqual(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1, dict(history._NATIVE_ROUTE_PRODUCER_PROFILES_V1) | pin(route_path))
+
+    def test_lifecycle_source_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            checkout = ROOT
+            retained = _dg21_fixture["materialize"](checkout, Path(td) / "v54", "composite")
+            self.enterContext(mock.patch.dict(globals(), ROOT=retained, CORE=retained / "skills/implementaudit/scripts"))
+            prior = _lifecycle_fixture["materialize"](checkout, Path(td) / "v53", "composite")
+            def receive(path, key):
+                return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
+            transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
+            profiles = dict(transport.SOURCE_PROFILES_V1)
+            profile = profiles.pop(LIFECYCLE_PROFILE)
+            self.assertEqual(profiles, old.SOURCE_PROFILES_V1)
+            self.assertEqual(self.selected_core_continuity_profile(transport), LIFECYCLE_PROFILE)
+            self.assertTrue(transport._windows_core_profile_v1(profile))
+            self.assert_windows_pair_selects_held_contract(LIFECYCLE_PROFILE)
+            self.assertEqual(profile, tuple((n, (CORE/n).stat().st_size, hashlib.sha256((CORE/n).read_bytes()).hexdigest(),
+                                             (CORE/n).stat().st_mode & 0o777) for n, *_ in profile))
+            receiver, before = receive("scripts/operational-evidence.py", "admission_receiver")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_SOURCE_PROFILES_V1, before._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 + (profile,))
+            route_path = "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+            route, original = receive(route_path, "admission_route")
+            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1, original._R0039_RETAINED_PREDECESSOR_OWNERS_V1 + (pair,))
+            def pin(path):
+                raw = (ROOT/path).read_bytes()
+                return {hashlib.sha256(raw).hexdigest(): len(raw)}
+            tr = pin("scripts/work-graph-continuity-transport.py")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1, dict(before._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1) | tr)
+            for prefix in ("", "source-peers/route-graph/"):
+                compiler, history = receive(prefix + "skills/implementaudit/scripts/compile-work-graph.py", "admission_compiler")
+                oe = pin("scripts/operational-evidence.py")
+                self.assertEqual({compiler._NATIVE_STATIC_OWNER_SHA256: compiler._NATIVE_STATIC_OWNER_BYTES}, oe)
+                self.assertEqual({compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256: compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES}, tr)
+                self.assertEqual(compiler._NATIVE_STATIC_OWNER_PROFILES_V1, dict(history._NATIVE_STATIC_OWNER_PROFILES_V1) | oe)
+                self.assertEqual(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1, dict(history._NATIVE_ROUTE_PRODUCER_PROFILES_V1) | pin(route_path))
 
     def selected_core_continuity_profile(self, transport):
         names = (
+            RECORD_STRUCTURE_PROFILE, RECORD_RECEIVING_PROFILE, RECORD_GRAMMAR_PROFILE, RECORD_NARROW_PROFILE, RECORD_INPUT_PROFILE, RECORD_DOMAIN_PROFILE, CHAIN_SCOPE_PROFILE, LESSON_PROOF_PROFILE, RECORD_OWNER_PROFILE, RECORD_BINDING_PROFILE, LIVE_LINE_PROFILE, ANDON_LAYOUT_PROFILE, PHASE_RECORD_PROFILE, SELECTOR_SCOPE_PROFILE, LIVE_PHASE_PROFILE, PHYSICAL_MEMBER_PROFILE, RETAINED_IDENTITY_PROFILE, BANK_DISCOVERY_PROFILE, PHASE_CUSTODY_PROFILE, BATTERY_CORRECTIVE_PROFILE, SCALAR_PRODUCER_PROFILE, APOSTROPHE_ALIAS_PROFILE, ALIAS_BOUNDARY_PROFILE, QUOTE_WRAPPER_PROFILE, STAGE_READING_PROFILE, POSITIVE_DOMAIN_PROFILE, FIELD_OWNERSHIP_PROFILE, WRITER_EFFECTS_PROFILE, INVOCATION_ROLES_PROFILE, EXPANSION_EXTENT_PROFILE, COMMENT_BOUNDARY_PROFILE, DECLARATION_SYNTAX_PROFILE, STREAM_IDENTITY_PROFILE, CAPTURE_BANK_PROFILE, FENCE_BOUNDARY_PROFILE, HANDOFF_EXCLUSIVE_PROFILE, PHASE_OBSERVATION_PROFILE, DISCOVERY_PROFILE, EPOCH_SCOPE_PROFILE, RECORD_SELECTION_PROFILE, PHASE_MEMBERSHIP_PROFILE, PHASE_SELECTION_PROFILE, PHASE_SCOPE_PROFILE, PHASE_RECEIVING_PROFILE, PHASE_BOUNDARY_PROFILE, PHASE_DECLARATION_PROFILE, PHASE_PHYSICAL_PROFILE, PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
+            MANAGED_NAMED_PROFILE,
+            NATIVE_COMPATIBILITY_PROFILE,
+            COMPLEMENTARY_PROFILE,
             "composite-20261120-native-owner-profile-v1-core",
             "composite-20261123-dg18-a5-v1-core",
             "composite-20261123-dg17-n07-v1-core",
@@ -2418,15 +3165,21 @@ class CompositeSourceCases(unittest.TestCase):
             "composite-20261124-dg17-5s-v1-core",
             "composite-20261125-dg18-or-rotation-v1-core",
             "composite-20261130-closure-f-w-full-v1-core",
+            "composite-20261203-dg18-window-clock-v1-core",
+            "composite-20261204-dg18-principal-v1-core",
+            "composite-20261204-dg18-named-v1-core",
+            "composite-20261205-dg18-open-verified-v1-core",
+            'composite-20261206-dg18-claim-scope-v1-core',
             "composite-20261206-r0007-recurrence-input-v1-core",
             "composite-20261208-commission03-closure-binding-v1-core",
-            "composite-20261209-commission03-posix-population-v1-core",
-            "composite-20261209-commission03-event-wait-v1-core",
+            "composite-20261207-dg18-r0007-combined-v1-core",
+            "dg18-typed-admission-20261207",
         )
         pair = tuple(hashlib.sha256((CORE / name).read_bytes()).hexdigest()
                      for name in ("claim-run.sh", "validate-run-root.sh"))
         selected = [name for name in names
-                    if tuple(row[2] for row in transport.SOURCE_PROFILES_V1[name][:2]) == pair]
+                    if name in transport.SOURCE_PROFILES_V1
+                    and tuple(row[2] for row in transport.SOURCE_PROFILES_V1[name][:2]) == pair]
         self.assertEqual(len(selected), 1)
         return selected[0]
 
@@ -2434,9 +3187,13 @@ class CompositeSourceCases(unittest.TestCase):
         manifest = json.loads((ROOT / "source-peers/native-runtime/SOURCE_MANIFEST.json").read_bytes())
         retained = next(row for row in manifest["files"]
                         if row["path"].endswith("/claim-run-rotation.py"))
-        raw = (ROOT / retained["path"]).read_bytes()
+        live = (ROOT / retained["path"]).read_bytes()
+        self.assertEqual((len(live), hashlib.sha256(live).hexdigest()),
+                         (retained["bytes"], retained["sha256"]))
+        # This exact held DG18 body is distinct from e412 and the newly current peer.
+        raw = (ROOT / "test-support/dg18-complementary-test-history/received-dg18/native-peer-claim-run-rotation.py.fixture").read_bytes()
         self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()),
-                         (247069, '60b96654209ffa21091ce0bdcda1135d73ff0c116750842277019a1b26787a4f'))
+                         (247069, '726726e0e3de1ab8afcd7e4e4a6c1b7fd2215202b460d7db40b28e9eeefd91c9'))
         self.assertEqual(retained["materialized_path"], "skills/implementaudit/scripts/claim-run-rotation.py")
         self.assertNotIn(retained["materialized_path"], [row["path"] for row in manifest["frozen_core_dependencies"]])
         transport = load("retained_core_transport", ROOT / "scripts/work-graph-continuity-transport.py")
@@ -2495,44 +3252,312 @@ class CompositeSourceCases(unittest.TestCase):
         s5_core = "composite-20261124-dg17-5s-v1-core"
         or_rotation_core = "composite-20261125-dg18-or-rotation-v1-core"
         closure_f = "composite-20261130-closure-f-w-full-v1-core"
+        clock_core = 'composite-20261203-dg18-window-clock-v1-core'
+        combined = 'composite-20261207-dg18-r0007-combined-v1-core'
         recurrence = "composite-20261206-r0007-recurrence-input-v1-core"
         commission03 = "composite-20261208-commission03-closure-binding-v1-core"
-        posix_population = "composite-20261209-commission03-posix-population-v1-core"
-        event_wait = "composite-20261209-commission03-event-wait-v1-core"
-        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 64)
-        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != event_wait}
-        self.assertEqual(len(previous), 63)
-        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
-                         separators=(",", ":")).encode()).hexdigest(),
-                         "d3481fcb99f96915fc98f0ec57a3af190b71501c96aea694af2ab9b7a668a663")
-        profile = transport.SOURCE_PROFILES_V1[event_wait]
+        typed_admission = "dg18-typed-admission-20261207"
+        retained_profiles = dict(transport.SOURCE_PROFILES_V1)
+        for name in ('composite-20261209-commission03-posix-population-v1-core',
+                     'composite-20261209-commission03-event-wait-v1-core'):
+            imported = retained_profiles.pop(name)
+            self.assertIn(imported, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+            self.assertTrue(transport._windows_core_profile_v1(imported))
+        record_structure = retained_profiles.pop(RECORD_STRUCTURE_PROFILE)
+        self.assertIn(record_structure, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_structure))
+        record_receiving = retained_profiles.pop(RECORD_RECEIVING_PROFILE)
+        self.assertIn(record_receiving, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_receiving))
+        record_grammar = retained_profiles.pop(RECORD_GRAMMAR_PROFILE)
+        self.assertIn(record_grammar, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_grammar))
+        record_narrow = retained_profiles.pop(RECORD_NARROW_PROFILE)
+        self.assertIn(record_narrow, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_narrow))
+        record_input = retained_profiles.pop(RECORD_INPUT_PROFILE)
+        self.assertIn(record_input, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_input))
+        record_domain = retained_profiles.pop(RECORD_DOMAIN_PROFILE)
+        self.assertIn(record_domain, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_domain))
+        chain_scope = retained_profiles.pop(CHAIN_SCOPE_PROFILE)
+        self.assertIn(chain_scope, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(chain_scope))
+        lesson_proof = retained_profiles.pop(LESSON_PROOF_PROFILE)
+        self.assertIn(lesson_proof, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(lesson_proof))
+        record_owner = retained_profiles.pop(RECORD_OWNER_PROFILE)
+        self.assertIn(record_owner, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_owner))
+        record_binding = retained_profiles.pop(RECORD_BINDING_PROFILE)
+        self.assertIn(record_binding, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_binding))
+        live_line = retained_profiles.pop(LIVE_LINE_PROFILE)
+        self.assertIn(live_line, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(live_line))
+        andon_layout = retained_profiles.pop(ANDON_LAYOUT_PROFILE)
+        self.assertIn(andon_layout, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(andon_layout))
+        phase_record = retained_profiles.pop(PHASE_RECORD_PROFILE)
+        self.assertIn(phase_record, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_record))
+        selector_scope = retained_profiles.pop(SELECTOR_SCOPE_PROFILE)
+        self.assertIn(selector_scope, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(selector_scope))
+        live_phase = retained_profiles.pop(LIVE_PHASE_PROFILE)
+        self.assertIn(live_phase, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(live_phase))
+        physical_member = retained_profiles.pop(PHYSICAL_MEMBER_PROFILE)
+        self.assertIn(physical_member, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(physical_member))
+        retained_identity = retained_profiles.pop(RETAINED_IDENTITY_PROFILE)
+        self.assertIn(retained_identity, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(retained_identity))
+        bank_discovery = retained_profiles.pop(BANK_DISCOVERY_PROFILE)
+        self.assertIn(bank_discovery, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(bank_discovery))
+        phase_custody = retained_profiles.pop(PHASE_CUSTODY_PROFILE)
+        self.assertIn(phase_custody, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_custody))
+        battery_corrective = retained_profiles.pop(BATTERY_CORRECTIVE_PROFILE)
+        self.assertIn(battery_corrective, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(battery_corrective))
+        scalar_producer = retained_profiles.pop(SCALAR_PRODUCER_PROFILE)
+        self.assertIn(scalar_producer, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(scalar_producer))
+        apostrophe_alias = retained_profiles.pop(APOSTROPHE_ALIAS_PROFILE)
+        self.assertIn(apostrophe_alias, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(apostrophe_alias))
+        alias_boundary = retained_profiles.pop(ALIAS_BOUNDARY_PROFILE)
+        self.assertIn(alias_boundary, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(alias_boundary))
+        quote_wrapper = retained_profiles.pop(QUOTE_WRAPPER_PROFILE)
+        self.assertIn(quote_wrapper, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(quote_wrapper))
+        stage_reading = retained_profiles.pop(STAGE_READING_PROFILE)
+        self.assertIn(stage_reading, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(stage_reading))
+        positive_domain = retained_profiles.pop(POSITIVE_DOMAIN_PROFILE)
+        self.assertIn(positive_domain, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(positive_domain))
+        field_ownership = retained_profiles.pop(FIELD_OWNERSHIP_PROFILE)
+        self.assertIn(field_ownership, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(field_ownership))
+        writer_effects = retained_profiles.pop(WRITER_EFFECTS_PROFILE)
+        self.assertIn(writer_effects, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(writer_effects))
+        invocation_roles = retained_profiles.pop(INVOCATION_ROLES_PROFILE)
+        self.assertIn(invocation_roles, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(invocation_roles))
+        expansion_extent = retained_profiles.pop(EXPANSION_EXTENT_PROFILE)
+        self.assertIn(expansion_extent, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(expansion_extent))
+        comment_boundary = retained_profiles.pop(COMMENT_BOUNDARY_PROFILE)
+        self.assertIn(comment_boundary, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(comment_boundary))
+        declaration_syntax = retained_profiles.pop(DECLARATION_SYNTAX_PROFILE)
+        self.assertIn(declaration_syntax, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(declaration_syntax))
+        stream_identity = retained_profiles.pop(STREAM_IDENTITY_PROFILE)
+        self.assertIn(stream_identity, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(stream_identity))
+        capture_bank = retained_profiles.pop(CAPTURE_BANK_PROFILE)
+        self.assertIn(capture_bank, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(capture_bank))
+        fence_boundary = retained_profiles.pop(FENCE_BOUNDARY_PROFILE)
+        self.assertIn(fence_boundary, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(fence_boundary))
+        handoff_exclusive = retained_profiles.pop(HANDOFF_EXCLUSIVE_PROFILE)
+        self.assertIn(handoff_exclusive, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(handoff_exclusive))
+        phase_observation = retained_profiles.pop(PHASE_OBSERVATION_PROFILE)
+        self.assertIn(phase_observation, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_observation))
+        discovery = retained_profiles.pop(DISCOVERY_PROFILE)
+        self.assertIn(discovery, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(discovery))
+        epoch_scope = retained_profiles.pop(EPOCH_SCOPE_PROFILE)
+        self.assertIn(epoch_scope, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(epoch_scope))
+        record_selection = retained_profiles.pop(RECORD_SELECTION_PROFILE)
+        self.assertIn(record_selection, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_selection))
+        phase_membership = retained_profiles.pop(PHASE_MEMBERSHIP_PROFILE)
+        self.assertIn(phase_membership, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_membership))
+        phase_selection = retained_profiles.pop(PHASE_SELECTION_PROFILE)
+        self.assertIn(phase_selection, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_selection))
+        phase_scope = retained_profiles.pop(PHASE_SCOPE_PROFILE)
+        self.assertIn(phase_scope, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_scope))
+        phase_receiving = retained_profiles.pop(PHASE_RECEIVING_PROFILE)
+        self.assertIn(phase_receiving, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_receiving))
+        phase_boundary = retained_profiles.pop(PHASE_BOUNDARY_PROFILE)
+        self.assertIn(phase_boundary, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_boundary))
+        phase_declaration = retained_profiles.pop(PHASE_DECLARATION_PROFILE)
+        self.assertIn(phase_declaration, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_declaration))
+        phase_physical = retained_profiles.pop(PHASE_PHYSICAL_PROFILE)
+        self.assertIn(phase_physical, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_physical))
+        phase_live = retained_profiles.pop(PHASE_LIVE_PROFILE)
+        self.assertIn(phase_live, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_live))
+        phase_interval = retained_profiles.pop(PHASE_INTERVAL_PROFILE)
+        self.assertIn(phase_interval, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_interval))
+        phase_outcome = retained_profiles.pop(PHASE_OUTCOME_PROFILE)
+        self.assertIn(phase_outcome, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_outcome))
+        phase_admission = retained_profiles.pop(PHASE_ADMISSION_PROFILE)
+        self.assertIn(phase_admission, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_admission))
+        phase_status = retained_profiles.pop(PHASE_STATUS_PROFILE)
+        self.assertIn(phase_status, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_status))
+        phase_fields = retained_profiles.pop(PHASE_FIELDS_PROFILE)
+        self.assertIn(phase_fields, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_fields))
+        phase_evidence = retained_profiles.pop(PHASE_EVIDENCE_PROFILE)
+        self.assertIn(phase_evidence, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_evidence))
+        reuse = retained_profiles.pop(JOIN_REUSE_PROFILE)
+        self.assertIn(reuse, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(reuse))
+        recovery = retained_profiles.pop(RECOVERY_FENCE_PROFILE)
+        self.assertIn(recovery, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(recovery))
+        heap = retained_profiles.pop(HEAP_PROFILE)
+        self.assertIn(heap, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(heap))
+        closing = retained_profiles.pop(CLOSING_PROFILE)
+        self.assertIn(closing, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(closing))
+        review = retained_profiles.pop(REVIEW_PROFILE)
+        self.assertIn(review, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(review))
+        counter = retained_profiles.pop(COUNTER_PROFILE)
+        self.assertIn(counter, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(counter))
+        bracket = retained_profiles.pop(BRACKET_PROFILE)
+        self.assertIn(bracket, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(bracket))
+        discharge = retained_profiles.pop(DISCHARGE_PROFILE)
+        self.assertIn(discharge, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(discharge))
+        current_window = retained_profiles.pop(WINDOW_V2_PROFILE)
+        self.assertIn(current_window, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(current_window))
+        retained_profiles.pop(LIFECYCLE_PROFILE)
+        retained_profiles.pop(RECEIVING_PROFILE)
+        retained_profiles.pop(SERIAL_ARCHIVE_PROFILE)
+        retained_profiles.pop(SELECTED_ACTION_PROFILE)
+        retained_profiles.pop(TYPED_CONTINUITY_PROFILE)
+        retained_profiles.pop(ORDINARY_PROGRESS_PROFILE)
+        retained_profiles.pop(FINAL_ADMISSION_PROFILE)
+        self.assertIn(REALHOST_0175_PROFILE, retained_profiles)
+        retained_profiles.pop(REALHOST_0175_PROFILE)
+        self.assertIn(MANAGED_NAMED_PROFILE, retained_profiles)
+        retained_profiles.pop(MANAGED_NAMED_PROFILE)
+        self.assertIn(NATIVE_COMPATIBILITY_PROFILE, retained_profiles)
+        retained_profiles.pop(NATIVE_COMPATIBILITY_PROFILE)
+        self.assertIn(COMPLEMENTARY_PROFILE, retained_profiles)
+        retained_profiles.pop(COMPLEMENTARY_PROFILE)
+        self.assertEqual(len(retained_profiles), 69)
+        profile = transport.SOURCE_PROFILES_V1[commission03]
         self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(profile))
-        previous = {name: rows for name, rows in previous.items() if name != posix_population}
-        self.assertEqual(len(previous), 62)
-        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+        dg18_additions = {
+            clock_core, 'composite-20261204-dg18-principal-v1-core',
+            'composite-20261204-dg18-named-v1-core',
+            'composite-20261205-dg18-open-verified-v1-core',
+            'composite-20261206-dg18-claim-scope-v1-core', combined, typed_admission,
+        }
+        commission03_line = {name: rows for name, rows in retained_profiles.items()
+                             if name not in dg18_additions}
+        self.assertEqual(len(commission03_line), 62)
+        self.assertEqual(hashlib.sha256(json.dumps(commission03_line, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
                          "e7dbcdfdf57557511751bd37e97fb680e1d4d62eb7b352c65f5e8d14764180bd")
-        profile = transport.SOURCE_PROFILES_V1[posix_population]
-        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
-        self.assertTrue(transport._windows_core_profile_v1(profile))
-        previous = {name: rows for name, rows in previous.items() if name != commission03}
+        previous = {name: rows for name, rows in commission03_line.items() if name != commission03}
         self.assertEqual(len(previous), 61)
         self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
                          "15f41549abb942ecc22a408023637053d7317cea0e9673bc3e02d62b40630514")
-        profile = transport.SOURCE_PROFILES_V1[commission03]
-        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
-        self.assertTrue(transport._windows_core_profile_v1(profile))
-        previous = {name: rows for name, rows in previous.items() if name != recurrence}
-        self.assertEqual(len(previous), 60)
-        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+        v10_line = {name: rows for name, rows in retained_profiles.items()
+                    if name != commission03}
+        self.assertEqual(len(v10_line), 68)
+        self.assertEqual(hashlib.sha256(json.dumps(v10_line, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
-                         "865e09f43002838c675ae7c6cb787bb3de1593996b98d401b9f1cba2a2c13a2f")
-        profile = transport.SOURCE_PROFILES_V1[recurrence]
+                         "86c91d72191ef61a3d061bb97a18efcfdfdb0966fcf69235d10dd29fe6b6e929")
+        typed = transport.SOURCE_PROFILES_V1[typed_admission]
+        self.assertIn(typed, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(typed))
+        before_typed = {name: rows for name, rows in v10_line.items() if name != typed_admission}
+        self.assertEqual(len(before_typed), 67)
+        merge_parents = {k: v for k, v in before_typed.items() if k != combined}
+        self.assertEqual(len(merge_parents), 66)
+        # Main's R0007 profile is additive to the same 60 retained domains below.
+        main_current = merge_parents[recurrence]
+        self.assertIn(main_current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(main_current))
+        dg18_line = {k: v for k, v in merge_parents.items() if k != recurrence}
+        self.assertEqual(len(dg18_line), 65)
+        claim_scope = 'composite-20261206-dg18-claim-scope-v1-core'
+        before_claim_scope = {k:v for k,v in dg18_line.items() if k != claim_scope}
+        self.assertEqual(len(before_claim_scope), 64)
+        open_verified = 'composite-20261205-dg18-open-verified-v1-core'
+        c10_profiles = {k:v for k,v in before_claim_scope.items() if k != open_verified}
+        self.assertEqual(len(c10_profiles), 63)
+        self.assertEqual(hashlib.sha256(json.dumps(c10_profiles, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                         'dd45ccd29c20491904740ef4965b17319464851450b436f6dbfe7754dd81fec8')
+        named = 'composite-20261204-dg18-named-v1-core'
+        historical = {k:v for k,v in c10_profiles.items() if k != named}
+        self.assertEqual(len(historical), 62)
+        self.assertEqual(hashlib.sha256(json.dumps(historical, sort_keys=True, separators=(",", ":")).encode()).hexdigest(), 'aa4d3432f7457b8bc2db2eaf51f9c9e6490e8c12d2526d67fb4ed85f0fbfaaff')
+        principal = 'composite-20261204-dg18-principal-v1-core'
+        prior = {k: v for k, v in historical.items() if k != principal}
+        self.assertEqual(len(prior), 61)
+        self.assertEqual(hashlib.sha256(json.dumps(prior, sort_keys=True, separators=(",", ":")).encode()).hexdigest(), 'a094644175bedbb627d1f9a4a85fdd4823086b1ee0726d63cb5360b9dba1119d')
+        self.assertIn(prior[clock_core], owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(prior[clock_core]))
+        retained = {name: rows for name, rows in prior.items() if name != clock_core}
+        self.assertEqual(len(retained), 60)
+        self.assertEqual(hashlib.sha256(json.dumps(retained, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         '865e09f43002838c675ae7c6cb787bb3de1593996b98d401b9f1cba2a2c13a2f')
+        self.assertIn(historical[principal], owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(historical[principal]))
+        profile = transport.SOURCE_PROFILES_V1[named]
         self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(profile))
-        previous = {name: rows for name, rows in previous.items() if name != closure_f}
+        current = transport.SOURCE_PROFILES_V1[open_verified]
+        self.assertEqual([i for i in range(len(profile)) if profile[i] != current[i]], [0, 2])
+        self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(current))
+        previous_current = current
+        current = transport.SOURCE_PROFILES_V1[claim_scope]
+        self.assertEqual([i for i in range(len(current)) if previous_current[i] != current[i]], [0, 2])
+        self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(current))
+        # The merged current differs from each parent only where that parent lacked the other's change.
+        dg18_current = current
+        current = transport.SOURCE_PROFILES_V1[combined]
+        self.assertEqual([i for i in range(len(current)) if dg18_current[i] != current[i]], [0, 1, 2])
+        self.assertEqual([i for i in range(len(current)) if main_current[i] != current[i]], [0, 2, 3, 6, 7])
+        self.assertEqual(current[1], main_current[1])
+        self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(current))
+        current_profile = transport.SOURCE_PROFILES_V1[RECORD_STRUCTURE_PROFILE]
+        observed = tuple((name, len((CORE / name).read_bytes()),
+                          hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
+                         for name, _, _, mode in current_profile)
+        self.assertEqual(observed, current_profile)
+        previous = {name: rows for name, rows in retained.items() if name != closure_f}
         self.assertEqual(len(previous), 59)
         self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
@@ -2685,15 +3710,13 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(hashlib.sha256(json.dumps(historical, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
                          "50c356cb09ebd3bf3b5be64bab44ba966f758e0abe7f24b8d87c17ef2978dda6")
-        for kind, directory in (("core", CORE), ("original14", PEER)):
+        historical_original14 = self.commission03_original14_directory(transport)
+        for kind, directory in (("core", CORE), ("original14", historical_original14)):
             with self.subTest(kind=kind):
                 selected_name = self.selected_core_continuity_profile(transport) if kind == "core" else prefix + kind
                 profile = transport.SOURCE_PROFILES_V1[selected_name]
                 self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
-                shared = CORE if kind == "core" else self.retained_shared_core_files(
-                    ("canonical_custody.py", "read-canonical-pair.py"))
-                sources = tuple((str(directory / name if (directory / name).is_file() else shared / name),
-                                 (directory / name if (directory / name).is_file() else shared / name).read_bytes())
+                sources = tuple((str(directory / name), (directory / name).read_bytes())
                                 for name, _, _, _ in profile)
                 selected = transport.source_profiles_for_helpers_v1(sources[0][1], sources[1][1])
                 self.assertIn(transport._platform_source_profile_v1(profile), selected)
@@ -2702,6 +3725,9 @@ class CompositeSourceCases(unittest.TestCase):
                 self.assertEqual(transport.source_profiles_for_helpers_v1(changed[0][1], changed[1][1]), ())
                 with self.assertRaisesRegex(transport.ContinuityTransportError, "SOURCE_REFUSED"):
                     transport._source_profile(changed)
+                changed_helper = (*sources[:2], (sources[2][0], b"!" + sources[2][1][1:]), *sources[3:])
+                with self.assertRaisesRegex(transport.ContinuityTransportError, "SOURCE_REFUSED"):
+                    transport._source_profile(changed_helper)
                 if kind == "original14" and os.name != "nt":
                     with mock.patch.object(subprocess, "run", side_effect=AssertionError("unsupported host dispatched")), \
                             self.assertRaisesRegex(transport.ContinuityTransportError, "UNSUPPORTED_HOST"):
@@ -2998,6 +4024,7 @@ else:
         self.assertEqual(selected["stored_json_refusal"], "PENDING_STATE_JSON")
         self.assertEqual(selected["nonfinite_counter_refusal"], "PENDING_STATE_JSON_CONSTANT")
         r3 = dict(pins)
+        r3[str(fixture.PEER / "host-session-binding.py")] = "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7"
         r3[str(fixture.PEER / "compaction-result-observation.py")] = "15de2cb86378960163be08876876ff2473dc034704f6dad014d90a9bb7dc7156"
         r3[str(fixture.PEER / "compaction-audit-pending.py")] = "44f37242fed8e136b548172fdd8d95de270552d8c176e8563b5b4075ac059198"
         r3[str(fixture.PEER / "compaction-source-owner-codex-app.py")] = "8d6e51fcd82ab3d236c5b6707129228a73483fcb7700825c42b0fb797cef9ebf"
@@ -3060,7 +4087,12 @@ else:
     def test_explicit_current_prefix_preserves_historical_gate(self):
         prefix = load("composite_prefix", ROOT / "scripts/qualify-work-graph-prefix.py")
         compiler = load("composite_prefix_compiler", CORE / "compile-work-graph.py")
-        registry = (ROOT / "scripts/verify-package.sh").read_bytes()
+        # The scan-repaired prefix keeps the predecessor registry; runtime 0.4.1 is not admitted by it.
+        current = (ROOT / "scripts/verify-package.sh").read_bytes()
+        registry = (ROOT / "test-support/v041-predecessor/scripts/verify-package.sh").read_bytes()
+        self.assertNotEqual(current, registry)
+        with self.assertRaisesRegex(ValueError, "registry"):
+            prefix.select_prefix(compiler, current, prefix.ENVIRONMENT, profile=prefix.SCAN_REPAIRED_COMPOSITE_PROFILE)
         historical = (ROOT / "test-support/work-graph-registry/original117/verify-package.sh").read_bytes()
         self.assertEqual(hashlib.sha256(historical).hexdigest(), prefix.REGISTRY_SHA256)
         old_graph, old_scope, old_data = prefix.select_prefix(compiler, historical, prefix.ENVIRONMENT)
@@ -3085,8 +4117,28 @@ else:
         self.assertNotEqual(scope["graph_digest"], prior_graph["digest"])
         self.assertNotEqual(data, old_data)
         self.assertEqual(scope["historical_receipt_reuse"], "FORBIDDEN")
-        programs = {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
+        # Every prefix profile here is historical: runtime 0.4.1 programs resolve to their retained predecessors.
+        predecessor = ROOT / "test-support/v041-predecessor"
+        programs = {name: {"sha256": hashlib.sha256(((predecessor / name) if (predecessor / name).is_file()
+                                                     else (ROOT / name)).read_bytes()).hexdigest()}
                     for name in prefix.PROGRAM_PINS}
+        live_programs = {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
+                         for name in prefix.PROGRAM_PINS}
+        if live_programs != programs:
+            with self.assertRaisesRegex(ValueError, "executable"):
+                prefix.validate_programs({"files": live_programs}, profile=prefix.SCAN_REPAIRED_COMPOSITE_PROFILE)
+        # The prefix predates the retrospective witness checks. Use the
+        # same physical original73 specimen as the finite-leaf receiver.
+        routing = "scripts/check-audit-object-routing-contract.sh"
+        retained_inputs = load("prefix_historical_inputs", ROOT / "tests/work-graph-historical-fixture.py")
+        marker = "scripts/check-marker-order.sh"
+        programs[marker] = {"sha256": hashlib.sha256(retained_inputs.original(marker)).hexdigest()}
+        self.assertEqual(programs[marker]["sha256"], prefix.PROGRAM_PINS[marker])
+        self.assertNotEqual(programs[marker], live_programs[marker])
+        previous_routing = {"sha256": hashlib.sha256(retained_inputs.original(routing)).hexdigest()}
+        self.assertEqual(previous_routing["sha256"], prefix.PROGRAM_PINS[routing])
+        self.assertNotEqual(previous_routing, live_programs[routing])
+        programs[routing] = previous_routing
         # Historical prefix profiles retain the physical pre-inventory scanner.
         scanner = "scripts/check-installed-payload-self-contained.sh"
         retained_scanner = (ROOT / "test-support/work-graph-registry"
@@ -3108,6 +4160,9 @@ else:
         stage_b = programs | {claim_checker: previous_checker, scanner: previous_scanner,
                               builder: {"sha256": hashlib.sha256(previous_builder).hexdigest()}}
         prefix.validate_programs({"files": stage_b}, profile=prefix.STAGE_B_COMPOSITE_PROFILE)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            prefix.validate_programs({"files": stage_b | {marker: live_programs[marker]}},
+                                     profile=prefix.STAGE_B_COMPOSITE_PROFILE)
         # The closed shared-successor profile binds the previous repo-only builder.
         with self.assertRaisesRegex(ValueError, "executable"):
             prefix.validate_programs({"files": programs}, profile=prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE)
@@ -3116,6 +4171,9 @@ else:
         for selected_profile, selected_programs in (
                 (prefix.STAGE_B_COMPOSITE_PROFILE, stage_b),
                 (prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE, shared)):
+            with self.subTest(current_routing=selected_profile), self.assertRaisesRegex(ValueError, "executable"):
+                prefix.validate_programs({"files": selected_programs | {routing: live_programs[routing]}},
+                                         profile=selected_profile)
             with self.subTest(current_scanner=selected_profile), self.assertRaisesRegex(ValueError, "executable"):
                 prefix.validate_programs({"files": selected_programs | {scanner: programs[scanner]}},
                                          profile=selected_profile)
@@ -3138,6 +4196,9 @@ else:
             name: {"sha256": hashlib.sha256(raw).hexdigest()} for name, raw in retained.items()
         }
         prefix.validate_programs({"files": historical_programs}, profile=profile)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            prefix.validate_programs({"files": historical_programs | {routing: live_programs[routing]}},
+                                     profile=profile)
         for name in retained:
             with self.subTest(live_program=name), self.assertRaisesRegex(ValueError, "executable"):
                 prefix.validate_programs({"files": historical_programs | {name: programs[name]}}, profile=profile)
@@ -3194,11 +4255,12 @@ else:
             self.assertTrue(path.is_symlink())
 
     def test_declared_overlay_rotator_imports_selected_dependency(self):
+        transport = load("historical_overlay_transport", ROOT / "scripts/work-graph-continuity-transport.py")
+        historical = self.commission03_original14_directory(transport)
         with tempfile.TemporaryDirectory(prefix="composite-overlay-") as temp:
             target = Path(temp)
-            shared = self.retained_shared_core_files(("canonical_custody.py",))
             for name in ("rotate-canonical-state.py", "canonical_hot_projection.py", "canonical_custody.py", "canonical_rotation_inputs.py"):
-                source = PEER / name if (PEER / name).is_file() else shared / name
+                source = historical / name
                 shutil.copyfile(source, target / name)
             result = subprocess.run([sys.executable, "-B", str(target / "rotate-canonical-state.py"), "--help"], capture_output=True, timeout=20)
             self.assertEqual(result.returncode, 0, result.stderr.decode())
@@ -3216,9 +4278,8 @@ else:
     def test_combined_read_closure_is_selected_and_changed_member_refuses(self):
         transport = load("composite_transport", ROOT / "scripts/work-graph-continuity-transport.py")
         names = ("claim-run.sh", "validate-run-root.sh", "claim-run-rotation.py", "rotate-canonical-state.py", "canonical_hot_projection.py", "canonical_custody.py", "canonical_rotation_inputs.py", "read-canonical-pair.py")
-        shared = self.retained_shared_core_files(("canonical_custody.py", "read-canonical-pair.py"))
-        rows = tuple((str(PEER / name if (PEER / name).is_file() else shared / name),
-                      (PEER / name if (PEER / name).is_file() else shared / name).read_bytes()) for name in names)
+        historical = self.commission03_original14_directory(transport)
+        rows = tuple((str(historical / name), (historical / name).read_bytes()) for name in names)
         profile = transport._source_profile(rows)
         self.assertEqual(len(profile), 8)
         self.assertIn(profile, transport.ORIGINAL14_SOURCE_PROFILES_V1)
@@ -3251,6 +4312,47 @@ else:
                     self.assertEqual(transport._TIMEOUT, 30)
                     request = json.loads(dispatch.call_args.args[0][-1])
                     self.assertEqual(request["verify_only"], closing)
+
+
+    def test_claim_scope_windows_pair_selects_held_contract_and_refuses_foreign_helpers(self):
+        """Exact platform selector only; no Windows API or host observation."""
+        self.assert_windows_pair_selects_held_contract('composite-20261206-dg18-claim-scope-v1-core')
+
+    def test_merge_parent_and_combined_windows_pairs_select_held_contract(self):
+        """Main's R0007 pair and the merged pair use the same exact selector."""
+        for name in ('composite-20261206-r0007-recurrence-input-v1-core',
+                     'composite-20261207-dg18-r0007-combined-v1-core'):
+            with self.subTest(profile=name):
+                self.assert_windows_pair_selects_held_contract(name)
+
+    def assert_windows_pair_selects_held_contract(self, profile_name):
+        from types import SimpleNamespace
+        transport = load("claim_scope_windows_selector", ROOT / "scripts/work-graph-continuity-transport.py")
+        owner = load("claim_scope_windows_receiver", ROOT / "scripts/operational-evidence.py")
+        current = transport.SOURCE_PROFILES_V1[profile_name]
+        with mock.patch.object(transport, 'os', SimpleNamespace(name='nt')):
+            self.assertEqual(transport._platform_source_profile_v1(current),
+                             tuple((*row[:3], None) for row in current))
+            for index in (0, 1):
+                foreign = list(current)
+                row = foreign[index]
+                foreign[index] = (*row[:2], '0' * 64, row[3])
+                foreign = tuple(foreign)
+                self.assertFalse(transport._windows_core_profile_v1(foreign))
+                self.assertEqual(transport._platform_source_profile_v1(foreign), foreign)
+        class HeldBranchSelected(Exception):
+            pass
+        pair = dict(claim_sha256=current[0][2], validate_sha256=current[1][2])
+        with mock.patch.object(owner, 'os', SimpleNamespace(name='nt')), \
+                mock.patch.object(owner, '_native_windows_interpreter_identity_v1', side_effect=HeldBranchSelected) as held:
+            with self.assertRaises(HeldBranchSelected):
+                owner._native_check_continuity_closure_v1(None, Path('/CONSTRUCTED'), Path('/CONSTRUCTED'), pair)
+            self.assertEqual(held.call_count, 1)
+            for key in pair:
+                foreign = dict(pair, **{key: '0' * 64})
+                with self.assertRaises(owner.OperationalEvidenceError):
+                    owner._native_check_continuity_closure_v1(None, Path('/CONSTRUCTED'), Path('/CONSTRUCTED'), foreign)
+            self.assertEqual(held.call_count, 1)
 
     def test_combined_route_producer_is_source_selected(self):
         peer = ROOT / "source-peers/route-graph/skills/implementaudit/scripts"
@@ -3301,7 +4403,7 @@ else:
                 adapter, sources, _ = graph._native_six_source_transport_v1(owner, claim, validate)
                 self.assertEqual(Path(adapter.__file__), target / "scripts/work-graph-continuity-transport.py")
                 self.assertEqual(sources[0][1], claim)
-                self.assertEqual(len(sources), 8)
+                self.assertEqual(len(sources), 9)
                 self.assertEqual(graph._NATIVE_CONTINUITY_TRANSPORT_SHA256, hashlib.sha256(transport).hexdigest())
                 self.assertEqual(graph._NATIVE_CONTINUITY_TRANSPORT_BYTES, len(transport))
                 # Constructed comparison metadata only: exercise the independent
@@ -3353,7 +4455,7 @@ else:
         stop = load("selected_record_pin_guard", CORE / "host-stop-interlock.py")
         helper = CORE / "validate-run-root.sh"
         raw = helper.read_bytes()
-        expected = "fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f"
+        expected = "79a3a29ccbda0099f79f0c983eb130c6727bd707b8c6d508d9088cf6f45adb0b"
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         policy = {"bash": "INERT_NO_EXECUTION", "validator_sha256": expected,
                   "binding": {"repository_identity": str(ROOT)},

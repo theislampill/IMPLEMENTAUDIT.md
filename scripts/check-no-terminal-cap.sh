@@ -157,6 +157,12 @@ for path in paths:
             if term in lowered:
                 violations.append(f"{path.as_posix()}:{lineno}: disallowed public-claim terminal-cap wording: {term!r}")
         for term in FORBIDDEN:
+            # Two parser predicates recognize conflicting legacy handoffs.
+            if term == "failure_handoff" and (path.as_posix(), line) in (
+                ("skills/implementaudit/scripts/validate-run-root.sh", "        handoff=any(m in claims for m in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF'))"),
+                ("skills/implementaudit/scripts/validate-run-root.sh", "                    or any(protocol_claim(line) in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF') for doc in non_packet_docs for line in doc.splitlines())):"),
+            ):
+                continue
             if term in lowered and not any(context in lowered for context in NEGATED_CONTEXT):
                 violations.append(f"{path.as_posix()}:{lineno}: disallowed public-claim terminal-cap wording: {term!r}")
         counted_strike_policy = re.search(COUNTED_STRIKE, lowered) and re.search(

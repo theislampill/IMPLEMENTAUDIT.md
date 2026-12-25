@@ -8,7 +8,7 @@ Literal count: <count>
 Stem/dirname additional carriers: <additional carriers found only by stem/dirname search or none>
 Stem/dirname additional count: <count>
 Replacement: <yes | no>
-Replacement path: <repo-relative inspectable replacement path | none>
+Replacement path: <absolute path or path relative to this impact file's directory | none>
 
 | # | Carrier | Kind | Status | Evidence |
 |---|---|---|---|---|
@@ -17,7 +17,8 @@ Replacement path: <repo-relative inspectable replacement path | none>
 ## Invariants carried forward
 
 Required only when `Replacement: yes`. Derive the list from validators and
-harnesses that the prior file satisfied.
+harnesses that the prior file satisfied. With `Replacement: no` keep this
+heading and the empty table.
 
 | # | Invariant | Enforced by | Present in replacement? | Evidence |
 |---|---|---|---|---|

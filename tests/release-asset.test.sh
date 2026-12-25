@@ -1653,15 +1653,17 @@ with zipfile.ZipFile(asset) as zf:
     # Final bytes cannot select or raise their own cap.
     package_budget = json.loads(zf.read("IMPLEMENTAUDIT_PACKAGE.json"))
     declared_budget = package_budget["budgets"]["standalone_compatibility"]
-    if package_budget["budget_revision"]["revision"] != 6:
-        raise SystemExit("standalone budget is not prospective PR255 revision 6")
-    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"]) != (655360, 2000):
-        raise SystemExit("standalone declaration differs from the approved PR255 budget")
+    if package_budget["budget_revision"]["revision"] != 10:
+        raise SystemExit("standalone budget is not prospective DG18 revision 10")
+    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"], declared_budget["owner"]) != (851968, 2000, "DG18"):
+        raise SystemExit("standalone declaration differs from the approved DG18 revision 10 budget")
     historical_budget = package_budget["budget_history"]["3"]["standalone_compatibility"]
     if (historical_budget["cap_bytes"], historical_budget["reserve_bytes"]) != (458752, 2000):
         raise SystemExit("historical R003A revision 3 budget changed")
     HISTORICAL_R003A_OUTER_BOUND_BYTES = historical_budget["cap_bytes"]
-    OWNER_OUTER_BOUND_BYTES = 655_360
+    # The archive declaration above must match the independent, literal
+    # revision 10 allocation before the calibration checks can consume it.
+    OWNER_OUTER_BOUND_BYTES = 851968
     MIN_HEADROOM_BYTES = 2_000
     CALIBRATION_QUANTUM_BYTES = 65_536
     CURRENT_CALIBRATION_AUTHORITY = "owner"
@@ -1673,7 +1675,7 @@ with zipfile.ZipFile(asset) as zf:
             "current calibration authority must name the owner-authorised fold-in"
         )
 
-    MAX_ASSET_BYTES = 655_360
+    MAX_ASSET_BYTES = OWNER_OUTER_BOUND_BYTES
     CURRENT_CALIBRATION_ASSET_BYTES = asset_bytes
     N06_BASELINE_ASSET_BYTES = 206_584
     N06_FINAL_P7_ASSET_BYTES = 215_126
@@ -1718,7 +1720,7 @@ with zipfile.ZipFile(asset) as zf:
             )
         if max_bytes != MAX_ASSET_BYTES:
             raise SystemExit(
-                "hard ceiling differs from the approved prospective PR255 cap: "
+                "hard ceiling differs from the approved prospective DG18 cap: "
                 f"got {max_bytes:,}"
             )
         enforce_asset_budget_policy(max_bytes, actual_bytes, authority)
@@ -1731,6 +1733,24 @@ with zipfile.ZipFile(asset) as zf:
         else:
             raise SystemExit(f"budget policy accepted {fragment}")
 
+    ninth = package_budget["budget_history"]["9"]["standalone_compatibility"]
+    if (ninth["cap_bytes"], ninth["reserve_bytes"], ninth["owner"]) != (786_432, 2_000, "DG18"):
+        raise SystemExit("historical DG18 revision 9 budget changed")
+    expect_policy_rejection(
+        "minimum headroom", (ninth["cap_bytes"], 785_368, "owner"),
+        owner_outer_bound_bytes=ninth["cap_bytes"],
+    )
+    previous = package_budget["budget_history"]["8"]["standalone_compatibility"]
+    if (previous["cap_bytes"], previous["reserve_bytes"], previous["owner"]) != (786_432, 2_000, "DG18"):
+        raise SystemExit("historical DG18 revision 8 budget changed")
+    # The revision 7 failure retains its own ceiling and measured size.
+    prior = package_budget["budget_history"]["7"]["standalone_compatibility"]
+    if (prior["cap_bytes"], prior["reserve_bytes"], prior["owner"]) != (720_896, 2_000, "DG18"):
+        raise SystemExit("historical DG18 revision 7 budget changed")
+    expect_policy_rejection(
+        "minimum headroom", (prior["cap_bytes"], 720_624, "owner"),
+        owner_outer_bound_bytes=prior["cap_bytes"],
+    )
     # Preserve the original revision3 outer-bound negative at its own bound.
     expect_policy_rejection(
         "outer bound", (524_288, N06_BASELINE_ASSET_BYTES, "owner"),
@@ -1761,7 +1781,7 @@ with zipfile.ZipFile(asset) as zf:
             MAX_ASSET_BYTES, 224_000, asset_bytes, "owner")),
         ("configured measurement", (
             230_000, 227_500, asset_bytes, "owner")),
-        ("approved prospective PR255 cap", (
+        ("approved prospective DG18 cap", (
             MAX_ASSET_BYTES - CALIBRATION_QUANTUM_BYTES,
             asset_bytes, asset_bytes, "owner")),
     ):
@@ -1828,8 +1848,8 @@ with zipfile.ZipFile(asset) as zf:
             )
 
         package = json.loads((root / "IMPLEMENTAUDIT_PACKAGE.json").read_text())
-        if package.get("runtime_version") != "0.4.0":
-            raise SystemExit("expected package runtime version 0.4.0")
+        if package.get("runtime_version") != "0.4.1":
+            raise SystemExit("expected package runtime version 0.4.1")
         expected_required = ["implementaudit", "audit-state", "audit-assess", "audit-implement", "audit-andon"]
         expected_internal = [
             {"name": "audit-state", "maintainer_only": False, "directly_invocable": False},

@@ -1,0 +1,15 @@
+{
+  "schema": "dg18.handoff-public-derivative.v1",
+  "raw_path": "recovery-review/ci-terminal-boundary/BOUNDARY.md",
+  "raw_bytes": 16862,
+  "raw_sha256": "64d40981ff262ed08424c62702164ca5798a81aca2fcc1a286bc0637f5d08be1",
+  "public_path": "PORTABLE-TERMINAL-RECEIVING.md",
+  "public_bytes": 17965,
+  "public_sha256": "0f97df642b36a8b8604019926154c6bcf3b8b61381f3d99dbc160d29b2547a6f",
+  "transformations": [
+    "prepend derivative and private-locator notice",
+    "normalize task-root path if present",
+    "prepend separately sourced current WIN20 clarification; immutable original boundary body unchanged"
+  ],
+  "qualification_scope": "PREPARED; terminal unreceived"
+}

@@ -215,11 +215,11 @@ class NativeResumeArchive(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def prepare_native(self):
+    def prepare_native(self, boundary="host-reported-compaction"):
         s = self.subject
         generation = "G%04X" % (int(s["predecessor"]["projection_generation_id"][1:], 16) + 1)
         return H.prepare_native_resume_draft(s["repo"], s["run"], s["predecessor"]["controller"],
-                                             generation, s["predecessor"])
+                                             generation, s["predecessor"], native_boundary=boundary)
 
     def authority_refs(self):
         lines = A.git(self.subject["repo"], "for-each-ref", "--format=%(refname) %(objectname)").decode().splitlines()
@@ -274,7 +274,7 @@ class NativeResumeArchive(unittest.TestCase):
         for index, changed in enumerate(mutations):
             self.subject["predecessor"] = changed
             with self.subTest(mutation=index), self.assertRaises(H.RotationError):
-                H.prepare_native_resume_draft(self.subject["repo"], self.subject["run"], original["controller"], "G0003", changed)
+                H.prepare_native_resume_draft(self.subject["repo"], self.subject["run"], original["controller"], "G0003", changed, native_boundary="new-session")
             self.assertEqual(A.git(self.subject["repo"], "for-each-ref", "--format=%(refname) %(objectname)"), before)
             self.assertFalse((self.subject["run"] / "state-generations/G0003").exists())
         self.subject["predecessor"] = original
@@ -372,17 +372,17 @@ class NativeResumeArchive(unittest.TestCase):
             A.git(self.subject["repo"], "update-ref", prepared["archive_ref"], prepared["archive_manifest_oid"], oid)
 
     def test_completed_native_preparation_is_reusable_by_exact_readback_only(self):
-        prepared = self.prepare_native()
+        prepared = self.prepare_native("manual-resume")
         before = A.git(self.subject["repo"], "for-each-ref", "--format=%(refname) %(objectname)")
         with mock.patch.object(H, "_store_blob", side_effect=AssertionError("reuse wrote a Git blob")), \
              mock.patch.object(H, "_write_verified", side_effect=AssertionError("reuse wrote a file")), \
              mock.patch.object(H, "_mkdir", side_effect=AssertionError("reuse changed directory population")):
-            self.assertEqual(self.prepare_native(), prepared)
+            self.assertEqual(self.prepare_native("manual-resume"), prepared)
         self.assertEqual(A.git(self.subject["repo"], "for-each-ref", "--format=%(refname) %(objectname)"), before)
         transition = helper_native_transition(self.subject, "manual-resume")
         output = H.finalize_canonical_projection(self.subject["repo"], self.subject["run"], prepared, transition)
         with self.assertRaises(H.RotationError):
-            self.prepare_native()
+            self.prepare_native("manual-resume")
         self.assertEqual(H.read_canonical_generation(self.subject["repo"], self.subject["run"], output["pointer"])
                           ["protected_manifest"]["MONOTONIC_TRANSITION"]["boundary"], "manual-resume")
 

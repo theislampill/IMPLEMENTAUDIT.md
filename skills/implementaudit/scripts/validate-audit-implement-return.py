@@ -101,7 +101,9 @@ def read_json(path, read_set):
     with os.fdopen(os.open(path, flags), "rb") as stream:
         before = os.fstat(stream.fileno())
         require(stat.S_ISREG(before.st_mode), "JSON input must be a regular file")
-        require((selected.st_dev, selected.st_ino) == (before.st_dev, before.st_ino),
+        # The path has a creation time as st_ctime on Windows and, from CPython
+        # 3.12, the open file a change time. Compare the other fields.
+        require(file_signature(selected)[:-1] == file_signature(before)[:-1],
                 "JSON input changed before being read")
         require(before.st_size <= MAX_BYTES, "JSON input exceeds 131072 bytes")
         raw = stream.read(MAX_BYTES + 1)
@@ -109,7 +111,7 @@ def read_json(path, read_set):
     require(len(raw) <= MAX_BYTES, "JSON input exceeds 131072 bytes")
     require(file_signature(before) == file_signature(after),
             "JSON input changed while being read")
-    read_set.append((path, after))
+    read_set.append((path, selected))
     return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object, parse_constant=invalid_constant)
 
 

@@ -1,0 +1,177 @@
+{
+  "document_kind": "DG18_PRINCIPAL_ENGINEERING_BINDINGS_NOT_PRODUCT_INPUT",
+  "status": "REVIEWED_ENGINEERING_SCOPES_FULL_REGISTRY_BLOCKED_BY_TASK_CAPACITY",
+  "runtime_authority": "NONE",
+  "acceptance_or_closure": "NONE",
+  "drafting_ancestry": {
+    "commit": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+    "tree": "247c7c898fd017798373f571a1d1510be21334e8",
+    "is_final_candidate": false,
+    "parent_reported_cp06_integrated_patch_sha256": "76d6a5f248be9fe725398c4e6a81a1c31b80f9d58a4ad3fabb80839fc6fe38b7",
+    "parent_reported_r1_source_patch_sha256": "d77be9a3a90bd51db21044598414f96ae820301da505ebcd8b808724d7568dff",
+    "r1_delta_review_at_draft_seal": "PENDING"
+  },
+  "candidate": {
+    "status": "SOURCE_REVIEWED_FULL_REGISTRY_PENDING",
+    "commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+    "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+    "source_manifest_evidence_id": "engineering-source-manifest-r1.json",
+    "clean_status_evidence_id": "evidence/package-install-receiving.json",
+    "independent_source_review_evidence_id": "SOURCE-REVIEW-R1.md",
+    "independent_kit_review_evidence_id": "NATIVE-KIT-INDEPENDENT-REVIEW.md"
+  },
+  "package_and_install": {
+    "status": "QUALIFIED_AT_DECLARED_SCOPE_BY_FINAL_ARTIFACT_REVIEW",
+    "asset_evidence_id": "evidence/package-install-receiving.json",
+    "asset_sha256": "fa0b51dd00f9ce097c01a58e887dd078f08edcc97231b3270839d65adc4a5f04",
+    "checksum_evidence_id": "PACKAGE-HARNESS-RECEIVING.md",
+    "inventory_evidence_id": "3fcf2f5c5be6ce986b161284dc46660c098c629d3ada7c12fa451c18e6a58bce",
+    "isolated_install_evidence_id": "evidence/package-install-receiving.json",
+    "current_consumer_evidence_id": "evidence/package-install-receiving.json"
+  },
+  "host_and_subject": {
+    "status": "UNRESOLVED_PRINCIPAL_INPUTS_REQUIRED",
+    "host_version_config_evidence_id": null,
+    "executable_dependency_custody_evidence_id": null,
+    "subject_identity_evidence_id": null,
+    "current_predecessor_evidence_id": null,
+    "complete_pair_owner_map_artifact_evidence_id": null,
+    "eligible_trigger_and_both_payoffs_evidence_id": null,
+    "h0_and_two_natural_occurrences_evidence_id": null,
+    "entitled_first_only_join_evidence_id": null,
+    "second_uncovered_pending_evidence_id": null
+  },
+  "optional_native_input_route": {
+    "status": "UNRESOLVED_APPLICABILITY_AND_EXISTING_OWNER_DELIVERY_REQUIRED",
+    "not_an_item1_reopening": true,
+    "source_provider_consumer_selection_evidence_id": null,
+    "live_process_pipe_custody_evidence_id": null,
+    "applicable_issuer_source_grant_evidence_id": null,
+    "correlation_cutoff_freshness_evidence_id": null,
+    "actual_observation_semantics_calibration_evidence_id": null,
+    "unpublished_r2_reconstruction_allowed": false
+  },
+  "receiving": {
+    "status": "UNRESOLVED_SAME_SUBJECT_AND_INDEPENDENT_RECEIVER_REQUIRED",
+    "actual_rotation_evidence_id": null,
+    "complete_current_join_evidence_id": null,
+    "separate_state_then_roadmap_same_pointer_evidence_id": null,
+    "independent_receiver_packet_sha256": null,
+    "sealed_derivation_before_comparison_evidence_id": null,
+    "complete_amendment_comparison_evidence_id": null,
+    "cost_storage_reconciliation_evidence_id": null
+  },
+  "c02": {
+    "status": "NOT_EXERCISED_RETAINED_NO_NATIVE_CREDIT",
+    "actual_erroneous_event_and_complete_census_evidence_id": null,
+    "independent_adjudication_entitlement_evidence_id": null,
+    "actual_append_only_publication_evidence_id": null,
+    "independent_host_readback_evidence_id": null
+  },
+  "carryover_and_decision": {
+    "status": "UNRESOLVED_EXACT_F_CENSUS_AND_SEPARATE_ENTITLED_DECISION",
+    "historical_award_records_evidence_id": "historical-receiving-index.json",
+    "per_criterion_f_checks_and_owner_diffs_evidence_id": "CARRYOVER-DISPOSITION.md",
+    "item1_telemetry_scope_preserved": true,
+    "item3_original_scope_and_proof_limits_preserved": true,
+    "independent_final_review_evidence_id": null,
+    "separate_entitled_decision_evidence_id": null,
+    "independent_carryover_scope_review_evidence_id": "CARRYOVER-INDEPENDENT-REVIEW.md"
+  },
+  "record_checkpoint": {
+    "commit": "b7663f84b10003aac228d6fa6de900e2f131edc9",
+    "tree": "dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0",
+    "pr": 329,
+    "equality_evidence_id": "R8-SCOPE-REVIEW.md",
+    "is_exact_packaged_commit": false,
+    "identity_scope": "Last included verified publication receipt, not a claim about the commit eventually carrying this file."
+  },
+  "qualification_tree": {
+    "local_commit": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+    "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+    "same_tree_as_product": true,
+    "full_registry": "FAILED_R4_TASK_DISK_EXHAUSTION",
+    "publication_metadata_rebind": "Actual canonical build and installers repeated on published product commit; only inventory source metadata changed.",
+    "retained_history": [
+      {
+        "run": "r0",
+        "outcome": "FAILED_DIRTY_SOURCE_VS_CLEAN_ARCHIVE_BINDING"
+      },
+      {
+        "run": "r1",
+        "outcome": "INTERRUPTED_NO_TERMINAL_MARKER"
+      },
+      {
+        "run": "r2",
+        "outcome": "FAILED_EIGHT_INERT_SETUP_ERRORS",
+        "log_sha256": "b5fa2153afc5b5533b0283509bd22229c9515ee5a9caecc1224b4f8de59ed254",
+        "exit": 1,
+        "environment_repair": true,
+        "product_guard_unchanged": true
+      },
+      {
+        "run": "canonical-r1",
+        "outcome": "TASK_DEADLINE_AFTER_66_TRANSACTION_PASS_READER_BANK_INCOMPLETE",
+        "exit": 124,
+        "evidence": "evidence/canonical-r1-task-deadline.json"
+      },
+      {
+        "run": "registry-r3",
+        "outcome": "INTERRUPTED_UNTRACKED_FIXTURE_PRELAUNCH_GUARD_REPAIRED",
+        "exit": 130,
+        "evidence": "evidence/registry-r3-preflight-interruption.json"
+      },
+      {
+        "run": "registry-r4",
+        "outcome": "FAILED_TASK_DISK_EXHAUSTION",
+        "exit": 128,
+        "evidence": "evidence/registry-r4-task-capacity.json"
+      }
+    ]
+  },
+  "controlled_harness": {
+    "classification": "REAL_HARNESS_CONTROLLED_PROVIDER",
+    "version": "2.1.333",
+    "platform": "linux-x64",
+    "executable_sha256": "d8b4eb85b7df544a72d690779048ec5eff60c1475f00cdd4f73d0c473634967b",
+    "exact_installed_plugin_sha256": "fa0b51dd00f9ce097c01a58e887dd078f08edcc97231b3270839d65adc4a5f04",
+    "authenticated_provider_observation": false,
+    "protected_production_profile": false,
+    "native_automatic_compactions": 0,
+    "actual_window_calibration": "NOT_ESTABLISHED",
+    "source": "PACKAGE-HARNESS-RECEIVING.md"
+  },
+  "remaining_input_rules": [
+    "Native subject/host/custody/issuer fields stay unresolved until principal supplies actual entitled current evidence.",
+    "Do not promote the controlled harness values into host_and_subject or optional_native_input_route.",
+    "Record-only successors do not change package/source evidence into a package built from their new commit metadata.",
+    "All original template unresolved requirements remain; this derived planning document supplies no runtime authority."
+  ],
+  "inference_dependency_map": {
+    "CP04": {
+      "direct_claude_inference_required": false,
+      "dependency": "Complete native descendant/process-tree custody and cleanup remains unqualified. Direct-child constructed success and bounded descendant refusal do not establish full teardown."
+    },
+    "CP05": {
+      "direct_claude_inference_required": "CONDITIONAL_IF_ADMISSIBLE_EXISTING_EVIDENCE_INSUFFICIENT",
+      "dependency": "Authentic actual-host semantics, source/issuer entitlement and custody; admissible existing captures may support analysis. Fresh inference is conditional on missing evidence, not mandatory by label. A fresh accepting lease cannot be manufactured from history."
+    },
+    "CR03": {
+      "direct_claude_inference_required": false,
+      "dependency": "Complete same-subject successor and independent entitled semantic receiver with bound identity and exposure order. Mechanical receiving is deterministic; semantic receiving can use a human or separately available model without an additional owner Claude turn."
+    },
+    "NP02": {
+      "direct_claude_inference_required": false,
+      "dependency": "Principal must provide an entitled actual current subject, complete schema/owner-map/artifact population and measurable reducible material; preflight is deterministic and should precede scarce inference."
+    },
+    "NP03": {
+      "direct_claude_inference_required": "CONDITIONAL_IF_GENUINE_SAME_SUBJECT_OCCURRENCES_MISSING",
+      "dependency": "First determine whether qualifying same-subject physical occurrence/JOIN evidence remains admissible. If either genuine natural occurrence is missing on the eventual eligible subject, ordinary commissioned host/model progression is required. Do not transfer events from another subject or force compaction."
+    },
+    "NP04": {
+      "direct_claude_inference_required": false,
+      "dependency": "Actual eligible subject, both payoffs, currentness/custody/sole owner and any applicable authentic native lease. Model progression may be an upstream NP03 dependency; rotation itself is zero-model work."
+    }
+  },
+  "predecessor_bindings_sha256": "5bbd745a27f711b5aca4e6beb40161cbc5ec5c1bac525df664b6155a28666e2a"
+}

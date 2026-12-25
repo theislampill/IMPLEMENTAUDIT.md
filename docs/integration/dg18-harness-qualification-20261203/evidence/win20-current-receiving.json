@@ -1,0 +1,26 @@
+{
+  "schema": "dg18.principal-win20.current-receiving.v1",
+  "evidence_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215#issuecomment-7341562914",
+  "comment_id": 7341562914,
+  "updated_at": "2026-12-04T04:47:24Z",
+  "comment_body_sha256": "ff0d06159f8c4cab823451742963725e567af896072621d62f597392a0d5d16d",
+  "win20_section_sha256": "933fa605e933f82756f87afd0d3e766466f56e0ce9007f5d6015a9b93f8a2615",
+  "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+  "fixture_path": "fixtures/canonical-state-rotation/native_claim_test.py",
+  "fixture_bytes": 20410,
+  "fixture_sha256": "7c58c9ec98ce850870db763b91a2074882216ac111e2355ee1e4fc28b507fc87",
+  "reported_host": "Windows; Python3.11.9",
+  "reported_outcome": "Independent non-author review passed four historical NativeClaim fixture outcomes across WIN20-02 and WIN20-03",
+  "previous_attempts": "WIN20-01 four Bash setup failures; WIN20-02 one public refusal PASS and three archive-omission setup errors; WIN20-03 only the three remaining cases",
+  "raw_custody": "principal Codex executor; actual WIN20 archive/log/review locators were not supplied in the public comment and are not present in this portable transfer",
+  "local_receiving_scope": "Live public report and exact Git fixture identity received. Raw Windows archives/logs/review were not independently re-received here.",
+  "not_claimed": [
+    "one four-case green suite",
+    "real-host admission",
+    "authentic health",
+    "final-F carryover",
+    "composed qualification",
+    "DG18 row closure"
+  ],
+  "next_action": "Receive the already completed WIN20 packet from principal custody when raw review is required; do not schedule these four Windows outcomes again solely from earlier Pro/Linux nonexecution."
+}

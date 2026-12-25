@@ -778,12 +778,46 @@ new_repo f44-transition-close
 transition_run_rel="$(cd "$case_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$repo_root/skills/implementaudit/scripts/claim-run.sh" window 2>/dev/null)"
 write_prepared_intent "$case_repo" "$case_repo/$transition_run_rel"
 (cd "$case_repo" && bash "$checker" --window-transition open "$case_intent" --entry 1 --repo-root "$case_repo") >/dev/null
+(cd "$case_repo" && git diff --exit-code HEAD -- curriculum/x.json) || fail 'F44 producer failed'
 touch "$(dirname "$case_intent")/chain.done"
 (cd "$case_repo" && bash "$checker" --window-transition close "$case_intent" --entry 1 --repo-root "$case_repo") >"$tmp/f44.out" 2>&1 \
   || fail 'R2-F44 governed close transition failed'
 grep -Fq 'state: closed' "$case_intent" || fail 'R2-F44 did not publish closed state'
 grep -Eq '^    closing_identity_sha256: [0-9a-f]{64}$' "$case_intent" \
   || fail 'R2-F44 did not bind closing identity digest'
+ok
+
+# F44: HEAD alone cannot date a worktree edit. Verify both directions.
+closed_check() (
+  cd "$case_repo"
+  export IMPLEMENTAUDIT_WINDOW_PLANNED_PATHS_JSON='["docs/readme.md"]'
+  bash "$checker" --window "$case_intent" --now "$case_opened" "$@"
+)
+closed_check >/dev/null || fail 'unchanged governed interval failed'
+printf 'later ordinary edit\n' > "$case_repo/curriculum/x.json"
+[ "$(git -C "$case_repo" rev-parse HEAD)" = "$case_opened" ] || fail 'unexpected commit'
+closed_check >/dev/null || fail 'post-close edit reclassified the interval'
+closed_check --planned-paths-env >/dev/null || fail 'post-close edit blocked a disjoint plan'
+ok
+
+new_repo f44-restored-after-close
+transition_run_rel="$(cd "$case_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$repo_root/skills/implementaudit/scripts/claim-run.sh" window 2>/dev/null)"
+write_prepared_intent "$case_repo" "$case_repo/$transition_run_rel"
+(cd "$case_repo" && bash "$checker" --window-transition open "$case_intent" --entry 1 --repo-root "$case_repo") >/dev/null
+printf 'moved before close\n' > "$case_repo/curriculum/x.json"
+(cd "$case_repo" && test -s curriculum/x.json)
+touch "$(dirname "$case_intent")/chain.done"
+(cd "$case_repo" && bash "$checker" --window-transition close "$case_intent" --entry 1 --repo-root "$case_repo") >/dev/null
+printf 'original\n' > "$case_repo/curriculum/x.json"
+for mode in ordinary planned; do
+  args=()
+  if [ "$mode" = planned ]; then args=(--planned-paths-env); fi
+  if closed_check "${args[@]}" >"$tmp/f44-$mode" 2>&1; then
+    fail 'restoration after closure hid an invalid interval'
+  fi
+  grep -Fq 'AUTH_EXCEEDED: closed verification window' "$tmp/f44-$mode" || fail 'wrong refusal'
+  grep -Fq 'curriculum/x.json' "$tmp/f44-$mode" || fail 'missing changed path'
+done
 ok
 
 new_repo f45-transition-entry
@@ -947,4 +981,5 @@ grep -Fq 'verification is reading the same tree' "$phase_design" || fail 'phase-
 grep -Fq 'post-state was compared' "$lean" || fail 'Lean post-state evidence boundary missing'
 ok; ok; ok; ok; ok
 
-printf 'verification-window-contract.test: ok (%d/67)\n' "$count"
+[ "$count" -eq 69 ] || fail "incomplete population: $count"
+printf 'verification-window-contract.test: ok (%d/69)\n' "$count"

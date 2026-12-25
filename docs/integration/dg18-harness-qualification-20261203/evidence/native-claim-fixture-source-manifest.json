@@ -1,0 +1,24 @@
+{
+  "schema": "dg18.native-claim-fixture-repair-source.v1",
+  "base_commit": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+  "base_tree": "e86b593fb26265caee36bae4b9407b7f0bc4306d",
+  "role": "AUTHOR_ONE_FILE_TEST_ONLY",
+  "path": "fixtures/canonical-state-rotation/native_claim_test.py",
+  "before": {
+    "bytes": 15340,
+    "sha256": "8e4fc98abb4da841349710fb96a2710e41ecd1af4851a211a778c016a931ddd9"
+  },
+  "after": {
+    "bytes": 20410,
+    "sha256": "7c58c9ec98ce850870db763b91a2074882216ac111e2355ee1e4fc28b507fc87"
+  },
+  "patch": {
+    "path": "native-claim-fixture.patch",
+    "bytes": 6620,
+    "sha256": "b89e2d42ad327034deb965d317376a40f0178495e811914adf551114b39442d3"
+  },
+  "root_source_modified": false,
+  "product_guards_or_pins_modified": false,
+  "independent_review": "PENDING",
+  "windows_nativeclaim_outcomes": "FOUR_OUTSTANDING_NOT_EXECUTED"
+}

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Exchange names and text with Git and Python as UTF-8, also on Windows. The
+# command of a mutation window keeps the caller's own setting.
+[ "${1:-}" = --mutation-window ] || export PYTHONUTF8=1
 
 # Evidence-version anchoring and bounded mutation-window check (#4).
 #
@@ -28,6 +31,125 @@ set -euo pipefail
 
 fail() { printf 'check-evidence-anchor: %s\n' "$*" >&2; exit 1; }
 
+window_source() {
+  cat <<'PYWINDOW'
+import os,re,stat
+from pathlib import Path
+
+def window_entries(lines):
+    """Only syntax and physical positions. Each caller owns its evidence checks."""
+    result=[]
+    inside=False
+    keys={"opened_at","closed_at","chain","state","opening_identity_receipt",
+          "opening_identity_sha256","closing_identity_receipt","closing_identity_sha256"}
+    for index,raw in enumerate(lines):
+        text=(raw.splitlines() or [""])[0]
+        view=text.lstrip("\ufeff")
+        if re.match(r"""(?i)^\s*['"`]?verification[_ -]?window['"`]?\s*:""",view):
+            if text!="verification_window:" or inside or result:
+                raise ValueError("malformed or repeated verification_window header")
+            inside=True
+            continue
+        if re.match(r"^\s*-\s*surfaces\s*:",view):
+            m=re.fullmatch(r"(\s+)-\s+surfaces:\s*\[(.*)\]\s*",text)
+            if not inside or not m:raise ValueError("malformed verification_window entry")
+            surfaces=[item.strip().strip("'\"\x60") for item in m[2].split(",")]
+            if any(not s.strip() for s in surfaces):
+                raise ValueError("empty verification_window surface")
+            result.append(dict(surfaces=surfaces,lines={},indent=m[1]+"  "))
+            continue
+        if not view.strip():continue
+        if inside and not view[0].isspace():
+            if not result:raise ValueError("empty verification_window block")
+            inside=False
+        if not inside:
+            if re.match(r"^\s+(opened_at|closed_at|(?:opening|closing)_identity_(?:receipt|sha256))\s*:",view):
+                raise ValueError("orphan verification_window field")
+            continue
+        field=re.fullmatch(r"\s+([a-z0-9_]+):\s*(.*?)\s*",text)
+        if not field or field[1] not in keys or not result:
+            raise ValueError("malformed verification_window field or entry")
+        key,value=field.groups()
+        entry=result[-1]
+        if key in entry["lines"]:
+            raise ValueError(f"verification_window entry contains duplicate key: {key}")
+        if value[:1] and value[0] in "'\"\x60":
+            if len(value)<2 or value[-1]!=value[0]:raise ValueError("unpaired verification_window quote")
+            value=value[1:-1]
+        entry[key]=value
+        entry["lines"][key]=index
+    if inside and not result:raise ValueError("empty verification_window block")
+    for number,entry in enumerate(result,1):
+        if entry.get("state") not in ("prepared","open","closed"):
+            raise ValueError(f"verification_window entry {number} is incomplete or invalid")
+    return result
+
+def linked(path):
+    info=path.lstat()
+    return stat.S_ISLNK(info.st_mode) or bool(getattr(info,"st_file_attributes",0)&0x400)
+
+def window_regular(path):
+    try:
+        info=path.lstat()
+        return stat.S_ISREG(info.st_mode) and info.st_nlink==1 and not linked(path)
+    except OSError:return False
+
+def retired(folder,source):
+    if linked(source) or linked(source.parent) or not all(
+        window_regular(source/name) for name in ("launch-intent.md","chain-status.txt","chain.done")):
+        return False
+    status=folder/'chain-status.txt'
+    intent=folder/'launch-intent.md'
+    if linked(folder) or linked(folder.parent) or not all(map(window_regular,(intent,status,folder/'chain.done'))):return False
+    terminal=None
+    exits=[]
+    reports=[]
+    fence=""
+    for line in status.read_text(encoding="utf-8-sig").splitlines():
+        mark=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$" if fence else
+                      r"^\s*(?:(?:[-*+]|[0-9]+[.])[ \t]*)?(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if mark and mark[1].startswith(fence) and not mark[2].strip():fence=""
+            continue
+        if mark and not (mark[1][0]=="\x60" and "\x60" in mark[2]):
+            fence=mark[1]
+            continue
+        # A live failure classification remains terminal when accompanied
+        # by details. Only complete, unambiguous evidence can retire a chain.
+        row=line.strip()
+        if row.startswith("report:"):
+            parts=re.split(r"[\s|]+",row[7:].strip())
+            outcomes=[x[8:] for x in parts if x.startswith("outcome=")]
+            if len(outcomes)>1:return False
+            if parts[0]=="terminal":
+                if not outcomes:return False
+                reports.append({"success":"succeeded","failure":"failed"}.get(outcomes[0],outcomes[0]))
+        token=re.match(r"(?:state:\s*)?(running|succeeded|failed|aborted|terminal-state-unverified|contaminated|infrastructure-failed)(?=\s|[|]|$)",row)
+        if token:
+            if terminal or token[1] not in ("running","succeeded","failed"):return False
+            if token[1]!="running":
+                if token.end()!=len(row):return False
+                terminal=token[1]
+        if re.match(r"exit\s*[=:]",row):
+            code=re.fullmatch(r"exit[ \t]*[=:][ \t]*([0-9]+)",row)
+            if not code:return False
+            exits.append(code[1])
+    if terminal not in ("succeeded","failed") or len(exits)!=1:return False
+    if any(outcome!=terminal for outcome in reports):return False
+    if (terminal=="succeeded")!=bool(re.fullmatch("0+",exits[0])):return False
+    windows=window_entries(intent.read_bytes().decode("utf-8").splitlines(keepends=True))
+    return all(w["state"]=="closed" and re.fullmatch("[a-f0-9]{40}",w.get("closed_at","")) for w in windows)
+PYWINDOW
+  cat <<'PY'
+def report_helper(prefix,raw):
+    raw=raw.rstrip(b"\r\n")
+    if b"\0" in raw or b"\\x" in raw:
+        raw=raw.replace(b"\\",b"\\\\").replace(b"\0",b"\\x00")
+    sys.stderr.buffer.write(b"check-evidence-anchor: "+prefix.encode("ascii")+raw+b"\n")
+    raise SystemExit(1)
+PY
+}
+
 mode="${1:-}"
 case "$mode" in
   --capture-mutation-before|--mutation-landed)
@@ -53,7 +175,7 @@ case "$mode" in
     run_validator="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/validate-run-root.sh"
     bash_exe="$BASH"
     if command -v cygpath >/dev/null 2>&1; then bash_exe="$(cygpath -w "$bash_exe")"; fi
-    "${py_cmd[@]}" - "$transition" "$intent" "$entry" "$repo" "$repo_state" "$run_validator" "$bash_exe" <<'PY'
+    { window_source; cat <<'PY'
 import hashlib
 import errno
 import fnmatch
@@ -73,6 +195,11 @@ else:
 
 transition, intent_raw, entry_raw, repo_raw, repo_state, run_validator, bash_exe = sys.argv[1:]
 
+
+def quoted(value):
+    if isinstance(value,str) and ("\0" in value or "\\x" in value):
+        return value.replace("\\","\\\\").replace("\0","\\x00")
+    return value
 
 def fail(message):
     print(f"check-evidence-anchor: {message}", file=sys.stderr)
@@ -123,7 +250,7 @@ def normalize_surface(surface):
     pure = PurePosixPath(normalized)
     if (not normalized or pure.is_absolute() or ".." in pure.parts
             or normalized.startswith("/") or re.match(r"^[A-Za-z]:", normalized)):
-        fail(f"verification window contains unsafe surface: {surface}")
+        fail(f"verification window contains unsafe surface: {quoted(surface)}")
     canonical = str(pure)
     if canonical in {"", "."}:
         fail(f"verification window contains unsafe surface: {surface}")
@@ -174,6 +301,8 @@ if entry_number <= 0 or str(entry_number) != entry_raw:
     fail("--entry must be a canonical positive integer")
 
 repo = Path(os.path.abspath(repo_raw))
+if ".." in Path(intent_raw).parts:
+    fail("launch intent path does not name one background chain")
 intent = Path(os.path.abspath(intent_raw))
 head = subprocess.run(["git", "-C", os.fspath(repo), "rev-parse", "--show-toplevel"], text=True, capture_output=True, check=False)
 if head.returncode != 0 or Path(os.path.abspath(head.stdout.strip())) != repo:
@@ -188,6 +317,8 @@ if (len(parts) != 6 or parts[0:2] != (".IMPLEMENTAUDIT", "runs")
     fail("launch intent is outside the governed run topology")
 run = repo.joinpath(*parts[:3])
 chain = parts[4]
+if chain.startswith(".") or re.search(r"@[a-f0-9]{40}\Z",chain):
+    fail("reserved background chain ID")
 cursor = repo
 for part in parts:
     cursor /= part
@@ -199,9 +330,16 @@ for part in parts:
         fail("launch intent custody contains an alias")
 if not unique_regular(intent):
     fail("launch intent is not a unique regular file")
+# Compare strings, since Windows Path equality folds distinct spellings.
+try:
+    physical = intent.resolve(strict=True)
+    if physical.parent.name != chain or physical.parent.parent.name != "background":
+        fail("launch intent path does not name one background chain")
+except (OSError, RuntimeError):
+    fail("launch intent path does not name one background chain")
 validated = subprocess.run(
     [bash_exe, bash_path(run_validator), "--claim-only", bash_path(run), "--repo-root", bash_path(repo)],
-    text=True, capture_output=True, check=False,
+    capture_output=True, check=False,
 )
 if validated.returncode != 0:
     fail("launch intent run-root claim is not valid")
@@ -239,32 +377,12 @@ try:
         lines = original_bytes.decode("utf-8").splitlines(keepends=True)
     except UnicodeDecodeError:
         fail("launch intent is not UTF-8")
-    entries = []
-    active = False
-    current_entry = None
-    for index, raw in enumerate(lines):
-        text = raw.rstrip("\r\n")
-        if text == "verification_window:":
-            active = True
-            continue
-        if active and text and not text[0].isspace():
-            active = False
-            current_entry = None
-        if not active:
-            continue
-        match = re.match(r"^(\s*)-\s*surfaces:\s*\[(.*)\]\s*$", text)
-        if match:
-            surfaces = [normalize_surface(item.strip().strip("'\"`")) for item in match.group(2).split(",") if item.strip()]
-            current_entry = {"surfaces": surfaces, "lines": {}, "indent": match.group(1) + "  "}
-            entries.append(current_entry)
-            continue
-        match = re.match(r"^\s*(opened_at|closed_at|chain|state|opening_identity_receipt|opening_identity_sha256|closing_identity_receipt|closing_identity_sha256):\s*(.*?)\s*$", text)
-        if match and current_entry is not None:
-            key = match.group(1)
-            if key in current_entry["lines"]:
-                fail(f"verification_window entry contains duplicate key: {key}")
-            current_entry[key] = match.group(2).strip().strip("'\"`")
-            current_entry["lines"][key] = index
+    try:
+        entries=window_entries(lines)
+    except ValueError as exc:
+        fail(str(exc))
+    for item in entries:
+        item["surfaces"]=[normalize_surface(p) for p in item["surfaces"]]
     if entry_number > len(entries):
         fail("selected verification_window entry does not exist")
     selected = entries[entry_number - 1]
@@ -305,8 +423,7 @@ try:
         cwd=os.fspath(repo), env=environment, capture_output=True, check=False,
     )
     if captured.returncode != 0 or not captured.stdout:
-        detail = captured.stderr.decode(errors="replace").strip()
-        fail(f"{label} identity capture failed: {detail or 'empty capture'}")
+        report_helper(f"{label} identity capture failed: ", captured.stderr.rstrip(b"\r\n") or b"empty capture")
     receipt_digest = hashlib.sha256(captured.stdout).hexdigest()
     updates = {
         "state": transition == "open" and "open" or "closed",
@@ -422,6 +539,7 @@ if release_error is not None or not released:
     fail(f"verification window transition {state} but governed-writer gate release failed: {release_error or 'unknown release failure'}")
 print(f"check-evidence-anchor: verification window {transition} transition committed entry={entry_number} at={now}")
 PY
+    } | "${py_cmd[@]}" - "$transition" "$intent" "$entry" "$repo" "$repo_state" "$run_validator" "$bash_exe"
     ;;
   --mutation-window)
     landed_path="${2:-}"
@@ -438,7 +556,7 @@ PY
     elif command -v py >/dev/null 2>&1; then py_cmd=(py -3)
     else fail "python, python3, or py -3 is required for --mutation-window"
     fi
-    "${py_cmd[@]}" - "$landed_path" "$expectation" "$@" <<'PY'
+    "${py_cmd[@]}" -X utf8 - "$landed_path" "$expectation" "$@" <<'PY'
 import hashlib
 import pathlib
 import re
@@ -558,6 +676,7 @@ PY
     fi
     printf '%s' "$tree" | grep -qE '^[0-9a-f]{40}$' \
       || fail "--tree must be a full 40-hex SHA"
+    case "$artifact" in -*) artifact="./$artifact" ;; esac
     [ -f "$artifact" ] || fail "artifact not found: $artifact"
     # Every anchor-shaped token must be EXACTLY 40 hex — the same format
     # rule --row enforces. Without this, `Anchor: <sha><extra-hex>` was
@@ -591,6 +710,11 @@ import stat
 import subprocess
 import sys
 
+def quoted(value):
+    if isinstance(value,str) and ("\0" in value or "\\x" in value):
+        return value.replace("\\","\\\\").replace("\0","\\x00")
+    return value
+
 def fail(message):
     print(f"check-evidence-anchor: {message}", file=sys.stderr)
     raise SystemExit(1)
@@ -598,9 +722,14 @@ def fail(message):
 anchor, current, manifest_arg, declared_digest = sys.argv[1:]
 manifest = pathlib.Path(manifest_arg)
 
-def identity(info):
+def common(info):
+    # Windows has a creation time as st_ctime for a path and, from CPython
+    # 3.12, a change time for an open file. Compare it only within one kind.
     return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink,
-            info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+            info.st_size, info.st_mtime_ns)
+
+def identity(info):
+    return (*common(info), info.st_ctime_ns)
 
 # The artifact binds bytes, so hash and parse one capture. A separate shell
 # hash followed by a pathname reread can silently narrow the declared scope.
@@ -611,19 +740,20 @@ try:
     flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     fd = os.open(manifest, flags)
     try:
-        if identity(os.fstat(fd)) != identity(before):
+        opened = os.fstat(fd)
+        if common(opened) != common(before):
             fail("bound-surfaces manifest changed before capture")
         with os.fdopen(fd, "rb", closefd=False) as stream:
             manifest_raw = stream.read(before.st_size + 1)
         if (len(manifest_raw) != before.st_size
-                or identity(os.fstat(fd)) != identity(before)
+                or identity(os.fstat(fd)) != identity(opened)
                 or identity(manifest.lstat()) != identity(before)):
             fail("bound-surfaces manifest changed during capture")
     finally:
         os.close(fd)
     if hashlib.sha256(manifest_raw).hexdigest() != declared_digest:
         fail("bound-surfaces manifest digest does not match the artifact declaration")
-    manifest_text = manifest_raw.decode("utf-8")
+    manifest_text = manifest_raw.decode("utf-8-sig")
 except (OSError, UnicodeError) as exc:
     fail(f"bound-surfaces manifest capture refused: {exc}")
 
@@ -642,16 +772,33 @@ for name, value in (("artifact anchor", anchor), ("offered tree", current)):
         fail(f"{name} is not a local commit")
 
 patterns = []
+named = False
 for raw in manifest_text.splitlines():
     pattern = raw.strip()
-    if not pattern or pattern.startswith("#"):
+    # One bare path per line. A leading # is part of a possible filename.
+    # A list of nothing but "# text" lines still names no surface.
+    if not pattern:
         continue
+    # "#docs" can be a path and "#TODO" a comment. A list of such lines
+    # alone names a surface only if one of the two commits has it.
+    named = named or not pattern.startswith("#")
     pure = pathlib.PurePosixPath(pattern.replace("\\", "/"))
     if (pure.is_absolute() or ".." in pure.parts or pattern.startswith("/")
             or re.match(r"^[A-Za-z]:", pattern)):
-        fail(f"unsafe bound surface: {pattern}")
-    patterns.append(pure.as_posix())
-if not patterns:
+        fail(f"unsafe bound surface: {quoted(pattern)}")
+    # A folder covers everything below it, with or without a slash at its end.
+    pattern = pure.as_posix()
+    # A name such as app/[slug] is a pattern and also the path itself.
+    literal = re.sub(r"([*?[])", r"[\1]", pattern)
+    patterns.append(("*",) if pattern == "." else (pattern, pattern + "/*", literal, literal + "/*"))
+if not named and patterns:
+    queries = b"".join(f"{commit}:{forms[0]}\n".encode() for forms in patterns for commit in (anchor, current))
+    check = subprocess.run(["git", "cat-file", "--batch-check=%(objecttype)"],
+                           input=queries, capture_output=True, check=False)
+    if check.returncode:
+        fail("bound surface path lookup failed")
+    named = any(kind in (b"tree", b"blob") for kind in check.stdout.splitlines())
+if not named:
     fail("bound-surfaces manifest contains no path or glob")
 
 # A rename changes both path endpoints; name-only rename coalescing hides the old one.
@@ -665,7 +812,7 @@ if diff.returncode != 0:
 changed = [part.decode("utf-8") for part in diff.stdout.split(b"\0") if part]
 intersections = sorted(
     path for path in changed
-    if any(fnmatch.fnmatchcase(path, pattern) for pattern in patterns)
+    if any(fnmatch.fnmatchcase(path, form) for forms in patterns for form in forms)
 )
 if intersections:
     fail("REFUSED: anchor-to-current diff intersects bound surfaces: " + ", ".join(intersections))
@@ -691,7 +838,7 @@ PY
     elif [ "$#" -ne 4 ]; then
       fail "usage: --window <launch-intent-file> --now <sha> [--planned-paths-env]"
     fi
-    [ -f "$intent" ] || fail "launch intent not found: $intent"
+    # Classify the supplied native path before any shell spelling conversion.
     if command -v python >/dev/null 2>&1; then
       py_cmd=(python)
     elif command -v python3 >/dev/null 2>&1; then
@@ -704,7 +851,7 @@ PY
     repo_state="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/repo-state.sh"
     bash_exe="$BASH"
     if command -v cygpath >/dev/null 2>&1; then bash_exe="$(cygpath -w "$bash_exe")"; fi
-    "${py_cmd[@]}" - "$intent" "$now" "$repo_state" "$bash_exe" "$planned_paths" <<'PY'
+    { window_source; cat <<'PY'
 import fnmatch
 import hashlib
 import json
@@ -722,6 +869,11 @@ planned_paths_enabled = sys.argv[5] == "1"
 sha_re = re.compile(r"^[0-9a-f]{40}$")
 
 
+def quoted(value):
+    if isinstance(value,str) and ("\0" in value or "\\x" in value):
+        return value.replace("\\","\\\\").replace("\0","\\x00")
+    return value
+
 def fail(message):
     print(f"check-evidence-anchor: {message}", file=sys.stderr)
     raise SystemExit(1)
@@ -732,7 +884,7 @@ def normalize_surface(surface):
     pure = PurePosixPath(normalized)
     if (not normalized or pure.is_absolute() or ".." in pure.parts
             or normalized.startswith("/") or re.match(r"^[A-Za-z]:", normalized)):
-        fail(f"verification window contains unsafe surface: {surface}")
+        fail(f"verification window contains unsafe surface: {quoted(surface)}")
     canonical = str(pure)
     if canonical in {"", "."}:
         fail(f"verification window contains unsafe surface: {surface}")
@@ -742,7 +894,9 @@ def normalize_surface(surface):
 
 
 def surface_matches(path, surface):
-    return path.startswith(surface) if surface.endswith("/") else fnmatch.fnmatchcase(path, surface)
+    if surface.endswith("/"):
+        return path == surface[:-1] or path.startswith(surface)
+    return fnmatch.fnmatchcase(path, surface)
 
 
 def planned_path_population():
@@ -771,7 +925,7 @@ def window_changed_paths(opened):
         check=False,
     )
     if changed.returncode != 0:
-        fail(f"complete window changed-files enumeration failed for {opened}: {changed.stderr.decode(errors='replace').strip()}")
+        report_helper(f"complete window changed-files enumeration failed for {opened}: ", changed.stderr)
     try:
         return sorted({part.decode("utf-8") for part in changed.stdout.split(b"\0") if part})
     except UnicodeDecodeError:
@@ -817,13 +971,13 @@ def identity_records(payload, label, expected_surfaces):
             fail(f"{label} identity record has an invalid schema")
         path = normalize_surface(record["path"])
         if record["type"] not in {"regular", "directory", "symlink"}:
-            fail(f"{label} identity record has an unsupported type: {record['type']}")
+            fail(f"{label} identity record has an unsupported type: {quoted(record['type'])}")
         if not isinstance(record["extent"], int) or record["extent"] < 0:
-            fail(f"{label} identity record has an invalid extent: {path}")
+            fail(f"{label} identity record has an invalid extent: {quoted(path)}")
         if not re.fullmatch(r"[0-9a-f]{64}", record["sha256"]):
-            fail(f"{label} identity record has an invalid digest: {path}")
+            fail(f"{label} identity record has an invalid digest: {quoted(path)}")
         if path in records:
-            fail(f"{label} contains a duplicate identity path: {path}")
+            fail(f"{label} contains a duplicate identity path: {quoted(path)}")
         records[path] = (record["type"], record["extent"], record["sha256"])
     return records
 
@@ -839,7 +993,7 @@ def window_identity_records(surfaces):
         env=environment,
     )
     if identities.returncode != 0:
-        fail(f"complete window identity enumeration failed: {identities.stderr.decode(errors='replace').strip()}")
+        report_helper("complete window identity enumeration failed: ", identities.stderr)
     try:
         return identity_records(identities.stdout, "complete window identity enumeration", surfaces)
     except UnicodeDecodeError:
@@ -850,10 +1004,11 @@ def receipt_records(receipt_name, expected_digest, label, surfaces):
     receipt = Path(receipt_name)
     if (not receipt_name or receipt.is_absolute() or ".." in receipt.parts
             or receipt_name.startswith("/") or re.match(r"^[A-Za-z]:", receipt_name)):
-        fail(f"verification window {label} identity receipt is unsafe: {receipt_name}")
+        fail(f"verification window {label} identity receipt is unsafe: {quoted(receipt_name)}")
     receipt_path = intent_path.parent / receipt
     if not receipt_path.is_file() or receipt_path.is_symlink():
-        fail(f"verification window {label} identity receipt is not a regular file: {receipt_path}")
+        prefix = os.path.join(os.path.dirname(intent_path), "")
+        fail(f"verification window {label} identity receipt is not a regular file: {prefix}{quoted(receipt_name)}")
     if not re.fullmatch(r"[0-9a-f]{64}", expected_digest):
         fail(f"verification window {label} identity receipt digest is invalid")
     payload = receipt_path.read_bytes()
@@ -884,36 +1039,34 @@ if not sha_re.fullmatch(now):
 
 planned_paths = planned_path_population()
 
-text = intent_path.read_text(encoding="utf-8")
-windows = []
-current = None
-in_windows = False
-for raw in text.splitlines():
-    if raw == "verification_window:":
-        in_windows = True
-        continue
-    if in_windows and raw and not raw[0].isspace():
-        in_windows = False
-        current = None
-    if not in_windows:
-        continue
-    match = re.match(r"^\s*-\s*surfaces:\s*\[(.*)\]\s*$", raw)
-    if match:
-        surfaces = [
-            normalize_surface(item.strip().strip("'\"`"))
-            for item in match.group(1).split(",")
-            if item.strip()
-        ]
-        current = {"surfaces": surfaces}
-        windows.append(current)
-        continue
-    match = re.match(
-        r"^\s*(opened_at|closed_at|chain|state|opening_identity_receipt|opening_identity_sha256|closing_identity_receipt|closing_identity_sha256):\s*(.*?)\s*$",
-        raw,
-    )
-    if match and current is not None:
-        current[match.group(1)] = match.group(2).strip().strip("'\"`")
+def membership(path):
+    return (path.parent.parent.name.casefold()=="background",path.parent.name)
 
+if not os.path.lexists(intent_path):
+    fail(f"launch intent not found: {sys.argv[1]}")
+if not window_regular(intent_path):
+    fail("launch intent is not a unique regular file")
+try:
+    supplied=intent_path.absolute()
+    lexical=Path(os.path.abspath(intent_path))
+    physical=intent_path.resolve(strict=True)
+    if len({membership(p) for p in (supplied,lexical,physical)})!=1 or not lexical.samefile(physical):
+        fail("launch intent path does not name one background chain")
+except (OSError,RuntimeError):
+    fail("launch intent path does not name one background chain")
+folder=supplied.parent
+try:
+    if membership(supplied)[0]:
+        if folder.name.startswith("."):
+            if not retired(folder,folder):fail("live dot-prefixed background chain")
+            print("check-evidence-anchor: retired background data; no verification credit")
+            raise SystemExit(0)
+        if re.search(r"@[a-f0-9]{40}\Z",folder.name):fail("reserved background chain ID")
+    windows=window_entries(intent_path.read_bytes().decode("utf-8").splitlines(keepends=True))
+except (OSError,ValueError) as exc:
+    fail("invalid launch intent: "+str(exc))
+for item in windows:
+    item["surfaces"]=[normalize_surface(p) for p in item["surfaces"]]
 if not windows:
     fail(f"{intent_path} contains no verification_window entries")
 
@@ -940,7 +1093,7 @@ for index, window in enumerate(windows, 1):
                 "closing_identity_receipt", "closing_identity_sha256"))):
             fail(f"verification_window entry {index} has invalid prepared transition state")
         if Path(intent_path).parent.name != chain:
-            fail(f"verification_window entry {index} chain does not match its directory: {chain}")
+            fail(f"verification_window entry {index} chain does not match its directory: {quoted(chain)}")
         continue
     if not surfaces or not chain or state not in {"open", "closed"} or not opening_receipt or not opening_digest:
         fail(f"verification_window entry {index} is incomplete or invalid")
@@ -955,7 +1108,7 @@ for index, window in enumerate(windows, 1):
     if verify.returncode != 0:
         fail(f"verification_window entry {index} opened_at is not a local commit: {opened}")
     if Path(intent_path).parent.name != chain:
-        fail(f"verification_window entry {index} chain does not match its directory: {chain}")
+        fail(f"verification_window entry {index} chain does not match its directory: {quoted(chain)}")
     opening_records = receipt_records(opening_receipt, opening_digest, "opening", surfaces)
     if state == "closed":
         marker = intent_path.parent / "chain.done"
@@ -975,13 +1128,10 @@ for index, window in enumerate(windows, 1):
         closing_digest = window.get("closing_identity_sha256", "")
         if not closing_receipt or not closing_digest:
             fail(f"verification_window entry {index} is closed without a closing identity receipt")
-        recorded_closing_records = receipt_records(closing_receipt, closing_digest, "closing", surfaces)
-        if closed == now:
-            window_changed_paths(opened)
-            closing_records = window_identity_records(surfaces)
-        else:
-            window_changed_paths(opened)
-            closing_records = recorded_closing_records
+        # A later edit or restoration need not move HEAD. The two bound
+        # receipts define the interval, never a claim about current bytes.
+        closing_records = receipt_records(closing_receipt, closing_digest, "closing", surfaces)
+        window_changed_paths(opened)
         intersecting = intersecting_paths(
             identity_delta(opening_records, closing_records),
             surfaces,
@@ -989,8 +1139,8 @@ for index, window in enumerate(windows, 1):
         if intersecting:
             fail(
                 "AUTH_EXCEEDED: closed verification window moved from "
-                f"{opened} to {closed}; surfaces=[{', '.join(surfaces)}]; "
-                f"intersecting=[{', '.join(intersecting)}]"
+                f"{opened} to {closed}; surfaces=[{', '.join(map(quoted, surfaces))}]; "
+                f"intersecting=[{', '.join(map(quoted, intersecting))}]"
             )
         continue
     window_changed_paths(opened)
@@ -1002,15 +1152,15 @@ for index, window in enumerate(windows, 1):
     if intersecting:
         fail(
             "AUTH_EXCEEDED: open verification window moved from "
-            f"{opened} to {now}; surfaces=[{', '.join(surfaces)}]; "
-            f"intersecting=[{', '.join(intersecting)}]"
+            f"{opened} to {now}; surfaces=[{', '.join(map(quoted, surfaces))}]; "
+            f"intersecting=[{', '.join(map(quoted, intersecting))}]"
         )
     planned_intersections = intersecting_paths(planned_paths, surfaces)
     if planned_intersections:
         fail(
             "AUTH_EXCEEDED: planned mutation intersects open verification window; "
-            f"surfaces=[{', '.join(surfaces)}]; "
-            f"intersecting=[{', '.join(planned_intersections)}]"
+            f"surfaces=[{', '.join(map(quoted, surfaces))}]; "
+            f"intersecting=[{', '.join(map(quoted, planned_intersections))}]"
         )
     open_moved.append((opened, surfaces))
 
@@ -1023,6 +1173,7 @@ if open_moved:
 else:
     print("check-evidence-anchor: window anchor current or closed")
 PY
+    } | "${py_cmd[@]}" - "$intent" "$now" "$repo_state" "$bash_exe" "$planned_paths"
     ;;
   *)
     fail "usage: --row \"<text>\" | --artifact <file> --tree <sha> | --window <launch-intent-file> --now <sha> [--planned-paths-env] | --window-transition <open|close> <launch-intent-file> --entry <n> --repo-root <repo> | --mutation-window <path> --expect <spec> -- <command> [args...]"

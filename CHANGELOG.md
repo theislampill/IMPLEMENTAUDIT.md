@@ -13,8 +13,87 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ## [Unreleased]
 
+## [v0.4.1.0] - 2026-12-11
+
+### Corrections before the release
+
+- Preserve escaped bars in packet tables and literal pipelines in handoff
+  fields. Reject conflicting lesson citations across lines and include
+  folders such as `#docs` in scoped evidence checks. A comment alone
+  cannot identify a surface. A quoted roadmap header stays outside
+  the live packet fields.
+- On Windows, read required output lines with either path separator.
+  Accept the uniform permissions created by the previous standalone
+  installer while retaining the inventory, content and mode checks.
+- Refuse a text that names a checker or a test as the destination and
+  credits it without a proven record, wherever the words stand.
+- Refuse another target on a line below the record of a checker or a
+  test. Only the first one was looked up.
+- Refuse `cheap to redo by hand` behind `no-lift`, up to the next full
+  stop, in the whole paragraph of a no-lift record, as in 0.4.0. Read
+  `reason =` in bold type, italics or backticks as that field.
+- Require an existing path in a surface list whose lines all begin with
+  `#`. A line such as `#TODO` alone cannot keep an old verdict.
+
+- Read complete report rows, packet fields and invocation parameters in
+  code blocks outside labelled examples. Check the final anchor against
+  the current commit. Require independent verification of real numbered
+  steps even when they discuss placeholder names.
+- Recognize checkbox command rows, named phases, escaped table pipes,
+  multilingual next actions and the documented lesson forms. Report
+  conflicting phase identities with their file and expected form.
+- Check explicit external operations in local command declarations and
+  detect partial capture in supported shell invocations. See the
+  [record limits](docs/audits/archive/v0.4.1.0-release-report.md#limits-of-v0410)
+  for the supported forms and cases where a check may omit a problem.
+- Preserve UTF-8 paths in the supported Windows checks, handle Git Bash
+  drive paths and normalize CRLF for Windows resume receipts. Select a
+  working Python interpreter for rehearsal, handoff file checks and the
+  observed mutation helper. Keep controller interpreter custody separate.
+- Identify missing controller folders. Accept the uniform file modes
+  left by the 0.4.0 standalone installers on Linux when the installed
+  content checks also pass.
+
+### Governed Execution and Continuity
+
+- Require live retirement and cadence evidence. Check UTF-8 lesson reasons, prevention claims and their word boundaries.
+- Keep illustrative checkpoints separate from live supervision, preserve original word boundaries in process records and treat enclosed Latin letters as grant action-word boundaries in the tested ranges.
+- Check publication identity after reading the complete claim. Apply the same padding rules to both sides of a parameter comparison. Check live terminal reports for conflicting outcomes and distinguish supervision examples from live records.
+- Keep handoff examples and owner prose separate from mechanical claims. Require a bare digest in composed handoffs and reject ambiguous declarations. Distinguish a failed supervision read from an empty selection. Check recorded process selectors on modern chains with captured status and preserve optional pre-launch status.
+- Strengthen the existing L1-L5 control loops and preserve the caller's verification duties when work resumes. One isolated tokenizer serves successive fresh counts in the selected Linux discharge operation.
+- Check producer capture before filtering, census denominators, terminal producer status, each replacement review and model substitution evidence. Check closed verification windows at their retained endpoints.
+- Resolve replacement paths relative to their impact record. Treat generated-file references as inspection leads and preserve ordered pin evidence.
+- Add an opt-in bounded large repository scan and reject frozen populations that contradict their declared collection profile.
+- Check retrospective citation witnesses, section coverage, replay identity and preservation order. Preserve the historical checker inputs.
+- Reuse invariant documentation checks within the qualification route. Preserve distinct historical portal profiles and incorporate the IMKE research and documentation.
+- Work-graph execution binds admission, compiler identity, dependency order and the consumer that receives each result. Nested control work retains its original acceptance boundaries.
+- Canonical continuity preserves typed checkpoints, archived records and current receipt identity. Disputed partial publications require a separate entitlement and a matching physical census.
+- Session attribution, evidence capture, closure destinations and retained decision records preserve their documented evidence limits.
+- The source includes the eight research trifectas and the mainline fixes for counted retry policies, bounded reference batches and Linux child readiness.
+- Upgrade from runtime 0.4.0 with the versioned installers. A downgrade requires explicit rollback authorization.
+- Validate the complete 40-hex legacy graph identity before comparing it without regard to ASCII case. Keep the original packet body, receipt files and closure evidence bound to their SHA-256 checks.
+- Keep repair owners linked to occurrence IDs and authority fields attached to their own phase steps. Refuse conflicting error classifications in the paired evaluation checks.
+- See the [record checks and limits](docs/audits/archive/v0.4.1.0-release-report.md#record-checks-and-their-limits) for table and phase spellings, Windows encodings and Awk support, diagnostic limitations and locale-sensitive text.
+
+### DG18 and composed source
+
+- Check ambiguous supervision references and verification windows across
+  supported line endings. Keep literal lesson targets and packet digests
+  distinct from structural presentation.
+
+- This release claims no qualification for the C5 input suite, the fixed provider or C5 readiness. Hosted C5 observations do not establish admission.
+- Receive the bounded DG18 canonical continuity changes, with the unprovisioned native input configuration and the CLI/headless Windows qualification scope.
+- Retain Commission03 POSIX population and event-wait source selections alongside the DG18 lifecycle source. Preserve the separate current and historical compiler identities.
+- See the [release and operating scope](docs/audits/archive/v0.4.1.0-release-report.md) for evidence boundaries, custody and recovery duties.
+
 ### Changed
 
+- Current source requires explicit `free-text` or `non-textual` classification
+  for tagged behavioral commands and retains the distinct free-text control
+  requirements. E5 evaluation distinguishes local assertion polarity, with
+  separate paraphrase, emission and prompt-leak controls. Qualification remains
+  bound to exact subjects; native and whole-undertaking acceptance are recorded
+  separately.
 - Ordinary forward release qualification now checks the independently received
   published-tag and committed history population, refusing reuse of any retained
   runtime identity. Historical correction records and source/profile selections

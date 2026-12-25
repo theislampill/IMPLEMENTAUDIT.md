@@ -94,7 +94,7 @@ def tracked_files(root: Path) -> list[str]:
 
 
 def active_changelog(text: str) -> str:
-    match = re.search(r"(?m)^## \[v0\.4\.0\.0\].*$", text)
+    match = re.search(r"(?m)^## \[v0\.4\.1\.0\].*$", text)
     if not match:
         return ""
     next_heading = re.search(r"(?m)^## \[v", text[match.end() :])

@@ -527,6 +527,62 @@ R5_ROUTE_REF_PINS=types.MappingProxyType({
     R5_ROUTE_REF_EXECUTION_SELECTION:'8b64f57e41dbcb0f506f0a0cc764eee46db96b5c734f6fa2e1d00f4c504c1d1e',
 })
 
+# DG18 advances only the compiler's window-clock source closure.
+# V29-V31 keep their exact compiler; runtime and provider selections stay fixed.
+R5_DG18_WINDOW_CLOCK_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_WINDOW_CLOCK_SOURCE_20261203_V32'
+R5_DG18_WINDOW_CLOCK_PINS=types.MappingProxyType({
+    **R5_ROUTE_REF_PINS,
+    COMPILER:'ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2',
+})
+R5_DG18_WINDOW_CLOCK_PHYSICAL_HISTORY=types.MappingProxyType({COMPILER:(
+    'fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt',
+    '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265')})
+
+R5_DG18_PRINCIPAL_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_PRINCIPAL_SOURCE_20261204_V33'
+R5_DG18_PRINCIPAL_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-principal-python312.json'
+R5_DG18_PRINCIPAL_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-principal-execution-profile.json'
+R5_DG18_PRINCIPAL_ORIGINS=types.MappingProxyType(dict(R5_ROUTE_REF_ORIGINS,base_actual_member=R5_DG18_PRINCIPAL_BASE_SELECTION))
+R5_DG18_PRINCIPAL_PINS=types.MappingProxyType({
+    **{n:h for n,h in R5_DG18_WINDOW_CLOCK_PINS.items() if n not in (R5_ROUTE_REF_BASE_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION)},
+    R5_DG18_PRINCIPAL_BASE_SELECTION:'4bd8533f356e847365be044125c8175f411eaba50cefffee503a4d98f5bda661',
+    R5_DG18_PRINCIPAL_EXECUTION_SELECTION:'5b89ce54c836db5a548bc813d137ade0b484b4853609fa00c6c40523fc7dc22d',
+    COMPILER:'ff2458f552e88c0220a9adaac441819521b36eafed7f660b4e7352caa300e8af',
+})
+
+R5_DG18_NAMED_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_NAMED_SOURCE_20261204_V34'
+R5_DG18_NAMED_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-named-python312.json'
+R5_DG18_NAMED_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-named-execution-profile.json'
+R5_DG18_NAMED_ORIGINS=types.MappingProxyType(dict(R5_ROUTE_REF_ORIGINS,base_actual_member=R5_DG18_NAMED_BASE_SELECTION))
+R5_DG18_NAMED_PINS=types.MappingProxyType({
+    **{n:h for n,h in R5_DG18_WINDOW_CLOCK_PINS.items() if n not in (R5_ROUTE_REF_BASE_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION)},
+    R5_DG18_NAMED_BASE_SELECTION:'679a8dbc698e1e642d701f1168871cc22c574913d6669c01a5e9fa702c36c677',
+    R5_DG18_NAMED_EXECUTION_SELECTION:'f0e72b7b0bda786d748e9870bd16824851a4936bc16c5a56d1ad981bb6029b00',
+    COMPILER:'4c1cbb6e45e6894824be5efb092470c9a39874ded35e7ff99abb2e9f1bd17d98',
+})
+
+# Exact compiler representation successor; V34 retains its original source tuple.
+R5_DG18_COMPILER_BOUND_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_COMPILER_BOUND_SOURCE_20261204_V35'
+R5_DG18_COMPILER_BOUND_PINS=types.MappingProxyType({
+    **R5_DG18_NAMED_PINS,
+    COMPILER:'a3f7f67b9fc0c72d9876e0bb0103ba6b5f6235072b60539cde466c6e468c4c67',
+})
+
+# OPEN_VERIFIED binds the exact builder and compiler dependency successors.
+# V34/V35 keep their source tuples; provider, runtime and authority stay fixed.
+# This distinctly named source successor does not select SSS_PACKAGE.
+R5_DG18_OPEN_VERIFIED_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_OPEN_VERIFIED_SOURCE_20261205_V36'
+R5_DG18_OPEN_VERIFIED_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-open-verified-python312.json'
+R5_DG18_OPEN_VERIFIED_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-open-verified-execution-profile.json'
+R5_DG18_OPEN_VERIFIED_ORIGINS=types.MappingProxyType(dict(R5_DG18_NAMED_ORIGINS,
+    base_actual_member=R5_DG18_OPEN_VERIFIED_BASE_SELECTION))
+R5_DG18_OPEN_VERIFIED_PINS=types.MappingProxyType({
+    **{n:h for n,h in R5_DG18_COMPILER_BOUND_PINS.items()
+       if n not in (R5_DG18_NAMED_BASE_SELECTION,R5_DG18_NAMED_EXECUTION_SELECTION)},
+    R5_DG18_OPEN_VERIFIED_BASE_SELECTION:'bea27dc34433a0b9f49c4ddcc14b04988137fb7906b6445fea7d3c3e6381a483',
+    R5_DG18_OPEN_VERIFIED_EXECUTION_SELECTION:'2bb34952f132f4060ed0a0659cbd63c95b0bcd7dcb893d8c2e75fbac2ed4b890',
+    COMPILER:'bc55d4ac376258ad2161e6b06a8b01f2f313ace7af19fbed90f33f1b253fd157',
+})
+
 # SSS changes only the package input policy. V31 remains its frozen source.
 # V32-V35 belong to the independently developed DG18 branch, not this tuple.
 R5_SSS_PACKAGE_SOURCE_REVISION='R5_HOSTED_UBUNTU24_SSS_PACKAGE_SOURCE_20261205_V36'
@@ -564,6 +620,27 @@ R5_TRIFECTA_METADATA_PINS=types.MappingProxyType({
     R5_TRIFECTA_METADATA_EXECUTION_SELECTION:'844db84a2f0d6cf59cdc5aaffb342c3bd2f8cc51e26fa094a0a2543277ba630d',
 })
 
+# Actual DG18/BWP/metadata composition; all preceding tuples remain frozen.
+R5_DG18_FINAL_COMPOSED_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_FINAL_COMPOSED_SOURCE_20261206_V39'
+R5_DG18_FINAL_COMPOSED_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-final-composed-python312.json'
+R5_DG18_FINAL_COMPOSED_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-final-composed-execution-profile.json'
+R5_DG18_FINAL_COMPOSED_ORIGINS=types.MappingProxyType(dict(R5_TRIFECTA_METADATA_ORIGINS,
+    base_actual_member=R5_DG18_FINAL_COMPOSED_BASE_SELECTION))
+R5_DG18_FINAL_COMPOSED_PINS=types.MappingProxyType({
+    **{n:h for n,h in R5_TRIFECTA_METADATA_PINS.items()
+       if n not in (R5_TRIFECTA_METADATA_BASE_SELECTION,R5_TRIFECTA_METADATA_EXECUTION_SELECTION)},
+    R5_DG18_FINAL_COMPOSED_BASE_SELECTION:'2255433077278924679fe2af2fab6729598941f4401962f17cf32a3d26ec0ba0',
+    R5_DG18_FINAL_COMPOSED_EXECUTION_SELECTION:'954c032ed6abe6293b714e8499dd5494f6228aca119c2c63959599f4fed09f3a',
+    COMPILER:'0b60c0a66266c962d81fd0d242917fbe64e1413ef0ab4fe35860a384566e1895',
+})
+
+# Claim Git scope successor; V39 source and producer selections remain frozen.
+R5_DG18_CLAIM_SCOPE_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_CLAIM_SCOPE_SOURCE_20261206_V40'
+R5_DG18_CLAIM_SCOPE_PINS=types.MappingProxyType({
+    **R5_DG18_FINAL_COMPOSED_PINS,
+    COMPILER:'0c236b6238df7c98edf3ec6a3f16522dbf3c63e8a041677a999949cb8cd44567',
+})
+
 # R0007 changes the current compiler's source closure only. V38 is frozen.
 R5_R0007_RECURRENCE_SOURCE_REVISION='R5_HOSTED_UBUNTU24_R0007_RECURRENCE_SOURCE_20261206_V41'
 R5_R0007_RECURRENCE_PINS=types.MappingProxyType({
@@ -594,6 +671,194 @@ R5_COMMISSION03_CLOSURE_PINS = types.MappingProxyType({
 })
 R5_PRE_COMMISSION03_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({'skills/implementaudit/scripts/compile-work-graph.py': ('test-support/r5-commission03-source-history/main40935/skills/implementaudit/scripts/compile-work-graph.py', 'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b')})
 
+# DG18 claim-scope and delivered R0007 composition; V40 and V41 remain frozen.
+R5_DG18_R0007_COMBINED_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_R0007_COMBINED_SOURCE_20261207_V42'
+R5_DG18_R0007_COMBINED_PINS=types.MappingProxyType({
+    **R5_DG18_CLAIM_SCOPE_PINS,
+    COMPILER:'f30a5551d4edef57fcd642fbc0c784b17dcf76bdba447d870008e7090bf240c4',
+})
+
+# Additive source successor; every previous C5 subject remains unchanged.
+R5_DG18_COMPLEMENTARY_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_COMPLEMENTARY_SOURCE_20261208_V44'
+R5_DG18_COMPLEMENTARY_PINS = types.MappingProxyType({
+    **R5_COMMISSION03_CLOSURE_PINS,
+    COMPILER: '3ade38885a7592a32a494f7a6a85c965e00eb170b485fff48ed987df45cbb7d9',
+})
+R5_DG18_COMPLEMENTARY_PRIOR_COMMISSION03_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({COMPILER: ('test-support/r5-dg18-complementary-source-history/main-e412/skills/implementaudit/scripts/compile-work-graph.py', '1295f98bc6989e80061f5d2451f094b43d761828d9d47f20c1942af3f7e0c5a8')})
+
+# Additive compatibility composition; all V44 and earlier source tuples stay frozen.
+R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_NATIVE_COMPATIBILITY_SOURCE_20261209_V45'
+R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-native-compatibility-python312.json'
+R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-native-compatibility-execution-profile.json'
+R5_DG18_NATIVE_COMPATIBILITY_ORIGINS = types.MappingProxyType(dict(
+    R5_R0010_RELEASE_IDENTITY_ORIGINS,
+    base_actual_member=R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION))
+R5_DG18_NATIVE_COMPATIBILITY_PINS = types.MappingProxyType({
+    **{name: pin for name, pin in R5_DG18_COMPLEMENTARY_PINS.items()
+       if name not in (R5_R0010_RELEASE_IDENTITY_BASE_SELECTION,
+                       R5_R0010_RELEASE_IDENTITY_EXECUTION_SELECTION)},
+    R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION: '808a3b91c3cee7f61faa6d3c73e41e11ee45430fc9c86a6437d6c32961aea5ba',
+    R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION: '8295f66815ee33927487b9fc5d9b7bba076f135b30d8543f021c6c19f079bb98',
+    COMPILER: 'e6571fee9d11b39930ebdab9dd2e39ee639852cc6c5c541f1b4295d2984d9b05',
+})
+R5_DG18_NATIVE_COMPATIBILITY_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-native-compatibility-source-history/97c075fa/skills/implementaudit/scripts/compile-work-graph.py', '3ade38885a7592a32a494f7a6a85c965e00eb170b485fff48ed987df45cbb7d9'),
+})
+
+
+# Additive V46: exact V45 selectors and origins; only the compiler pin changes.
+R5_DG18_MANAGED_NAMED_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_MANAGED_NAMED_SOURCE_20261209_V46'
+R5_DG18_MANAGED_NAMED_PINS = types.MappingProxyType({
+    **R5_DG18_NATIVE_COMPATIBILITY_PINS,
+    COMPILER: '5ed3c08caf345bdc71d78bb6cdd9d538b8632ce877d993f659d17070aa4498ca',
+})
+R5_DG18_MANAGED_NAMED_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-managed-named-source-history/77dd1286/skills/implementaudit/scripts/compile-work-graph.py', 'e6571fee9d11b39930ebdab9dd2e39ee639852cc6c5c541f1b4295d2984d9b05'),
+})
+
+# Additive V47: real-host source closure; all V46 and earlier selectors stay frozen.
+R5_DG18_REALHOST_0175_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_REALHOST_0175_SOURCE_20261209_V47'
+R5_DG18_REALHOST_0175_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-realhost-0175-python312.json'
+R5_DG18_REALHOST_0175_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-realhost-0175-execution-profile.json'
+R5_DG18_REALHOST_0175_ORIGINS = types.MappingProxyType(dict(R5_DG18_NATIVE_COMPATIBILITY_ORIGINS,
+    base_actual_member=R5_DG18_REALHOST_0175_BASE_SELECTION))
+R5_DG18_REALHOST_0175_PINS = types.MappingProxyType({
+    **{name: pin for name, pin in R5_DG18_MANAGED_NAMED_PINS.items()
+       if name not in (R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,
+                       R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION)},
+    R5_DG18_REALHOST_0175_BASE_SELECTION: '03f3bfe67420a6cc6da947fef5dce2bdfdd2d4b9f48e3073af2a4c611264756d',
+    R5_DG18_REALHOST_0175_EXECUTION_SELECTION: '633b0e739572b19930ef305e13131374928f0dcb174d9d7c31fa830331bd0cf4',
+    COMPILER: '99be7be3d8bf116817401ae8feb7dc4837a7d51e054179a6fcd41aa9a1bcaa68',
+})
+R5_DG18_REALHOST_0175_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-realhost-0175-source-history/1d0c448d/skills/implementaudit/scripts/compile-work-graph.py', '5ed3c08caf345bdc71d78bb6cdd9d538b8632ce877d993f659d17070aa4498ca'),
+})
+
+# Additive V48: final output admission; all V47 and earlier selectors stay frozen.
+R5_DG18_FINAL_ADMISSION_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_FINAL_ADMISSION_SOURCE_20261209_V48'
+R5_DG18_FINAL_ADMISSION_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-final-admission-python312.json'
+R5_DG18_FINAL_ADMISSION_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-final-admission-execution-profile.json'
+R5_DG18_FINAL_ADMISSION_ORIGINS = types.MappingProxyType(dict(R5_DG18_NATIVE_COMPATIBILITY_ORIGINS,
+    base_actual_member=R5_DG18_FINAL_ADMISSION_BASE_SELECTION))
+R5_DG18_FINAL_ADMISSION_PINS = types.MappingProxyType({
+    **{name: pin for name, pin in R5_DG18_MANAGED_NAMED_PINS.items()
+       if name not in (R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,
+                       R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION)},
+    R5_DG18_FINAL_ADMISSION_BASE_SELECTION: 'e9f2682002e8eb2d4868f7f3819e887cdea5776f9e1ba69ffb85eef92a29cd04',
+    R5_DG18_FINAL_ADMISSION_EXECUTION_SELECTION: 'b5a22824d3d9f9c66158afcf2ae436b1a4d6406504dd3839f08ba0040f82c9d6',
+    COMPILER: '5edd9621349eecc7e47a99cbf8a365f39ae08564c9c1c9761bead60381c45073',
+})
+R5_DG18_FINAL_ADMISSION_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-final-admission-source-history/3b6bb0ce/skills/implementaudit/scripts/compile-work-graph.py', '99be7be3d8bf116817401ae8feb7dc4837a7d51e054179a6fcd41aa9a1bcaa68'),
+})
+
+# Additive V49: ordinary progress; all V48 and earlier selectors stay frozen.
+R5_DG18_ORDINARY_PROGRESS_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_ORDINARY_PROGRESS_SOURCE_20261210_V49'
+R5_DG18_ORDINARY_PROGRESS_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-ordinary-progress-python312.json'
+R5_DG18_ORDINARY_PROGRESS_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-ordinary-progress-execution-profile.json'
+R5_DG18_ORDINARY_PROGRESS_ORIGINS = types.MappingProxyType(dict(R5_DG18_NATIVE_COMPATIBILITY_ORIGINS,
+    base_actual_member=R5_DG18_ORDINARY_PROGRESS_BASE_SELECTION))
+R5_DG18_ORDINARY_PROGRESS_PINS = types.MappingProxyType({
+    **{name: pin for name, pin in R5_DG18_MANAGED_NAMED_PINS.items()
+       if name not in (R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,
+                       R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION)},
+    R5_DG18_ORDINARY_PROGRESS_BASE_SELECTION: 'cc5971415722624ac62d43b2ee610ef184a96d9a98dea07668b93a390359bd8d',
+    R5_DG18_ORDINARY_PROGRESS_EXECUTION_SELECTION: '60157d00cb8d4804b197bd8018c03dc62b88a8aebb12b5ef3b3bf61a46a683ae',
+    COMPILER: 'cace97a07b0de7b12a3b8ef5e9bfe5d82e48587561d2252c9dde517dd50f721e',
+})
+R5_DG18_ORDINARY_PROGRESS_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-ordinary-progress-source-history/7a56b41a/skills/implementaudit/scripts/compile-work-graph.py', '5edd9621349eecc7e47a99cbf8a365f39ae08564c9c1c9761bead60381c45073'),
+})
+
+# Additive V50: typed continuity; all V49 and earlier selectors stay frozen.
+R5_DG18_TYPED_CONTINUITY_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_TYPED_CONTINUITY_SOURCE_20261210_V50'
+R5_DG18_TYPED_CONTINUITY_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-typed-continuity-python312.json'
+R5_DG18_TYPED_CONTINUITY_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-typed-continuity-execution-profile.json'
+R5_DG18_TYPED_CONTINUITY_ORIGINS = types.MappingProxyType(dict(R5_DG18_NATIVE_COMPATIBILITY_ORIGINS,
+    base_actual_member=R5_DG18_TYPED_CONTINUITY_BASE_SELECTION))
+R5_DG18_TYPED_CONTINUITY_PINS = types.MappingProxyType({
+    **{name: pin for name, pin in R5_DG18_MANAGED_NAMED_PINS.items()
+       if name not in (R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,
+                       R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION)},
+    R5_DG18_TYPED_CONTINUITY_BASE_SELECTION: 'c64766ea4d4d5356f6057fc04df201ab2d33c3e8b485e8b79846d5a9b55842dd',
+    R5_DG18_TYPED_CONTINUITY_EXECUTION_SELECTION: '70fa7ceb20ec50f57e18b9911d1d9ee0ecce699c7aa4d22594fb86f639f3e1da',
+    COMPILER: '80180001b136971b19de2f06c4dc6274297384e564ffde802f316e9d94f22773',
+})
+R5_DG18_TYPED_CONTINUITY_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-typed-continuity-source-history/1d9210df/skills/implementaudit/scripts/compile-work-graph.py', 'cace97a07b0de7b12a3b8ef5e9bfe5d82e48587561d2252c9dde517dd50f721e'),
+})
+
+# Additive V51: selected action; all V50 and earlier selectors stay frozen.
+R5_DG18_SELECTED_ACTION_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_SELECTED_ACTION_SOURCE_20261210_V51'
+R5_DG18_SELECTED_ACTION_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-selected-action-python312.json'
+R5_DG18_SELECTED_ACTION_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-selected-action-execution-profile.json'
+R5_DG18_SELECTED_ACTION_ORIGINS = types.MappingProxyType(dict(R5_DG18_NATIVE_COMPATIBILITY_ORIGINS,
+    base_actual_member=R5_DG18_SELECTED_ACTION_BASE_SELECTION))
+R5_DG18_SELECTED_ACTION_PINS = types.MappingProxyType({
+    **{name: pin for name, pin in R5_DG18_MANAGED_NAMED_PINS.items()
+       if name not in (R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,
+                       R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION)},
+    R5_DG18_SELECTED_ACTION_BASE_SELECTION: '53933ad2956ceef2cf8e8ee4e78f17015f763a186f0d4f8bf94d7cceac492f0c',
+    R5_DG18_SELECTED_ACTION_EXECUTION_SELECTION: 'cf484235741b9adbe1f9a81ca67527d7ebccabe7fbbd79304671b1cf95860624',
+    COMPILER: '7cb1b6f0e3685a36ce61ca788c1101ccd6f3cc69c568c0731dc9955f2f5bdd83',
+})
+R5_DG18_SELECTED_ACTION_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-selected-action-source-history/f1b7844b/skills/implementaudit/scripts/compile-work-graph.py', '80180001b136971b19de2f06c4dc6274297384e564ffde802f316e9d94f22773'),
+})
+
+# Additive V52: serial archive; all V51 and earlier selectors stay frozen.
+R5_DG18_SERIAL_ARCHIVE_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_SERIAL_ARCHIVE_SOURCE_20261210_V52'
+R5_DG18_SERIAL_ARCHIVE_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-serial-archive-python312.json'
+R5_DG18_SERIAL_ARCHIVE_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-serial-archive-execution-profile.json'
+R5_DG18_SERIAL_ARCHIVE_ORIGINS = types.MappingProxyType(dict(R5_DG18_NATIVE_COMPATIBILITY_ORIGINS,
+    base_actual_member=R5_DG18_SERIAL_ARCHIVE_BASE_SELECTION))
+R5_DG18_SERIAL_ARCHIVE_PINS = types.MappingProxyType({
+    **{name: pin for name, pin in R5_DG18_MANAGED_NAMED_PINS.items()
+       if name not in (R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,
+                       R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION)},
+    R5_DG18_SERIAL_ARCHIVE_BASE_SELECTION: '3a2d3dbe51c575027eaf71b58aefd8a2d28fb73bcbf03370c5957b58d1c4b65b',
+    R5_DG18_SERIAL_ARCHIVE_EXECUTION_SELECTION: '5ef56634646f59a03af762b810e347a045a3db99780cd9abd94835c3419f254f',
+    COMPILER: '418f958aaeef3f6390d20f557523288197cb54f1bf7c84489acfe701e5e29015',
+})
+R5_DG18_SERIAL_ARCHIVE_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-serial-archive-source-history/f49be287/skills/implementaudit/scripts/compile-work-graph.py', '7cb1b6f0e3685a36ce61ca788c1101ccd6f3cc69c568c0731dc9955f2f5bdd83'),
+})
+
+# Additive V53: receiving; all V52 and earlier selectors stay frozen.
+R5_DG18_RECEIVING_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_RECEIVING_SOURCE_20261210_V53'
+R5_DG18_RECEIVING_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-receiving-python312.json'
+R5_DG18_RECEIVING_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-receiving-execution-profile.json'
+R5_DG18_RECEIVING_ORIGINS = types.MappingProxyType(dict(R5_DG18_NATIVE_COMPATIBILITY_ORIGINS,
+    base_actual_member=R5_DG18_RECEIVING_BASE_SELECTION))
+R5_DG18_RECEIVING_PINS = types.MappingProxyType({
+    **{name: pin for name, pin in R5_DG18_MANAGED_NAMED_PINS.items()
+       if name not in (R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,
+                       R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION)},
+    R5_DG18_RECEIVING_BASE_SELECTION: 'f25109e032acc60c9e9de2e9ac085c3f108e37451caad1ab573f2905fb06eeae',
+    R5_DG18_RECEIVING_EXECUTION_SELECTION: '9835084d1256ceab0e93db929e0b3234e35e9188f90525681aa59d2689462d90',
+    COMPILER: 'c280188150b4550c29dcce593fc45e54d7c1525c6eafe685b5b27b9b5d95b7c2',
+})
+R5_DG18_RECEIVING_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-receiving-source-history/579b3e6a/skills/implementaudit/scripts/compile-work-graph.py', '418f958aaeef3f6390d20f557523288197cb54f1bf7c84489acfe701e5e29015'),
+})
+
+# Additive V54: lifecycle; all V53 and earlier selectors stay frozen.
+R5_DG18_LIFECYCLE_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_LIFECYCLE_SOURCE_20261211_V54'
+R5_DG18_LIFECYCLE_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-lifecycle-python312.json'
+R5_DG18_LIFECYCLE_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-lifecycle-execution-profile.json'
+R5_DG18_LIFECYCLE_ORIGINS = types.MappingProxyType(dict(R5_DG18_NATIVE_COMPATIBILITY_ORIGINS,
+    base_actual_member=R5_DG18_LIFECYCLE_BASE_SELECTION))
+R5_DG18_LIFECYCLE_PINS = types.MappingProxyType({
+    **{name: pin for name, pin in R5_DG18_MANAGED_NAMED_PINS.items()
+       if name not in (R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,
+                       R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION)},
+    R5_DG18_LIFECYCLE_BASE_SELECTION: '0dd84bf94140d333b1e3e95d5a29aac93b55f83a1ea6fb9a0c69698c62f87eae',
+    R5_DG18_LIFECYCLE_EXECUTION_SELECTION: '59a96550798a1920324a5e0b183a14cec723661820fe50372993f0ccf4e20cc4',
+    COMPILER: '4f355ec261ade6da1e0533310b784d2a4b8c5e8819f71282672d2c8ae72c7826',
+})
+R5_DG18_LIFECYCLE_PRIOR_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({
+    COMPILER: ('test-support/r5-dg18-lifecycle-source-history/8551d08b/skills/implementaudit/scripts/compile-work-graph.py', 'c280188150b4550c29dcce593fc45e54d7c1525c6eafe685b5b27b9b5d95b7c2'),
+})
 
 # POSIX population-read closure changes only current compiler identity; V43 and predecessors remain frozen.
 R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_COMMISSION03_POSIX_POPULATION_SOURCE_20261209_V44'
@@ -612,7 +877,546 @@ R5_COMMISSION03_EVENT_WAIT_PINS = types.MappingProxyType({
 })
 R5_PRE_EVENT_WAIT_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({'skills/implementaudit/scripts/compile-work-graph.py': ('test-support/r5-commission03-event-wait-history/candidatecfd7/skills/implementaudit/scripts/compile-work-graph.py', '4320e7bc58621bd88f484c4fefac2861d32f03d4a1f7943e4f5f7377775f63b7')})
 
+R5_DG21_COMPOSED_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG21_COMPOSED_V55'
+# Runtime 0.4.1 changed the scan registry; tuples pinning its predecessor keep those exact bytes.
+R5_V041_PREDECESSOR_PHYSICAL_HISTORY = types.MappingProxyType({R5_SCAN_REGISTRY: (
+    'test-support/v041-predecessor/scripts/verify-package.sh',
+    'ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978')})
+R5_DG21_COMPOSED_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg21-composed-python312.json'
+R5_DG21_COMPOSED_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg21-composed-execution-profile.json'
+R5_DG21_COMPOSED_ORIGINS = types.MappingProxyType(dict(R5_DG18_LIFECYCLE_ORIGINS,
+    base_actual_member=R5_DG21_COMPOSED_BASE_SELECTION))
+R5_DG21_COMPOSED_PINS = types.MappingProxyType({**{name: pin for name, pin in R5_DG18_LIFECYCLE_PINS.items()
+    if name not in (R5_DG18_LIFECYCLE_BASE_SELECTION, R5_DG18_LIFECYCLE_EXECUTION_SELECTION)}, R5_DG21_COMPOSED_EXECUTION_SELECTION: '97d794d3325b1161b5e7c76f2ea48f25c88953a3d970d34e8101e62cbc442270', R5_DG21_COMPOSED_BASE_SELECTION: '5c0c336d54a9900fe72a3baf1fd4a847cf0ca26250ff0d171f66b4fe4fd2b903', COMPILER: '6d6f50b690fddb06bf555cbe49de81081481e02dc8635c7ecca2e3f8781050c2', R5_SCAN_REGISTRY: '6b21a7a45e058eb4122b203d7b394a313aa9d50177d3333f2e16ef6457d97add'})
+
+# V56 selects the package builder and compiler for the corrected receipt reader.
+# V55 keeps the original budget-7 program identity and its exact tuple.
+R5_DG18_BUDGET8_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_BUDGET8_V56'
+R5_DG18_BUDGET8_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-budget8-python312.json'
+R5_DG18_BUDGET8_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-budget8-execution-profile.json'
+R5_DG18_BUDGET8_ORIGINS = types.MappingProxyType(dict(R5_DG21_COMPOSED_ORIGINS,
+    base_actual_member=R5_DG18_BUDGET8_BASE_SELECTION))
+R5_DG18_BUDGET8_PINS = types.MappingProxyType({
+    # Pin this independently of the predecessor after the inherited map.
+    **{k: v for k, v in R5_DG21_COMPOSED_PINS.items()
+       if k not in (R5_DG21_COMPOSED_BASE_SELECTION, R5_DG21_COMPOSED_EXECUTION_SELECTION)},
+    COMPILER: '20b11b468aa0de7a1b1034c70063993ea4eb02f5f5ccc4538a3571c4d2173c0c',
+    R5_DG18_BUDGET8_BASE_SELECTION: '978c9adf6c4018ada2bd72181c5e0441ef359356e0730720a901d6a6cff37d7e',
+    R5_DG18_BUDGET8_EXECUTION_SELECTION: 'b4c8270ea3d3b8a585f6975764479d882e69ad77ddc9bf307549b3085fe0874a',
+})
+
+# V57 changes the compiler for current receipt and disposition inputs.
+R5_DG18_DISCOVERY_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_DISCOVERY_V57'
+R5_DG18_DISCOVERY_PINS = types.MappingProxyType({
+    **R5_DG18_BUDGET8_PINS,
+    COMPILER: '26154ad4f6d795fe7d39308706b99c211bcd0b4f100b97c272022c7be456f857',
+})
+
+
+# V58 preserves V57 and binds the positive marker grammar.
+R5_DG18_PROJECTION_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_PROJECTION_V58'
+R5_DG18_PROJECTION_PINS = types.MappingProxyType({
+    **R5_DG18_DISCOVERY_PINS,
+    COMPILER: 'e2913d6500b37fde7875097b9443eefb2cb840d80f49aef334a366e04f5c6dfc',
+})
+
+
+# V59 preserves V58 and binds exclusive handoff packet selection.
+R5_DG18_EXCLUSIVE_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_EXCLUSIVE_V59'
+R5_DG18_EXCLUSIVE_PINS = types.MappingProxyType({
+    **R5_DG18_PROJECTION_PINS,
+    COMPILER: 'a29e0c789da24c0d44a766c239c9e524f965773c45b09abb830d0bc317f2ff25',
+})
+
+
+# V60 preserves V59 and binds C03 fence allocation, terminal order, and command boundary fixes.
+R5_DG18_FENCE_BOUNDARY_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_FENCE_BOUNDARY_V60'
+R5_DG18_FENCE_BOUNDARY_PINS = types.MappingProxyType({
+    **R5_DG18_EXCLUSIVE_PINS,
+    COMPILER: '79fae033ce8ba96be13bb7f88c06c44c63292897641d9ccde36d88dac0b41231',
+})
+
+
+# V61 preserves V60 while qualifying shared capture syntax and bank ownership.
+R5_DG18_CAPTURE_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_CAPTURE_V61'
+R5_DG18_CAPTURE_PINS = types.MappingProxyType({
+    **R5_DG18_FENCE_BOUNDARY_PINS,
+    COMPILER: '951dca58d900f8139056df16813868ca2e00147d85d8c72f8d306228ff985d25',
+})
+
+
+# V62 preserves V61 while qualifying exact stream joins and capture names.
+R5_DG18_STREAM_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_STREAM_V62'
+R5_DG18_STREAM_PINS = types.MappingProxyType({
+    **R5_DG18_CAPTURE_PINS,
+    COMPILER: 'd86b0d38500aab80b05d794500122d17ed6e15ad22a0cb3062497be19aee5a72',
+})
+
+
+# V63 preserves V62 while qualifying typed declarations and DONE correspondence.
+R5_DG18_DECLARATION_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_DECLARATION_V63'
+R5_DG18_DECLARATION_PINS = types.MappingProxyType({
+    **R5_DG18_STREAM_PINS,
+    COMPILER: '5c3933ec796875e60661981a7c813b16f43f9c247925d062734a1d2daa04c039',
+})
+
+
+# V64 preserves V63 while qualifying comment boundary diagnostics.
+R5_DG18_COMMENT_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_COMMENT_V64'
+R5_DG18_COMMENT_PINS = types.MappingProxyType({
+    **R5_DG18_DECLARATION_PINS,
+    COMPILER: 'cc0970452e0b0151e593526ff96e53b254bbd0406eefd770e6184929f62c16b1',
+})
+
+
+# V65 preserves V64 while qualifying comment expansion extent.
+R5_DG18_EXTENT_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_EXTENT_V65'
+R5_DG18_EXTENT_PINS = types.MappingProxyType({
+    **R5_DG18_COMMENT_PINS,
+    COMPILER: '4cf18098fe8a06152114d9d7fb4b5db8f71eaa75833660777bc7884b61acfd44',
+})
+
+
+# V66 preserves V65 while qualifying stage ownership and descriptor routing.
+R5_DG18_INVOCATION_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_INVOCATION_V66'
+R5_DG18_INVOCATION_PINS = types.MappingProxyType({
+    **R5_DG18_EXTENT_PINS,
+    COMPILER: 'e704f8e405ce9ee468cb3e2367ead2fc0f462676b0b55ce8f4617587860a89ef',
+})
+
+
+# V67 preserves V66 while qualifying retained invocation effects and operand ownership.
+R5_DG18_WRITERS_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_WRITERS_V67'
+R5_DG18_WRITERS_PINS = types.MappingProxyType({
+    **R5_DG18_INVOCATION_PINS,
+    COMPILER: '9ffc3ab649174397aec05fa069d6108175af257eb1303f8f65c557ca9b169518',
+})
+
+
+# V68 preserves V67 while qualifying field extent, status, display and recorder ownership.
+R5_DG18_OWNERSHIP_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_OWNERSHIP_V68'
+R5_DG18_OWNERSHIP_PINS = types.MappingProxyType({
+    **R5_DG18_WRITERS_PINS,
+    COMPILER: '9e7f59a77b1449534c3ed98bc032017bd8464357d253e321310b52872a4ed294',
+})
+
+
+# V69 preserves V68 while qualifying positive display modes, decided field extent and wrapper operands.
+R5_DG18_DOMAIN_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_DOMAIN_V69'
+R5_DG18_DOMAIN_PINS = types.MappingProxyType({
+    **R5_DG18_OWNERSHIP_PINS,
+    COMPILER: '9947a15c59b906f16e6b764b99f82450cce0e6b500fc73c051911201b6f79e02',
+})
+
+
+# V70 preserves V69 while qualifying fully read display stages, one capture owner and lower-case status names.
+R5_DG18_READING_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_READING_V70'
+R5_DG18_READING_PINS = types.MappingProxyType({
+    **R5_DG18_DOMAIN_PINS,
+    COMPILER: '175df22a7c1a321990c6d14c2304f95dc313de6881dab0252bc2fc760b2cb0a8',
+})
+
+
+# V71 preserves V70 while enforcing wrapper/option validation, whole-tail quote parity and phase-alias containment.
+R5_DG18_WRAPPER_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_WRAPPER_V71'
+R5_DG18_WRAPPER_PINS = types.MappingProxyType({
+    **R5_DG18_READING_PINS,
+    COMPILER: 'f604fd4ece54d3a170113d7273cf08abf28c3269c9a3b7c60f8422ce8f21a61d',
+})
+
+
+# V72 preserves V71 while closing phase realpath/dotdot/broken-symlink aliases and uncontracted prior-stage apostrophe splits.
+R5_DG18_ALIAS_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_ALIAS_V72'
+R5_DG18_ALIAS_PINS = types.MappingProxyType({
+    **R5_DG18_WRAPPER_PINS,
+    COMPILER: 'f4a10bde994bdb997521d75b2acbc09ac64f8b3c4233f13899e0a78e177a9809',
+})
+
+
+# V73 preserves V72 while closing apostrophe-split producer/goal bypasses, case-insensitive Capture:, and broken subdir/junction aliases.
+R5_DG18_APOSTROPHE_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_APOSTROPHE_V73'
+R5_DG18_APOSTROPHE_PINS = types.MappingProxyType({
+    **R5_DG18_ALIAS_PINS,
+    COMPILER: '534a00c54708d2a6d130eb4ac181f19a5b844c800dd9eb0da3f8b82785cd41cd',
+})
+
+
+# V74 preserves V73 while closing double-quoted scalar variable producers in apostrophe-split guard and ROADMAP broken-symlink precedence.
+R5_DG18_SCALAR_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_SCALAR_V74'
+R5_DG18_SCALAR_PINS = types.MappingProxyType({
+    **R5_DG18_APOSTROPHE_PINS,
+    COMPILER: '96c2ff41861a50173def3942eaeb9d0201f9e19ac521bc56a47e57007773ec26',
+})
+
+
+# V75 preserves V74 and carries the bounded corrections that followed the examination of 2999bf9f.
+R5_DG18_BATTERY_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_BATTERY_V75'
+R5_DG18_BATTERY_PINS = types.MappingProxyType({
+    **R5_DG18_SCALAR_PINS,
+    COMPILER: '01f8b6bb1fdf2b46674208d2c41a51df419aa4b2499ebf01211deb6bf97de815',
+})
+
+
+# V78 preserves V75 and carries the phase custody correction after a33d080c.
+R5_DG18_CUSTODY_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_CUSTODY_V78'
+R5_DG18_CUSTODY_PINS = types.MappingProxyType({
+    **R5_DG18_BATTERY_PINS,
+    COMPILER: '480dbd7347d69f0557e79d2d338b09c4a4cb71ab5898075ec33424925ebdcf2e',
+})
+
+
+# V79 preserves V78 and carries the phase discovery correction after 9580d3bf.
+R5_DG18_DISCOVERY79_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_DISCOVERY79_V79'
+R5_DG18_DISCOVERY79_PINS = types.MappingProxyType({
+    **R5_DG18_CUSTODY_PINS,
+    COMPILER: 'bc44768baa84a70f26290453cfc804eac4c5ad219060eb328ead457b9124d5bf',
+})
+
+
+# V80 preserves V79 and carries the retained identity correction after b417c92a.
+R5_DG18_SNAPSHOT80_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_SNAPSHOT80_V80'
+R5_DG18_SNAPSHOT80_PINS = types.MappingProxyType({
+    **R5_DG18_DISCOVERY79_PINS,
+    COMPILER: '1b063297e298094fcea26971462aa903234e0b3661eada535563d11e57380e49',
+})
+
+
+# V81 preserves V80 and carries the physical member correction after bb6c7d48.
+R5_DG18_MEMBER81_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_MEMBER81_V81'
+R5_DG18_MEMBER81_PINS = types.MappingProxyType({
+    **R5_DG18_SNAPSHOT80_PINS,
+    COMPILER: '3d78f9f2310c87ab53a28661849324e640e7aac0b416bfbaee8194af92563c14',
+})
+
+
+# V82 preserves V81 and carries the live phase correction after d17dff30.
+R5_DG18_LIVE82_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_LIVE82_V82'
+R5_DG18_LIVE82_PINS = types.MappingProxyType({
+    **R5_DG18_MEMBER81_PINS,
+    COMPILER: 'd10aa6b3c9b0adcba61a37e933f9dbb0f282b15ada2defdcd2b4eaae947a706e',
+})
+
+
+# V83 preserves V82 and carries the selector scope correction after 113847b5.
+R5_DG18_SCOPE83_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_SCOPE83_V83'
+R5_DG18_SCOPE83_PINS = types.MappingProxyType({
+    **R5_DG18_LIVE82_PINS,
+    COMPILER: '6df6238326b26e8d3ce8481fcb8465bba9024fdbe45708babeba01a00357b082',
+})
+
+
+# V84 preserves V83 and carries the phase record correction after 0596476f.
+R5_DG18_RECORD84_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_RECORD84_V84'
+R5_DG18_RECORD84_PINS = types.MappingProxyType({
+    **R5_DG18_SCOPE83_PINS,
+    COMPILER: '77360b31a89c0065434761ea514df8c66ce84c87f701c828bf17bbfc3c096979',
+})
+
+
+# V85 preserves V84 and carries the Andon layout correction after 5a760db6.
+R5_DG18_LAYOUT85_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_LAYOUT85_V85'
+R5_DG18_LAYOUT85_PINS = types.MappingProxyType({
+    **R5_DG18_RECORD84_PINS,
+    COMPILER: '66e1c04f00392075f3ebcf88fe36ed7be3d627226460cee4b62efb0c2ea572bb',
+})
+
+
+# V86 preserves V85 and carries the live line correction after fc46cafc.
+R5_DG18_LINE86_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_LINE86_V86'
+R5_DG18_LINE86_PINS = types.MappingProxyType({
+    **R5_DG18_LAYOUT85_PINS,
+    COMPILER: 'ae5c00edc1baba90cfc423ccfa30649395d472eab89d92df1a2937e29759d022',
+})
+
+
+# V87 preserves V86 and carries the record binding correction after 65cb432b.
+R5_DG18_BIND87_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_BIND87_V87'
+R5_DG18_BIND87_PINS = types.MappingProxyType({
+    **R5_DG18_LINE86_PINS,
+    COMPILER: '47c2065cd1145911a837a4d7841a9ffd64bfd8b9dd722111d4bf9bce9bb8b83c',
+})
+
+
+# V88 preserves V87 and carries the record owner correction after c9b60ebd.
+R5_DG18_OWNER88_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_OWNER88_V88'
+R5_DG18_OWNER88_PINS = types.MappingProxyType({
+    **R5_DG18_BIND87_PINS,
+    COMPILER: '40e7e779f4bbdf2085d6c53fb2542fe65170e45374f12acb680d9e77f3a00d1c',
+})
+
+
+# V89 preserves V88 and carries the lesson proof correction after fde341c6.
+R5_DG18_PROOF89_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_PROOF89_V89'
+R5_DG18_PROOF89_PINS = types.MappingProxyType({
+    **R5_DG18_OWNER88_PINS,
+    COMPILER: '1578f91f7871fcc6d7e02ea0002d1e5c5dcc2edaee29f856da6cf5b36d463960',
+})
+
+
+# V90 preserves V89 and carries the chain scope correction after 8a903a8b.
+R5_DG18_CHAIN90_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_CHAIN90_V90'
+R5_DG18_CHAIN90_PINS = types.MappingProxyType({
+    **R5_DG18_PROOF89_PINS,
+    COMPILER: '5d1616b1c7cc92a0d4ec7d5e8f3c879ba18137c0b132c6e2740991b1c598312d',
+})
+
+
+# V91 preserves V90 and carries the record domain correction after a822c944.
+R5_DG18_DOMAIN91_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_DOMAIN91_V91'
+R5_DG18_DOMAIN91_PINS = types.MappingProxyType({
+    **R5_DG18_CHAIN90_PINS,
+    COMPILER: 'caf8c86721a00b93247ce14e7f064eb1876ee3575e3a71264e04a7e3b0e64a67',
+})
+
+
+# V92 preserves V91 and carries the record input correction after 4201a69f.
+R5_DG18_INPUT92_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_INPUT92_V92'
+R5_DG18_INPUT92_PINS = types.MappingProxyType({
+    **R5_DG18_DOMAIN91_PINS,
+    COMPILER: '7397a41be28ab9929290a0aa76cbea0bd5ef9c448233d228fd1f4c48dc248aa8',
+})
+
+
+# V93 preserves V92 and carries the record identity correction after 30692f64.
+R5_DG18_NARROW93_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_NARROW93_V93'
+R5_DG18_NARROW93_PINS = types.MappingProxyType({
+    **R5_DG18_INPUT92_PINS,
+    COMPILER: '01504daf58da78d84731787798903c0676beb3750ce71d6b854fa4cf8e40982d',
+})
+
+
+# V94 preserves V93 and carries the record grammar correction after be1b6e59.
+R5_DG18_GRAMMAR94_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_GRAMMAR94_V94'
+R5_DG18_GRAMMAR94_PINS = types.MappingProxyType({
+    **R5_DG18_NARROW93_PINS,
+    COMPILER: '1fb9c2e0b1c203912c69a1c5f4f4104b264c3bd7707d946f9313feb3da31c456',
+})
+
+
+# V95 preserves V94 and carries the record receiving correction after 614be0eb.
+R5_DG18_RECEIVING95_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_RECEIVING95_V95'
+R5_DG18_RECEIVING95_PINS = types.MappingProxyType({
+    **R5_DG18_GRAMMAR94_PINS,
+    COMPILER: '2488d12c294f44065b976e8b367ce9ad0255ea9a1bd3a501d2b6772d0b67a901',
+})
+
+
+R5_DG18_BUDGET10_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-budget10-python312.json'
+R5_DG18_BUDGET10_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-budget10-execution-profile.json'
+R5_DG18_BUDGET10_ORIGINS = types.MappingProxyType(dict(R5_DG18_BUDGET8_ORIGINS,
+    base_actual_member=R5_DG18_BUDGET10_BASE_SELECTION))
+
+# V96 preserves V95 and carries the record structure correction after 060eeb1f.
+R5_DG18_STRUCTURE96_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_STRUCTURE96_V96'
+R5_DG18_STRUCTURE96_PINS = types.MappingProxyType({
+    **{k: v for k, v in R5_DG18_RECEIVING95_PINS.items()
+       if k not in (R5_DG18_BUDGET8_BASE_SELECTION, R5_DG18_BUDGET8_EXECUTION_SELECTION)},
+    R5_DG18_BUDGET10_BASE_SELECTION: 'd0fc6c17c7a30bb31ae062c17ea109dad87a1a2872385e439f5a1c58fdc025b5',
+    R5_DG18_BUDGET10_EXECUTION_SELECTION: 'dbaca7f1bd3849c54586d417a68b1b97b9400af4b40f21368d74cadc9d918d4b',
+    COMPILER: 'a454df30b4460e1fb35b1e2a51e1b7242c3393403dcefef3fd5ef743a6c337e2',
+})
+
+
 def _selection(profile,source_revision=None):
+    if source_revision == R5_DG18_STRUCTURE96_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 record structure requires the fixed R5 hosted source profile')
+        return (R5_DG18_STRUCTURE96_PINS, R5_DG18_BUDGET10_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET10_EXECUTION_SELECTION, R5_DG18_BUDGET10_ORIGINS)
+    if source_revision == R5_DG18_RECEIVING95_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 record receiving requires the fixed R5 hosted source profile')
+        return (R5_DG18_RECEIVING95_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_GRAMMAR94_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 record grammar requires the fixed R5 hosted source profile')
+        return (R5_DG18_GRAMMAR94_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_NARROW93_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 record identity requires the fixed R5 hosted source profile')
+        return (R5_DG18_NARROW93_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_INPUT92_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 record input requires the fixed R5 hosted source profile')
+        return (R5_DG18_INPUT92_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_DOMAIN91_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 record domain requires the fixed R5 hosted source profile')
+        return (R5_DG18_DOMAIN91_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_CHAIN90_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 chain scope requires the fixed R5 hosted source profile')
+        return (R5_DG18_CHAIN90_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_PROOF89_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 lesson proof requires the fixed R5 hosted source profile')
+        return (R5_DG18_PROOF89_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_OWNER88_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 record owner requires the fixed R5 hosted source profile')
+        return (R5_DG18_OWNER88_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_BIND87_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 record binding requires the fixed R5 hosted source profile')
+        return (R5_DG18_BIND87_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_LINE86_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 live line requires the fixed R5 hosted source profile')
+        return (R5_DG18_LINE86_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_LAYOUT85_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 Andon layout requires the fixed R5 hosted source profile')
+        return (R5_DG18_LAYOUT85_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_RECORD84_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 phase record requires the fixed R5 hosted source profile')
+        return (R5_DG18_RECORD84_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_SCOPE83_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 selector scope requires the fixed R5 hosted source profile')
+        return (R5_DG18_SCOPE83_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_LIVE82_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 live phase requires the fixed R5 hosted source profile')
+        return (R5_DG18_LIVE82_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_MEMBER81_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 physical member requires the fixed R5 hosted source profile')
+        return (R5_DG18_MEMBER81_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_SNAPSHOT80_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 retained identity requires the fixed R5 hosted source profile')
+        return (R5_DG18_SNAPSHOT80_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_DISCOVERY79_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 phase discovery requires the fixed R5 hosted source profile')
+        return (R5_DG18_DISCOVERY79_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_CUSTODY_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 custody requires the fixed R5 hosted source profile')
+        return (R5_DG18_CUSTODY_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_BATTERY_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 ownership requires the fixed R5 hosted source profile')
+        return (R5_DG18_BATTERY_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_SCALAR_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 ownership requires the fixed R5 hosted source profile')
+        return (R5_DG18_SCALAR_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_APOSTROPHE_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 ownership requires the fixed R5 hosted source profile')
+        return (R5_DG18_APOSTROPHE_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_ALIAS_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 ownership requires the fixed R5 hosted source profile')
+        return (R5_DG18_ALIAS_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_WRAPPER_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 ownership requires the fixed R5 hosted source profile')
+        return (R5_DG18_WRAPPER_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_READING_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 ownership requires the fixed R5 hosted source profile')
+        return (R5_DG18_READING_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_DOMAIN_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 ownership requires the fixed R5 hosted source profile')
+        return (R5_DG18_DOMAIN_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_OWNERSHIP_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 ownership requires the fixed R5 hosted source profile')
+        return (R5_DG18_OWNERSHIP_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_WRITERS_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 writers requires the fixed R5 hosted source profile')
+        return (R5_DG18_WRITERS_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_INVOCATION_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 invocation requires the fixed R5 hosted source profile')
+        return (R5_DG18_INVOCATION_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_EXTENT_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 extent requires the fixed R5 hosted source profile')
+        return (R5_DG18_EXTENT_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_COMMENT_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 comment requires the fixed R5 hosted source profile')
+        return (R5_DG18_COMMENT_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_DECLARATION_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 declaration requires the fixed R5 hosted source profile')
+        return (R5_DG18_DECLARATION_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_STREAM_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 stream requires the fixed R5 hosted source profile')
+        return (R5_DG18_STREAM_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_CAPTURE_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 capture requires the fixed R5 hosted source profile')
+        return (R5_DG18_CAPTURE_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_FENCE_BOUNDARY_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 fence-boundary selection requires the fixed R5 hosted source profile')
+        return (R5_DG18_FENCE_BOUNDARY_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_EXCLUSIVE_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 exclusive selection requires the fixed R5 hosted source profile')
+        return (R5_DG18_EXCLUSIVE_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_PROJECTION_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 projection requires the fixed R5 hosted source profile')
+        return (R5_DG18_PROJECTION_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_DISCOVERY_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 discovery requires the fixed R5 hosted source profile')
+        return (R5_DG18_DISCOVERY_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG18_BUDGET8_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 budget 8 requires the fixed R5 hosted source profile')
+        return (R5_DG18_BUDGET8_PINS, R5_DG18_BUDGET8_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET8_EXECUTION_SELECTION, R5_DG18_BUDGET8_ORIGINS)
+    if source_revision == R5_DG21_COMPOSED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG21 composed source requires the fixed R5 hosted source profile')
+        return R5_DG21_COMPOSED_PINS,R5_DG21_COMPOSED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG21_COMPOSED_EXECUTION_SELECTION,R5_DG21_COMPOSED_ORIGINS
     if source_revision == R5_COMMISSION03_EVENT_WAIT_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Commission03 event-wait source requires the fixed R5 hosted source profile')
@@ -621,6 +1425,50 @@ def _selection(profile,source_revision=None):
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Commission03 POSIX population source requires the fixed R5 hosted source profile')
         return R5_COMMISSION03_POSIX_POPULATION_PINS,R5_R0010_RELEASE_IDENTITY_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_R0010_RELEASE_IDENTITY_EXECUTION_SELECTION,R5_R0010_RELEASE_IDENTITY_ORIGINS
+    if source_revision == R5_DG18_LIFECYCLE_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 lifecycle source requires the fixed R5 hosted source profile')
+        return R5_DG18_LIFECYCLE_PINS,R5_DG18_LIFECYCLE_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_LIFECYCLE_EXECUTION_SELECTION,R5_DG18_LIFECYCLE_ORIGINS
+    if source_revision == R5_DG18_RECEIVING_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 receiving source requires the fixed R5 hosted source profile')
+        return R5_DG18_RECEIVING_PINS,R5_DG18_RECEIVING_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_RECEIVING_EXECUTION_SELECTION,R5_DG18_RECEIVING_ORIGINS
+    if source_revision == R5_DG18_SERIAL_ARCHIVE_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 serial archive source requires the fixed R5 hosted source profile')
+        return R5_DG18_SERIAL_ARCHIVE_PINS,R5_DG18_SERIAL_ARCHIVE_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_SERIAL_ARCHIVE_EXECUTION_SELECTION,R5_DG18_SERIAL_ARCHIVE_ORIGINS
+    if source_revision == R5_DG18_SELECTED_ACTION_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 selected action source requires the fixed R5 hosted source profile')
+        return R5_DG18_SELECTED_ACTION_PINS,R5_DG18_SELECTED_ACTION_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_SELECTED_ACTION_EXECUTION_SELECTION,R5_DG18_SELECTED_ACTION_ORIGINS
+    if source_revision == R5_DG18_TYPED_CONTINUITY_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 typed continuity source requires the fixed R5 hosted source profile')
+        return R5_DG18_TYPED_CONTINUITY_PINS,R5_DG18_TYPED_CONTINUITY_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_TYPED_CONTINUITY_EXECUTION_SELECTION,R5_DG18_TYPED_CONTINUITY_ORIGINS
+    if source_revision == R5_DG18_ORDINARY_PROGRESS_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 ordinary progress source requires the fixed R5 hosted source profile')
+        return R5_DG18_ORDINARY_PROGRESS_PINS,R5_DG18_ORDINARY_PROGRESS_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_ORDINARY_PROGRESS_EXECUTION_SELECTION,R5_DG18_ORDINARY_PROGRESS_ORIGINS
+    if source_revision == R5_DG18_FINAL_ADMISSION_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 final admission source requires the fixed R5 hosted source profile')
+        return R5_DG18_FINAL_ADMISSION_PINS,R5_DG18_FINAL_ADMISSION_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_FINAL_ADMISSION_EXECUTION_SELECTION,R5_DG18_FINAL_ADMISSION_ORIGINS
+    if source_revision == R5_DG18_REALHOST_0175_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 real-host 0.175 source requires the fixed R5 hosted source profile')
+        return R5_DG18_REALHOST_0175_PINS,R5_DG18_REALHOST_0175_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_REALHOST_0175_EXECUTION_SELECTION,R5_DG18_REALHOST_0175_ORIGINS
+    if source_revision == R5_DG18_MANAGED_NAMED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 managed named source requires the fixed R5 hosted source profile')
+        return R5_DG18_MANAGED_NAMED_PINS,R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION,R5_DG18_NATIVE_COMPATIBILITY_ORIGINS
+    if source_revision == R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 native compatibility source requires the fixed R5 hosted source profile')
+        return R5_DG18_NATIVE_COMPATIBILITY_PINS,R5_DG18_NATIVE_COMPATIBILITY_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_NATIVE_COMPATIBILITY_EXECUTION_SELECTION,R5_DG18_NATIVE_COMPATIBILITY_ORIGINS
+    if source_revision == R5_DG18_COMPLEMENTARY_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 successor source requires the fixed R5 hosted source profile')
+        return R5_DG18_COMPLEMENTARY_PINS,R5_R0010_RELEASE_IDENTITY_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_R0010_RELEASE_IDENTITY_EXECUTION_SELECTION,R5_R0010_RELEASE_IDENTITY_ORIGINS
     if source_revision == R5_COMMISSION03_CLOSURE_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Commission03 closure source requires the fixed R5 hosted source profile')
@@ -629,10 +1477,42 @@ def _selection(profile,source_revision=None):
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('R0010 release identity source requires the fixed R5 hosted source profile')
         return R5_R0010_RELEASE_IDENTITY_PINS,R5_R0010_RELEASE_IDENTITY_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_R0010_RELEASE_IDENTITY_EXECUTION_SELECTION,R5_R0010_RELEASE_IDENTITY_ORIGINS
+    if source_revision == R5_DG18_R0007_COMBINED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 R0007 combined source requires the fixed R5 hosted source profile')
+        return R5_DG18_R0007_COMBINED_PINS,R5_DG18_FINAL_COMPOSED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_FINAL_COMPOSED_EXECUTION_SELECTION,R5_DG18_FINAL_COMPOSED_ORIGINS
     if source_revision == R5_R0007_RECURRENCE_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('R0007 recurrence source requires the fixed R5 hosted source profile')
         return R5_R0007_RECURRENCE_PINS,R5_TRIFECTA_METADATA_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_TRIFECTA_METADATA_EXECUTION_SELECTION,R5_TRIFECTA_METADATA_ORIGINS
+    if source_revision == R5_DG18_CLAIM_SCOPE_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 claim scope source requires the fixed R5 hosted source profile')
+        return R5_DG18_CLAIM_SCOPE_PINS,R5_DG18_FINAL_COMPOSED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_FINAL_COMPOSED_EXECUTION_SELECTION,R5_DG18_FINAL_COMPOSED_ORIGINS
+    if source_revision == R5_DG18_FINAL_COMPOSED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 final composed source requires the fixed R5 hosted source profile')
+        return R5_DG18_FINAL_COMPOSED_PINS,R5_DG18_FINAL_COMPOSED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_FINAL_COMPOSED_EXECUTION_SELECTION,R5_DG18_FINAL_COMPOSED_ORIGINS
+    if source_revision == R5_DG18_OPEN_VERIFIED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 OPEN_VERIFIED source requires the fixed R5 hosted source profile')
+        return R5_DG18_OPEN_VERIFIED_PINS,R5_DG18_OPEN_VERIFIED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_OPEN_VERIFIED_EXECUTION_SELECTION,R5_DG18_OPEN_VERIFIED_ORIGINS
+    if source_revision == R5_DG18_COMPILER_BOUND_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 compiler-bound source requires the fixed R5 hosted source profile')
+        return R5_DG18_COMPILER_BOUND_PINS,R5_DG18_NAMED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_NAMED_EXECUTION_SELECTION,R5_DG18_NAMED_ORIGINS
+    if source_revision == R5_DG18_NAMED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 named source requires the fixed R5 hosted source profile')
+        return R5_DG18_NAMED_PINS,R5_DG18_NAMED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_NAMED_EXECUTION_SELECTION,R5_DG18_NAMED_ORIGINS
+    if source_revision == R5_DG18_PRINCIPAL_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 principal source requires the fixed R5 hosted source profile')
+        return R5_DG18_PRINCIPAL_PINS,R5_DG18_PRINCIPAL_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_PRINCIPAL_EXECUTION_SELECTION,R5_DG18_PRINCIPAL_ORIGINS
+    if source_revision == R5_DG18_WINDOW_CLOCK_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 window-clock source requires the fixed R5 hosted source profile')
+        return R5_DG18_WINDOW_CLOCK_PINS,R5_ROUTE_REF_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION,R5_ROUTE_REF_ORIGINS
     if source_revision == R5_TRIFECTA_METADATA_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Trifecta metadata source requires the fixed R5 hosted source profile')
@@ -880,6 +1760,9 @@ def _read(name, profile=PROFILE,source_revision=None):
     retained = R5_SCAN_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
+    retained = R5_V041_PREDECESSOR_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
     retained = R5_N07_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
@@ -907,13 +1790,146 @@ def _read(name, profile=PROFILE,source_revision=None):
     retained = R5_RUNTIME_QUALIFIER_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
-    retained = R5_PRE_COMMISSION03_COMPILER_PHYSICAL_HISTORY.get(name)
-    if retained is not None and pins.get(name) == retained[1]:
-        physical = retained[0]
+    if name == COMPILER:
+        if source_revision == R5_DG18_BUDGET8_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/b9fa6886/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_DISCOVERY_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/269998f7/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_PROJECTION_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/0277aa05/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_EXCLUSIVE_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/4dafd1fd/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_FENCE_BOUNDARY_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/a737b504/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_CAPTURE_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/12168958/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_STREAM_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/52ad8719/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_DECLARATION_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/7833f924/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_COMMENT_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/7161f266/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_EXTENT_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/5f6aa2e7/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_INVOCATION_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/695ea330/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_WRITERS_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/5fbd393e/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_OWNERSHIP_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/062dc0d8/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_DOMAIN_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/d518b977/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_READING_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/9400bdfe/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_WRAPPER_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/fd146549/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_ALIAS_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/7d08e648/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_APOSTROPHE_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/3f52149b/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_SCALAR_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/2999bf9f/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_BATTERY_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/a33d080c/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_CUSTODY_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/9580d3bf/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_DISCOVERY79_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/b417c92a/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_SNAPSHOT80_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/bb6c7d48/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_MEMBER81_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/d17dff30/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_LIVE82_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/113847b5/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_SCOPE83_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/0596476f/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_RECORD84_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/5a760db6/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_LAYOUT85_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/fc46cafc/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_LINE86_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/65cb432b/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_BIND87_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/c9b60ebd/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_OWNER88_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/fde341c6/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_PROOF89_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/8a903a8b/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_CHAIN90_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/a822c944/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_DOMAIN91_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/4201a69f/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_INPUT92_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/30692f64/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_NARROW93_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/be1b6e59/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_GRAMMAR94_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/614be0eb/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG18_RECEIVING95_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/060eeb1f/skills/implementaudit/scripts/compile-work-graph.py'
+        if source_revision == R5_DG21_COMPOSED_SOURCE_REVISION:
+            physical = 'test-support/dg21-composed-source-history/85e119a3/skills/implementaudit/scripts/compile-work-graph.py'
+        physical = {'07540e7cb8123dee94ca6a0a03322648f093aedab9ca565f2d07df298ef4d331': 'test-support/dg21-composed-source-history/4023939b/skills/implementaudit/scripts/compile-work-graph.py', '4f355ec261ade6da1e0533310b784d2a4b8c5e8819f71282672d2c8ae72c7826': 'test-support/dg21-composed-source-history/e08d6600/skills/implementaudit/scripts/compile-work-graph.py'}.get(pins.get(name), physical)
     retained = R5_PRE_POSIX_POPULATION_COMPILER_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
     retained = R5_PRE_EVENT_WAIT_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+
+    retained = R5_DG18_LIFECYCLE_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_RECEIVING_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_SERIAL_ARCHIVE_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_SELECTED_ACTION_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_TYPED_CONTINUITY_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_ORDINARY_PROGRESS_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_FINAL_ADMISSION_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_REALHOST_0175_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_MANAGED_NAMED_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_NATIVE_COMPATIBILITY_PRIOR_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_DG18_COMPLEMENTARY_PRIOR_COMMISSION03_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_PRE_COMMISSION03_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    if name == COMPILER and pins.get(name) == 'ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v32.py.txt'
+    if name == COMPILER and pins.get(name) == 'ff2458f552e88c0220a9adaac441819521b36eafed7f660b4e7352caa300e8af':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v33.py.txt'
+    if name == COMPILER and pins.get(name) == '4c1cbb6e45e6894824be5efb092470c9a39874ded35e7ff99abb2e9f1bd17d98':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v34.py.txt'
+    if name == COMPILER and pins.get(name) == 'a3f7f67b9fc0c72d9876e0bb0103ba6b5f6235072b60539cde466c6e468c4c67':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v35.py.txt'
+    if name == COMPILER and pins.get(name) == 'bc55d4ac376258ad2161e6b06a8b01f2f313ace7af19fbed90f33f1b253fd157':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v36.py.txt'
+    if name == COMPILER and pins.get(name) == 'bc097f0ad4e27fbca90272f91f0f0d57cda7c24dbb7425344ce0a85e657ef847':
+        physical = 'fixtures/work-graph-c5-inputs/r5-bwp-compiler-v37-v38.py.txt'
+    if name == COMPLETION and pins.get(name) == '76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038':
+        physical = 'fixtures/work-graph-c5-inputs/r5-work-graph-completion-before-bwp.py.txt'
+    if name == COMPILER and pins.get(name) == '0b60c0a66266c962d81fd0d242917fbe64e1413ef0ab4fe35860a384566e1895':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v39.py.txt'
+    retained = R5_DG18_WINDOW_CLOCK_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
     if (source_revision in (R5_RUNTIME_DIRECTORY_MODE_SOURCE_REVISION, R5_DG17_COMPOSED_SOURCE_REVISION,
@@ -931,7 +1947,7 @@ def _read(name, profile=PROFILE,source_revision=None):
                             R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
         physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
-    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_R0007_RECURRENCE_SOURCE_REVISION, R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION, R5_COMMISSION03_CLOSURE_SOURCE_REVISION, R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION, R5_COMMISSION03_EVENT_WAIT_SOURCE_REVISION)
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION, R5_DG18_PRINCIPAL_SOURCE_REVISION, R5_DG18_NAMED_SOURCE_REVISION, R5_DG18_COMPILER_BOUND_SOURCE_REVISION, R5_DG18_OPEN_VERIFIED_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_DG18_FINAL_COMPOSED_SOURCE_REVISION, R5_DG18_CLAIM_SCOPE_SOURCE_REVISION, R5_R0007_RECURRENCE_SOURCE_REVISION, R5_DG18_R0007_COMBINED_SOURCE_REVISION, R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION, R5_COMMISSION03_CLOSURE_SOURCE_REVISION, R5_DG18_COMPLEMENTARY_SOURCE_REVISION, R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION, R5_DG18_MANAGED_NAMED_SOURCE_REVISION, R5_DG18_REALHOST_0175_SOURCE_REVISION, R5_DG18_FINAL_ADMISSION_SOURCE_REVISION, R5_DG18_ORDINARY_PROGRESS_SOURCE_REVISION, R5_DG18_TYPED_CONTINUITY_SOURCE_REVISION, R5_DG18_SELECTED_ACTION_SOURCE_REVISION, R5_DG18_SERIAL_ARCHIVE_SOURCE_REVISION, R5_DG18_RECEIVING_SOURCE_REVISION, R5_DG18_LIFECYCLE_SOURCE_REVISION, R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION, R5_COMMISSION03_EVENT_WAIT_SOURCE_REVISION, R5_DG21_COMPOSED_SOURCE_REVISION, R5_DG18_BUDGET8_SOURCE_REVISION, R5_DG18_DISCOVERY_SOURCE_REVISION, R5_DG18_PROJECTION_SOURCE_REVISION, R5_DG18_EXCLUSIVE_SOURCE_REVISION, R5_DG18_FENCE_BOUNDARY_SOURCE_REVISION, R5_DG18_CAPTURE_SOURCE_REVISION, R5_DG18_STREAM_SOURCE_REVISION, R5_DG18_DECLARATION_SOURCE_REVISION, R5_DG18_COMMENT_SOURCE_REVISION, R5_DG18_EXTENT_SOURCE_REVISION, R5_DG18_INVOCATION_SOURCE_REVISION, R5_DG18_WRITERS_SOURCE_REVISION, R5_DG18_OWNERSHIP_SOURCE_REVISION, R5_DG18_DOMAIN_SOURCE_REVISION, R5_DG18_READING_SOURCE_REVISION, R5_DG18_WRAPPER_SOURCE_REVISION, R5_DG18_ALIAS_SOURCE_REVISION, R5_DG18_APOSTROPHE_SOURCE_REVISION, R5_DG18_SCALAR_SOURCE_REVISION, R5_DG18_BATTERY_SOURCE_REVISION, R5_DG18_CUSTODY_SOURCE_REVISION, R5_DG18_DISCOVERY79_SOURCE_REVISION, R5_DG18_SNAPSHOT80_SOURCE_REVISION, R5_DG18_MEMBER81_SOURCE_REVISION, R5_DG18_LIVE82_SOURCE_REVISION, R5_DG18_SCOPE83_SOURCE_REVISION, R5_DG18_RECORD84_SOURCE_REVISION, R5_DG18_LAYOUT85_SOURCE_REVISION, R5_DG18_LINE86_SOURCE_REVISION, R5_DG18_BIND87_SOURCE_REVISION, R5_DG18_OWNER88_SOURCE_REVISION, R5_DG18_PROOF89_SOURCE_REVISION, R5_DG18_CHAIN90_SOURCE_REVISION, R5_DG18_DOMAIN91_SOURCE_REVISION, R5_DG18_INPUT92_SOURCE_REVISION, R5_DG18_NARROW93_SOURCE_REVISION, R5_DG18_GRAMMAR94_SOURCE_REVISION, R5_DG18_RECEIVING95_SOURCE_REVISION, R5_DG18_STRUCTURE96_SOURCE_REVISION)
             and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
         physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
@@ -1007,7 +2023,7 @@ class _Engine:
                                     R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
-                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_R0007_RECURRENCE_SOURCE_REVISION, R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION, R5_COMMISSION03_CLOSURE_SOURCE_REVISION, R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION, R5_COMMISSION03_EVENT_WAIT_SOURCE_REVISION):
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION, R5_DG18_PRINCIPAL_SOURCE_REVISION, R5_DG18_NAMED_SOURCE_REVISION, R5_DG18_COMPILER_BOUND_SOURCE_REVISION, R5_DG18_OPEN_VERIFIED_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_DG18_FINAL_COMPOSED_SOURCE_REVISION, R5_DG18_CLAIM_SCOPE_SOURCE_REVISION, R5_R0007_RECURRENCE_SOURCE_REVISION, R5_DG18_R0007_COMBINED_SOURCE_REVISION, R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION, R5_COMMISSION03_CLOSURE_SOURCE_REVISION, R5_DG18_COMPLEMENTARY_SOURCE_REVISION, R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION, R5_DG18_MANAGED_NAMED_SOURCE_REVISION, R5_DG18_REALHOST_0175_SOURCE_REVISION, R5_DG18_FINAL_ADMISSION_SOURCE_REVISION, R5_DG18_ORDINARY_PROGRESS_SOURCE_REVISION, R5_DG18_TYPED_CONTINUITY_SOURCE_REVISION, R5_DG18_SELECTED_ACTION_SOURCE_REVISION, R5_DG18_SERIAL_ARCHIVE_SOURCE_REVISION, R5_DG18_RECEIVING_SOURCE_REVISION, R5_DG18_LIFECYCLE_SOURCE_REVISION, R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION, R5_COMMISSION03_EVENT_WAIT_SOURCE_REVISION, R5_DG21_COMPOSED_SOURCE_REVISION, R5_DG18_BUDGET8_SOURCE_REVISION, R5_DG18_DISCOVERY_SOURCE_REVISION, R5_DG18_PROJECTION_SOURCE_REVISION, R5_DG18_EXCLUSIVE_SOURCE_REVISION, R5_DG18_FENCE_BOUNDARY_SOURCE_REVISION, R5_DG18_CAPTURE_SOURCE_REVISION, R5_DG18_STREAM_SOURCE_REVISION, R5_DG18_DECLARATION_SOURCE_REVISION, R5_DG18_COMMENT_SOURCE_REVISION, R5_DG18_EXTENT_SOURCE_REVISION, R5_DG18_INVOCATION_SOURCE_REVISION, R5_DG18_WRITERS_SOURCE_REVISION, R5_DG18_OWNERSHIP_SOURCE_REVISION, R5_DG18_DOMAIN_SOURCE_REVISION, R5_DG18_READING_SOURCE_REVISION, R5_DG18_WRAPPER_SOURCE_REVISION, R5_DG18_ALIAS_SOURCE_REVISION, R5_DG18_APOSTROPHE_SOURCE_REVISION, R5_DG18_SCALAR_SOURCE_REVISION, R5_DG18_BATTERY_SOURCE_REVISION, R5_DG18_CUSTODY_SOURCE_REVISION, R5_DG18_DISCOVERY79_SOURCE_REVISION, R5_DG18_SNAPSHOT80_SOURCE_REVISION, R5_DG18_MEMBER81_SOURCE_REVISION, R5_DG18_LIVE82_SOURCE_REVISION, R5_DG18_SCOPE83_SOURCE_REVISION, R5_DG18_RECORD84_SOURCE_REVISION, R5_DG18_LAYOUT85_SOURCE_REVISION, R5_DG18_LINE86_SOURCE_REVISION, R5_DG18_BIND87_SOURCE_REVISION, R5_DG18_OWNER88_SOURCE_REVISION, R5_DG18_PROOF89_SOURCE_REVISION, R5_DG18_CHAIN90_SOURCE_REVISION, R5_DG18_DOMAIN91_SOURCE_REVISION, R5_DG18_INPUT92_SOURCE_REVISION, R5_DG18_NARROW93_SOURCE_REVISION, R5_DG18_GRAMMAR94_SOURCE_REVISION, R5_DG18_RECEIVING95_SOURCE_REVISION, R5_DG18_STRUCTURE96_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution

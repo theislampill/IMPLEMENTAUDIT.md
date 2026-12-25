@@ -346,6 +346,82 @@ class PosixRefGroup(unittest.TestCase):
             with self.subTest(body=body), self.commands(substitute), self.assertRaises(OSError):
                 self.read()
 
+    def test_empty_ref_directory_races_repeat_the_entire_observation(self):
+        linked = self.linked_worktree()
+        missing = 'refs/implementaudit/continuity-invalidations/split-brain'
+        parent = (self.repo / '.git' / missing).parent
+        expected = dict(zip(self.refs, (self.first, self.second)))
+        expected[missing] = None
+        lstat = os.lstat
+        for action in ('appear', 'vanish', 'after-git'):
+            with self.subTest(action=action):
+                parent.mkdir(exist_ok=True)
+                if action == 'appear':
+                    parent.rmdir()
+                fired = []
+                def change(path, *args, **kwargs):
+                    if path == parent and not fired and action != 'after-git':
+                        fired.append(True)
+                        if action == 'appear':
+                            # Real absence at discovery, real directory at acquisition.
+                            try:
+                                return lstat(path, *args, **kwargs)
+                            finally:
+                                parent.mkdir()
+                        observed = lstat(path, *args, **kwargs)
+                        parent.rmdir()
+                        return observed
+                    return lstat(path, *args, **kwargs)
+                def after(argv, result):
+                    if action == 'after-git' and not fired and '--quiet' in argv:
+                        fired.append(True)
+                        parent.rmdir()
+                with self.commands(after) as calls, mock.patch.object(os, 'lstat', change):
+                    self.assertEqual(self.read(list(expected), linked), expected)
+                self.assertEqual(fired, [True])
+                # A single successful observation visits the routing guard twice.
+                self.assertGreaterEqual(sum('--git-common-dir' in argv for argv, _ in calls), 3)
+                self.assertTrue(any(self.present_query(argv) for argv, _ in calls))
+                self.assertTrue(any('--quiet' in argv and missing in argv for argv, _ in calls))
+
+    def test_empty_directory_race_cannot_hide_a_changed_ref(self):
+        missing = 'refs/implementaudit/continuity-invalidations/split-brain'
+        parent = (self.repo / '.git' / missing).parent
+        changed = []
+        def after(argv, result):
+            if '--quiet' in argv and missing in argv and not changed:
+                parent.mkdir()
+                self.git('update-ref', self.refs[0], self.second, self.first)
+                changed.append(True)
+        with self.commands(after), self.assertRaises(OSError):
+            self.read([missing, *self.refs])
+        self.assertEqual(changed, [True])
+
+    def test_ref_directory_keeps_changing_or_supplies_real_ref(self):
+        missing = 'refs/implementaudit/continuity-invalidations/split-brain'
+        parent = (self.repo / '.git' / missing).parent
+        for real in (False, True):
+            with self.subTest(real=real):
+                changed = []
+                def after(argv, result):
+                    if '--quiet' in argv and missing in argv:
+                        changed.append(True)
+                        if real:
+                            self.git('update-ref', missing, self.first)
+                        elif parent.exists():
+                            parent.rmdir()
+                        else:
+                            parent.mkdir()
+                with self.commands(after), self.assertRaises(OSError):
+                    self.read(self.refs + [missing])
+                if real:
+                    self.assertEqual(len(changed), 1)
+                    self.assertEqual(self.read([missing]), {missing: self.first})
+                else:
+                    self.assertEqual(len(changed), 3)
+                    if parent.exists():
+                        parent.rmdir()
+
     def test_absence_requires_the_exact_quiet_git_result(self):
         missing = 'refs/implementaudit/not-created/yet/absent'
         self.assertFalse((self.repo / '.git/refs/implementaudit/not-created').exists())

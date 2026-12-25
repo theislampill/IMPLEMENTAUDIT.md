@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
+# Exchange names and text with Git and Python as UTF-8, also on Windows.
+export PYTHONUTF8=1
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 bash_exe="$(command -v bash)"
 if command -v cygpath >/dev/null 2>&1; then bash_exe="$(cygpath -w "$bash_exe")"; fi
-if command -v python3 >/dev/null 2>&1; then python_cmd=(python3)
-elif command -v python >/dev/null 2>&1; then python_cmd=(python)
-elif command -v py >/dev/null 2>&1; then python_cmd=(py -3)
-else printf 'apply-observed-mutation: Python is required\n' >&2; exit 77
+# A name counts only if it runs Python 3. The Microsoft Store leaves a
+# stand-in for python3 that runs nothing.
+python_cmd=()
+for name in python3 python 'py -3'; do
+  command -v "${name%% *}" >/dev/null 2>&1 &&
+    printf 'import sys\nraise SystemExit(sys.version_info[0] != 3)\n' | $name - >/dev/null 2>&1 &&
+    { python_cmd=($name); break; }
+done
+if [ "${#python_cmd[@]}" -eq 0 ]; then
+  printf 'apply-observed-mutation: Python 3 is required as python3, python or py\n' >&2; exit 77
 fi
 MSYS2_ARG_CONV_EXCL='*' exec "${python_cmd[@]}" -c 'import sys; source = sys.stdin.buffer.read(); exec(compile(source, "<apply-observed-mutation>", "exec"), {"__name__": "__main__", "_MUTATION_SOURCE": source})' "$script_dir" "$bash_exe" "$@" <<'PY'
 import argparse
@@ -412,9 +420,14 @@ class InputCaptureRefusal(Exception):
     def __init__(self, reason, code=64):
         self.reason, self.code = reason, code
 
-def witness(st):
+def common(st):
+    # Windows has a creation time as st_ctime for a path and, from CPython
+    # 3.12, a change time for an open file. Compare it only within one kind.
     return (st.st_dev, st.st_ino, st.st_mode, st.st_size,
-            st.st_mtime_ns, st.st_ctime_ns, st.st_nlink)
+            st.st_mtime_ns, st.st_nlink)
+
+def witness(st):
+    return (*common(st), st.st_ctime_ns)
 
 def read_input_capture(path, limit=None):
     path = Path(path)
@@ -425,13 +438,13 @@ def read_input_capture(path, limit=None):
                  | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
     try:
         opened = os.fstat(fd)
-        if not stat.S_ISREG(opened.st_mode) or witness(before) != witness(opened):
+        if not stat.S_ISREG(opened.st_mode) or common(before) != common(opened):
             raise InputCaptureRefusal("INPUT_CUSTODY_UNSAFE")
         with os.fdopen(fd, "rb", closefd=False) as stream:
             data = stream.read() if limit is None else stream.read(limit + 1)
         after = os.fstat(fd)
         current = os.lstat(path)
-        if (witness(opened) != witness(after) or witness(after) != witness(current)
+        if (witness(opened) != witness(after) or witness(before) != witness(current)
                 or not contained_regular(path)):
             raise InputCaptureRefusal("OBSERVED_INPUT_DRIFT", 65)
         if limit is not None and len(data) > limit:
@@ -1411,8 +1424,7 @@ def read_fence_buffer():
             raw = handle.read(16385)
         after = os.fstat(fd)
         current = os.lstat(FENCE_PATH)
-        witness = lambda st: (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_nlink)
-        if len(raw) > 16384 or witness(before) != witness(opened) or witness(opened) != witness(after) or witness(after) != witness(current):
+        if len(raw) > 16384 or common(before) != common(opened) or witness(opened) != witness(after) or witness(before) != witness(current):
             raise ValueError("fence changed during capture")
         return raw
     finally:

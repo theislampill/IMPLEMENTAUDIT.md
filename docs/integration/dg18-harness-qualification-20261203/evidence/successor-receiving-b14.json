@@ -1,0 +1,376 @@
+{
+  "schema": "dg18.successor-receiving-b14.v1",
+  "reporting_only": true,
+  "scope": "Independently received source20 portable subresults and current-principal dependency evidence; no whole DG18 qualification or closure.",
+  "identities": {
+    "public_handoff": {
+      "commit": "6697af7d5982ab1096db80f1f6ebfa2e31ce5d3e",
+      "tree": "a3cb7bf2965b3079d75401863d5fbac7b6b7a424"
+    },
+    "source20": {
+      "commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+      "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc"
+    },
+    "actual_campaign_checkout": {
+      "commit": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+      "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+      "parents": [
+        "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+        "e2265d6818aea16b66183a08967a05a1e7807381"
+      ],
+      "role": "Generated merge; not renamed to submitted head"
+    },
+    "main": {
+      "commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+      "tree": "247c7c898fd017798373f571a1d1510be21334e8"
+    }
+  },
+  "source_inventory": {
+    "path": "engineering-source-manifest-r3.json",
+    "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/6697af7d5982ab1096db80f1f6ebfa2e31ce5d3e/docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r3.json",
+    "bytes": 8365,
+    "sha256": "18dd263383aa00ee0d00b1d1f6eae85cf26a56f12e220bd755cad6d84c348e2b",
+    "sources": 20,
+    "original_twelve_postimages_unchanged": true,
+    "campaign_source_and_instrument_records_matched": 83
+  },
+  "campaign": {
+    "run_id": 47267539331,
+    "job_id": 144821760653,
+    "attempt": 1,
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47267539331",
+    "submitted_head": "e2265d6818aea16b66183a08967a05a1e7807381",
+    "started_at_utc": "2026-12-04T04:34:21Z",
+    "completed_at_utc": "2026-12-04T06:40:51Z",
+    "required_step": "Verify package contract",
+    "required_step_conclusion": "success",
+    "terminal_marker": "verify-package: ok",
+    "terminal_marker_raw_line": 6993,
+    "raw_log": {
+      "bytes": 688656,
+      "sha256": "9c00d1e8aabc58771593db3b792c8b8ac14c8c119b976b000cb71feeee6dbcd3",
+      "parsed_lines": 7014,
+      "bom_and_nul_preserved": true,
+      "retention": "Private R6 capsule at98def512; original bytes restored and remote publication read back"
+    },
+    "catalog": {
+      "sha256": "fbbb5039a0b5c7b8355a2cfc15dbe6b2d0ee19bf1ac83ad23b8671ea02e7ac7e",
+      "occurrences": 620,
+      "distinct_path_selector_pairs": 619,
+      "successful_occurrences": 537,
+      "skipped_occurrences": 83,
+      "skip_partition": {
+        "windows": 61,
+        "tokenizer": 17,
+        "optional_inputs_or_history": 5
+      },
+      "counting_limit": "One CP06 selector is reused; counts are catalog occurrences, not distinct executions. Printed names and labelled source/default-order derivation remain separate."
+    },
+    "groups": [
+      {
+        "group": "P1",
+        "occurrences": 119,
+        "successful": 88,
+        "skipped": 31
+      },
+      {
+        "group": "P2",
+        "occurrences": 1,
+        "successful": 1,
+        "skipped": 0
+      },
+      {
+        "group": "P3",
+        "occurrences": 17,
+        "successful": 17,
+        "skipped": 0
+      },
+      {
+        "group": "P4",
+        "occurrences": 39,
+        "successful": 37,
+        "skipped": 2
+      },
+      {
+        "group": "P5",
+        "occurrences": 13,
+        "successful": 13,
+        "skipped": 0
+      },
+      {
+        "group": "P6",
+        "occurrences": 66,
+        "successful": 59,
+        "skipped": 7
+      },
+      {
+        "group": "P7",
+        "occurrences": 77,
+        "successful": 77,
+        "skipped": 0
+      },
+      {
+        "group": "P8",
+        "occurrences": 81,
+        "successful": 79,
+        "skipped": 2
+      },
+      {
+        "group": "P9",
+        "occurrences": 66,
+        "successful": 66,
+        "skipped": 0
+      },
+      {
+        "group": "P10",
+        "occurrences": 17,
+        "successful": 0,
+        "skipped": 17
+      },
+      {
+        "group": "P11",
+        "occurrences": 77,
+        "successful": 53,
+        "skipped": 24
+      },
+      {
+        "group": "P12",
+        "occurrences": 47,
+        "successful": 47,
+        "skipped": 0
+      }
+    ],
+    "native_preflight_supplement": {
+      "actual_default_cases": 23,
+      "dynamically_installed_controls": 17,
+      "outcome": "All 23 successful at constructed portable scope; supplemental accounting, not additional campaign invocations"
+    },
+    "corrected_required_posix_selectors": [
+      {
+        "selector": "TransactionControls.test_process_death_releases_the_os_rotation_lease_without_deleting_evidence",
+        "outcome": "ok",
+        "evidence": "Directly printed"
+      },
+      {
+        "selector": "PlatformBoundary.test_non_windows_refuses_before_any_output_or_launch",
+        "outcome": "ok",
+        "evidence": "Labelled exact-source default position 1 and successful observed progress symbol"
+      }
+    ]
+  },
+  "tokenizer_carryover": {
+    "disposition": "Seventeen individually received results carry to unchanged source20 inputs only",
+    "r2": {
+      "or_successes": 11,
+      "token_admission_successes": 5,
+      "whole_campaign": "FAILED: 17 passes and 5 setup errors"
+    },
+    "r3": {
+      "token_claim_successes": 1,
+      "whole_campaign": "FAILED: one token-claim pass and four native-claim body failures"
+    },
+    "hosted_p10": "17 skipped, unchanged",
+    "source_dependency_comparisons": 11,
+    "prior_receiving_input_hashes_verified": 28,
+    "only_non_documentary_17a_to_e226_delta": "fixtures/canonical-state-rotation/native_claim_test.py; outside P10 imports",
+    "tokenizer": "tiktoken 0.13.0",
+    "encoding_sha256": "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7",
+    "interpreter": "CPython 3.12.16 in task-owned namespace",
+    "interpreter_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "r3_physical_same_file_preflight_received": true,
+    "record_sha256": "ef601d168f55205afe45ac1e7aa48e088e0791800d65b7a542c716e0cb0416b4",
+    "limits": [
+      "No combined green campaign",
+      "No owner/native custody",
+      "No principal 827d current-use carryover"
+    ]
+  },
+  "packages": {
+    "retained_17a": {
+      "commit": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+      "canonical": {
+        "bytes": 591530,
+        "sha256": "95e6048c3ea5efa9e7bd4cd32fda2e0d3a55e5493e5292f1f68374c5e62071db"
+      },
+      "standalone": {
+        "bytes": 586936,
+        "sha256": "8ec99f776104e3764e91e8dc3d152197a2b4c7643c1e3eafbef752262ee660d5"
+      },
+      "inventory_identity": "17a, unchanged"
+    },
+    "hosted_current": {
+      "inventory_commit": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+      "inventory_tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+      "canonical_sha256": "084e14948f861967e68277c4221848bf75b0160299588db5fbe4632b30ee82f0",
+      "standalone_sha256": "060f72076185848ec54b1717d5dec4620421448e764796bc0bb9d6696781a6e8",
+      "checksums_sha256": "c2e1e8a62806cb78f961bca6d98133cb100b10af51f37c2bfce28181f8456303",
+      "numeric_zip_sizes": "NOT_PRINTED_IN_RETAINED_LOG",
+      "zip_bytes_retained": false,
+      "registry_wrappers": 91,
+      "build_reproducibility_inventory_install_consumers": "PASS at actual checkout",
+      "cap_bytes": 655360,
+      "reserve_bytes": 2000,
+      "budget_predicates": "PASS",
+      "install_scope": "Isolated staged copy proof; no native discovery/import or owner-machine installation"
+    },
+    "carryover": "17a packaged-input bytes unchanged at source20. Hosted execution supplies the new leg under the frozen boundary; neither inventory is relabelled. Changed principal inputs require affected receiving."
+  },
+  "current_principal": {
+    "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+    "runtime_tree": "71caf8e47895b9a651e24394fd6f0a5844f3cc0a",
+    "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+    "suspension_tree": "c5a5085c1f24e58838b247cf1ca35bf4645b1264",
+    "suspension_parent": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+    "docs_only_delta": {
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "files": [
+        {
+          "path": "IMPLICIT_STATES.md",
+          "blob": "6cec2e68d93d46184596488e56321df7f5abbd6b",
+          "additions": 44,
+          "deletions": 0
+        }
+      ]
+    },
+    "source20_ancestor_distance": 6,
+    "source20_postimages_changed": 15,
+    "source20_postimages_unchanged": 5,
+    "prospective_composition": {
+      "tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+      "subjects": [
+        "6636a92b47d32196c9b16f13e2a8891146700247",
+        "6697af7d5982ab1096db80f1f6ebfa2e31ce5d3e"
+      ],
+      "scope": "Principal-reported tree independently reconstructed exactly by portable root before repair; identity proof only, no merge or qualification"
+    },
+    "coordination": [
+      {
+        "id": 7404776153,
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "created_at_utc": "2026-12-04T07:31:46Z",
+        "updated_at_utc": "2026-12-04T07:31:46Z"
+      },
+      {
+        "id": 7404898806,
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404898806",
+        "created_at_utc": "2026-12-04T07:37:59Z",
+        "updated_at_utc": "2026-12-04T07:37:59Z"
+      }
+    ],
+    "principal_state": "SUSPENDED; portable commission continues",
+    "reserved": "Sustained lifetime/interval, issuer/profile selection, native producer, genuine subject, C02 and composed qualification"
+  },
+  "compiler_reproduction": {
+    "subject": "827d runtime, unchanged at 6636",
+    "reader_limit_bytes": 262144,
+    "principal_compiler_bytes": 262155,
+    "excess_bytes": 11,
+    "control_compiler_bytes": 261835,
+    "canonical_compiler": {
+      "git_blob": "c5a45f79430b634910c7a8785342e02459735f61",
+      "sha256": "4c1cbb6e45e6894824be5efb092470c9a39874ded35e7ff99abb2e9f1bd17d98"
+    },
+    "peer_compiler": {
+      "git_blob": "ed17dbaa7f3cf7e3eea41b6878cd201dc5c66c6b",
+      "sha256": "416aad7e12d55c774c6d0edbe0fe5b6a329b4adb6edacfd8534097df8165e406"
+    },
+    "actual_full_owner": {
+      "path": "scripts/operational-evidence.py",
+      "bytes": 447944,
+      "git_blob": "9df5955981b03807867d60efeb9930447aa4be0b",
+      "sha256": "553680786e48fbdec02678026b33e21bc0bcbc48b1a8d30dca724867d732360e"
+    },
+    "ordinary_control_successes": 4,
+    "principal_refusals": 4,
+    "matched_expected_observations": 8,
+    "cases": [
+      "canonical_direct",
+      "peer_direct",
+      "canonical_caller",
+      "peer_caller"
+    ],
+    "canonical_refusal": "OE_NATIVE_CURRENT_FILE",
+    "peer_refusal": {
+      "outer": "OE_DIFF_SNAPSHOT_INVALID",
+      "inner": "OE_NATIVE_CURRENT_FILE"
+    },
+    "result_sha256": "4db51d4c35a1d0606b408a185089b18dc2a7f16c12d5b1cb06b2ca8f5ae853c8",
+    "scope": "Constructed deterministic source-admission reproduction through full owner and actual callers; not principal qualification or native execution",
+    "setup_adverse": "Initial helper import omitted a pinned dependency and stopped before cases; original error retained, setup-only correction received",
+    "repair_status": "Coordinated separately; no repair or successor PASS in this record"
+  },
+  "reviews": {
+    "campaign": {
+      "report_sha256": "b82a1ae79ea687b82536c08a3a34fbd23a18786e2e1d42f7e872db9d9df7203c",
+      "index_sha256": "f8d2f36a4f1b297d46b1625ba1399ef9b8ba331e1927770a4f7221e76219c7ec",
+      "seal_sha256": "546146eba9dbe3dd59a4fb4f8a26a5bc8449269199c7e45565d8b6dd8038edb0",
+      "disposition": "PASS_AT_DECLARED_PORTABLE_EXECUTION_SCOPE_WITH_LISTED_SKIPS"
+    },
+    "scope_adoption": {
+      "report_sha256": "370f6eecd271ba87116d497cf28e38a59537a265adf4c8893ca479c9049c7924",
+      "index_sha256": "457526b3a0a45b518824b93227d9ceb8b4b5c91db1c38e38d2f2137396c3ec3b",
+      "recommendation_sha256": "823efa765efe605ba67589b4a4edd845dfb3bec45b5aacad710b57e1237ca9f4",
+      "disposition": "Adopt source20 subresults, keep current rows open"
+    },
+    "compiler_reproduction": {
+      "report_sha256": "e4804f22f5632afef69ee6d3363f784a93f97a89b8e960d3e7e6d31029924009",
+      "index_sha256": "0fa83f21f6beb33f52ef88ff1e26f122926c86cc73c5c9c10ebfc2efe68f97cf"
+    },
+    "provenance": "Separate non-author receiving of predecessor implementation; parent context and other review outputs visible; not blind, native, acceptance or authority-granting review",
+    "public_derivative_review": {
+      "result": "PASS_AT_DECLARED_DOCUMENTARY_SCOPE",
+      "receipt_sha256": "b832bce4f48274e5399ed26710392df672d7f5ebdab8a1e2ea22f4ae48f2206f",
+      "scope": "Five author-frozen files; subsequent root changes fill actual private locator/review status and advance already-completed reconstruction next action without changing census or qualification",
+      "immutable_receipt_url": "https://github.com/theislampill/ilm/blob/c7cef8e6a3e073652a50b53031e71bd273b1866e/handoffs/dg18-pro-20261203/b14-documentary-review/RECEIPT.json"
+    }
+  },
+  "census": {
+    "total": 42,
+    "qualified_at_declared_scope": 24,
+    "open": 18,
+    "previous_open": 18,
+    "new_rows": 0,
+    "reopened_rows": 0,
+    "qualified_row_closures": 0,
+    "new_finding": "Principal compiler admission bound failure; retained within existing affected owner obligations",
+    "completed_source20_subresults": [
+      "CP06",
+      "CP07",
+      "CP08",
+      "RI03",
+      "RI04",
+      "DP02"
+    ],
+    "historical_awards_invalidated": 0,
+    "changed_current_use": "Withheld until affected principal qualification; no historical verdict erased"
+  },
+  "private_evidence": {
+    "repository": "theislampill/ilm",
+    "branch": "pro/dg18-harness-continuation-20261203",
+    "state": "PRESERVED_AND_READ_BACK",
+    "commit": "98def512c720ddafee26166956396c79402f91ff",
+    "entry_path": "handoffs/dg18-pro-20261203/capsules/20261204-r6/CAPSULE.json",
+    "required_before_final_delivery": true,
+    "previous_transfer_commit": "81c8761616ee8cae9a524f116c1d90857a34a281",
+    "previous_transfer_contains_new_results": false,
+    "tree": "628e0c4f9e0a767b72946335d6104cafbd84a311",
+    "archive_sha256": "a1166d254ab742e6425f4d3559756c6ae329afbcafd3d4a24d789fbf9906db0a",
+    "files": 135,
+    "remote_postimages_matched": 32,
+    "independent_staged_receipt_sha256": "8d1fbcbbae61e92a9bd3f0ea2119e2a84a1ce0d96e9080012f9d6a3107311063"
+  },
+  "dp05": {
+    "packet": "PRINCIPAL-RECEIVING-B14.md",
+    "state": "CONCRETE_PACKET_AWAITING_PRINCIPAL_RECEIVING",
+    "principal_receiving": "NOT_YET_RECEIVED",
+    "publication_is_not_receiving": true
+  },
+  "publication": {
+    "kind": "RECORD_ONLY",
+    "product_ci_tests_controllers_changed": false,
+    "commit_identity": "Actual Git object and separate publication readback; no future identity predicted",
+    "merge_acceptance_release_issue_closure": "NONE"
+  }
+}

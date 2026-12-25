@@ -1,0 +1,63 @@
+{
+  "scope": "REAL_HARNESS_CONTROLLED_PROVIDER",
+  "authority_ceiling": "NONE",
+  "summary_source_sha256": "39b350d5b624e0c9536a5f788f7ebb670323bb73969c7e4468c4a97b2bd399d2",
+  "binary_sha256": "d8b4eb85b7df544a72d690779048ec5eff60c1475f00cdd4f73d0c473634967b",
+  "kit_files": [
+    {
+      "name": "README.md",
+      "sha256": "ff442d17244051babce86ec5558b4b38cbca2b0f832ec599ad1ced63d1cf145a"
+    },
+    {
+      "name": "agents.json",
+      "sha256": "f40fcd46ccebfee5aef85e637ec6fd97c81dd8223d651acffa04475d72711ac7"
+    },
+    {
+      "name": "capture_hook.py",
+      "sha256": "09d57a2962ce8f286bdff19ae645a6cdea8c52a90ac4737b5005a49470b0d2d1"
+    },
+    {
+      "name": "native_supervisor.py",
+      "sha256": "e4e58d5815b787de9f4f38541d15d177ac0c2bea8a13a2767dca9c7a1ee09612"
+    },
+    {
+      "name": "qualify.py",
+      "sha256": "38f79c9a48a89a088d6cf2c1a8ec147fdfccf91642ca2c18014737da1fcc870e"
+    }
+  ],
+  "listener": {
+    "forwards_requests": false,
+    "os_network_confinement": false,
+    "listener_closed": true,
+    "thread_alive": false,
+    "connect_ex_after_close": 111,
+    "received_requests": 2
+  },
+  "registration": {
+    "native_returncode": 0,
+    "elapsed_seconds": 0.662306277998141,
+    "exact_child_waited": true,
+    "stream_event_types": [
+      "message_start",
+      "content_block_start",
+      "content_block_delta",
+      "content_block_stop",
+      "message_delta",
+      "message_stop"
+    ],
+    "terminal_outcome": "SEE_NATIVE_RESULT_RECORDS",
+    "terminal_result_count": 1
+  },
+  "stalled_stream": {
+    "native_returncode": 143,
+    "elapsed_seconds": 4.0756769820000045,
+    "exact_child_waited": true,
+    "stream_event_types": [
+      "message_start",
+      "content_block_start",
+      "content_block_delta"
+    ],
+    "terminal_outcome": "NO_NATIVE_RESULT_OBSERVED; TURN_COMPLETION_NOT_ESTABLISHED",
+    "terminal_result_count": 0
+  }
+}

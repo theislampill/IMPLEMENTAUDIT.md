@@ -1,0 +1,29 @@
+{
+  "case": "allow",
+  "native_argv": [
+    "/harness/claude",
+    "-p",
+    "Perform the single harmless local Read requested by the controlled provider.",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--include-partial-messages",
+    "--permission-mode",
+    "dontAsk",
+    "--permission-prompts",
+    "none",
+    "--tools",
+    "Read",
+    "--settings",
+    "/lab/config/allow.settings.json",
+    "--setting-sources",
+    "user",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--max-turns",
+    "2"
+  ],
+  "deadline_seconds": 25,
+  "grace_seconds": 5
+}

@@ -62,6 +62,13 @@
       "archive_anchor": false
     },
     {
+      "role": "typed-pair-publication-intent",
+      "fullmatch": "refs/implementaudit/typed-pair-publications/[a-z0-9][a-z0-9-]{0,47}/G(?!0000)[0-9A-F]{4}",
+      "owner": "claim-run.sh",
+      "authority": "RETAINED_PUBLICATION_EVIDENCE",
+      "archive_anchor": false
+    },
+    {
       "role": "retained-object",
       "fullmatch": "refs/implementaudit/state-archives/[a-z0-9][a-z0-9-]{0,47}/objects/[0-9a-f]{40}",
       "owner": "claim-run.sh",
@@ -94,6 +101,13 @@
       "fullmatch": "refs/implementaudit/rotation-input-grants/[a-z0-9][a-z0-9-]{0,47}",
       "owner": "claim-run.sh",
       "authority": "NATIVE_INPUT_ISSUER_REVISION",
+      "archive_anchor": false
+    },
+    {
+      "role": "dg18-maintenance-denial",
+      "fullmatch": "refs/implementaudit/dg18-maintenance-denials/[a-z0-9][a-z0-9-]{0,47}",
+      "owner": "claim-run-rotation.py / compaction-audit-pending.py",
+      "authority": "DENIAL_ONLY_NO_CURRENTNESS_OR_EFFECT_GRANT",
       "archive_anchor": false
     }
   ]

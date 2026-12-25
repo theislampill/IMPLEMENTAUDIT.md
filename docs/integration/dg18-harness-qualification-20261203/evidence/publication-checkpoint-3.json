@@ -1,0 +1,19 @@
+{
+  "checkpoint": "C3",
+  "observed_utc": "2026-12-03 19:38:18 UTC",
+  "branch": "pro/dg18-harness-qualification-20261203",
+  "head": "b7663f84b10003aac228d6fa6de900e2f131edc9",
+  "tree": "dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0",
+  "parent": "3b60dc36bd6244617ea218513059472069c252a0",
+  "local_same_tree_precursor": "59d704224032c63c08ed81d6dbbfd2ca7979922e",
+  "base_branch": "closure/dg16-18",
+  "base_commit": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "pr_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329",
+  "pr_state": "open",
+  "draft": true,
+  "merged": false,
+  "record_only_files": 19,
+  "product_commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "product_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "readback": "GitHub PR GET plus fetched commit/tree/parent and clean identical-tree local alignment; no force update."
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "dg18.remaining-gate-frontier-update.v1",
+  "at_utc": "2026-12-03T20:21:06.701036+00:00",
+  "continuity": {
+    "boundary": "host-reported-compaction",
+    "boundary_subject": "this kit reviewer after map draft, before seal",
+    "controller_writer": "root governor",
+    "reviewer_actions": [
+      "read installed bootloader",
+      "current-controller",
+      "hand off actual boundary without controller mutation",
+      "separate STATE then ROADMAP reads",
+      "verify supplied receipt",
+      "require current continuity"
+    ],
+    "verified_and_required_receipt": "refs/implementaudit/continuity-receipts/dg18-pro-parallel/G0012@538002926a9e9c0fb6b04eb1c26621f6a1f8a123"
+  },
+  "r8_original_census_sha256": "af8099d528d7baa5776457d0be4539507c89a9b100f978f4dbe69f30c80add3c",
+  "r9_received_census_sha256": "04a4af375f339bb7c5836f4803ad48d9657a9705dc1e18a5042f14e385fd2015",
+  "r9_counts": {
+    "total": 41,
+    "closed": 22,
+    "open": 19
+  },
+  "r9_delta": {
+    "new": [
+      "CP07"
+    ],
+    "reopened": [
+      "IR01",
+      "DP01"
+    ],
+    "mapped_seven_rows_identical": true,
+    "reviewer_adoption": false
+  },
+  "hosted_adverse_evidence": {
+    "attribution": "Root message and reconciled G0012 STATE; no fresh hosted fetch, reproduction or independent CI qualification by this map pass",
+    "runs": [
+      "47176789586",
+      "47183323174",
+      "47191308633"
+    ],
+    "separate_failures": [
+      "Public original CP06 RED derivative trailing space caused hosted whitespace gate failure; hosted package verification skipped.",
+      "Current C5 fixed source admission selected V31 old compiler SHA instead of current compiler SHA, before native host/provider input."
+    ],
+    "old_compiler_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+    "current_compiler_sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+    "scope": "Existing named seven-row criteria retained. CP07 diagnosis/repair and successor review are separately owned, not assessed or closed here."
+  },
+  "full_registry_r5": {
+    "commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+    "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+    "state": "ROOT_REPORTED_RUNNING_NOT_TERMINALLY_RECEIVED",
+    "began_utc": "2026-12-03T20:06:36Z",
+    "full_pass": false
+  },
+  "successor_rule": "Do not relabel R5 at product4bf as a repaired candidate result. Any source-changing C5 successor requires exact source/owner inventory and review, affected focused checks, applicable current full/package/install gates and independent receiving. A record-only whitespace normalization preserves original raw/public RED identities and records its delta; it cannot repair C5 admission."
+}

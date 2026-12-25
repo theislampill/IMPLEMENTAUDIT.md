@@ -38,6 +38,9 @@ def write_case(root, changes=None, *, omit=(), suffix="", phase=True, legacy_and
         "Last completed step": "Smoke A input validation",
     }
     values.update(changes or {})
+    if phase and values["Status"] == "DONE":
+        path = root / "phases/phase-1.md"
+        path.write_text(path.read_text().replace('Criteria results, mandatory command outputs, cleanliness readback recorded here.', "- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check"))
     rows = [f"| {key} | {value} |" for key, value in values.items() if key not in omit]
     (root / "STATE.md").write_text(
         "# State\n\n## Current phase\n\n| Field | Value |\n|---|---|\n"
@@ -206,6 +209,7 @@ def successor_review_controls(parent, *, selected=None):
         ('dropped-finding', 1, 'replacement packet did not carry'),
         ('unaltered-deterministic', 1, 'materially unaltered packet'),
         ('foreign-occurrence', 1, 'predecessor_occurrence must resolve'),
+        ('data-is-not-header', 1, 'predecessor_occurrence must resolve'),
         ('invalid-finding', 1, 'exact finding-record'),
     ]
     for name, code, reason in stable:
@@ -219,7 +223,11 @@ def successor_review_controls(parent, *, selected=None):
             previous = hashlib.sha256(current.read_bytes()).hexdigest(); current.write_bytes(prior.read_bytes())
             record.write_text(record.read_text().replace(previous, hashlib.sha256(current.read_bytes()).hexdigest()).replace('packet_alteration: scope-narrowed+evidence-by-reference', 'packet_alteration: none'))
             if name == 'transient-unchanged': record.write_text(record.read_text().replace('content-deterministic', 'transient'))
-        elif name == 'foreign-occurrence':
+        elif name in ('foreign-occurrence','data-is-not-header'):
+            if name == 'data-is-not-header':
+                state = root/'STATE.md'
+                state.write_text(state.read_text().replace('Hold affected review | checkpoint C1', 'Occ | Class') +
+                                 '\n| 2 | o3 | 1 | regression | separate failure | o2 | transport-infrastructure | resolved |\n')
             record.write_text(record.read_text().replace('predecessor_occurrence: o1', 'predecessor_occurrence: o2'))
         elif name == 'invalid-finding':
             path = root/'review-inputs/findings.md'; path.write_text(path.read_text().replace('status: provisional', 'status: resolved'))
@@ -1279,6 +1287,84 @@ def main():
                             + background_read_set_controls(parent) + successor_review_controls(parent)
                             + owner_timeout_controls(parent) + windows_containment_controls(parent)
                             + interlock_containment_controls(parent))
+        # Hold the specification and the log fixed while varying only the
+        # selector. Cover the direct reader and its disposition consumer.
+        for index, (selector, edit, reason) in enumerate((
+                ("1", "", ""), ("\x601\x60", "", ""), ("0", "", "unsupported phase identity"),
+                ("01", "", "unsupported phase identity"), ("\x6002\x60", "", "unsupported phase identity"),
+                ("\u0662", "", "unsupported phase identity"),
+                ("1", "\nPhase: 02\n", "unsupported phase identity"),
+                ("1", "\nPhase: 2\n", "phase identity differs"),
+                ("1", "\nPhase:\u00a02\n", "phase identity differs"),
+                ("1", "\nphase : \x602\x60\n", "phase identity differs"),
+                ("1", "\n# Phase\u200302\n", "unsupported phase identity"),
+                ("\u00a01\u2003", "\nPhase:\u00a01\n", ""),
+                ("1", "\n~~~\nPhase:\u00a02\n~~~\n", ""),
+                ("1", "\n~~~\nPhase: 02\n~~~\n", ""))):
+            for legacy in (True,False):
+                rec = log.replace("| 1 | i17 |", "| 1 |") if legacy else log
+                selected = write_case(parent / f"identity-{index}-{legacy}",
+                                      interruption | {"Phase": selector}, legacy_andon=legacy, suffix=rec)
+                phase_path = selected/'phases/phase-1.md'
+                if edit:
+                    phase_path.write_text(phase_path.read_text()+edit)
+                before = inventory(selected)
+                for mode in (["--nonterminal-yield"], ["--turn-disposition","NONTERMINAL_YIELD"]):
+                    result = subprocess.run(["bash", str(HELPER), *mode, str(selected)], text=True,
+                                            capture_output=True, timeout=30)
+                    assert result.returncode == int(bool(reason)), (index,mode,result)
+                    if reason:
+                        assert reason in result.stderr and not result.stdout.strip(), (index,mode,result)
+                    elif mode[0] == "--turn-disposition":
+                        assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
+                    assert inventory(selected) == before
+        print("PASS numeric selector and live heading contrasts (56 observations)")
+        for index, (values, legacy, rec, reason) in enumerate((
+                (intake | {"Phase":"\u00a0\x60intake\x60\u00a0"}, False, "", ""),
+                (intake | {"Phase":"\u00a0\x60 \x60\u00a0"}, False, "", "missing concrete Phase"),
+                (intake | {"Phase":"\u2003pending\u2003"}, False, "", "missing concrete Phase"),
+                (interruption, False, log.replace("i17", "2"), ""),
+                (interruption, True, log.replace("i17", "2"), "exact durable log row"))):
+            selected = write_case(parent / f"scope-{index}", values, legacy_andon=legacy,
+                                  phase=bool(rec), suffix=rec)
+            before = inventory(selected)
+            for mode in (["--nonterminal-yield"], ["--turn-disposition","NONTERMINAL_YIELD"]):
+                result = subprocess.run(["bash", str(HELPER), *mode, str(selected)], text=True,
+                                        capture_output=True, timeout=30)
+                assert result.returncode == int(bool(reason)), (index, mode, result)
+                if reason:
+                    assert reason in result.stderr and not result.stdout.strip(), (index, mode, result)
+                elif mode[0] == "--turn-disposition":
+                    assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
+                assert inventory(selected) == before
+        print("PASS phase presence and Andon layout contrasts (10 observations)")
+        # Keep the inherited parser controls above. These governing twins
+        # bind a canonical class, separator and data row to each header.
+        for legacy in (True, False):
+            for number, suffix, reason in (("1", "", ""), ("2", "", "exact durable log row"),
+                                           ("1", " extra", "malformed Andon record row")):
+                event = log.replace("i17 | 1 | input-contract", f"o17 | {number} | failed-criterion")
+                if legacy:
+                    event = event.replace("| o17 |", "|")
+                selected = write_case(parent / f"layout-{legacy}-{number}-{bool(suffix)}", interruption,
+                                      legacy_andon=legacy, suffix=event.rstrip()+suffix+"\n")
+                if legacy:
+                    state = selected/'STATE.md'
+                    state.write_text(state.read_text().replace("|"+"---|"*8, "|"+"---|"*7))
+                width = 7 if legacy else 8
+                lines = (selected/'STATE.md').read_text().splitlines()[-3:]
+                assert all(line.count("|") == width+1 for line in lines) and "failed-criterion" in lines[-1]
+                before = inventory(selected)
+                for mode in (["--nonterminal-yield"], ["--turn-disposition","NONTERMINAL_YIELD"]):
+                    result = subprocess.run(["bash", str(HELPER), *mode, str(selected)], text=True,
+                                            capture_output=True, timeout=30)
+                    assert result.returncode == int(bool(reason)), (legacy, number, mode, result)
+                    if reason:
+                        assert reason in result.stderr and not result.stdout.strip(), result
+                    elif mode[0] == "--turn-disposition":
+                        assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
+                    assert inventory(selected) == before
+        print("PASS canonical Andon layout twins (12 observations)")
         for index, (name, want, changes, kwargs, suffix) in enumerate(cases):
             root = write_case(parent / str(index), changes, suffix=suffix, **kwargs)
             before = inventory(root)

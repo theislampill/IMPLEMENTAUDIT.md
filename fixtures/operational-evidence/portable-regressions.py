@@ -350,6 +350,98 @@ class PortableBoundaryTests(unittest.TestCase):
         with self.assertRaises(oe.OperationalEvidenceError):
             oe.diff_snapshots(value, changed)
 
+    def test_large_scan_keeps_whole_population_and_original_scope(self):
+        for path, raw in {
+                ".env": b"excluded",
+                "scripts/verify-package.sh": b"opaque",
+                "package/implementaudit-package.json":
+                    b'{"package_name":"fixture","shared_resource_roots":["scripts"]}',
+                "limit.py": b"x" * (oe.REPOSITORY_MAX_PYTHON_BYTES + 1)}.items():
+            target = self.repo / path
+            target.parent.mkdir(exist_ok=True)
+            target.write_bytes(raw)
+        git(self.repo, "add", "--force", ".")
+        original = oe.observe_repository_snapshot_v1(self.repo)
+        result = oe.observe_repository_snapshot_v1(self.repo, large=True)
+        self.assertNotEqual(original["snapshot_id"], result["snapshot_id"])
+        self.assertEqual(result["collections"], original["collections"])
+        self.assertEqual(result["scope"], "REPOSITORY_ONLY")
+        self.assertEqual(result["aggregate"], "DEGRADED")
+        self.assertEqual(result["missing_or_omitted_state"], original["missing_or_omitted_state"])
+        facts = result["collections"]["repository"]["value"]["facts"]
+        self.assertTrue({"FILE_EXCLUDED_OBSERVATION", "PARSER_LIMIT_OBSERVATION", "REGISTRY_FILE",
+                         "PACKAGE_ROOT", "PYTHON_IMPORT"} <= {row["kind"] for row in facts})
+        with patch.object(oe, "REPOSITORY_LARGE_MAX_FILES", 6):
+            with self.assertRaises(oe.OperationalEvidenceError) as raised:
+                oe.observe_repository_snapshot_v1(self.repo, large=True)
+            self.assertEqual(raised.exception.code, "OE_REPOSITORY_LIMIT")
+        result["input_manifest"]["input_profile"]["max_retained_bytes"] += 1
+        digest = hashlib.sha256(oe.canonical_json_v1(result["input_manifest"])).hexdigest()
+        result.update(input_manifest_sha256=digest, snapshot_id="iarepo-v1-" + digest)
+        with self.assertRaises(oe.OperationalEvidenceError):
+            oe.diff_snapshots(original, result)
+
+    def test_large_scan_distinguishes_processed_and_retained_limits(self):
+        total = sum((self.repo / p).stat().st_size for p in ("local.py", "main.py", "README.txt"))
+        retained = total - (self.repo / "README.txt").stat().st_size
+        with patch.object(oe, "REPOSITORY_LARGE_MAX_FILES", 3), \
+                patch.object(oe, "REPOSITORY_LARGE_MAX_TOTAL_BYTES", total), \
+                patch.object(oe, "REPOSITORY_MAX_TOTAL_BYTES", retained):
+            result = oe.observe_repository_snapshot_v1(self.repo, large=True)
+            self.assertEqual(result["input_manifest"]["input_profile"]["max_retained_bytes"], retained)
+            with self.assertRaises(oe.OperationalEvidenceError) as raised:
+                oe.collect_repository(self.repo)
+            self.assertEqual(raised.exception.code, "OE_REPOSITORY_LIMIT")
+            for name, limit in (("REPOSITORY_LARGE_MAX_TOTAL_BYTES", total - 1),
+                                ("REPOSITORY_MAX_TOTAL_BYTES", retained - 1)):
+                with patch.object(oe, name, limit), self.assertRaises(oe.OperationalEvidenceError) as raised:
+                    oe.observe_repository_snapshot_v1(self.repo, large=True)
+                self.assertEqual(raised.exception.code, "OE_REPOSITORY_LIMIT")
+
+    def test_frozen_profile_must_cover_observed_population(self):
+        for large in (False, True):
+            value = oe.observe_repository_snapshot_v1(self.repo, large=large)
+            for field in ("max_files", "max_total_bytes", "max_file_bytes"):
+                changed = copy.deepcopy(value)
+                manifest = changed["input_manifest"]
+                manifest["input_profile"][field] = 1
+                digest = oe.hashlib.sha256(oe.canonical_json_v1(manifest)).hexdigest()
+                changed.update(input_manifest_sha256=digest, snapshot_id="iarepo-v1-" + digest)
+                constant = "REPOSITORY_" + ("LARGE_" if large and field != "max_file_bytes" else "") + field.upper()
+                with patch.object(oe, constant, 1), self.assertRaises(oe.OperationalEvidenceError) as raised:
+                    oe._parse_repository_snapshot_v1(changed, "$fixture")
+                self.assertEqual(raised.exception.code, "OE_DIFF_SNAPSHOT_INVALID")
+        changed = copy.deepcopy(value)
+        manifest = changed["input_manifest"]
+        with patch.object(oe, "REPOSITORY_MAX_FILES", 2):
+            manifest["input_profile"] = oe._repository_input_profile_v1(False)
+            digest = oe.hashlib.sha256(oe.canonical_json_v1(manifest)).hexdigest()
+            changed.update(input_manifest_sha256=digest, snapshot_id="iarepo-v1-" + digest)
+            with self.assertRaisesRegex(oe.OperationalEvidenceError, "population"):
+                oe._parse_repository_snapshot_v1(changed, "$fixture")
+
+    def test_large_scan_refuses_uninspectable_output(self):
+        with patch.object(oe, "SNAPSHOT_INSPECTION_MAX_BYTES", 1), \
+                self.assertRaises(oe.OperationalEvidenceError) as raised:
+            oe.observe_repository_snapshot_v1(self.repo, large=True)
+        self.assertEqual(raised.exception.code, "OE_REPOSITORY_LIMIT")
+        self.assertEqual(raised.exception.path, "$snapshot")
+
+    def test_large_scan_revalidates_discarded_payload_at_terminal_fence(self):
+        with oe._repository_read_scope_v1(self.repo) as reader:
+            observations = []
+            def changed(path):
+                data, kind = reader(path)
+                if path.name == "README.txt":
+                    observations.append(data)
+                    if len(observations) == 4:
+                        return b"X" + data[1:], kind
+                return data, kind
+            with self.assertRaises(oe.OperationalEvidenceError) as raised:
+                oe._collect_repository_observation_scoped_v1(self.repo, changed, large=True)
+            self.assertEqual(raised.exception.code, "OE_REPOSITORY_CHANGED_DURING_SCAN")
+            self.assertEqual(len(observations), 4)
+
     def test_configured_git_filter_cannot_execute(self):
         marker = self.root / "FILTER_EXECUTED"
         hook = self.root / "filter.py"
