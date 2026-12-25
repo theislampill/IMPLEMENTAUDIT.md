@@ -1,0 +1,158 @@
+name: diag-qarch-timing
+on:
+  push:
+    branches: [diag/qarch-timing-20261225]
+jobs:
+  time:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: verifier-main, what: 'PROFILE'}
+          - {name: verifier-others, what: 'OTHERS'}
+          - {name: phase-validation, what: 'phase-validation'}
+          - {name: canonical-state-rotation, what: 'canonical-state-rotation'}
+          - {name: composite-source, what: 'composite-source'}
+          - {name: docs-portal, what: 'docs-portal'}
+          - {name: internal-skill-topology, what: 'internal-skill-topology'}
+          - {name: rest0, what: 'lean-discipline lesson-lift-contract host-session-binding-hardening R000B-R001E-review-heldouts background-chain-contract respec-impact-set-contract reproducible-release-asset plugin-install commit-message-contract added-lines-clean lossless-evidence-capture audit-object-routing native-integration terminology-integration safeguard-restoration e2e-mini-audit-loop distributed-runtime-contract cold-review-contract payload-path-hygiene shipped-scripts-smoke r0044-reconstruction validation-registry'}
+          - {name: rest1, what: 'andon-class-contract handoff-packet-contract host-session-binding durable-identity-contract evidence-anchoring marker-order release-asset-install install-copy-smoke audit-spec claim-run census-discipline audit-object-plan-lifecycle package-shape-claims read-only-plans-lane plan-quality-contract skill-bootstrap-budget fanout-coverage-contract claim-boundary-proof-levels helper-reachability run-root-validation r0043-reconstruction'}
+          - {name: rest2, what: 'continuity-contract closure-surface-contract host-session-terminal convergence-mode-contract verification-window-contract planner-stages release-asset-install-claude routing audit-retention continuity sidecars issues-deferred-gate package-contract source-evidence-pack-runnable installed-payload-self-contained source-evidence-pack work-graph-compiler no-terminal-cap issue-ready-work-orders custody-append operational-evidence-contract'}
+          - {name: rest3, what: 'interruption-durability authorization-binding-contract scarce-resource-rehearsal-contract andon-escalation-judgment observation-bound-mutation-integrity release-asset plugin-release-asset repo-state agents-bootstrap-budget acceptance-instrument-discipline capability-ledger audit-object-routing-contract internal-skill-routing dogfood-bootstrap-contract skill-layout-contract action-selection-contract native-work-graph eval-harness summarize-repo genealogy-corpus operational-evidence-portable'}
+          - {name: checks, what: 'CHECKS'}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # The F fixture bank reads pinned historical inputs from donor objects.
+          # The closure PR qualifies its exact head from the same repository.
+          fetch-depth: 0
+
+      - name: Observe the C5 setup prerequisite
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          set +e
+          sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-launcher --offline
+          provision_status=$?
+          printf 'C5 launcher provision exit: %s\n' "$provision_status"
+          if [ "$provision_status" -ne 0 ]; then
+            exit "$provision_status"
+          fi
+          sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py
+          setup_status=$?
+          printf 'C5 setup observation instrument exit: %s\n' "$setup_status"
+          exit "$setup_status"
+
+      - name: Provision the scoped hosted bwrap AppArmor prerequisite
+        timeout-minutes: 1
+        run: sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-bwrap-policy
+
+      - name: Receive the C5 current input prerequisites
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --receive-hosted-prerequisites "$(git rev-parse HEAD)"
+
+      - name: Observe the ordinary continuity transport prerequisite
+        if: always()
+        timeout-minutes: 1
+        run: |
+          /usr/bin/python3.12 -I -S -B -c 'import runpy; probe=runpy.run_path("tests/work-graph-continuity-cases.py"); probe["require_host"]()' --require-supported-host
+
+      - name: Install validation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ripgrep python3-pip python3-requests
+          python -m pip install --disable-pip-version-check --no-deps --requirement requirements-release.txt
+          rg --version
+
+      - name: Provision the pinned offline tokenizer prerequisite
+        # The claim interpreter that claim-run.sh admits here is the image's
+        # root-owned /usr/bin/python3.12; its isolated (-I -B) token counter
+        # sees only system site-packages. Exact wheels and encoding bytes only.
+        run: |
+          set -euo pipefail
+          requirements="$RUNNER_TEMP/tokenizer-requirements.txt"
+          printf '%s\n' \
+            'tiktoken==0.13.0 --hash=sha256:a116178fa7e1b4065bff05214360373a65cac22f965be7b3f73d00a0dbfe7649' \
+            'regex==2026.12.2 --hash=sha256:0f936d294db51e03444eebf1f59b7293ee37d8293d876ed82032a4214667701c' \
+            > "$requirements"
+          sudo /usr/bin/python3.12 -I -m pip install --disable-pip-version-check --no-cache-dir \
+            --break-system-packages --no-deps --only-binary=:all: --require-hashes --requirement "$requirements"
+          encoding="$RUNNER_TEMP/tokenizer/cl100k_base.tiktoken"
+          mkdir -p "$(dirname "$encoding")"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+            --output "$encoding" https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken
+          test "$(stat -c %s "$encoding")" = 1681126
+          printf '%s  %s\n' 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7 "$encoding" | sha256sum --check --strict
+          chmod 0444 "$encoding"
+          /usr/bin/python3.12 -I -B -c 'import importlib.metadata as m; assert m.version("tiktoken") == "0.13.0" and m.version("regex") == "2026.12.2"; import tiktoken, regex, requests'
+
+      - name: Time the selected work
+        env:
+          WHAT: ${{ matrix.what }}
+          PYTHONDONTWRITEBYTECODE: "1"
+          R0039_TOKENIZER_ENCODING: ${{ runner.temp }}/tokenizer/cl100k_base.tiktoken
+        run: |
+          cat > "$RUNNER_TEMP/diag.py" <<'PY'
+          import os,re,subprocess,sys,time
+          what=os.environ['WHAT']; reg=open('scripts/verify-package.sh').read()
+          if what=='OTHERS':
+              cmds=['python '+p for p in re.findall(r'\}" (tests/\S+\.py[^\n]*)',open('tests/work-graph-verifier.test.sh').read())[1:]]
+          elif what=='CHECKS':
+              cmds=[c for c in re.findall(r'^(bash scripts/.*?[^\\])$',reg,re.M|re.S) ]
+          else: cmds=[f'bash tests/{n}.test.sh' for n in what.split()]
+          bad=0
+          for c in cmds:
+              t=time.time(); r=subprocess.run(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              print(f'DIAG {time.time()-t:8.1f}s exit={r.returncode} {c[:110]!r}',flush=True)
+              if r.returncode: bad+=1; print(r.stdout[-3000:].decode('utf-8','replace'),flush=True)
+          left=subprocess.run(['git','status','--porcelain'],capture_output=True,text=True).stdout
+          print('DIAG leftover:',left[:500] or 'none'); print('DIAG failures',bad); sys.exit(bool(bad))
+          PY
+          cat > "$RUNNER_TEMP/prof.py" <<'PY'
+          import runpy,subprocess,sys,time,functools,types,inspect
+          sys.argv=['tests/work-graph-verifier-cases.py']; sys.path.insert(0,'tests')
+          src=open('tests/work-graph-verifier-cases.py').read().replace('if __name__ == "__main__":','if False:')
+          import os; path=os.path.abspath('tests/work-graph-verifier-cases.py')
+          mod=types.ModuleType('__main__'); mod.__file__=path; sys.modules['__main__']=mod
+          exec(compile(src,path,'exec'),mod.__dict__); depth=[0]
+          def wrap(n,f):
+              @functools.wraps(f)
+              def g(*a,**k):
+                  depth[0]+=1; t=time.time()
+                  try: return f(*a,**k)
+                  finally:
+                      depth[0]-=1; d=time.time()-t
+                      if d>3: print('DIAG','  '*depth[0],f'{d:8.1f}s',n,(repr(a[0])[-150:] if n=='run_command' else ''),flush=True)
+              return g
+          for n,f in list(vars(mod).items()):
+              if isinstance(f,types.FunctionType) and f.__module__=='__main__' and not inspect.isgeneratorfunction(getattr(f,'__wrapped__',f)): setattr(mod,n,wrap(n,f))
+          mod.main()
+          PY
+          if [ "$WHAT" = PROFILE ]; then
+            unset REPRO_SOURCE_REF R0035_REPRO_EVENT_CAPTURE_DIR IMPLEMENTAUDIT_PORTAL_CAPTURE
+            python -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install py-spy
+            PYTHONDONTWRITEBYTECODE=1 python "$RUNNER_TEMP/prof.py" & pid=$!
+            sudo "$RUNNER_TEMP/v/bin/py-spy" record --pid $pid --subprocesses --rate 10 --nonblocking --format raw --output "$RUNNER_TEMP/stacks.txt" --duration 5400 >/dev/null 2>&1 & 
+            set +e; wait $pid; code=$?; sleep 5; sudo chmod a+r "$RUNNER_TEMP/stacks.txt"
+            python - "$RUNNER_TEMP/stacks.txt" <<'PY'
+          import sys,collections
+          incl=collections.Counter(); leaf=collections.Counter(); tot=0
+          for l in open(sys.argv[1],errors='replace'):
+              s,_,n=l.rstrip().rpartition(' ')
+              if not n.isdigit(): continue
+              n=int(n); fr=s.split(';'); tot+=n; leaf[fr[-1]]+=n
+              for x in set(fr): incl[x]+=n
+          print('DIAG samples',tot)
+          for x,n in incl.most_common(70): print(f'DIAG incl {n/10:8.0f}s {x[:170]}')
+          for x,n in leaf.most_common(35): print(f'DIAG leaf {n/10:8.0f}s {x[:170]}')
+          PY
+            exit $code
+          fi
+          python "$RUNNER_TEMP/diag.py"
