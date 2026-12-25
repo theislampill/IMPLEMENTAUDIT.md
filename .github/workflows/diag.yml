@@ -89,7 +89,7 @@ jobs:
           p='tests/continuity-contract.test.sh'; s=open(p).read()
           a='[ $(( (race_a_rc == 0) + (race_b_rc == 0) )) -eq 1 ] ||\n'
           assert s.count(a)==1
-          i=s.index(a); s=s[:i]+'printf "DIAG race %s/%s\\n" "$race_a_rc" "$race_b_rc"; sed "s/^/DIAG A: /" "$tmp/race-a.err"; sed "s/^/DIAG B: /" "$tmp/race-b.err"; exit 0\n'+s[i:]
+          i=s.index(a); s=s[:i]+'printf "DIAG race %s/%s\\n" "$race_a_rc" "$race_b_rc"; sed "s/^/DIAG A: /" "$tmp/race-a.err"; sed "s/^/DIAG B: /" "$tmp/race-b.err"; sed "s/^/DIAG Aout: /" "$tmp/race-a.out"; sed "s/^/DIAG Bout: /" "$tmp/race-b.out"; printf "DIAG predecessor-claim %s\\n" "$race_claim"; for s in a b; do printf "DIAG contender-%s-claim " "$s"; r=race_$s; sed -n "s/^claim_id=//p" "${!r}/$(cat "$tmp/race-$s.rel")/.claimed"; done; git -C "$race_repo" for-each-ref --format="DIAG ref %(refname) %(objectname)" refs/implementaudit; git -C "$race_repo" for-each-ref --format="%(refname)" refs/implementaudit/controllers | while read -r q; do printf "DIAG decoded %s " "$q"; git -C "$race_repo" cat-file blob "$q" | tr "\\t\\n" "  "; echo; done; printf "DIAG current: "; (cd "$race_repo" && bash "$claim_helper" --current-controller split-brain 2>&1 | tr "\\n" " "); echo; exit 0\n'+s[i:]
           open('tests/zz-race.sh','w').write(s)
           PY
           for i in 1 2 3 4 5 6 7 8; do bash tests/zz-race.sh 2>/dev/null | grep DIAG || echo "DIAG no result"; done
