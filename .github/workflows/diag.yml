@@ -1,0 +1,126 @@
+name: diag-exit-race
+on:
+  push:
+    branches: [diag/exitrace-20261225]
+jobs:
+  race:
+    name: race-${{ matrix.v }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [continuity-before, work-graph-continuity-cases]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # The F fixture bank reads pinned historical inputs from donor objects.
+          # The closure PR qualifies its exact head from the same repository.
+          fetch-depth: 0
+
+      - name: Repeat
+        run: python3.12 -B diag/exit-race.py tests/${{ matrix.v }}.py 240
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # The F fixture bank reads pinned historical inputs from donor objects.
+          # The closure PR qualifies its exact head from the same repository.
+          fetch-depth: 0
+
+      - name: The new control against the fix and three wrong versions
+        run: |
+          set +e
+          python3.12 -B - <<'E'
+          import re, subprocess, sys
+          s = open("tests/work-graph-continuity-cases.py").read(); fix = "except (FileNotFoundError, ProcessLookupError):"; alive = 'return state.split()[1] not in ("Z", "X")'
+          assert s.count(fix) == s.count(alive) == 1
+          for name, text in (("fixed", s), ("old", s.replace(fix, "except FileNotFoundError:")), ("accepts any error", s.replace(fix, "except OSError:")), ("accepts a survivor", s.replace(alive, "return False"))):
+              open("tests/variant.py", "w").write(text); r = subprocess.run([sys.executable, "-B", "tests/variant.py", "-v", "FixtureConstructionControls.test_termination_observation_separates_exit_survival_and_unknown"], stderr=subprocess.PIPE, text=True)
+              print("CONTROL", name, "| exit", r.returncode, "|", [l for l in r.stderr.splitlines() if re.match(r"\w*Error|OK|FAILED", l)])
+          E
+  full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # The F fixture bank reads pinned historical inputs from donor objects.
+          # The closure PR qualifies its exact head from the same repository.
+          fetch-depth: 0
+
+      - name: Observe the C5 setup prerequisite
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          set +e
+          sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-launcher --offline
+          provision_status=$?
+          printf 'C5 launcher provision exit: %s\n' "$provision_status"
+          if [ "$provision_status" -ne 0 ]; then
+            exit "$provision_status"
+          fi
+          sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py
+          setup_status=$?
+          printf 'C5 setup observation instrument exit: %s\n' "$setup_status"
+          exit "$setup_status"
+
+      - name: Provision the scoped hosted bwrap AppArmor prerequisite
+        timeout-minutes: 1
+        run: sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-bwrap-policy
+
+      - name: Receive the C5 current input prerequisites
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --receive-hosted-prerequisites "$(git rev-parse HEAD)"
+
+      - name: Observe the ordinary continuity transport prerequisite
+        if: always()
+        timeout-minutes: 1
+        run: |
+          /usr/bin/python3.12 -I -S -B -c 'import runpy; probe=runpy.run_path("tests/work-graph-continuity-cases.py"); probe["require_host"]()' --require-supported-host
+
+      - name: Install validation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ripgrep python3-pip python3-requests
+          python -m pip install --disable-pip-version-check --no-deps --requirement requirements-release.txt
+          rg --version
+
+      - name: Provision the pinned offline tokenizer prerequisite
+        # The claim interpreter that claim-run.sh admits here is the image's
+        # root-owned /usr/bin/python3.12; its isolated (-I -B) token counter
+        # sees only system site-packages. Exact wheels and encoding bytes only.
+        run: |
+          set -euo pipefail
+          requirements="$RUNNER_TEMP/tokenizer-requirements.txt"
+          printf '%s\n' \
+            'tiktoken==0.13.0 --hash=sha256:a116178fa7e1b4065bff05214360373a65cac22f965be7b3f73d00a0dbfe7649' \
+            'regex==2026.12.2 --hash=sha256:0f936d294db51e03444eebf1f59b7293ee37d8293d876ed82032a4214667701c' \
+            > "$requirements"
+          sudo /usr/bin/python3.12 -I -m pip install --disable-pip-version-check --no-cache-dir \
+            --break-system-packages --no-deps --only-binary=:all: --require-hashes --requirement "$requirements"
+          encoding="$RUNNER_TEMP/tokenizer/cl100k_base.tiktoken"
+          mkdir -p "$(dirname "$encoding")"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+            --output "$encoding" https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken
+          test "$(stat -c %s "$encoding")" = 1681126
+          printf '%s  %s\n' 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7 "$encoding" | sha256sum --check --strict
+          chmod 0444 "$encoding"
+          /usr/bin/python3.12 -I -B -c 'import importlib.metadata as m; assert m.version("tiktoken") == "0.13.0" and m.version("regex") == "2026.12.2"; import tiktoken, regex, requests'
+
+      - name: Whole file, before and after
+        env:
+          R0039_TOKENIZER_ENCODING: ${{ runner.temp }}/tokenizer/cl100k_base.tiktoken
+          PYTHONDONTWRITEBYTECODE: 1
+        run: |
+          set +e; python --version
+          for f in continuity-before work-graph-continuity-cases; do python tests/$f.py > "$RUNNER_TEMP/o.txt" 2>&1; echo "FULL $f exit $? $(grep -aE '^(Ran|OK|FAILED)' "$RUNNER_TEMP/o.txt" | tr '\n' ' ')"; grep -aE '^(ERROR|FAIL):' "$RUNNER_TEMP/o.txt"; done
+          bash scripts/check-validation-registry.sh; echo "REGISTRY exit $?"
