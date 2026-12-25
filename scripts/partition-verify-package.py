@@ -152,9 +152,11 @@ def require_source(root, commit, when):
             status = path.lstat()
             if stat.S_ISLNK(status.st_mode):
                 actual, data = "120000", os.fsencode(os.readlink(path))
+            elif stat.S_ISREG(status.st_mode):
+                actual, data = "100755" if status.st_mode & stat.S_IXUSR else "100644", path.read_bytes()
             else:
-                actual = "100755" if status.st_mode & stat.S_IXUSR else "100644"
-                data = path.read_bytes() if stat.S_ISREG(status.st_mode) else b""
+                changed.append(name)
+                continue
         except OSError:
             changed.append(name)
             continue

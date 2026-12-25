@@ -1066,6 +1066,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 
@@ -1135,6 +1136,7 @@ def git(*arguments):
 
 # As in this repository, Git forgives line endings in shell files.
 (repo / ".gitattributes").write_text("*.sh text eol=lf\n")
+(repo / "empty").write_bytes(b"")
 git("init", "-q")
 git("add", ".")
 git("commit", "-qm", "fixture")
@@ -1278,6 +1280,16 @@ for label, line in (("a later test replaced", "echo true > tests/c.test.sh\n"),
     git("update-index", "--no-assume-unchanged", "tests/c.test.sh")
     git("reset", "-q", "--hard")
     (repo / "left-behind").unlink(missing_ok=True)
+# A pipe has the mode and the apparent size of an empty file. It must refuse
+# unopened: opening it would wait for a writer until the alarm ends the test.
+(repo / "empty").unlink()
+os.mkfifo(repo / "empty", 0o644)
+signal.alarm(60)
+refuses(lambda: parts.run_part(repo, 0, 2, WORK / "pipe"), "ran on a pipe", "before the part ran: empty")
+signal.alarm(0)
+checked(not (WORK / "pipe").exists(), "left output for a pipe")
+(repo / "empty").unlink()
+git("checkout", "-q", "--", ".")
 (repo / "tests/b.test.sh").write_text("echo changed-before\n")
 refuses(lambda: parts.run_part(repo, 0, 2, WORK / "dirty"), "ran on changed source", "before the part ran")
 git("checkout", "-q", "--", ".")
