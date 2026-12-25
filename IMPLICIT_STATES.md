@@ -4062,6 +4062,10 @@ Both supported ROADMAP layouts identify the phase by their first cell.
 authority to redirect phase selection. The mutation reader also retains
 the isolated headerless number/objective form. See the generated
 `phase_number` helper and phase, root, continuity and disposition tests.
+A blank line before the next numbered row keeps the phase header for
+root, closure and mutation checks. A new table starts its own scope.
+See the road-gap cases in tests/turn-disposition-cases.py and the
+duplicate grant control in tests/phase-validation.test.sh.
 The full root reader requires every numeric ROADMAP phase to resolve and
 to be observed in the phase walk. A missing bank cannot dispense with a
 declared phase. Only a selected open, unnumbered current phase with the

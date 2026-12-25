@@ -5663,8 +5663,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 261818
-_INITIALIZATION_VALIDATOR_SHA256 = '9461e5f120eac9fa92ac02fe5b92acfffaf1d8b7a46da68784bc253385c31806'
+_INITIALIZATION_VALIDATOR_BYTES = 262074
+_INITIALIZATION_VALIDATOR_SHA256 = 'd9526eaa7432cb202d5cb4c2a8bb9fff1721e2d6a01ee0570bed9708873cce23'
 
 
 def _initialization_context(controller, run):

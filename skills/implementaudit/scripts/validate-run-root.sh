@@ -187,6 +187,18 @@ def phase_member(relative):
     return None
 
 
+def roadmap_lines(lines):
+    # A blank can precede another numbered row or a new table.
+    gap=False
+    for line in lines:
+        if not line.strip():
+            gap=True
+            continue
+        if gap and not re.match(r"^[ \t]*\|[ \t\x60]*[0-9]",line):yield ""
+        gap=False
+        yield line
+
+
 placeholders = {'', '-', 'none', 'pending', 'todo', 'tbd', 'unknown', 'n/a', 'not applicable'}
 def check_action(value, key, refuse):
     value = value.lower()
@@ -1547,8 +1559,7 @@ def read_member(path,textual=True,snapshot=None):
 PY
 }
 
-# Both disposition and DONE consume logical phase rows from the same
-# pinned validator. The standalone continuity transport has no phase helper.
+# Disposition and DONE share phase rows without requiring the phase helper.
 phase_parser() {
   live_record_syntax
   cat <<'PY'
@@ -1627,7 +1638,7 @@ def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=
 
 
 def phase_rows(text):
-    return table_rows("\n".join(live_lines(text)),phases=True)
+    return table_rows("\n".join(roadmap_lines(live_lines(text))),phases=True)
 
 def require_identity(text,number,required=True):
     lines=text.splitlines()
