@@ -1501,10 +1501,17 @@ lines=list(live_lines(roadmap.read_text(encoding="utf-8-sig"))) if roadmap.is_fi
 # Retain the isolated headerless number/objective pair.
 lines=[line.strip(" \t") for line in lines]
 active=len(lines)==1 and bool(re.fullmatch(r"\|[ \t]*\d+[ \t]*\|(?:[^|\\]|\\.)+\|",lines[0]))
+# Outside the isolated pair, an unheaded row can veto but not grant.
+other_table=False
 for line in roadmap_lines(lines):
  cells=record_cells(line)
- if not line.startswith("|"):active=False
- elif not active:active=phase_header(cells)
+ if not line.startswith("|"):active=other_table=False
+ elif not active:
+  active=phase_header(cells)
+  if not active and not other_table:
+   match=re.match(r"^\|[ \t]*([0-9]+)[ \t]*\|",line)
+   if not match:other_table=True
+   elif match[1]==str(phase_no):die('ROADMAP does not contain exactly one matching phase row')
  else:
   try: number=phase_number(cells)
   except ValueError as error: die(str(error))

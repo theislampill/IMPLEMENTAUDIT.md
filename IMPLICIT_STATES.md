@@ -4074,10 +4074,13 @@ A blank line before the next numbered row keeps the phase header for
 root, closure and mutation checks. A new table starts its own scope.
 See the road-gap cases in tests/turn-disposition-cases.py and the
 duplicate grant control in tests/phase-validation.test.sh.
-The full root reader requires every numeric ROADMAP phase to resolve and
-to be observed in the phase walk. A missing bank cannot dispense with a
-declared phase. Only a selected open, unnumbered current phase with the
-pristine shipped ROADMAP can use the undispatched template exception.
+With a phases folder, every numbered ROADMAP row requires its phase file
+and observation in the walk, even after prose or in another table. Only
+phase tables supply phase status. An unheaded conflicting number cannot
+authorize mutation. See the additional-phase and issue controls in
+tests/turn-disposition-cases.py and tests/phase-validation.test.sh.
+Before dispatch, an open run without a current phase number or a phases
+folder may omit unfinished specifications. Finished phases need files.
 Discovery compares filename
 components using the host's path rules and fails on enumeration errors.
 The Windows wrong-line contrast and missing-bank controls live in

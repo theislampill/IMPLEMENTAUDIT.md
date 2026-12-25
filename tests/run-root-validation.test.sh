@@ -49,6 +49,18 @@ full = work / "full" / "root"
 shutil.copytree("fixtures/run-root-example", full)
 road = full / "ROADMAP.md"
 original = road.read_text(encoding="utf-8")
+
+# G-row-below-a-sentence: a physical numbered row still needs its file.
+continued = work / "continued"
+shutil.copytree(full, continued)
+spec = continued / "phases/phase-1.md"
+(continued / "phases/phase-2.md").write_text(spec.read_text().replace("# Phase 1", "# Phase 2"))
+(continued / "ROADMAP.md").write_text(original.replace(
+    "| 1 | Fix greeting casing | none | pending |",
+    "| 1 | Fix greeting casing | none | done |\n| 2 | Update the readme | 1 | open |\n\n"
+    "One more:\n\n| 3 | Third phase | 2 | open |"))
+expect("validate-run-root", [continued], "ROADMAP names phase 3 but phases/phase-3.md is missing")
+
 for pad in ("", "  ", "\t"):
     record.write_bytes(ledger.replace("## Andon log", pad + "## Andon log").encode())
     expect("validate-run-root", ["--ledger", record], "regression reached 3 distinct linked occurrences")
