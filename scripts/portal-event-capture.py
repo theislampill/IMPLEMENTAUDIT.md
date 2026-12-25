@@ -90,10 +90,12 @@ SOURCE_CONTRACTS[LINEAGE_PROFILE] = SOURCE_CONTRACTS[IMKE_PROFILE] | {
 SOURCE_CONTRACTS[CLAIM_SCAN_PROFILE] = SOURCE_CONTRACTS[LINEAGE_PROFILE] | {
     'scripts/check-public-claim-boundaries.sh': '5ee3efb2ae40eda1d6e475967ef378d7457831c740dd119e159aa4818ddf0361',
 }
-# V11 parses each distinct page text once in the checker. Its diagnostics, the
+# V11 parses each distinct page text once in the checker, without line positions,
+# and skips the verdict pattern where no verdict word occurs. The diagnostics, the
 # 49 portal invocations and the V1-V10 bindings are unchanged.
 SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[CLAIM_SCAN_PROFILE] | {
-    'scripts/check-docs-portal.py': '8d3e259f2061b3edf7a33a75a1ca110fbc20bfb7fd64f9effc692ca8a325fdad',
+    'scripts/check-docs-portal.py': 'ea5e8e657b5bde26b02302beee92cc0f2ac9b0dc50e445519ac4568d21a3eefe',
+    'scripts/check-public-claim-boundaries.sh': 'b3372dd941d79dde8bd93ca8d0dd81a4177bd8af0a7db486aaf8f6249fc5dfed',
 }
 
 

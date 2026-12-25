@@ -311,7 +311,8 @@ def check_proof_wording(path, text):
     posix = path.as_posix()
     if any(posix.startswith(prefix) for prefix in proof_exempt_prefixes):
         return
-    if not proof_verdict_re.search(text):
+    # Every alternative of the pattern contains one of these two words.
+    if ("PROVEN" not in text and "SURPASSED" not in text) or not proof_verdict_re.search(text):
         return
     for line_no, line in enumerate(text.splitlines(), start=1):
         if not proof_verdict_re.search(line):

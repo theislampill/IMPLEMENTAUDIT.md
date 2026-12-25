@@ -434,7 +434,13 @@ def rel_href(current: dict, target: dict | str) -> str:
     return rel
 
 
-class AttrCollector(HTMLParser):
+class PageParser(HTMLParser):
+    def updatepos(self, i: int, j: int) -> int:
+        """Skip line and column counting: no collector reads a position."""
+        return j
+
+
+class AttrCollector(PageParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
@@ -452,7 +458,7 @@ class AttrCollector(HTMLParser):
         self.handle_starttag(tag, attrs)
 
 
-class H2Collector(HTMLParser):
+class H2Collector(PageParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
@@ -465,7 +471,7 @@ class H2Collector(HTMLParser):
             self.ids.append(data["id"])
 
 
-class LinkCollector(HTMLParser):
+class LinkCollector(PageParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[dict] = []

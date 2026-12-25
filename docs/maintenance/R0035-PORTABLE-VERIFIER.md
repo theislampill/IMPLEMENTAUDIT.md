@@ -572,7 +572,8 @@ public-claim checker source hashes in `SOURCE_CONTRACTS`, together with the
 source-license control helper invoked by the docs test. V5 admits those reviewed
 source-license controls without changing the portal invocation population.
 V6–V10 bind later reviewed test and scanner bytes, and V11 binds the checker that
-parses each distinct page text once; each keeps the same invocation population.
+parses each distinct page text once and the claim scan that skips its verdict
+pattern where no verdict word occurs; each keeps the same invocation population.
 V4 retains its separate claim-language control contract. The V1–V10 source
 contracts and their limits remain available with their original
 bindings so retained requests continue to receive the same checks.
