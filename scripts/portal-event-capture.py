@@ -31,8 +31,9 @@ RELEASE_PROFILE = "DOCS_PORTAL_TEST_V6"
 QARCH_PROFILE = "DOCS_PORTAL_TEST_V7"
 IMKE_PROFILE = "DOCS_PORTAL_TEST_V8"
 LINEAGE_PROFILE = "DOCS_PORTAL_TEST_V9"
-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V10"
-PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, QARCH_PROFILE, IMKE_PROFILE, LINEAGE_PROFILE, CURRENT_PROFILE)
+CLAIM_SCAN_PROFILE = "DOCS_PORTAL_TEST_V10"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V11"
+PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, QARCH_PROFILE, IMKE_PROFILE, LINEAGE_PROFILE, CLAIM_SCAN_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
@@ -86,8 +87,13 @@ SOURCE_CONTRACTS[IMKE_PROFILE] = SOURCE_CONTRACTS[QARCH_PROFILE] | {
 SOURCE_CONTRACTS[LINEAGE_PROFILE] = SOURCE_CONTRACTS[IMKE_PROFILE] | {
     'tests/docs-portal.test.sh': '9da05c72cbb13558e954de90514824a2a23f4e1c99fd46ffc32b704209113cd0',
 }
-SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[LINEAGE_PROFILE] | {
+SOURCE_CONTRACTS[CLAIM_SCAN_PROFILE] = SOURCE_CONTRACTS[LINEAGE_PROFILE] | {
     'scripts/check-public-claim-boundaries.sh': '5ee3efb2ae40eda1d6e475967ef378d7457831c740dd119e159aa4818ddf0361',
+}
+# V11 parses each distinct page text once in the checker. Its diagnostics, the
+# 49 portal invocations and the V1-V10 bindings are unchanged.
+SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[CLAIM_SCAN_PROFILE] | {
+    'scripts/check-docs-portal.py': '8d3e259f2061b3edf7a33a75a1ca110fbc20bfb7fd64f9effc692ca8a325fdad',
 }
 
 
@@ -494,11 +500,11 @@ def observed_sources(root):
     result = {test: test_member, checker: checker_member}
     # V9 and V10 share both initial selectors. Bind the distinguishing
     # member from the same observation used for complete source receiving.
-    if selected == LINEAGE_PROFILE and CURRENT_PROFILE in candidates:
+    if selected == LINEAGE_PROFILE and CLAIM_SCAN_PROFILE in candidates:
         claim = "scripts/check-public-claim-boundaries.sh"
         _, member = read(root / claim)
-        if member["sha256"] == contracts[CURRENT_PROFILE][claim]:
-            selected = CURRENT_PROFILE
+        if member["sha256"] == contracts[CLAIM_SCAN_PROFILE][claim]:
+            selected = CLAIM_SCAN_PROFILE
         elif member["sha256"] != contracts[LINEAGE_PROFILE][claim]:
             raise CaptureError("unsupported portal source contract: " + claim)
         result[claim] = member
