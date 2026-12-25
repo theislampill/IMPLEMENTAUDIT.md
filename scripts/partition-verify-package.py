@@ -30,6 +30,9 @@ import sys
 import tempfile
 import time
 
+# Loading the compiler must not leave a cached file inside the package.
+sys.dont_write_bytecode = True
+
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "scripts/verify-package.sh"
 COMPILER = "skills/implementaudit/scripts/compile-work-graph.py"

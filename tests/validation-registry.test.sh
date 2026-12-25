@@ -1142,9 +1142,11 @@ def run(count, where, only=None):
     codes = []
     for part in range(count):
         if only is None or part in only:
-            process = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/partition-verify-package.py"),
+            process = subprocess.run([sys.executable, str(ROOT / "scripts/partition-verify-package.py"),
                                       "--repo-root", str(repo), "run", "--part", str(part), "--parts", str(count),
-                                      "--out", str(where)], capture_output=True, text=True)
+                                      "--out", str(where)], capture_output=True, text=True,
+                                     env={k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"})
+            checked(not list(repo.rglob("__pycache__")), "the split left cached files in the package")
             checked("verify-package: ok" not in process.stdout, "a part printed the complete-registry marker")
             codes.append((process.returncode, process.stdout))
     return codes
