@@ -160,6 +160,76 @@ def main():
                  contains='ROADMAP names phase 3 but phases/phase-3.md is missing' if extra else '',
                  expected_exit=int(bool(extra)))
 
+        def detached(root, record, gap, local='open', declared=False):
+            road = root/'ROADMAP.md'
+            text = road.read_text()
+            phase = (root/'phases/phase-1.md').read_text()
+            if record.name == 'handoff.md':
+                text = text.replace('| pending |', '| done |')
+                phase = phase.replace('Status recorded here.', 'Status: done').replace('- [ ]', '- [x]')
+                (root/'phases/phase-1.md').write_text(phase)
+            for n in (2, 3):
+                body = phase.replace('# Phase 1', f'# Phase {n}')
+                if n == 3:
+                    body = body.replace('Status: done', 'Status: ' + local)
+                (root/f'phases/phase-{n}.md').write_text(body)
+            first = '| 1 | Fix greeting casing | none | done |'
+            assert first in text
+            third = '| 3 | Third phase | 2 | ' + ('done' if declared else 'open') + ' |'
+            road.write_text(text.replace(first, first + '\n| 2 | Update the readme | 1 | done |\n\n' + gap + third))
+            if record.name == 'handoff.md':
+                subprocess.run(['bash', str(args.helper), str(root)], cwd=args.repo_root, check=True,
+                               stdout=subprocess.DEVNULL, timeout=30)
+
+        cure = 'put the row under a phase header or label the other table'
+        for label, gap in (('sentence', 'One more:\n\n'), ('section', '## Additional phases\n\n'),
+                           ('elsewhere', '## Execution\n\nOne more came later.\n\n')):
+            case('detached-' + label, 'TERMINAL_CLOSURE', False,
+                 lambda r,p: detached(r,p,gap), contains=cure, expected_exit=1)
+            case('detached-handoff-' + label, 'AUDITED_HANDOFF', True,
+                 lambda r,p: detached(r,p,gap), expected_exit=0)
+        case('detached-done-file', 'TERMINAL_CLOSURE', False,
+             lambda r,p: detached(r,p,'One more:\n\n','done'), contains=cure, expected_exit=1)
+        for local in ('open','done'):
+            case('detached-restored-' + local, 'TERMINAL_CLOSURE', local == 'done',
+                 lambda r,p: detached(r,p,'| # | Phase | Depends on | Status |\n|---|---|---|---|\n',local,True),
+                 contains='nonterminal declared phase' if local == 'open' else '', expected_exit=int(local == 'open'))
+        for label, block in (('issue', '| # | Issue | Owner | Status |\n|---|---|---|---|\n| 1 | Ticket | team | open |'),
+                             ('example', '~~~example\n| 1 | Example | none | open |\n~~~')):
+            case('detached-' + label, 'TERMINAL_CLOSURE', True,
+                 lambda r,p: replace(r/'ROADMAP.md', 'Thinking file:', block + '\n\nThinking file:'), expected_exit=0)
+
+        def phase_bank(root, record, rows, local):
+            detached(root, record, '', local, True)
+            replace(root/'ROADMAP.md', '| 3 | Third phase | 2 | done |', rows)
+
+        for label, rows in (
+                ('missing', ''),
+                ('bullet', '- Phase 3: Third phase (open)'),
+                ('bold', 'One more:\n\n| **3** | Third phase | 2 | open |'),
+                ('other', '| Stage | Goal | State |\n|---|---|---|\n| 3 | Third phase | open |'),
+                ('done-file', '')):
+            case('bank-' + label, 'TERMINAL_CLOSURE', False,
+                 lambda r,p: phase_bank(r,p,rows,'done' if label == 'done-file' else 'open'),
+                 contains=cure if label == 'bold' else 'undeclared phase file: phases/phase-3.md', expected_exit=1)
+
+        def finished_bank(root, record, mode):
+            done = '| 3 | Third phase | 2 | done |'
+            phase_bank(root, record, done, 'done')
+            if mode == 'fix':
+                (root/'phases/phase-1.fix.md').write_text('# Bounded fix for phase 1\n')
+            elif mode == 'defer':
+                replace(root/'ROADMAP.md', done, done.replace('done','deferred'))
+                replace(root/'phases/phase-3.md', 'Status: done',
+                        'Status: deferred\nOwner decision: defer the third phase')
+            elif mode == 'dash':
+                replace(root/'ROADMAP.md', done, done + '\n\n| - | note |\n| 3 | Another | 2 | open |')
+
+        for mode in ('blank-line','fix','defer','dash'):
+            case('bank-' + mode, 'TERMINAL_CLOSURE', mode != 'dash',
+                 lambda r,p: finished_bank(r,p,mode), contains=cure if mode == 'dash' else '',
+                 expected_exit=int(mode == 'dash'))
+
         def split_roadmap(root, record, shape):
             road = root/'ROADMAP.md'
             status = 'done' if record.name == 'closure.md' else 'pending'

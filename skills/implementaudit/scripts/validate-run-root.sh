@@ -1462,8 +1462,7 @@ def state_title(title):
     return title.strip(" \t").lower() if title.isascii() else None
 
 def phase_cell(value):
-    # The number of the phase that the Phase cell names, or the name of the
-    # time before phase 1. The reader of an unsupported number refuses it.
+    # Phase number or prephase name; the reader rejects unsupported numbers.
     try:
         return phase_named(value) or phase_value(value)
     except ValueError:
@@ -1471,8 +1470,7 @@ def phase_cell(value):
         return "".join(part or "" for part in name.groups()[1:]) if name else value
 
 def phase_records(lines):
-    # Each physical owner supplies its own live lines. Bind the layout
-    # before projecting either phase operand. Never infer Occ from width.
+    # Bind each owner's live layout before either projection; width never gives Occ.
     section=""
     width=None
     for line in lines:
@@ -1529,8 +1527,7 @@ def read_member(path,textual=True,snapshot=None):
     info=path.lstat()
     if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or (textual and info.st_size>1_000_000):
         raise ValueError('unsafe yield read-set member')
-    # Windows has a creation time as st_ctime for a path and, from CPython
-    # 3.12, a change time for an open file. Compare it only within one kind.
+    # Windows st_ctime: path creation vs 3.12+ open-file change. Compare like kinds.
     common=lambda x:[x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns]
     signature=lambda x:common(x)+[x.st_ctime_ns]
     if snapshot is not None:snapshot.parent.mkdir(parents=True,exist_ok=True)
@@ -1544,8 +1541,7 @@ def read_member(path,textual=True,snapshot=None):
             data=handle.read(1_000_001);digest.update(data)
             if copied is not None:copied.write(data)
         else:
-            # A consumed capture is fingerprinted as bytes. Its native owner
-            # decides content applicability; no text encoding or log-size cap.
+            # Hash capture bytes without codec or log cap; native owner decides relevance.
             data=None
             while True:
                 chunk=handle.read(65536)
@@ -1616,29 +1612,36 @@ def decision_rows(text, columns):
                    for k,cell,raw in zip(header,cells,original)}
 
 
-def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`',phases=False):
+def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`',phases=False,terminal=False):
     if decision_columns:
         yield from decision_rows(text,decision_columns)
         return
     header=None
+    other_header=False
     for line in text.splitlines():
         line=line.lstrip(" \t")
         if not line.startswith('|'):
             header=None
+            other_header=False
             continue
         cells=record_cells(line,cell_padding)
         if cells and all(re.fullmatch(r':?-+:?',c) for c in cells):continue
         if header is None:
             if phases:cells=[c.title() for c in cells]
-            if phases and not phase_header(cells):continue
+            if phases and not phase_header(cells):
+                if terminal and not other_header and cells:
+                    if re.fullmatch(r"(?:Phase )?[*_]*[0-9]+[.*_]*",cells[0]):
+                        raise ValueError("ROADMAP.md: ambiguous row "+cells[0]+"; put the row under a phase header or label the other table")
+                    other_header=bool(cells[0].strip("- "))
+                continue
             if (phases or unique_headers) and len(cells)!=len(set(cells)):raise ValueError('duplicate record table header')
             header=cells;continue
         if len(cells)!=len(header):raise ValueError('malformed record table')
         yield dict(zip(header,cells))
 
 
-def phase_rows(text):
-    return table_rows("\n".join(roadmap_lines(live_lines(text))),phases=True)
+def phase_rows(text,terminal=False):
+    return table_rows("\n".join(roadmap_lines(live_lines(text))),phases=True,terminal=terminal)
 
 def require_identity(text,number,required=True):
     lines=text.splitlines()
@@ -1664,8 +1667,7 @@ def phase_status(text):
     return values[0].strip().lower() if values else ""
 
 def open_failures(text):
-    # The first "- [fail]" line of the last results that no later
-    # "- [pass]" line of the same criterion follows.
+    # First [fail] in final results with no later [pass] for that criterion.
     parts=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_VERIFY[ \t]*\r?$",text)
     if len(parts)<2:return None
     names=[]
@@ -1727,8 +1729,7 @@ def phase_captures(source,root,seen=None,name="this phase"):
             if match and (not local.startswith(("evidence/","evidence\\") if os.name=="nt" else "evidence/") or
                           any(x in ("",".","..") for x in re.split(r"[/\\]",local))):
                 raise ValueError("expected output requires canonical run-local evidence")
-            # Classify the bound recorder operand before the exemption,
-            # with or without a coverage field. A literal file stays observed.
+            # Classify the bound recorder before exemption even without coverage; observe literal files.
             if fields.get("coverage","").casefold() == "full":
                 operand = declaration.whole(bad_command_row, legacy=not match)
                 if not match and declaration.legacy_reference(operand):
@@ -1832,14 +1833,13 @@ class ChildRefusal(ValueError):
 def run(command,allowed=(0,)):
     # This bounds a read-only helper, never the governor's audit/retry lifecycle.
     if os.name=='nt' and command[0]=='bash':
-        # Windows SearchPath can choose System32/bash.exe (WSL) before PATH.
-        # Use the same explicit Git Bash owner as read-canonical-pair.py.
+        # Pin Git Bash as read-canonical-pair.py does: SearchPath may prefer System32 WSL.
         bash=Path(r'C:\Program Files\Git')/'bin/bash.exe'
         if not bash.is_file():refuse('unsupported Windows owner setup: this check starts the Bash of Git for Windows from '
                                      r'C:\Program Files\Git; install Git for Windows in that default folder')
         command=[str(bash),
                  *(value.replace('\\','/') if re.match(r'^[A-Za-z]:\\',value) else value for value in command[1:])]
-    # Private temporary directory, removed after the owner; never through a link or a replaced directory.
+    # Remove private temp after owner; never follow links or replacements.
     home=tempfile.mkdtemp()
     try:
         made=os.lstat(home);env=dict(os.environ,TMPDIR=home,TMP=home,TEMP=home)
@@ -1996,8 +1996,7 @@ try:
         reader=[sys.executable,'-B',str(owner/'read-canonical-pair.py'),'--run-root',str(root),'--output',str(pair),'--native-guards']
         ahead=None
         if args.disposition=='NONTERMINAL_YIELD':
-            # Read yield beside selection; receive it in serial refusal order.
-            # Bind the review owner first so its guard spans the read.
+            # Bind review first, then overlap yield with selection in serial refusal order.
             review_path=owner.parents[2]/'scripts/check-cold-review-contract.sh' # source repo
             try:review_first=[safe_read(review_path)[1] if os.path.lexists(review_path) else None]
             except (OSError,ValueError):review_first=[]
@@ -2017,21 +2016,17 @@ try:
             return len(cells)==4 and cells[0]==cells[-1]=="" and cells[1].strip(" \t") in receiver
         def live_text(raw,is_packet=False,is_report=False):
             text=raw.decode("utf-8")
-            # Packet keys and markers keep their physical presentation. A
-            # signature on an initial fence is not part of the fence token.
+            # Keep physical packet syntax; initial fence excludes signature.
             if not is_packet or re.match(r"^\ufeff[^\S\r\n\v\f\x1c-\x1e\x85\u2028\u2029]*(?:(?:[-*+]|[0-9]+[.])[ \t]*)?(?:\x60{3,}|~{3,})",text):
                 text=text.removeprefix("\ufeff")
-            # Records of the report and fields of the packet also count in a
-            # code block that is not labelled example. A marker never does.
+            # Non-example blocks count report rows and packet fields, never markers.
             records=report_record if is_report else packet_field if is_packet else None
             return "\n".join(line for _,line in iter_declarations(text.splitlines(),records=records))
         documents=[state]+[live_text(safe_read(p)[0],p==packet,p==closure) for p in (closure,packet,response) if p]
         # Positive proof is deliberately narrower than conflict detection.
         markers=lambda text:re.findall(r'(?m)^[ \t]*(AUDIT_START|AUDIT_VERIFY|AUDIT_GAPS|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)[ \t]*$',text)
         def without_own_markers(text,own):
-            # STATE.md and the response may repeat the markers of the
-            # report, or that of the packet: once, in order, each alone on
-            # its line.
+            # STATE and response may repeat report or packet markers once, in order, each alone.
             lines=text.splitlines();found=[line.strip(' \t') for line in lines if line.strip(' \t') in own]
             if found!=[marker for marker in own if marker in found]:return text
             return "\n".join(line for line in lines if line.strip(' \t') not in own)
@@ -2079,7 +2074,10 @@ try:
                 refuse('unsupported active rehearsal dependency')
             run(['bash',str(owner/'validate-phase.sh'),str(phase),'--observe'])
             return phase_text
+        bank=set()
         for phase in (root/'phases').rglob('phase-*.md'):
+            if closure and phase.parent==root/'phases' and re.fullmatch(r'phase-[0-9]+\.md',phase.name):
+                bank.add(phase.stem[6:])
             # Check dependencies here; their owner decides DONE captures.
             contained(phase)
             phase_text=live_phase(phase)
@@ -2100,8 +2098,7 @@ try:
             closure_claims=[c for line in text.splitlines() if (c:=protocol_claim(line))]
             non_closure_docs=[without_own_markers(doc,('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE'))
                               for doc in [state]+[live_text(safe_read(p)[0],p==packet) for p in (packet,response) if p]]
-            # Keep bare positive proof for the final round while matching
-            # check-marker-order.sh [ :\t] delimiter semantics on round/post-terminal events.
+            # Final proof stays bare; round/post-terminal events use check-marker-order.sh [ :\t].
             sequence=[];seen_complete=False;post_complete_adverse=False
             for line in text.splitlines():
                 stripped=line.strip(' \t')
@@ -2166,8 +2163,7 @@ try:
             for line in text.splitlines():
                 if re.match(r'(?i)^(deferral-resolution|resolved-history)\b',line):
                     for rel in re.findall(r'(?:authority-file|resolution-file):\s*([^|\n]+)',line):contained(rel.strip())
-            # Discover the actual transaction namespace before map admission;
-            # an omitted canonical JSON member must not erase a known duty.
+            # Discover transactions before map admission so missing JSON cannot hide a duty.
             transaction_root=root/'mutation-transactions'
             if os.path.lexists(transaction_root):
                 if not transaction_root.is_dir():refuse('mutation transaction namespace is not a directory')
@@ -2200,11 +2196,11 @@ try:
                 if not value or any(p in {'.','..'} for p in re.split(separators,value)):return False
                 if os.name=='nt':value=re.sub(r'^/([A-Za-z])(?=/)',r'\1:',value)
                 if Path(value).is_absolute():return Path(value)==root
-                # The path that claim-run.sh prints begins at the top folder of the repository.
+                # claim-run.sh prints repo-relative paths.
                 prefix=run(['git','-C',str(root),'rev-parse','--show-prefix'],allowed=(0,128)).stdout.strip()
                 return bool(prefix) and Path(value)==Path(prefix)
             if not selects_run_root(inventory_fields.get('Steer directory')):refuse('closure steer inventory does not select this run root')
-            phases=list(phase_rows(roadmap))
+            phases=list(phase_rows(roadmap,terminal=True))
             if not phases:refuse('no declared phase population')
             order="IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE".split()
             result_form="; the template has '- <criterion>' below '## Acceptance criteria' and, after IMPLEMENTAUDIT_PHASE_VERIFY, one line '- [pass] <criterion>: <evidence>' for each in the same order"
@@ -2261,6 +2257,8 @@ try:
             last=max(numbers,key=int)
             if cursor not in numbers and (cursor!=str(int(last)+1) or numbers[last]=="deferred" or (root/"phases"/("phase-"+cursor+".md")).exists()):
                 refuse("undeclared current phase: the Phase cell of STATE.md has '"+quoted(phase_cell_text())+"'; it needs the number of a phase of ROADMAP.md, or the next number after the last one when all of them are finished")
+            for n in sorted(bank-numbers.keys()):
+                refuse_phase("undeclared phase file",n,"declare it in the ROADMAP.md phase table before closure")
             for verdict in re.findall(r'(?m)^cold-review: disposition: ([^|]+)',state):
                 if verdict.strip()!='PASS':refuse('nonterminal current cold-review disposition')
             for section,allowed in (('AGENTS_UPDATE_DECISION',{'updated','not warranted','OWNER DECISION'}),('CONTINUITY_DECISION',{'none','updated','deferred','OWNER DECISION'})):
