@@ -205,7 +205,7 @@
   "schema": "implementaudit.c5-execution-selection.v1",
   "scratch_mount": "/tmp",
   "selection_origins": {
-    "base_actual_member": "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-budget10-python312.json",
+    "base_actual_member": "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-budget11-python312.json",
     "base_logical_key": "fixtures/work-graph-c5-inputs/system-python312.json",
     "provider_actual_member": "fixtures/work-graph-c5-inputs/package-r5-hosted-single-copy-image23-python312.json"
   },

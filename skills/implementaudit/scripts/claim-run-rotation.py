@@ -149,8 +149,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 210014
-_PROJECTION_MODULE_SHA256 = '373440a8a99172660b8c48e7951518f1bdff13d87a98d87c6ef31f7f54e9cd37'
+_PROJECTION_MODULE_BYTES = 210410
+_PROJECTION_MODULE_SHA256 = '9669726c58b289c3c51b91f2c9de72094a9467fcad82cdc70e9fce6163d9d3a8'
 _TYPED_PAIR_MODULE_BYTES = 71521
 _TYPED_PAIR_MODULE_SHA256 = '0bdcdfdb7806f3567184e7e32153f7382f91f0c6cab86c0ba0677f49037d6df7'
 
@@ -296,6 +296,11 @@ def git_environment():
 
 
 def git_process(repo, *args, input_bytes=None):
+    # -m describes the entire transaction. Use it only for the NUL-framed
+    # unchanged HEAD guard, never for a real move or a verify of absence.
+    if (args == ("update-ref", "--stdin", "-z") and input_bytes and
+            re.search(rb"\0update HEAD\0(?!0{40}\0)([0-9a-f]{40})\0\1\0", input_bytes)):
+        args += ("-m", "IMPLEMENTAUDIT guarded ref transaction (HEAD unchanged)")
     try:
         return subprocess.run([fixed_git(), "--no-replace-objects", "-C", str(repo), "-c", f"core.hooksPath={os.devnull}", *args],
                               input=input_bytes, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -1792,7 +1797,14 @@ def update_refs(context, updates, guards, *, observation=None, claim_recheck=Non
             raise CASFailure("expected-old authority or namespace guard changed")
         chunks = [b"start\0"]
         for ref, oid in sorted(guards.items()):
-            chunks.append(b"verify " + ref.encode() + b"\0" + (oid or ZERO).encode() + b"\0")
+            if ref == "HEAD" and oid is not None and oid != ZERO:
+                # A committed verify can log HEAD as deleted. Keep both locks
+                # and log the unchanged value using the same expected old OID.
+                if type(oid) is not str or not OID.fullmatch(oid):
+                    raise RotationError("invalid HEAD guard")
+                chunks.append(b"update HEAD\0" + (oid.encode() + b"\0") * 2)
+            else:
+                chunks.append(b"verify " + ref.encode() + b"\0" + (oid or ZERO).encode() + b"\0")
         for ref, (new, old) in sorted(updates.items()):
             chunks.append(b"update " + ref.encode() + b"\0" + new.encode() + b"\0" + (old or ZERO).encode() + b"\0")
         chunks.extend((b"prepare\0", b"commit\0"))
@@ -5663,8 +5675,14 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 262052
-_INITIALIZATION_VALIDATOR_SHA256 = '76e976a82a53e0db36b0fa53aad6a6e0829b87a1e9f9e891a3941278bd3166f5'
+_INITIALIZATION_VALIDATOR_BYTES = 222774
+_INITIALIZATION_VALIDATOR_SHA256 = 'cc4fadfd438ce589c32e236b9e640862ab37270017cb5f50588cc557ce311399'
+_INITIALIZATION_SOURCE_PINS = {
+    'validate-phase.sh': (142039, '2a938248b5519c0c9475c68733129cd81c4789f41d36a7b117af4ecb0d9ae999'),
+    'record_syntax.py': (63108, '66ec34db75018f457892c6e5108950d914302e279c701a25bab274ec6783d40c'),
+    'strict-reader.py': (214807, 'dc3f38cf2be4902d16e78819d230bba6e4dd33716fd4594c203014cca1ff49c0'),
+    'phase-goal.txt': (13099, 'a3bbd43bfac8acef43d1468837256aaea196c1c33b41aab6b0e391a0a576d5c7'),
+}
 
 
 def _initialization_context(controller, run):
@@ -5691,9 +5709,11 @@ def _initialization_sources():
     names = ('claim-run.sh', 'claim-run-rotation.py', 'canonical_custody.py',
              'validate-run-root.sh', 'read-canonical-pair.py', 'validate-phase.sh',
              'check-respec-impact-set.sh', 'rotate-canonical-state.py',
-             'canonical_hot_projection.py', 'canonical_rotation_inputs.py')
+             'canonical_hot_projection.py', 'canonical_rotation_inputs.py',
+             'record_syntax.py', 'strict-reader.py')
     paths = [owner / name for name in names]
     paths += [owner.parent / 'templates' / name for name in _INITIALIZATION_TEMPLATES]
+    paths.append(owner.parent / 'templates' / 'phase-goal.txt')
     optional = owner.parents[2] / 'scripts/check-cold-review-contract.sh'  # source repo: optional cold-review checker
     if os.path.lexists(optional):
         paths.append(optional)
@@ -5702,10 +5722,12 @@ def _initialization_sources():
         raw = read_regular(path, max_bytes=1024 * 1024)
         rows.append({'path': str(path), 'bytes': len(raw), 'mode': stat.S_IMODE(os.lstat(path).st_mode),
                      'sha256': _sha256(raw)})
-    validator = read_regular(owner / 'validate-run-root.sh', max_bytes=1024 * 1024)
-    if (len(validator) != _INITIALIZATION_VALIDATOR_BYTES or
-            _sha256(validator) != _INITIALIZATION_VALIDATOR_SHA256):
+    captured = {path.name: (row['bytes'], row['sha256']) for path, row in zip(paths, rows)}
+    if captured.get('validate-run-root.sh') != (_INITIALIZATION_VALIDATOR_BYTES, _INITIALIZATION_VALIDATOR_SHA256):
         raise RotationError('initialization validator differs from the paired owner source')
+    for name, identity in _INITIALIZATION_SOURCE_PINS.items():
+        if captured.get(name) != identity:
+            raise RotationError('initialization source differs from the paired owner: ' + name)
     return rows, paths
 
 
@@ -5761,6 +5783,8 @@ def _initialization_validator(context, scope, root):
     if result.returncode:
         detail = result.stderr[-4096:].decode('utf-8', 'replace')
         raise RotationError('initialization validation refused: ' + detail.strip())
+    if not scope and result.stdout != b'validate-run-root: retained observation ok\n':
+        raise RotationError('initialization validation refused: invalid retained run answer')
 
 
 def _initialization_claim(context):
@@ -6150,6 +6174,8 @@ def _validate_retained_phases(context, target, paths):
         if result.returncode:
             raise RotationError('initialization phase validation refused: ' +
                                 result.stderr[-4096:].decode('utf-8', 'replace').strip())
+        if result.stdout != b'validate-phase: retained observation ok\n':
+            raise RotationError('initialization phase validation refused: invalid retained phase answer')
 
 
 def _validate_initialized_content(context, population):

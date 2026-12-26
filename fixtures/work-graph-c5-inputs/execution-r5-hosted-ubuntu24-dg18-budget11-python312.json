@@ -9,8 +9,8 @@
     "version": "0.2.3.post1"
   },
   "expected_archive_members": {
-    "canonical_plugin": 76,
-    "standalone_compatibility": 73
+    "canonical_plugin": 78,
+    "standalone_compatibility": 75
   },
   "historical_resource_observation": {
     "scope": "HISTORICAL_SOURCE_DERIVED_LOWER_BOUND_NOT_ACTUAL_C5_EXECUTION_FAILURE",
@@ -78,10 +78,12 @@
     "skills/implementaudit/scripts/lane-survivor-inventory.sh",
     "skills/implementaudit/scripts/map-pin-chain.sh",
     "skills/implementaudit/scripts/read-canonical-pair.py",
+    "skills/implementaudit/scripts/record_syntax.py",
     "skills/implementaudit/scripts/repo-state.sh",
     "skills/implementaudit/scripts/resolve-durable-identity.py",
     "skills/implementaudit/scripts/resolve-internal-skill.py",
     "skills/implementaudit/scripts/rotate-canonical-state.py",
+    "skills/implementaudit/scripts/strict-reader.py",
     "skills/implementaudit/scripts/summarize-repo.sh",
     "skills/implementaudit/scripts/validate-audit-implement-return.py",
     "skills/implementaudit/scripts/validate-audit-spec.sh",
@@ -105,7 +107,7 @@
   "programs": {
     "scripts/build-release-asset.sh": "614c9120f17a2bf79fef5dbac3b75eda2580d196596cdf321d277bb5c9a35a9b",
     "scripts/check-package-contract.sh": "3d9a6f36c609ae2731e790f82658fdbab6bbc15f1e8cd20b6fdaced1051d9dfc",
-    "scripts/package-contract.py": "44f97585f4bef18d6efce47ecc88a4f72cfa3bc858202691f1011e8dd6959f14",
+    "scripts/package-contract.py": "0879b7855ea3b433106cd7ffc80ff819f51469929cd84fd8f10e423cf9bbb502",
     "scripts/repro-event-capture.py": "e1e40d28121f648ab1742ecc169d70e4a1f54054419225a12a696d3ac14f0d08",
     "scripts/write-release-checksums.sh": "78bc8fa6dccb89626912f5b8dc5211622b8ffe97b24d8d09ea45bb8676c2110e",
     "tests/reproducible-release-asset.test.sh": "550a92a48989a2a9987b3d51c26a3198cf4828aad28fd3ffe8815fea6399019d"

@@ -1342,6 +1342,66 @@ def mandatory_commands(lines):
 
 # END generated record syntax
 
+def strict_read(script_dir, args, inputs, facts=None):
+    """Load the verified reader once. A missing result cannot authorize a caller."""
+    import hashlib, os, stat
+    from pathlib import Path
+    path = Path(script_dir).absolute() / "strict-reader.py"
+    size = 214807
+    try:
+        initial = path.lstat()
+        if (not stat.S_ISREG(initial.st_mode) or initial.st_size != size
+                or getattr(initial, "st_file_attributes", 0) & 1024):
+            raise ValueError("missing or invalid regular source")
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0)
+        with os.fdopen(os.open(path, flags | getattr(os, "O_NOFOLLOW", 0)), "rb") as handle:
+            if not os.path.samestat(initial, os.fstat(handle.fileno())):
+                raise ValueError("source changed")
+            source = handle.read(size + 1)
+        if hashlib.sha256(source).hexdigest() != "dc3f38cf2be4902d16e78819d230bba6e4dd33716fd4594c203014cca1ff49c0":
+            raise ValueError("unexpected reader bytes")
+        unit = {"__name__": "strict_records", "__file__": str(path)}
+        exec(compile(source, str(path), "exec"), unit)
+        return unit["check_observation"](args, inputs, facts or {}, source)
+    except (Exception, SystemExit) as exc:
+        raise ValueError("strict-reader.py: " + str(exc)) from exc
+
+def phase_capture(path):
+ import os,stat
+ info=path.lstat()
+ if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or getattr(info,'st_file_attributes',0)&1024:
+  die(f'unsafe validation input: {path}')
+ def stamp(st):
+  return [st.st_dev,st.st_ino,st.st_mode,st.st_size,st.st_mtime_ns,st.st_nlink,st.st_ctime_ns]
+ fd=os.open(path,os.O_RDONLY|getattr(os,'O_BINARY',0)|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
+ with os.fdopen(fd,'rb') as stream:
+  opened=stamp(os.fstat(fd))
+  if stamp(info)[:-1]!=opened[:-1]:die(f'validation input changed: {path}')
+  data=stream.read(info.st_size+1)
+  if len(data)!=info.st_size or opened!=stamp(os.fstat(fd)) or stamp(info)!=stamp(path.lstat()):
+   die(f'validation input changed: {path}')
+ return data,opened
+
+def phase_bank(folder):
+ import stat
+ for p in sorted(folder.iterdir()):
+  info=p.lstat()
+  if stat.S_ISLNK(info.st_mode) or getattr(info,'st_file_attributes',0)&1024:
+   die(f'unsafe phase bank member: {p}')
+  if stat.S_ISDIR(info.st_mode):yield from phase_bank(p)
+  elif p.suffix.lower()=='.md':yield p
+
+def current_fields(state_bytes):
+ current=True
+ fields={'Phase':[],'Status':[]}
+ for line in live_lines(state_bytes.decode('utf-8-sig')):
+  if line.startswith(('## ','##\t')):
+   current=line[3:].strip(' \t').lower()=='current phase'
+  elif current and line.lstrip().startswith('|'):
+   cells=record_cells(line)
+   if len(cells)==2 and cells[0] in fields:fields[cells[0]].append(cells[1])
+ return fields
+
 class PhaseSections:
     """Own section boundaries, numbered steps and their immediately attached fields."""
     names = ("Work", "Current state excerpts", "Acceptance criteria", "Mandatory commands",
@@ -1352,6 +1412,7 @@ class PhaseSections:
     def __init__(self, lines):
         self.banks = {}
         self.steps = {}
+        self.step_text = {}
         self.scopes = []
         self.errors = []
         body = None
@@ -1405,6 +1466,7 @@ class PhaseSections:
                     prior = match[1]
                     if prior in self.steps:self.errors.append("Step numbers are not unique")
                     self.steps[prior] = None
+                    self.step_text[prior] = line[match.end():]
 
     def require_unambiguous(self, refuse):
         if self.errors:refuse(self.errors[0])
@@ -1418,7 +1480,8 @@ PY
   } | "${py[@]}" -B - "$@"
 }
 
-if [ "${1:-}" = "--mutation-authority" ]; then
+if [[ ${1:-} == --mutation-authority || ${1:-} == --mutation-observation || ${1:-} == --mutation-live ]]; then
+  mutation_mode="$1"
   phase_file="${2:-}"; shift 2 || true
   phase= step= repo_root= run_root=
   while [ "$#" -gt 0 ]; do
@@ -1456,9 +1519,9 @@ if [ "${1:-}" = "--mutation-authority" ]; then
     3) roadmap_input="$run_root/ROADMAP.md" ;;
     *) printf 'validate-phase: canonical pair selection refused; root fallback is forbidden\n' >&2; exit 1 ;;
   esac
-  PYTHONDONTWRITEBYTECODE=1 phase_python "$phase_file" "$phase" "$step" "$repo_root" "$run_root" "$roadmap_input" "$observed" >"$phase_work/authority.json" <<'PY'
+  PYTHONDONTWRITEBYTECODE=1 phase_python "$phase_file" "$phase" "$step" "$repo_root" "$run_root" "$roadmap_input" "$observed" "$mutation_mode" "$reader" >"$phase_work/authority.json" <<'PY'
 import hashlib,json,os,stat
-phase_file,phase_text,step_text,repo_text,run_text,roadmap_input,observed=sys.argv[1:]; phase_no=int(phase_text); step=int(step_text)
+phase_file,phase_text,step_text,repo_text,run_text,roadmap_input,observed,mode,reader=sys.argv[1:]; phase_no=int(phase_text); step=int(step_text)
 def die(s): print('validate-phase: mutation authority '+s,file=sys.stderr); raise SystemExit(1)
 if any(part in ('.','..') for part in Path(phase_file).parts):
  die('phase path must be canonical without dot components')
@@ -1473,7 +1536,24 @@ for p in (phase, phase.parent, run):
    die(f'custody path is a symlink or reparse point: {p}')
  except OSError: die(f'custody path missing: {p}')
 if not stat.S_ISREG(os.lstat(phase).st_mode): die('phase is not regular')
-raw=phase.read_bytes()
+# Private observations bind the exact operands used by the historical
+# projection. Native views have fresh snapshot inodes at every invocation.
+private=mode!='--mutation-authority'
+live=mode=='--mutation-live'
+roadmap=Path(roadmap_input).absolute()
+native=roadmap.name=='native-ROADMAP.md'
+state=roadmap.with_name('native-STATE.md' if native else 'STATE.md')
+inputs={}
+identities={}
+def observe(path):
+ if not private:return path.read_bytes()
+ temporary=path in (state,roadmap,roadmap.parent/'resolution.json') and native
+ data,opened=phase_capture(path)
+ name=path.name if temporary else path.relative_to(run).as_posix()
+ identities[name]=[hashlib.sha256(data).hexdigest(),[] if temporary else opened]
+ if name not in ('.claimed','resolution.json'):inputs[str(path)]=data
+ return data
+raw=observe(phase)
 if hashlib.sha256(raw).hexdigest()!=observed: die('phase changed after observation')
 text="\n".join(live_lines(raw.decode('utf-8-sig'), boundaries=True))
 def one(name,source=text):
@@ -1491,32 +1571,55 @@ try:
 except ValueError as error:die(str(error))
 if one('Run root')!=run_rel: die('Run root field does not equal supplied run root')
 baseline=one('Baseline ref'); owner=one('Owner/source')
-try: claim=(run/'.claimed').read_text(encoding='utf-8').splitlines()
+try: claim=observe(run/'.claimed').decode('utf-8').splitlines()
 except OSError: die('claim metadata is missing')
 ids=[x.split('=',1)[1] for x in claim if x.startswith('claim_id=')]
 if len(ids)!=1 or not re.fullmatch(r'[0-9a-f]{32}',ids[0]): die('claim metadata lacks one v2 claim_id')
-roadmap=Path(roadmap_input)
-count=0
-lines=list(live_lines(roadmap.read_text(encoding="utf-8-sig"))) if roadmap.is_file() else []
-# Retain the isolated headerless number/objective pair.
-lines=[line.strip(" \t") for line in lines]
-active=len(lines)==1 and bool(re.fullmatch(r"\|[ \t]*\d+[ \t]*\|(?:[^|\\]|\\.)+\|",lines[0]))
-# Outside the isolated pair, an unheaded row can veto but not grant.
-other_table=False
-for line in roadmap_lines(lines):
- cells=record_cells(line)
- if not line.startswith("|"):active=other_table=False
- elif not active:
-  active=phase_header(cells)
-  if not active and not other_table:
+blocks=[]
+physical=observe(roadmap).decode("utf-8-sig").splitlines() if roadmap.is_file() else []
+lines=[line for _,line in iter_declarations(physical,blocks=blocks)]
+
+def phase_matches(rows, fenced=False):
+ # Retain the isolated headerless number/objective pair.
+ active=len(rows)==1 and bool(re.fullmatch(r"\|[ \t]*\d+[ \t]*\|(?:[^|\\]|\\.)+\|",rows[0].strip(" \t")))
+ other_table=False
+ count=0
+ physical_rows=list(roadmap_lines(rows))
+ for i,raw in enumerate(physical_rows):
+  line=raw.strip(" \t")
+  if not line.startswith("|") and line.lstrip().startswith("|"):
+   die("use ordinary ROADMAP table delimiters at column one")
+  cells=record_cells(line)
+  if not line.startswith("|"):
+   active=other_table=False
+   continue
+  if not active:
+   active=phase_header(cells)
+   if active or other_table:continue
+   # Outside the isolated pair, an unheaded row can veto but not grant.
    match=re.match(r"^\|[ \t]*([0-9]+)[ \t]*\|",line)
-   if not match:other_table=True
-   elif match[1]==str(phase_no):die('ROADMAP does not contain exactly one matching phase row')
- else:
-  try: number=phase_number(cells)
-  except ValueError as error: die(str(error))
-  if number==str(phase_no):count+=1
-if count!=1:die('ROADMAP does not contain exactly one matching phase row')
+   if not match:
+    # A note or separator alone cannot exempt later numbered rows.
+    rule=record_cells(physical_rows[i+1]) if i+1<len(physical_rows) else []
+    other_table=(len(cells)>1 and len(rule)==len(cells) and
+                 (cells[0]=="#" or any(c.isalpha() for c in cells[0])) and
+                 all(re.fullmatch(r":?-+:?",cell) for cell in rule))
+    continue
+   number=match[1]
+  else:
+   try: number=phase_number(cells)
+   except ValueError as error: die(str(error))
+   if not number:continue
+  if fenced or raw[0].isspace():
+   die("write each live ROADMAP phase row at column one outside code blocks; label an example block example")
+  if number==str(phase_no):
+   if not active:die('ROADMAP does not contain exactly one matching phase row')
+   count+=1
+ return count
+
+if phase_matches(lines)!=1:die('ROADMAP does not contain exactly one matching phase row')
+for label,body in blocks:
+ if label!="example":phase_matches(body.splitlines(),fenced=True)
 def pathok(x):
  return isinstance(x,str) and '\\' not in x and not re.match(r'^[A-Za-z]:',x) and not any(ord(c)<32 for c in x) and all(y not in ('','.','..') for y in x.split('/'))
 layout=PhaseSections(text.splitlines())
@@ -1543,17 +1646,56 @@ op,source,dest=auth['operation'],auth['source'],auth['destination']
 if op not in {'replace','patch','delete','move'} or not pathok(source): die('invalid operation or source')
 if (op=='move' and (not pathok(dest) or dest==source)) or (op!='move' and dest is not None): die('invalid destination')
 if any(x not in scope['in'] or x in scope['out'] for x in (source,dest) if x is not None): die('authority paths are outside Mutation scope')
+def step_fields_ok(body):
+    """has the text behind "Step N: " the fields target:, change:, verify: and expected: in this order, each once and with a letter or digit behind it? Needs only re.
+    A name counts at the start, behind ";" and behind a dash (en, em, or "-" and "--" between blanks; a no-break space is a blank). In code marks, quotes or brackets it is text, and so it is anywhere else"""
+    def hide(m): return re.sub(r'[\W_]', '.', m.group(0))      # its words stay, but nothing in it separates
+    text = re.sub(r'''(`+)(?!`).+?(?<!`)\1(?!`)|(?<!\w)(?:"(?:\\.|[^"\\])*"|'[^']*')(?!\w)|[\u201c\u201e][^\u201c\u201d]*[\u201c\u201d]''', hide, body); n = 1
+    while n: text, n = re.subn(r'\([^()]*\)|\[[^\[\]]*\]|\{[^{}]*\}', hide, text)      # brackets from the inside out
+    name = r'[*_]{0,3}(target|change|verify|expected):'; at = list(re.finditer(r'(?:^|;|[\u2013\u2014]|(?<!\S)--?(?=\s))\s*' + name, text))
+    values = [text[a.end():b] for a, b in zip(at, [m.start() for m in at[1:]] + [len(text)])]
+    return [m.group(1) for m in at] == ['target', 'change', 'verify', 'expected'] and all(re.match(r'[^;]*?[^\W_]', v) and not re.match(r'\s*' + name, v) for v in values)
+for step_number, body in layout.step_text.items():
+    if not step_fields_ok(body.lstrip()):
+        die(f'step {step_number} has not target, change, verify and expected in this order')
 receipt={'phase':phase_no,'step':step,'run_root':run_rel,**auth,'mutation_scope':scope}
 binding={'schema':'implementaudit.phase-mutation-authority-binding.v1','claim_id':ids[0],'owner_source':owner,'baseline_ref':baseline,**receipt}
 def encode(data,sort=False):return json.dumps(data,separators=(',',':'),ensure_ascii=False,sort_keys=sort)
 digest=hashlib.sha256(encode(binding,True).encode()).hexdigest()
-sys.stdout.write(encode({'schema':'implementaudit.phase-mutation-authority.v1',**receipt,'authority_binding_sha256':digest})+'\n')
+projection={'schema':'implementaudit.phase-mutation-authority.v1',**receipt,'authority_binding_sha256':digest}
+if private:
+ before=list(phase_bank(phase.parent))
+ if phase not in before:die('requested phase is absent from the phase bank')
+ for p in before:
+  if p!=phase:observe(p)
+ if native:observe(roadmap.parent/'resolution.json')
+ state_bytes=observe(state)
+ if live:
+  # The current table may precede its first heading in an older run.
+  # Neither an admissible resume nor READY_TO_DISPATCH permits a write.
+  fields=current_fields(state_bytes)
+  if fields['Status']!=['IN_PHASE'] or len(fields['Phase'])!=1 or phase_named(fields['Phase'][0])!=str(phase_no):
+   die('live mutation requires IN_PHASE and the requested current phase')
+  script_dir=Path(reader).absolute().parent
+  argv=['go',str(run),str(script_dir.parent/'templates'),str(phase_no),str(state),str(roadmap)]
+  try:
+   answer=strict_read(script_dir,argv,inputs,{'reference_stamps':identities})
+   if not answer.startswith('READ and complete (going on with the run): the form is right and the facts fit;'):
+    die('strict reader did not confirm the active mutation')
+  except ValueError as error:die(str(error))
+ if before!=list(phase_bank(phase.parent)):die('phase bank changed during validation')
+ projection={'projection':projection,'inputs':identities,'owner_source':owner,'baseline_ref':baseline,'live':live}
+sys.stdout.write(encode(projection)+'\n')
 PY
   authority_rc=$?
   [ "$authority_rc" -eq 0 ] || exit "$authority_rc"
   if [ "$reader_rc" -eq 0 ]; then
     PYTHONDONTWRITEBYTECODE=1 "${py[@]}" -B "$reader" --run-root "$run_root" --output "$phase_snapshot" \
       --native-guards --verify-current || exit 1
+  elif [[ "$mutation_mode" != --mutation-authority ]]; then
+    PYTHONDONTWRITEBYTECODE=1 "${py[@]}" -B "$reader" --run-root "$run_root" --output "$phase_snapshot" \
+      --native-guards --verify-current
+    [[ $? == 3 ]] || { printf 'validate-phase: mutation pair selection changed\n' >&2; exit 1; }
   fi
   # Preserve the actual phase path for capture validation. Recheck the
   # original bytes after pair receiving and before exposing any JSON.
@@ -1638,7 +1780,7 @@ if [[ ${3:-} == --retained-run ]]; then
   [[ $# == 4 && $2 == --observe && -n $4 ]] || fail "invalid retained observation"
   snapshot_identity="$4"
 fi
-content="$(phase_python "$phase_file" "$snapshot_identity" "${3:-}" "$(cd "$script_dir" && printf '%s\n' *)" <<'PY'
+content="$(phase_python "$phase_file" "$snapshot_identity" "${3:-}" "$(cd "$script_dir" && printf '%s\n' *)" "$script_dir" "${2:-}" <<'PY'
 import hashlib,os
 
 def _is_reparse(p):
@@ -1724,7 +1866,18 @@ if ".." in phase_path.parts:
                 raise SystemExit("validate-phase: unsupported external read dependency: aliased phase")
 if phase_path.is_file() and phase_path.lstat().st_nlink != 1:
     raise SystemExit("validate-phase: unsupported external read dependency: aliased phase")
-phase_bytes = phase_path.read_bytes()
+
+def die(message):
+    sys.stderr.write("validate-phase: " + message + "\n")
+    raise SystemExit(1)
+
+# The historical observation and digest feed bare projections and
+# disposition checks. Retained publication instead needs a strict form.
+ordinary = sys.argv[6] != "--observe"
+if ordinary or sys.argv[2]:
+    phase_bytes, phase_stamp = phase_capture(phase_path)
+else:
+    phase_bytes = phase_path.read_bytes()
 try:
     text = "\n".join(live_lines(phase_bytes.decode("utf-8-sig"), boundaries=True))
 except UnicodeDecodeError:
@@ -1734,10 +1887,6 @@ def quoted(value):
     if isinstance(value,str) and ("\0" in value or "\\x" in value):
         return value.replace("\\","\\\\").replace("\0","\\x00")
     return value
-
-def die(message):
-    sys.stderr.write("validate-phase: " + message + "\n")
-    raise SystemExit(1)
 
 def field(name):
     found = re.findall(rf"(?mi)^[ \t]*{re.escape(name)}[ \t]*:[ \t]*(.*)$", text)
@@ -2451,6 +2600,95 @@ if active:
             problem = "non-none scarce budget requires " + key
             break
         values.append(entries[0])
+
+def check_current_phase(scripts, templates, number):
+    # Preserve the logical run. Only the pair selector may substitute
+    # native views. A staged observation is never sent through discovery.
+    import subprocess, tempfile
+    root = run_root_anchor
+    with tempfile.TemporaryDirectory(prefix="phase-pair-") as tmp:
+        pair = Path(tmp).absolute()
+        command = [sys.executable, "-X", "utf8", "-I", "-B", str(scripts / "read-canonical-pair.py"),
+                   "--run-root", str(root), "--native-guards", "--output", str(pair)]
+
+        def select(*extra):
+            try:
+                result = subprocess.run([*command, *extra], stdout=subprocess.PIPE, timeout=120)
+            except subprocess.TimeoutExpired:
+                die("canonical pair selection timed out")
+            if result.returncode not in (0, 3) or result.stdout:
+                die("canonical pair selection refused; root fallback is forbidden")
+            return result.returncode
+
+        mode = select()
+        state = pair / "native-STATE.md" if mode == 0 else root / "STATE.md"
+        roadmap = pair / "native-ROADMAP.md" if mode == 0 else root / "ROADMAP.md"
+        captured = {abs_phase_path: (phase_bytes, phase_stamp)}
+        members = None
+        if mode == 3 and not os.path.lexists(state):
+            if active or os.path.lexists(root / ".controller"):
+                die("cannot identify the current phase without STATE.md")
+            print("validate-phase: no selected STATE.md, phase file only; cannot dispatch", file=sys.stderr)
+        else:
+            captured[state] = phase_capture(state)
+            fields = current_fields(captured[state][0])
+            phases = fields["Phase"]
+            current = phase_named(phases[0]) if len(phases) == 1 else None
+            working = any(x in ("READY_TO_DISPATCH", "IN_PHASE") for x in fields["Status"])
+            if len(phases) > 1 or (working and not current):
+                die("cannot identify one current phase in STATE.md")
+            if current != number:
+                if active:
+                    die("rehearsal requires the current phase")
+                print("validate-phase: phase file only; STATE.md does not select it for dispatch", file=sys.stderr)
+            if current == number:
+                if not phase_identity(lines, number):
+                    die("current phase identity differs")
+                captured[roadmap] = phase_capture(roadmap)
+                members = list(phase_bank(abs_phase_path.parent))
+                if abs_phase_path not in members:
+                    die("requested phase is absent from the phase bank")
+                for path in members:
+                    if path != abs_phase_path:
+                        captured[path] = phase_capture(path)
+                # Empty phase selects continuation/dispatch, never R4's write.
+                answer = strict_read(scripts, ["go", str(root), templates, "", str(state), str(roadmap)],
+                                     {str(p): data for p, (data, _) in captured.items()})
+                blocked = ("READ (going on with the run): the form is right and STATE.md says BLOCKED: "
+                           "nothing goes on before the blocker is settled; whether they are true was not checked")
+                if fields["Status"] == ["BLOCKED"]:
+                    if active or answer.partition("\n")[0] != blocked:
+                        die("BLOCKED permits only confirmed inspection without rehearsal")
+                    print("validate-phase: BLOCKED, inspection only. Dispatch is prohibited.", file=sys.stderr)
+                elif not answer.startswith("READ and complete (going on with the run): the form is right and the facts fit;"):
+                    die("strict reader did not confirm the current phase")
+        if select("--verify-current") != mode:
+            die("canonical pair selection changed during phase validation")
+        if state not in captured and os.path.lexists(state):
+            die("STATE.md appeared during phase validation")
+        if members is not None and list(phase_bank(abs_phase_path.parent)) != members:
+            die("phase bank changed during validation")
+        for path, observation in captured.items():
+            if path != abs_phase_path and phase_capture(path) != observation:
+                die("phase validation input changed: " + str(path))
+
+# Success reports compatibility only. Neither form nor continuation is a grant.
+if not failed and not missing and not problem and (ordinary or (sys.argv[2] and not active)):
+    scripts = Path(sys.argv[5]).absolute()
+    templates = str(scripts.parent / "templates")
+    try:
+        answer = strict_read(scripts, ["form", "phase", str(abs_phase_path), templates],
+                             {str(abs_phase_path): phase_bytes})
+        if not answer.startswith(("READ (phase): the form is right;", "READ (phase, not finished yet): the form is right;")):
+            die("strict reader did not confirm phase form")
+        if ordinary and phases_anchor is not None:
+            selected = phase_member(abs_phase_path.relative_to(run_root_anchor).as_posix())
+            if selected:
+                check_current_phase(scripts, templates, selected)
+        if phase_capture(phase_path) != (phase_bytes, phase_stamp):
+            die("phase changed during validation")
+    except (OSError, ValueError) as error:
+        die(str(error))
 
 output = [hashlib.sha256(phase_bytes).hexdigest(), "active" if active else "inactive",
           str(len(missing)), *missing, problem or "ok"]

@@ -518,6 +518,7 @@ shift
 impact_set=""
 closure_evidence=()
 selected_state=""
+selected_roadmap=""
 superseded_plans=()
 steer_dir=""
 plan_cycle_records=()
@@ -532,6 +533,9 @@ while [ "$#" -gt 0 ]; do
     --state-file)
       [ "$#" -ge 2 ] && [ -z "$selected_state" ] || fail "--state-file requires one selected STATE"
       selected_state="$2"; shift 2 ;;
+    --roadmap-file)
+      [ "$#" -ge 2 ] && [ -n "$2" ] && [ -z "$selected_roadmap" ] || fail "--roadmap-file requires one selected ROADMAP"
+      selected_roadmap="$2"; shift 2 ;;
     --superseded-plan)
       [ "$#" -ge 2 ] || fail "--superseded-plan requires a file"
       superseded_plans+=("$2"); shift 2 ;;
@@ -609,9 +613,13 @@ live_record() { # [kill|report]
   '
 }
 views="$(mktemp -d)" || fail "cannot allocate closure views"
-trap 'rm -f -- "$views"/{live,keys,jobs,budget,plan,unchecked,steer}; rm -d -- "$views"' EXIT
+trap 'rm -f -- "$views"/{live,keys,jobs,budget,plan,unchecked,steer,report,state,decisions,claims,identity,obligations} "$views"/old.[0-9]*; rm -d -- "$views"' EXIT
 live=$views/live
-live_record report < "$file" > "$live" || fail "cannot read closure records"
+# Keep the original path for relative dependencies, physical identity and
+# custody checks. All projections, including the final reader, use this copy.
+report_source=$views/report
+cat < "$file" > "$report_source" || fail "cannot read closure records"
+live_record report < "$report_source" > "$live" || fail "cannot read closure records"
 
 # #78 blocker rows are prospective and coexist with legacy claim-only records.
 # Scope and still-runnable work are always explicit. A negative-capability
@@ -620,7 +628,7 @@ live_record report < "$file" > "$live" || fail "cannot read closure records"
 # probe never manufactures confidence.
 record_pad=$'([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)'
 # Validate live rows once. Hand structured reads to their existing owners.
-checks="$(CHECK_JOBS="$views/jobs" LC_ALL=C awk -F"|" '
+checks="$(CHECK_CLAIMS="$views/claims" CHECK_DECISIONS="$views/decisions" CHECK_JOBS="$views/jobs" LC_ALL=C awk -F"|" '
   function fold(s) {gsub(/\304[\260\261]/,"i",s);gsub(/\305\277/,"s",s);return tolower(s)}
   function shown(v) {
       if (index(v,"\000") || index(v,"\\x")) {
@@ -654,7 +662,7 @@ checks="$(CHECK_JOBS="$views/jobs" LC_ALL=C awk -F"|" '
     id=""
     if ($0!~/^(claim|resource-exhausted|blocker):/) bad("malformed record key: " shown($1))
     for(k in f)delete f[k]
-    split($1,a,":"); kind=a[1]
+    split($1,a,":"); kind=a[1]; projection=""
     for(i=1;i<=NF;i++) {
       at=index($i,":")
       if (at && index(substr($i,at+1),"\000")) bad(kind " field " shown(substr($i,1,at-1)) " contains NUL")
@@ -674,7 +682,12 @@ checks="$(CHECK_JOBS="$views/jobs" LC_ALL=C awk -F"|" '
       if(kind=="blocker" && substr(part,at+1)!~/^([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)/)bad("malformed blocker field " k)
       f[k]=substr(part,at+1)
       gsub(/^([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+|([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/,"",f[k])
+      # Record values before optional lookups create absent fields. Each
+      # comes from one pipe-delimited cell, so no value contains a pipe.
+      if(kind=="claim")projection=projection k ":" f[k] "|"
     }
+    if(kind=="claim")print projection > ENVIRON["CHECK_CLAIMS"]
+    print $0 > ENVIRON["CHECK_DECISIONS"]
     if (!substantive(f[kind]))bad(kind " row has no identity")
     id=kind " " shown(f[kind]) ": "
     if(kind=="resource-exhausted") {
@@ -828,7 +841,7 @@ def reject_constant(value):
 
 
 path = os.path.abspath(sys.argv[1])
-try:original = Path(path).read_text(encoding="utf-8-sig").splitlines()
+try:original = Path(sys.argv.pop()).read_text(encoding="utf-8-sig").splitlines()
 except UnicodeDecodeError:die("invalid UTF-8 input")
 
 blocks,lines,headings = [],[],[]
@@ -865,7 +878,7 @@ def parse_segments(line, prefix, label, expected_fields=None):
 
 PY
     cat
-  } | "${py_cmd[@]}" - "$file" "$@"
+  } | "${py_cmd[@]}" - "$file" "$@" "$report_source"
 }
 
 # #89 publication identity is prospective and deterministic. A publication
@@ -1383,6 +1396,8 @@ PY
   budget="$(exact_value stochasticity_budget no)"
   budget_anchor="$(exact_value stochasticity_budget_anchor no)"
   budget_path="$(exact_value stochasticity_budget_path no)"
+  printf '%s\0' "$start_anchor" "$verify_anchor" "$disposition" "$reanchor_evidence" \
+    "$attempts" "$terminal_qualification" "$budget" "$budget_anchor" "$budget_path" > "$views/identity"
   [[ $attempts =~ ^[1-9][0-9]*/(0|[1-9][0-9]*)$ ]] \
     || fail "equivalent_config_attempts must be N_total/N_passing"
   total="${attempts%%/*}"
@@ -1420,7 +1435,7 @@ if [ "${#plan_cycle_records[@]}" -gt 0 ]; then
   ensure_python
   for cycle_file in "${plan_cycle_records[@]}"; do
     [ -f "$cycle_file" ] || fail "plan cycle record not found: $cycle_file"
-    if ! cycle_error="$(file="$cycle_file" closure_python <<'PY'
+    if ! cycle_error="$(file="$cycle_file" report_source="$cycle_file" closure_python <<'PY'
 def values(key):
     near = [line for line in lines if re.match(rf"^\s*{re.escape(key)}\s*:", line, re.I)]
     exact = [line.split(":", 1)[1].strip() for line in lines
@@ -2467,6 +2482,7 @@ residual_python() {
 import datetime as dt
 import hashlib,json,math,os,re,stat,subprocess,sys,tempfile
 from pathlib import Path
+views = Path(sys.argv.pop())
 
 def unique(pairs):
     result = {}
@@ -2509,7 +2525,7 @@ def no_alias(path):
             refuse("aliased receiving input: " + str(path))
 
 
-def read(path, optional=False):
+def read(path, optional=False, limit=None):
     path = Path(os.path.abspath(path))
     if optional and not os.path.lexists(path):
         if path in snapshots and snapshots[path] is not None:
@@ -2525,7 +2541,11 @@ def read(path, optional=False):
         opened = os.fstat(handle.fileno())
         if not stat.S_ISREG(opened.st_mode):
             refuse("nonregular opened receiving input")
-        raw = handle.read()
+        if limit is not None and opened.st_size>limit:
+            refuse("oversized closing input")
+        raw = handle.read() if limit is None else handle.read(limit+1)
+        if limit is not None and len(raw)>limit:
+            refuse("oversized closing input")
         after = os.fstat(handle.fileno())
     if (common(before) != common(opened) or signature(opened) != signature(after)
             or signature(before) != signature(path.lstat())):
@@ -2534,6 +2554,20 @@ def read(path, optional=False):
     if path in snapshots and snapshots[path] != value:
         refuse("receiving input changed during receiving")
     snapshots[path] = value
+    return raw
+
+
+def retained(path, name, limit=None):
+    # Keep the physical checks and final observations. Never act on a later
+    # version of the report or a different selected residual table.
+    observed = read(path,limit=limit)
+    copy = views / name
+    if name == "state" and not copy.exists():
+        with copy.open("xb") as output:
+            output.write(observed)
+    raw = copy.read_bytes()
+    if observed != raw:
+        refuse("receiving input changed during receiving")
     return raw
 
 
@@ -2667,12 +2701,11 @@ def residual_table(raw, fail):
     return rows
 PY
     cat
-  } | "${py_cmd[@]}" - "$@"
+  } | "${py_cmd[@]}" -I -X utf8 - "$@" "$views"
 }
 
 # Select obligations from the same live declarations as their receivers.
-# Preserve the shell-only path for ordinary claims. This necessary
-# condition admits candidate key starts, including splitlines boundaries,
+# This necessary condition admits candidate key starts, including splitlines boundaries,
 # Unicode space and the non-ASCII i/s variants of case-insensitive keys.
 # Only declarations_for selects obligations or interprets live records.
 obligations=
@@ -2689,16 +2722,18 @@ possible="$(LC_ALL=C awk '
     }
   }
   END {print (found ? "yes" : "no")}
-' < "$file")" || fail "closure input read failed"
+' < "$report_source")" || fail "closure input read failed"
 if [ "$possible" = yes ]; then
   ensure_python
-  obligations="$(residual_python "$file" <<'PYSELECT'
+  obligations="$(residual_python "$report_source" <<'PYSELECT'
 try:
     text = Path(sys.argv[1]).read_bytes().decode("utf-8")
 except (OSError,UnicodeError):
     raise SystemExit(1)
-print("SELECTED", *(kind for kind in ("mutation-return","deferral-resolution","resolved-history")
-                    if any(declarations_for(text,kind))))
+selected = {kind:rows for kind in ("mutation-return","deferral-resolution","resolved-history")
+            if (rows:=list(declarations_for(text,kind)))}
+(views/"obligations").write_bytes(json.dumps(selected).encode())
+print("SELECTED",*selected)
 PYSELECT
 )" || fail "closure input read failed"
   case "$obligations" in SELECTED|"SELECTED "*) ;; *) fail "closure input read failed" ;; esac
@@ -3052,7 +3087,7 @@ def result_binding(record):
 def state_residual(transaction):
     if selected_state is None:
         refuse("mutation disposition requires the already selected STATE")
-    rows=residual_table(read(selected_state),refuse)
+    rows=residual_table(retained(selected_state,"state"),refuse)
     matches = [row for row in rows if row["Residual"] == transaction]
     if len(matches) != 1:
         refuse("mutation disposition requires one exact selected STATE residual")
@@ -3061,7 +3096,7 @@ def state_residual(transaction):
 
 try:
     population = children(root / "mutation-transactions", optional=True)
-    closure_text = read(closure).decode("utf-8")
+    closure_text = retained(closure,"report").decode("utf-8")
     declarations=bindings(closure_text,"mutation-return",{"mutation-return","evidence-file","evidence-sha256","exit"})
     if not population and not declarations:
         raise SystemExit(0)
@@ -3288,13 +3323,13 @@ if os.environ.get("LEDGER_ONLY"):
 
 wanted = {"deferral-resolution", "decision-line", "decision-sha256", "resolution-line",
           "resolution-sha256", "authority-file", "authority-sha256", "evidence-file", "evidence-sha256"}
-closure_text = Path(closure).read_bytes().decode("utf-8")
+closure_text = (views/"report").read_bytes().decode("utf-8")
 declarations=bindings(closure_text,"deferral-resolution",wanted)
 
 def selected_residuals():
     if not selected_state:
         die("resolution requires the already selected --state-file")
-    return residual_table(read(selected_state),die)
+    return residual_table(retained(selected_state,"state"),die)
 
 residuals = selected_residuals() if declarations else []
 if declarations:
@@ -3415,7 +3450,7 @@ PY
 fi
 # Preserve operation blocks and unclosed input. Only a complete block
 # explicitly labelled example is illustrative for process selection.
-selection="$(live_record kill < "$file" | LC_ALL=C awk '
+selection="$(live_record kill < "$report_source" | LC_ALL=C awk '
     function fold(s) {gsub(/\304[\260\261]/,"i",s);gsub(/\305\277/,"s",s);return tolower(s)}
     function broad_selector(text, pos,left,right,width) {
       # Keep byte positions stable while recognizing the S11 variants.
@@ -3456,9 +3491,12 @@ sys.stderr.buffer.write(s.replace(b"\\",b"\\\\").replace(b"\0",b"\\x00") if b"\0
     || fail "impact set is not terminal"
 fi
 
+plan_count=0
 for plan in "${superseded_plans[@]}"; do
   [ -f "$plan" ] || fail "superseded plan not found: $plan"
-  live_record < "$plan" > "$views/plan" || fail "cannot read superseded plan: $plan"
+  cat < "$plan" > "$views/old.$plan_count" || fail "cannot read superseded plan: $plan"
+  plan_count=$((plan_count+1))
+  live_record < "$views/old.$((plan_count-1))" > "$views/plan" || fail "cannot read superseded plan: $plan"
   LC_ALL=C awk '
     function fold(s) {gsub(/\304[\260\261]/,"i",s);gsub(/\305\277/,"s",s);return tolower(s)}
     {s=$0;gsub(/([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)/," ",s)}
@@ -3510,4 +3548,322 @@ if [ -n "$steer_dir" ]; then
     printf 'check-closure-surface: warning: %d steer/advisory artifacts lack declared precedence\n' "$undeclared" >&2
   fi
 fi
+# Run the additional refusal gate only after every existing closing owner.
+# It has no role in --automatic-effects or --residual-routing.
+ensure_python
+reader_owner="$(cd "$(dirname "$BASH_SOURCE")" && pwd)" || fail "cannot locate closing reader"
+reader_result="$(residual_python "$reader_owner" "$file" "$steer_dir" "$selected_state" "$selected_roadmap" \
+    "$rows" "$obligations" "${superseded_plans[@]}" <<'PYCLOSE'
+def strict_read(script_dir, args, inputs, facts=None):
+    """Load the verified reader once. A missing result cannot authorize a caller."""
+    import hashlib, os, stat
+    from pathlib import Path
+    path = Path(script_dir).absolute() / "strict-reader.py"
+    size = 214807
+    try:
+        initial = path.lstat()
+        if (not stat.S_ISREG(initial.st_mode) or initial.st_size != size
+                or getattr(initial, "st_file_attributes", 0) & 1024):
+            raise ValueError("missing or invalid regular source")
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0)
+        with os.fdopen(os.open(path, flags | getattr(os, "O_NOFOLLOW", 0)), "rb") as handle:
+            if not os.path.samestat(initial, os.fstat(handle.fileno())):
+                raise ValueError("source changed")
+            source = handle.read(size + 1)
+        if hashlib.sha256(source).hexdigest() != "dc3f38cf2be4902d16e78819d230bba6e4dd33716fd4594c203014cca1ff49c0":
+            raise ValueError("unexpected reader bytes")
+        unit = {"__name__": "strict_records", "__file__": str(path)}
+        exec(compile(source, str(path), "exec"), unit)
+        return unit["check_observation"](args, inputs, facts or {}, source)
+    except (Exception, SystemExit) as exc:
+        raise ValueError("strict-reader.py: " + str(exc)) from exc
+def refuse(message):
+    raise ValueError(message)
+
+
+def phase_bank(root):
+    bank = {}
+    base = root/"phases"
+    if os.path.lexists(base):
+        no_alias(base)
+        total = 1
+        for parent, dirs, files in os.walk(base,onerror=refuse):
+            total += len(dirs)+len(files)
+            if total>4096:
+                refuse("unsupported phase bank size")
+            for name in dirs:
+                no_alias(Path(parent)/name)
+            for name in files:
+                if re.fullmatch(r"phase[-_ ]?.*\.md",name,re.I):
+                    path = Path(parent)/name
+                    bank[path] = signature(path.lstat())
+    return bank
+
+
+def select_pair(directory,verify):
+    argv = [sys.executable,"-I",str(owner/"read-canonical-pair.py"),
+            "--run-root",str(root),"--output",str(directory),"--native-guards"]
+    result = subprocess.run(argv+(["--verify-current"] if verify else []),timeout=10)
+    if result.returncode==3 and not verify:
+        return False
+    if result.returncode:
+        refuse("canonical closing pair unavailable or changed")
+    return True
+
+
+def selection():
+    # An absent root pair must not silently become a different decision.
+    names = (".controller",".claimed") if chosen else (".controller",".claimed","STATE.md","ROADMAP.md")
+    return {name:signature((root/name).lstat()) for name in names if os.path.lexists(root/name)}
+
+
+def micro_payload(root):
+    import datetime
+    def fail(error):
+        raise error
+    seen={}
+    for folder, dirs, names in os.walk(root, onerror=fail, followlinks=False):
+        parent=Path(folder)
+        for name in dirs+names:
+            p=parent/name
+            info=p.lstat()
+            if stat.S_ISLNK(info.st_mode) or getattr(info,"st_file_attributes",0)&1024:
+                refuse("aliased micro payload")
+            if p==root/"phases" or (not stat.S_ISDIR(info.st_mode) and
+                    (parent!=root or name not in (".claimed","STATE.md","deferrals.jsonl")
+                     or not stat.S_ISREG(info.st_mode))):
+                refuse("unexpected micro closing payload: "+str(p))
+            seen[p]=signature(info)
+    data=read(root/".claimed",limit=1000000)
+    # A claim is a line file written by claim-run.sh. Detect a possible
+    # micro declaration broadly, but never let another line separator
+    # create fields the run validator did not see.
+    rows=data.decode("utf-8").splitlines()
+    lf="\n".join(rows).encode("utf-8")
+    if data not in (lf,lf+b"\n"):refuse("invalid micro declaration: separate claim fields with LF")
+    if not all("=" in x and "\0" not in x for x in rows):refuse("invalid micro claim")
+    pairs=[x.split("=",1) for x in rows]
+    names=[k for k,v in pairs]
+    legacy=["claimed_at_utc","mode","templates"]
+    v2=["schema","claim_id",*legacy,"repo_root","git_common_dir","run_base","run_root","run_name"]
+    meta=dict(pairs)
+    if (names not in (legacy,v2) or meta["mode"]!="micro" or meta["templates"]!="STATE.md"
+            or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z",meta["claimed_at_utc"])):
+        refuse("invalid micro declaration or template promise")
+    datetime.datetime.strptime(meta["claimed_at_utc"],"%Y-%m-%dT%H:%M:%SZ")
+    if names==v2:
+        def git_path(option):
+            result=subprocess.run(["git","-C",str(root),"rev-parse","--path-format=absolute",option],
+                                  capture_output=True,timeout=10)
+            if result.returncode:refuse("cannot verify micro repository")
+            return Path(os.fsdecode(result.stdout).rstrip("\r\n"))
+        repo=git_path("--show-toplevel")
+        base=Path(meta["run_base"])
+        if (meta["schema"]!="implementaudit.run-claim.v2" or
+                not re.fullmatch("[0-9a-f]{32}",meta["claim_id"]) or
+                Path(meta["repo_root"])!=repo or Path(meta["git_common_dir"])!=git_path("--git-common-dir") or
+                not meta["run_base"] or not meta["run_root"] or
+                ".." in base.parts or ".." in Path(meta["run_root"]).parts or
+                (repo/base/root.name)!=root or (repo/Path(meta["run_root"]))!=root or
+                meta["run_name"]!=root.name or not re.fullmatch("[a-z0-9][a-z0-9-]*-[A-Za-z0-9]{6}",root.name)):
+            refuse("micro claim differs from the selected run")
+    return seen
+
+def check(pair):
+    before = selection()
+    state, roadmap = chosen, plan
+    native = shadow = None
+    # An explicit direct selection judges that exact view. A native view
+    # needs its verified pair. A typed source can never stand in for it.
+    if projection:
+        native = state.parent
+        select_pair(native,True)
+    elif ".controller" in before or ".claimed" in before:
+        if select_pair(pair,False):
+            if state:
+                if roadmap:
+                    refuse("a shadow cannot replace the native closing pair")
+                # A direct, deliberately selected shadow only answers for its
+                # own residuals. Never join it to a different generation.
+                shadow = state
+            else:
+                native = pair
+    if native:
+        if state and state!=native/"native-STATE.md":
+            refuse("selected state differs from native guard projection")
+        state, expected = native/"native-STATE.md", native/"native-ROADMAP.md"
+    else:
+        state, expected = state or root/"STATE.md", root/"ROADMAP.md"
+    if roadmap and (not chosen or roadmap!=expected):
+        refuse("selected roadmap differs from closing pair")
+    micro = (not (steer or plans or native or shadow or plan) and
+             report==state==root/"STATE.md" and ".claimed" in before and
+             any(row=="mode=micro" for row in read(root/".claimed",limit=1000000).decode("utf-8").splitlines()))
+    if micro:
+        population=micro_payload(root)
+    bound = not shadow and bool(chosen or native or before)
+    limit = 1_000_000 if bound or shadow else None
+    raw = retained(report,"report",limit)
+    inputs = {str(report):raw}
+    def add(path,data):
+        key = str(path)
+        if key in inputs and inputs[key]!=data:
+            refuse("conflicting bytes for one closing input")
+        inputs[key] = data
+        if bound and (len(inputs)>4096 or sum(map(len,inputs.values()))>16_000_000):
+            refuse("unsupported closing read-set size")
+    for index,path in enumerate(plans):
+        add(path,retained(path,"old."+str(index),limit))
+    fields = ("AUDIT_START_ANCHOR","AUDIT_VERIFY_ANCHOR","REANCHOR_DISPOSITION",
+              "REANCHOR_EVIDENCE","equivalent_config_attempts","terminal_qualification",
+              "stochasticity_budget","stochasticity_budget_anchor","stochasticity_budget_path")
+    identity = {}
+    if (views/"identity").exists():
+        values = (views/"identity").read_text(encoding="utf-8").split("\0")
+        if values.pop() or len(values)!=len(fields):
+            refuse("incomplete closure identity projection")
+        identity = dict(zip(fields,values))
+    decisions = (views/"decisions").read_text(encoding="utf-8").splitlines()
+    claims = []
+    for line in (views/"claims").read_text(encoding="utf-8").splitlines():
+        if not line.endswith("|"):
+            refuse("incomplete claim fields")
+        claims.append(dict(cell.split(":",1) for cell in line[:-1].split("|")))
+    if len([line for line in decisions if line.startswith("claim:")])!=len(claims) or len(claims)!=int(count):
+        refuse("incomplete claim projection")
+    obligation_rows = decode((views/"obligations").read_bytes()) if obligations else {}
+    if list(obligation_rows)!=obligations.split()[1:]:
+        refuse("incomplete closing obligation projection")
+    facts = dict(report_rows=decisions,claims=claims,identity=identity,obligations=list(obligation_rows),
+                 obligation_rows=obligation_rows,run_root=str(root) if bound else None,
+                 selected_state=str(state) if bound else None,
+                 selected_roadmap=str(roadmap or expected) if bound else None,
+                 superseded_plans=list(map(str,plans)))
+    args = ["surface",str(report),templates]
+    if bound or shadow:
+        selected = (views/"state").exists()
+        state_bytes = retained(state,"state",limit)
+        state_facts = dict(selected_state=str(state))
+        if selected:
+            state_facts["residuals"] = residual_table(state_bytes,refuse)
+    if micro:
+        # One retained STATE plays both roles. The report form compares
+        # every original claim, and the micro owner judges completion.
+        add(state,state_bytes)
+        if any(r["status"] not in ("verified","not-applicable") for r in claims):
+            refuse("unsettled micro claim")
+        facts.update(run_root=None,selected_state=None,selected_roadmap=None)
+        args=["form","closing",str(report),templates]
+        bank={}
+        state_facts["micro_close"]=True
+        checked=strict_read(str(owner),["micro",str(root),templates],inputs,facts=state_facts)
+        if not checked.startswith("READ and complete (a micro run)"):
+            refuse("missing positive micro observation")
+    elif bound:
+        add(state,state_bytes)
+        facts.update(state_facts)
+        roadmap = roadmap or expected
+        add(roadmap,read(roadmap,limit=limit))
+        bank = phase_bank(root)
+        for path in sorted(bank):
+            add(path,read(path,limit=limit))
+        if native:
+            for path in (report,*bank,*plans):
+                mapped = native/"native-records"/path.relative_to(root)
+                if read(mapped,limit=limit)!=inputs[str(path)]:
+                    refuse("closing input differs from selected native record")
+        args = ["close",str(root),str(report),templates,str(state),str(roadmap)]
+    verdict=strict_read(str(owner),args,inputs,facts=facts)
+    if not verdict:
+        refuse("missing closing reader result")
+    open_report = False
+    if args[0]=="close":
+        open_report = facts.get("open_report")
+        if type(open_report) is not bool:
+            refuse("missing closing inspection scope")
+    limited=[]
+    if not bound or open_report:
+        for item in claims:
+            # On an open bound report, a cited partial capture must be
+            # readable even when its claim records failure.
+            if not open_report and item.get("status")!="unverified":
+                continue
+            if shadow and not item.get("residual"):
+                refuse("unverified claims require a bound disposition on a selected state")
+            if item.get("coverage")=="partial":
+                if "capture" in item:
+                    value=item["capture"]
+                    if value.startswith(chr(96)) and value.endswith(chr(96)):
+                        value=value[1:-1]
+                    if not value or "://" in value:
+                        refuse("partial capture must name a readable local file")
+                    if os.name=="nt":
+                        value=re.sub(r"^/([A-Za-z])(?=/)",r"\1:",value)
+                    # This is availability, never evidence of full coverage.
+                    path=report.parent/Path(value)
+                    no_alias(path)
+                    st=path.lstat()
+                    if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1:
+                        refuse("nonregular partial capture")
+                    flags=os.O_RDONLY|getattr(os,"O_BINARY",0)|getattr(os,"O_NOFOLLOW",0)|getattr(os,"O_NONBLOCK",0)
+                    with os.fdopen(os.open(path,flags),"rb") as stream:
+                        if common(os.fstat(stream.fileno()))!=common(st):
+                            refuse("partial capture changed")
+                        stream.read(1)
+                        if signature(st)!=signature(path.lstat()):
+                            refuse("partial capture changed")
+                reason="partial coverage"
+            elif item.get("residual"):
+                reason="deferred"
+            else:
+                reason="superseded or otherwise unverified"
+            limited.append((item["claim"],reason))
+    if shadow:
+        if not strict_read(str(owner),["form","state",str(state),templates],
+                           {str(state):state_bytes},facts=state_facts):
+            refuse("missing selected state inspection")
+    if native or shadow:
+        select_pair(native or pair,True)
+    if selection()!=before:
+        refuse("closing input selection changed")
+    if micro and micro_payload(root)!=population:
+        refuse("micro closing payload changed")
+    if bound and phase_bank(root)!=bank:
+        refuse("closing phase bank changed")
+    for path in list(snapshots):
+        read(path,limit=limit)
+    if shadow:
+        return b"SELECTED"
+    if not bound:
+        return b"SURFACE " + json.dumps(limited,ensure_ascii=True).encode("ascii")
+    return b"OPEN" if open_report else b"CHECKED"
+
+
+try:
+    owner,report,steer,chosen,plan = (Path(os.path.abspath(p)) if p else None for p in sys.argv[1:6])
+    count,obligations = sys.argv[6:8]
+    plans = [Path(os.path.abspath(p)) for p in sys.argv[8:]]
+    projection = chosen and chosen.name=="native-STATE.md" and os.path.lexists(chosen.parent/"resolution.json")
+    root = steer or (chosen.parent if chosen and not projection else report.parent)
+    if chosen and not projection and chosen.parent!=root:
+        refuse("selected state does not belong to closing root")
+    if not chosen and steer and steer!=report.parent and any(os.path.lexists(report.parent/name)
+            for name in ("STATE.md","ROADMAP.md",".controller",".claimed")):
+        refuse("ambiguous closing roots, supply the selected state")
+    templates = str(owner.parent/"templates")
+    snapshots = {}
+    with tempfile.TemporaryDirectory(dir=views) as directory:
+        result = check(Path(directory))
+    sys.stdout.buffer.write(result)
+except (OSError,ValueError,subprocess.TimeoutExpired) as exc:
+    raise SystemExit("check-closure-surface: "+str(exc))
+PYCLOSE
+)" || fail "strict closing inspection failed"
+case "$reader_result" in
+  SELECTED) printf 'check-closure-surface: explicit report and state inspection only, no run binding\n';;
+  SURFACE\ *) printf 'check-closure-surface: inspection only, no closure; unverified claims: %s\n' "${reader_result#SURFACE }"; exit 0;;
+  OPEN) printf 'check-closure-surface: inspection only, the run remains open\n' || exit 1;;
+  CHECKED) ;;
+  *) fail "incomplete closing inspection";;
+esac
 printf 'check-closure-surface: ok (%d claim row(s))\n' "$rows"

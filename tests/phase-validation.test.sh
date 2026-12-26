@@ -27,11 +27,12 @@ fail=0
 check_pass() {
   local label="$1"
   local file="$2"
-  if bash skills/implementaudit/scripts/validate-phase.sh "$file" >/dev/null 2>&1; then
+  if bash skills/implementaudit/scripts/validate-phase.sh "$file" >"$tmp/phase-pass.out" 2>"$tmp/phase-pass.err"; then
     pass=$((pass + 1))
   else
     printf 'phase-validation.test: UNEXPECTED FAIL for: %s\n' "$label" >&2
     fail=$((fail + 1))
+    cat "$tmp/phase-pass.out" "$tmp/phase-pass.err" >&2
   fi
 }
 
@@ -53,6 +54,7 @@ check_fail_contains() {
   local out="$tmp/${label//[^A-Za-z0-9_]/_}.out"
   if bash skills/implementaudit/scripts/validate-phase.sh "$file" >"$out" 2>&1; then
     printf 'phase-validation.test: UNEXPECTED PASS for: %s\n' "$label" >&2
+    cat "$out" >&2
     fail=$((fail + 1))
   elif grep -Fq "$expected" "$out"; then
     pass=$((pass + 1))
@@ -183,6 +185,29 @@ sed -i '/^Depends on phases:/a unit_independence: ordered(route registration dep
 sed -i 's/^- Create src\//- Unit 1: Create src\//; s/^- Add tests\//- Unit 2: Add tests\//; s/^- Register route/- Unit 3: Register route/' "$f"
 check_pass "ordered units carry a reason" "$f"
 
+# Keep each split input. Compare it with the exact same declarations in one
+# section, so a duplicate-heading refusal cannot mask an earlier failure.
+check_section_twins() {
+  local part="$1" label="$2" split="$3" reason="${4:-}" single="$tmp/single-section.md"
+  "${py_cmd[@]}" -I -B - "$split" "$part" "$single" <<'PY'
+from pathlib import Path
+import sys
+source, part, target = sys.argv[1:]
+data = Path(source).read_bytes()
+gap = ("\n## Notes\n\n## " + part.lower() + "\n").encode()
+if data.count(gap) != 1:
+    raise SystemExit(f"expected one split in {part}")
+Path(target).write_bytes(data.replace(gap, b"\n", 1))
+PY
+  if [[ -n $reason ]]; then
+    check_fail_contains "$label" "$split" "$reason"
+    check_fail_contains "single section: $label" "$single" "$reason"
+  else
+    check_fail_contains "$label" "$split" "part \"$part\" begins twice"
+    check_pass "single section: $label" "$single"
+  fi
+}
+
 f="$tmp/independent_missing_declarations.md"
 make_valid "$f"
 sed -i 's/^- Create src\//- Unit 1: Create src\//; s/^- Add tests\//- Unit 2: Add tests\//; s/^- Register route/- Unit 3: Register route/' "$f"
@@ -193,9 +218,9 @@ sed -i '/^- Unit 3:/i ## Notes\n\n## work' "$f"
 check_fail_contains "split work still needs declarations" "$f" \
   "3+ declared units require unit_independence and change_class"
 sed -i '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' "$f"
-check_pass "split work with declarations" "$f"
+check_section_twins "Work" "split work with declarations" "$f"
 sed -i '/^unit_independence:/d; /^change_class:/d; s/^## Implementation steps/ ## Implementation steps/' "$f"
-check_fail_contains "indented ordered steps cannot select legacy mode" "$f" \
+check_section_twins "Work" "indented ordered steps cannot select legacy mode" "$f" \
   "3+ declared units require unit_independence and change_class"
 
 f="$tmp/bad_independence.md"
@@ -221,41 +246,41 @@ sed -i '/^- gh release/i ## Notes\n\n## mandatory commands' "$f"
 check_fail_contains "later external command cannot be reversible-local" "$f" \
   "reversible-local cannot authorize external mutation commands"
 sed -i 's/publishes an external release/command 2 updates package/' "$f"
-check_fail_contains "numbered scope cannot hide an external command" "$f" \
+check_section_twins "Mandatory commands" "numbered scope cannot hide an external command" "$f" \
   "reversible-local cannot authorize external mutation commands"
 sed -i 's/command 2 updates package/publishes an external release/' "$f"
 sed -i 's/^change_class: reversible-local$/change_class: irreversible-local/' "$f"
-check_fail_contains "irreversible local class cannot cover external commands" "$f" \
+check_section_twins "Mandatory commands" "irreversible local class cannot cover external commands" "$f" \
   "irreversible-local cannot authorize external mutation commands"
 sed -i 's/^change_class: irreversible-local$/change_class: irreversible-external/' "$f"
-check_pass "external class with later external command" "$f"
+check_section_twins "Mandatory commands" "external class with later external command" "$f"
 sed -i 's/^change_class: irreversible-external$/change_class: reversible-local/' "$f"
 sed -i '/^## mandatory commands/i ~~~~' "$f"
 sed -i '/^- gh release/a ~~~~' "$f"
 check_pass "illustrative external command is inert" "$f"
 sed -i '/^~~~~$/d; s/gh release create/echo version/; s/publishes an external release/reports the version/' "$f"
-check_pass "later local command remains valid" "$f"
+check_section_twins "Mandatory commands" "later local command remains valid" "$f"
 sed -i 's/reports the version/release inventory/' "$f"
-check_pass "scope prose does not classify a command" "$f"
+check_section_twins "Mandatory commands" "scope prose does not classify a command" "$f"
 sed -i 's/release inventory/branch update/;s/echo version v1.2.3/git push origin main/' "$f"
-check_fail_contains "later git push cannot be local" "$f" \
+check_section_twins "Mandatory commands" "later git push cannot be local" "$f" \
   "reversible-local cannot authorize external mutation commands"
 sed -i 's/git push origin main/git -C . push origin main/' "$f"
-check_fail_contains "git global options retain push classification" "$f" \
+check_section_twins "Mandatory commands" "git global options retain push classification" "$f" \
   "reversible-local cannot authorize external mutation commands"
 sed -i 's/git -C . push origin main/bash scripts\/build-release-asset.sh --check/' "$f"
-check_pass "local release asset validation" "$f"
+check_section_twins "Mandatory commands" "local release asset validation" "$f"
 sed -i 's/branch update/command 1 output/;s/^change_class: reversible-local$/change_class: irreversible-local/' "$f"
-check_pass "local action with numbered description" "$f"
+check_section_twins "Mandatory commands" "local action with numbered description" "$f"
 sed -i 's/bash scripts\/build-release-asset.sh --check/git push origin main/' "$f"
-check_fail_contains "numbered push description still classified" "$f" \
+check_section_twins "Mandatory commands" "numbered push description still classified" "$f" \
   "irreversible-local cannot authorize external mutation commands"
 for prefix in 'time ' 'time -p -- ' '< input.txt ' 'env -- ' 'env -u CI ' 'command -- '; do
   sed "s/git push origin main/$prefix git push origin main/" "$f" > "$tmp/prefix.md"
-  check_fail_contains "prefixed push $prefix" "$tmp/prefix.md" \
+  check_section_twins "Mandatory commands" "prefixed push $prefix" "$tmp/prefix.md" \
     "irreversible-local cannot authorize external mutation commands"
   sed -i 's/git push origin main/git branch --list release/' "$tmp/prefix.md"
-  check_pass "prefixed branch lookup $prefix" "$tmp/prefix.md"
+  check_section_twins "Mandatory commands" "prefixed branch lookup $prefix" "$tmp/prefix.md"
 done
 
 # Fixture labels are independent expectations. Never execute the declarations.
@@ -696,33 +721,63 @@ else
   fail=$((fail + 1))
 fi
 
+# All projection negatives must be silent on stdout, with the entire
+# expected error on stderr. Successful controls retain the exact grant.
+expect_projection() {
+  local label="$1" reason="${2:-}" rc=0
+  local out="$tmp/projection.out" err="$tmp/projection.err"
+  bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" \
+    --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >"$out" 2>"$err" || rc=$?
+  if [[ -n $reason ]]; then
+    printf 'validate-phase: mutation authority %s\n' "$reason" > "$tmp/expected-err"
+    if [[ $rc == 1 && ! -s $out ]] && cmp -s "$tmp/expected-err" "$err"; then return 0; fi
+  elif [[ $rc == 0 && ! -s $err ]] && cmp -s "$authority_out" "$out"; then
+    return 0
+  fi
+  printf 'phase-validation.test: %s, expected %s, got exit %s\nstdout:\n' \
+    "$label" "${reason:-the exact original grant}" "$rc" >&2
+  cat "$out" >&2
+  printf 'stderr:\n' >&2
+  cat "$err" >&2
+  exit 1
+}
+
 # A numbered issue is not a second mutation-authority phase.
 (
   spec="$authority_run/ROADMAP.md"
   cp "$spec" "$tmp/headerless.md"
   printf '| Phase | Objective | Status | # |\n|---|---|---|---|\n| 2 | repair | open | 1 |\n' > "$spec"
-  bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/issue-grant"
-  cmp "$authority_out" "$tmp/issue-grant"
+  expect_projection 'numbered issue column'
   for gap in '' 'One more:' '## Additional phases' $'## Execution\n\nOne more came later.'; do
     printf '| Phase | Objective | Status | # |\n|---|---|---|---|\n| 2 | repair | open | 1 |\n\n%s\n\n| 2 | another | open | 7 |\n' "$gap" > "$spec"
-    if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/gap-grant" 2>"$tmp/gap-err"; then
-      echo "duplicate phase after '$gap' granted authority" >&2; exit 1
-    fi
-    grep -Fq 'exactly one matching phase row' "$tmp/gap-err"
-    test ! -s "$tmp/gap-grant"
+    expect_projection "duplicate phase after '$gap'" 'ROADMAP does not contain exactly one matching phase row'
   done
   printf '| Phase | Objective | Status |\n|---|---|---|\n| 2 | repair | open |\n\n' > "$spec"
   printf '| # | Issue | Status |\n|---|---|---|\n| 2 | distinct | done |\n' >> "$spec"
-  sed -i '3s/^/  /' "$spec"
-  bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/indented-grant"
-  cmp "$authority_out" "$tmp/indented-grant"
-  sed -i '3s/^  //' "$spec"
-  bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null
+  column_reason='write each live ROADMAP phase row at column one outside code blocks; label an example block example'
+  missing_reason='ROADMAP does not contain exactly one matching phase row'
+  cp "$spec" "$tmp/with-issue.md"
+  for pad in ' ' '  ' '    ' $'\t'; do
+    sed "3s/^/$pad/" "$tmp/with-issue.md" > "$spec"
+    expect_projection "indented phase, width ${#pad}" "$column_reason"
+    sed "1s/^/$pad/" "$tmp/headerless.md" > "$spec"
+    expect_projection "indented headerless phase, width ${#pad}" "$column_reason"
+    sed "7s/^/$pad/" "$tmp/with-issue.md" > "$spec"
+    expect_projection "indented issue, width ${#pad}"
+  done
+  cp "$tmp/with-issue.md" "$spec"
+  expect_projection 'live phase with separate issue'
   printf '\n~~~\n| Phase | Objective | Status |\n|---|---|---|\n| 2 | example | open |\n~~~\n' >> "$spec"
-  bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null
+  expect_projection 'unlabelled fenced phase beside live row' "$column_reason"
   sed -i '1,4d' "$spec"
-  if output=$(bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" 2>&1) ||
-     [[ $output != *"exactly one matching phase"* ]]; then exit 1; fi
+  expect_projection 'unlabelled fenced phase without live row' "$missing_reason"
+  sed '1,4d' "$tmp/with-issue.md" > "$spec"
+  expect_projection 'issue only' "$missing_reason"
+  cp "$tmp/with-issue.md" "$spec"
+  printf '\n~~~example\n| Phase | Objective | Status |\n|---|---|---|\n| 2 | example | open |\n~~~\n' >> "$spec"
+  expect_projection 'explicit example beside live row'
+  sed -i '1,4d' "$spec"
+  expect_projection 'issue and explicit example without live row' "$missing_reason"
   cp "$tmp/headerless.md" "$spec"
 )
 
@@ -730,12 +785,8 @@ authority_saved="$tmp/authority-saved.md"
 cp "$authority_phase" "$authority_saved"
 # The mutation projection and the ordinary phase reader must agree.
 (
-  read_grant() {
-    bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" \
-      --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run"
-  }
   sed 's/^Phase: 2 of 3/**Phase:** phases\/phase-2.md/' "$authority_saved" > "$authority_phase"
-  read_grant > "$tmp/named-phase"
+  expect_projection 'named phase'
   # A real numbered step with a nonbreaking space still needs its
   # verification when projecting the requested step's mutation scope.
   "${py_cmd[@]}" - "$authority_saved" "$authority_phase" <<'PY'
@@ -747,23 +798,90 @@ i, = [n for n, line in enumerate(lines) if line.startswith("- Step 1:")]
 lines[i] = "-\u00a0Step 1: Rename stop_condition - target: src/routes/settings.ts (registerSettingsRoutes)"
 target.write_bytes(("\n".join(lines) + "\n").encode())
 PY
-  if output=$(bash skills/implementaudit/scripts/validate-phase.sh "$authority_phase" --observe --retained-run "$authority_run" 2>&1) ||
-     [[ $output != *"each implementation step carries its own verify:"* ]]; then
-    printf 'unexpected retained step outcome: %s\n' "$output" >&2
+  expect_retained_step() {
+    local label="$1" reason="${2:-}" rc=0
+    local out="$tmp/retained.out" err="$tmp/retained.err"
+    bash skills/implementaudit/scripts/validate-phase.sh "$authority_phase" --observe \
+      --retained-run "$authority_run" >"$out" 2>"$err" || rc=$?
+    # Keep the first deciding diagnostic. A later matching line must not
+    # conceal an earlier error. The fixture's legacy coverage warning is inert.
+    local first='' line
+    while IFS= read -r line || [[ -n $line ]]; do
+      [[ $line == 'validate-phase: WARNING legacy coverage bank - new commands require property, scope and coverage' ]] && continue
+      first="$line"
+      break
+    done <"$err"
+    if [[ -n $reason ]]; then
+      if [[ $rc == 1 && ! -s $out && $first == "$reason"* ]]; then return 0; fi
+    elif [[ $rc == 0 && -z $first ]] && cmp -s "$out" <(printf 'validate-phase: retained observation ok\n'); then
+      return 0
+    fi
+    printf 'phase-validation.test: %s, expected %s, got exit %s\nstdout:\n' \
+      "$label" "${reason:-retained observation}" "$rc" >&2
+    cat "$out" >&2
+    printf 'stderr:\n' >&2
+    cat "$err" >&2
     exit 1
-  fi
-  if output=$(read_grant 2>&1) || [[ $output != *"mutation authority requires an ordinary valid phase"* ]]; then
-    printf 'unexpected incomplete step projection: %s\n' "$output" >&2
-    exit 1
-  fi
+  }
+  # This earlier verification failure takes priority over a missing change.
+  expect_retained_step 'missing verification' 'validate-phase: each implementation step carries its own verify:'
+  expect_projection 'missing verification' 'requires an ordinary valid phase'
   sed -i '/Step 1: Rename stop_condition/s/$/; verify: npm run build; expected: exit 0/' "$authority_phase"
-  bash skills/implementaudit/scripts/validate-phase.sh "$authority_phase" --observe --retained-run "$authority_run" >/dev/null
-  read_grant > "$tmp/verified-step"
+  field_reason='step 1 has not target, change, verify and expected in this order'
+  check_step_refusal() {
+    expect_retained_step "$1" "validate-phase: strict-reader.py: REFUSE line 30: $field_reason."
+    expect_projection "$1" "$field_reason"
+  }
+  check_step_refusal 'missing change'
+
+  # Vary the declaration alone. The same authority line, scope and selectors
+  # must be checked on both routes. No command in these fixtures is executed.
+  "${py_cmd[@]}" -I -B - "$authority_phase" "$tmp" <<'PY'
+from pathlib import Path
+import sys
+source, work = map(Path, sys.argv[1:])
+data = source.read_bytes()
+title = "-\u00a0Step 1: Rename stop_condition - target: src/routes/settings.ts (registerSettingsRoutes)"
+tail = "; verify: npm run build; expected: exit 0\n"
+original = (title + tail).encode()
+if data.count(original) != 1:
+    raise SystemExit("missing the unique nonbreaking-space step without change")
+rename = "rename stop_condition to retry_limit"
+variants = {
+    "exchange": "; exchange: USD",
+    "bracketed": "; (exchange: USD)",
+    "nested": "; (literal; change: " + rename + ")",
+    "empty": "; change: ",
+    "repeated": "; change: " + rename + "; change: rename stop_condition to max_retries",
+    "quoted": '; note: "literal; change: ' + rename + '"',
+    "code": "; `change:` " + rename,
+    "unbounded": "; note change: " + rename,
+    "complete": "; change: " + rename,
+    "punctuation": "; change: " + rename + ' (keep "x; change: y" and exchange: USD)',
+}
+for name, fields in variants.items():
+    (work / ("step-" + name + ".md")).write_bytes(
+        data.replace(original, (title + fields + tail).encode(), 1))
+PY
+  for variant in exchange bracketed nested empty repeated quoted code unbounded; do
+    cp "$tmp/step-$variant.md" "$authority_phase"
+    check_step_refusal "$variant"
+  done
+  for variant in complete punctuation; do
+    cp "$tmp/step-$variant.md" "$authority_phase"
+    expect_retained_step "$variant"
+    expect_projection "$variant"
+  done
+  # Only step 1 declares mutation authority. Step 2 must still be a complete step.
+  sed '/^- Step 2:/s/; change: [^;]*; verify:/; verify:/' "$authority_saved" > "$authority_phase"
+  second_reason='step 2 has not target, change, verify and expected in this order'
+  expect_retained_step 'incomplete second step' "validate-phase: strict-reader.py: REFUSE line 32: $second_reason."
+  expect_projection 'incomplete second step' "$second_reason"
+  cp "$authority_saved" "$authority_phase"
+  expect_retained_step 'complete second step'
+  expect_projection 'complete second step'
   sed 's/^Phase: 2 of 3/**Phase:** phases\/phase-3.md/' "$authority_saved" > "$authority_phase"
-  if output=$(read_grant 2>&1) || [[ $output != *"Phase header does not equal requested phase"* ]]; then
-    printf 'wrong mutation phase disposition: %s\n' "$output" >&2
-    exit 1
-  fi
+  expect_projection 'wrong phase' 'Phase header does not equal requested phase'
   cp "$authority_saved" "$authority_phase"
 )
 for declaration in '  Scarce resource budget: 2 model-calls' 'Scarce resource budget : 2 calls' \

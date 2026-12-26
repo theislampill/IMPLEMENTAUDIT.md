@@ -2521,13 +2521,20 @@ def _publish_progress_archive(repo, predecessor, ref, oid, extra):
     if not guards:
         return git(repo, 'update-ref', ref, oid, ZERO_OID)
     commands = [b'start\0']
+    message = ()
     for name, expected in sorted(guards.items()):
         if not (name == 'HEAD' or re.fullmatch(r'refs/implementaudit/[A-Za-z0-9._/-]+', name)):
             raise RotationError('invalid progress archive guard')
         old = ZERO_OID if expected is None else _hex(expected, 40, 'progress guard')
-        commands.append(b'verify ' + name.encode() + b'\0' + old.encode() + b'\0')
+        if name == 'HEAD' and old != ZERO_OID:
+            # Match claim-run-rotation: a present HEAD stays guarded by
+            # its captured value without a false zero in the reflog.
+            commands.append(b'update HEAD\0' + (old.encode() + b'\0') * 2)
+            message = ('-m', 'IMPLEMENTAUDIT guarded ref transaction (HEAD unchanged)')
+        else:
+            commands.append(b'verify ' + name.encode() + b'\0' + old.encode() + b'\0')
     commands.extend((b'create ' + ref.encode() + b'\0' + oid.encode() + b'\0', b'prepare\0commit\0'))
-    git(repo, 'update-ref', '--stdin', '-z', input_bytes=b''.join(commands))
+    git(repo, 'update-ref', '--stdin', '-z', *message, input_bytes=b''.join(commands))
 
 
 def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: str,

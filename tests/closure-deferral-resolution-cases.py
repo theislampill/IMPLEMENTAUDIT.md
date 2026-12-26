@@ -141,7 +141,10 @@ def main():
             detail = name + '\n' + result.stdout + result.stderr
             assert result.returncode == (0 if want else 1), detail
             if not want:
-                reason, = [v for prefix, v in reasons.items() if name.startswith(prefix)]
+                if name == 'neighbor-illustrative':
+                    reason = 'strict-reader.py: REFUSE STATE.md: line 31: code block in part "Occurrence resolution and residuals", which holds facts'
+                else:
+                    reason, = [v for prefix, v in reasons.items() if name.startswith(prefix)]
                 assert reason in result.stderr, detail
             if terminal and want:
                 observed = json.loads(result.stdout.splitlines()[-1])
@@ -195,12 +198,14 @@ def main():
                 case(label+'-fenced-'+str(mode),False,setup,fenced_binding,terminal=mode)
         for name,sep in [('adjacent',''),('blank','\n'),('prose','\nExplanation\n'),
                          ('resolved','\n'),('illustrative','~~~\n'),('indented','  '),('indented-live','  ')]:
-            def extra(root):
+            def extra(root, name=name, sep=sep):
                 line='| item-b | yes | unresolved | other-source | other.txt |\n'
                 if name in ('resolved','indented-live'):line=line.replace('unresolved','validated-resolved')
                 if name=='illustrative':line+='~~~\n'
                 replace(root/'STATE.md','proof.txt |\n\n## Final','proof.txt |\n'+sep+line+'\n## Final')
-            case('neighbor-'+name,name in ('resolved','illustrative','indented-live'),append_pair,extra,terminal=True)
+            if name == 'illustrative':
+                unlabelled_neighbor = extra
+            case('neighbor-'+name,name in ('resolved','indented-live'),append_pair,extra,terminal=True)
         def grant_example(root):
             target=root/'authority.txt'
             digest=sha(target.read_bytes())
@@ -274,6 +279,25 @@ def main():
         case('complete-then-pending', False, lambda r: two_files(r, True), terminal=True)
         case('omitted-inventory-evidence', False, history,
              lambda r: replace(r / 'STATE.md', '| Closure evidence | history.txt |', '| Closure evidence | none |'), terminal=True)
+
+        # Keep the original unlabelled record above. Only the opening fence
+        # changes in the positive control. A live conflict must still count.
+        def labelled_neighbor(root):
+            unlabelled_neighbor(root)
+            state = root / 'STATE.md'
+            opening = '~~~\n| item-b |'
+            assert state.read_text().count(opening) == 1
+            replace(state, opening, '~~~example\n| item-b |')
+
+        def outside_conflict(root):
+            labelled_neighbor(root)
+            state = root / 'STATE.md'
+            live = '| item-a | yes | validated-resolved |'
+            assert state.read_text().count(live) == 1
+            replace(state, live, '| item-a | yes | unresolved |')
+
+        case('neighbor-example', True, append_pair, labelled_neighbor, terminal=True)
+        case('neighbor-outside-conflict', False, append_pair, outside_conflict, terminal=True)
     print('closure-deferral-resolution-cases: ok (' + str(len(results)) + ' inert direct/composed controls)')
 
 

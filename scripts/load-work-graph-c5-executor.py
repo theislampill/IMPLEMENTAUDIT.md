@@ -1201,19 +1201,19 @@ R5_DG18_RECEIVING95_PINS = types.MappingProxyType({
 })
 
 
-R5_DG18_BUDGET10_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-budget10-python312.json'
-R5_DG18_BUDGET10_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-budget10-execution-profile.json'
-R5_DG18_BUDGET10_ORIGINS = types.MappingProxyType(dict(R5_DG18_BUDGET8_ORIGINS,
-    base_actual_member=R5_DG18_BUDGET10_BASE_SELECTION))
+R5_DG18_BUDGET11_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-budget11-python312.json'
+R5_DG18_BUDGET11_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-budget11-execution-profile.json'
+R5_DG18_BUDGET11_ORIGINS = types.MappingProxyType(dict(R5_DG18_BUDGET8_ORIGINS,
+    base_actual_member=R5_DG18_BUDGET11_BASE_SELECTION))
 
 # V96 preserves V95 and carries the record structure correction after 060eeb1f.
 R5_DG18_STRUCTURE96_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG18_STRUCTURE96_V96'
 R5_DG18_STRUCTURE96_PINS = types.MappingProxyType({
     **{k: v for k, v in R5_DG18_RECEIVING95_PINS.items()
        if k not in (R5_DG18_BUDGET8_BASE_SELECTION, R5_DG18_BUDGET8_EXECUTION_SELECTION)},
-    R5_DG18_BUDGET10_BASE_SELECTION: 'd0fc6c17c7a30bb31ae062c17ea109dad87a1a2872385e439f5a1c58fdc025b5',
-    R5_DG18_BUDGET10_EXECUTION_SELECTION: 'dbaca7f1bd3849c54586d417a68b1b97b9400af4b40f21368d74cadc9d918d4b',
-    COMPILER: 'd545ad5ab95c3eec6d11113a6e02555149522bc45664bdd86b0aeade9e0dc12e',
+    R5_DG18_BUDGET11_BASE_SELECTION: '0717f670e8379ec0d788f851986938b1edc1055020d0ceb1e9a6ac91a2ce48f3',
+    R5_DG18_BUDGET11_EXECUTION_SELECTION: '340ae83516126d1610beb6c17615bdffdd6e2b4cf98a057913fec744de913012',
+    COMPILER: '94ac9de03c88b4e33118dddf2101454d319491cbad298ccd08029bd7f21b9e5a',
 })
 
 
@@ -1221,8 +1221,8 @@ def _selection(profile,source_revision=None):
     if source_revision == R5_DG18_STRUCTURE96_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('DG18 record structure requires the fixed R5 hosted source profile')
-        return (R5_DG18_STRUCTURE96_PINS, R5_DG18_BUDGET10_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                R5_DG18_BUDGET10_EXECUTION_SELECTION, R5_DG18_BUDGET10_ORIGINS)
+        return (R5_DG18_STRUCTURE96_PINS, R5_DG18_BUDGET11_BASE_SELECTION, R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                R5_DG18_BUDGET11_EXECUTION_SELECTION, R5_DG18_BUDGET11_ORIGINS)
     if source_revision == R5_DG18_RECEIVING95_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('DG18 record receiving requires the fixed R5 hosted source profile')

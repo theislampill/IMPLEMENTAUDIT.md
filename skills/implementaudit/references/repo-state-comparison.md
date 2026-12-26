@@ -271,6 +271,8 @@ helper-route: scripts/map-pin-chain.sh|R|artefact-edit|R|-|<path> [--expect-hops
 helper-route: scripts/repo-state.sh|R|Smoke/final|R|-|changed-files <baseline>|read-only
 helper-route: scripts/summarize-repo.sh|S|repo/owner-diagnosis|R|-|[--generated-owner <path>]|targeted-default
 helper-route: scripts/validate-audit-spec.sh|R|audit-spec|R|-|<spec>|no-spec
+helper-route: scripts/strict-reader.py|I|record-validation|V|scripts/validate-phase.sh|captured-inputs|no-authority
+helper-route: scripts/record_syntax.py|I|command-rows|V|scripts/validate-run-root.sh|captured-source|no-authority
 helper-route: scripts/validate-phase.sh|R|phase|P|-|<phase>|exit-code
 helper-route: scripts/validate-run-root.sh|R|run-root|S|-|<root>|invalid
 

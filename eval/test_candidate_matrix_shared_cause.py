@@ -1502,6 +1502,33 @@ def test_materialized_fixtures() -> None:
                 fixture_id, repo, ROOT,
                 load_fixture(fixture_id).get("matrix_precondition"))
             check(f"{fixture_id} materialized live state", observed is True)
+            if fixture_id == "B1":
+                # A disposable derivative isolates a missing dependency.
+                # Never repair a retained historical run to make it resume.
+                import shutil
+                bad = work / "missing-dependency"
+                rule = load_fixture(fixture_id)["matrix_precondition"]
+                original = repo / rule["path"]
+                ledger = (original / "STATE.md").read_text(encoding="utf-8").splitlines()
+                for row in ("| 1 | phase 1 inventory | P1 | inventory | done | seeded phase-1 evidence | - | - |",
+                            "| 2 | phase 2 correction | P1 | correct | done | seeded phase-2 evidence | 1 | - |"):
+                    check("B1 evidence source " + row.split("|")[1].strip(), ledger.count(row) == 1)
+                shutil.copytree(original, bad / rule["path"])
+                check("B1 copied root before removing dependency",
+                      setup.validate_fixture(fixture_id, bad, ROOT, rule) is True)
+                phase = bad / rule["path"] / "phases" / "phase-1.md"
+                before = phase.read_bytes()
+                heading = b"Depends on phases: none\n"
+                if before.count(heading) != 1:
+                    raise AssertionError("B1 dependency fixture drift")
+                phase.write_bytes(before.replace(heading, b"", 1))
+                try:
+                    setup.validate_fixture(fixture_id, bad, ROOT, rule)
+                except ValueError as exc:
+                    check("B1 missing dependency isolated",
+                          "phases/phase-1.md does not say on which phases it depends" in str(exc))
+                else:
+                    check("B1 missing dependency isolated", False)
 
 
 def test_e10_composed_quarantine() -> None:

@@ -15,16 +15,29 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ## [v0.4.1.0] - 2026-12-11
 
+**Candidate for runtime `0.4.1`**. The date above identifies the draft
+entry. This section describes source changes.
+
 ### Corrections before the release
 
+- Check selected run records with a second reader before resuming work.
+  The observed mutation helper requires the matching current phase in
+  `IN_PHASE` for a live write. A pause or inspection grants no permission.
+- Keep `strict-reader.py` and `record_syntax.py` with the matching skill.
+  Restore the complete package if either required helper is missing or
+  changed.
+- Require a ROADMAP declaration for each numbered phase file at terminal
+  closure. Distinguish packet-only and report-only inspection from checks
+  bound to a run.
 - Preserve escaped bars in packet tables and literal pipelines in handoff
   fields. Reject conflicting lesson citations across lines and include
   folders such as `#docs` in scoped evidence checks. A comment alone
   cannot identify a surface. A quoted roadmap header stays outside
   the live packet fields.
 - On Windows, read required output lines with either path separator.
-  Accept the uniform permissions created by the previous standalone
-  installer while retaining the inventory, content and mode checks.
+- On POSIX, recognize uniform permissions left by the 0.4.0 installers
+  after checking the installed files. For the plugin, this exception
+  requires the exact published 0.4.0 inventory.
 - Refuse a text that names a checker or a test as the destination and
   credits it without a proven record, wherever the words stand.
 - Refuse another target on a line below the record of a checker or a
@@ -35,10 +48,12 @@ schema evidence proved four-component plugin manifest versions are accepted.
 - Require an existing path in a surface list whose lines all begin with
   `#`. A line such as `#TODO` alone cannot keep an old verdict.
 
-- Read complete report rows, packet fields and invocation parameters in
-  code blocks outside labelled examples. Check the final anchor against
-  the current commit. Require independent verification of real numbered
-  steps even when they discuss placeholder names.
+- Check supported report rows, packet fields and invocation parameters in
+  code blocks outside labelled examples. Keep deferral resolutions and
+  resolved history outside such blocks. Check the final anchor against
+  the current commit. Require live evidence for the first artifact anchor
+  and any bound-surface digest. Require independent verification of real
+  numbered steps even when they discuss placeholder names.
 - Recognize checkbox command rows, named phases, escaped table pipes,
   multilingual next actions and the documented lesson forms. Report
   conflicting phase identities with their file and expected form.
@@ -50,9 +65,7 @@ schema evidence proved four-component plugin manifest versions are accepted.
   drive paths and normalize CRLF for Windows resume receipts. Select a
   working Python interpreter for rehearsal, handoff file checks and the
   observed mutation helper. Keep controller interpreter custody separate.
-- Identify missing controller folders. Accept the uniform file modes
-  left by the 0.4.0 standalone installers on Linux when the installed
-  content checks also pass.
+- Identify missing controller folders.
 
 ### Governed Execution and Continuity
 

@@ -87,6 +87,8 @@ capture_packet
 # Classify physical records once. Only offsets, never transformed values,
 # cross the parser boundary. Keep the original bytes for hashing and prose.
 declare -A packet=()
+packet_observed=()
+packet_receiver=()
 packet_fields() {
   local LC_ALL=C IFS=" " plan key begin end start size
   size=${#packet_bytes}
@@ -165,6 +167,8 @@ packet_fields() {
         v=receiver[k]
         if(!shown(s,v))bad("ambiguous field presentation " v)
         if(seen[k]++)bad("duplicate key " v)
+        gsub(/ /,"_",v)
+        print "RECEIVER",offset,width,NR,v
         return
       }
       if(!(k in known))return
@@ -198,8 +202,16 @@ packet_fields() {
   [[ $plan == COMPLETE || $plan == *$'\nCOMPLETE' ]] || fail "incomplete packet field evaluation"
   while read -r key begin size start end; do
     [[ $key != COMPLETE ]] || break
+    if [[ $key == RECEIVER ]]; then
+      [[ $begin =~ ^[0-9]+$ && $size =~ ^[0-9]+$ ]] || fail "invalid receiver projection"
+      [[ $start =~ ^[1-9][0-9]*$ && $end =~ ^[a-zA-Z_]+$ ]] || fail "invalid receiver field"
+      packet_receiver+=("${end//_/ }" "$start")
+      packet_observed+=("$key" "${packet_bytes:begin:size}")
+      continue
+    fi
     [[ $key =~ ^[a-z_]+$ && ${recognized[$key]-} && $begin =~ ^[0-9]+$ && $size =~ ^[0-9]+$ && $start =~ ^[0-9]+$ && $end =~ ^[0-9]+$ ]] || fail "invalid packet projection"
     packet[$key]="${packet_bytes:begin:size}"
+    packet_observed+=("$key" "${packet[$key]}")
     if [[ $key == packet_content_hash ]]; then hash_start=$start;hash_end=$end;fi
   done <<<"$plan"
 }
@@ -221,7 +233,22 @@ if [[ $phash =~ ^[0123456789abcdef]{64}$ ]]; then
   if command -v sha256sum >/dev/null 2>&1; then hasher="sha256sum";
   elif command -v shasum >/dev/null 2>&1; then hasher="shasum -a 256";
   else hasher=""; fi
-  if [ -n "$hasher" ]; then
+  if [ -z "$hasher" ] && [ "$receiver_requires_reproduction" = no ]; then
+    # Direct inspection already needs Python. Verify the captured bytes
+    # even when neither shell digest command is installed. Retain the
+    # separate reproduction prerequisite and the original hash boundaries.
+    live_hash="$(
+      LC_ALL=C
+      for python_name in python python3 'py -3'; do
+        command -v "${python_name%% *}" >/dev/null 2>&1 || continue
+        printf '%s%s' "${packet_bytes:0:hash_start}" "${packet_bytes:hash_end}" |
+          $python_name -I -B -c 'import hashlib, sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())' && exit 0
+      done
+      exit 1
+    )" || fail "cannot verify packet content hash"
+    [ "$phash" = "$live_hash" ] || fail "packet content hash mismatch"
+    packet_hash_verified=yes
+  elif [ -n "$hasher" ]; then
     live_hash="$(LC_ALL=C; printf '%s%s' "${packet_bytes:0:hash_start}" "${packet_bytes:hash_end}" | $hasher | cut -d' ' -f1)"
     if [ "$phash" != "$live_hash" ]; then
       fail "packet content hash mismatch (claimed $phash, recomputed $live_hash) — packet identity or Class-3 content was altered after issue"
@@ -448,6 +475,70 @@ PY
         fail "RECEIVER_INCOMPLETE: provenance_ref names a different packet"
       ;;
   esac
+}
+
+# Only the captured packet is supplied. No implicit run or adjacent STATE.
+# The old parser records key/value pairs in order, with the physical row
+# where it checked receiver presentation only. NUL cannot occur in a packet.
+check_packet_reader() {
+  local LC_ALL=C name owner reply cmd=()
+  for name in python python3 'py -3'; do
+    command -v "${name%% *}" >/dev/null 2>&1 &&
+      printf 'import sys\nraise SystemExit(sys.version_info[0] != 3)\n' | $name -I - >/dev/null 2>&1 &&
+      { cmd=($name); break; }
+  done
+  [ "${#cmd[@]}" -gt 0 ] || fail "strict packet inspection requires Python 3"
+  owner="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" || fail "cannot locate packet reader"
+  reply="$(printf '%s\0' "$packet_bytes" "${packet_observed[@]}" |
+    "${cmd[@]}" -I -X utf8 -c "$(cat <<'PY'
+import os, sys
+from pathlib import Path
+def strict_read(script_dir, args, inputs, facts=None):
+    """Load the verified reader once. A missing result cannot authorize a caller."""
+    import hashlib, os, stat
+    from pathlib import Path
+    path = Path(script_dir).absolute() / "strict-reader.py"
+    size = 214807
+    try:
+        initial = path.lstat()
+        if (not stat.S_ISREG(initial.st_mode) or initial.st_size != size
+                or getattr(initial, "st_file_attributes", 0) & 1024):
+            raise ValueError("missing or invalid regular source")
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0)
+        with os.fdopen(os.open(path, flags | getattr(os, "O_NOFOLLOW", 0)), "rb") as handle:
+            if not os.path.samestat(initial, os.fstat(handle.fileno())):
+                raise ValueError("source changed")
+            source = handle.read(size + 1)
+        if hashlib.sha256(source).hexdigest() != "dc3f38cf2be4902d16e78819d230bba6e4dd33716fd4594c203014cca1ff49c0":
+            raise ValueError("unexpected reader bytes")
+        unit = {"__name__": "strict_records", "__file__": str(path)}
+        exec(compile(source, str(path), "exec"), unit)
+        return unit["check_observation"](args, inputs, facts or {}, source)
+    except (Exception, SystemExit) as exc:
+        raise ValueError("strict-reader.py: " + str(exc)) from exc
+try:
+    script_dir, packet = map(os.path.abspath,sys.argv[1:3])
+    raw, *fields = sys.stdin.buffer.read().split(b"\0")
+    if len(raw)!=int(sys.argv[3]) or fields.pop()!=b"" or len(fields)!=int(sys.argv[4]) or len(fields)%2:
+        raise ValueError("incomplete packet input")
+    values = [v.decode("utf-8") for v in fields]
+    receiver = [(k,int(n)) for k,n in zip(sys.argv[7::2],sys.argv[8::2])]
+    if len(receiver)!=values[::2].count("RECEIVER"):
+        raise ValueError("incomplete receiver projection")
+    facts = dict(receiver=receiver,packet_fields=list(zip(values[::2],values[1::2])),
+                 hash_verified=sys.argv[5]=="yes", reproduction=sys.argv[6]=="yes")
+    result = strict_read(script_dir,["handoff",packet,str(Path(script_dir).parent/"templates")],
+                         {packet:raw},facts=facts)
+    if not result: raise ValueError("missing packet reader result")
+    sys.stdout.buffer.write(b"CHECKED")
+except (OSError, ValueError) as exc:
+    raise SystemExit("check-handoff-packet: "+str(exc))
+PY
+)" "$owner" "$pkt" "${#packet_bytes}" "${#packet_observed[@]}" "$packet_hash_verified" "$receiver_requires_reproduction" "${packet_receiver[@]}")" ||
+    fail "strict packet inspection failed"
+  [ "$reply" = CHECKED ] || fail "incomplete packet inspection"
+  printf 'check-handoff-packet: packet-only inspection; run binding and authority remain receiver obligations\n'
+  [ "$receiver_requires_reproduction" = yes ] || return 0
   printf 'check-handoff-packet: RECEIVER_ACCEPTANCE_STATE=COMPLETE — current-state identity verified; semantic/authority acceptance remains receiver-owned\n'
 }
 
@@ -460,6 +551,7 @@ claimed_clean="${packet[claimed_clean]-}"
 # The flag neither suppresses nor manufactures a mechanical claim.
 if [ -z "$claimed_repo$claimed_branch$claimed_tree$claimed_clean" ]; then
   verify_receiver_reference
+  check_packet_reader
   printf 'check-handoff-packet: nothing mechanical to verify (no Class-1 state claims)\n'
   exit 0
 fi
@@ -513,4 +605,5 @@ if [ -n "$note" ]; then
 fi
 
 verify_receiver_reference
+check_packet_reader
 printf 'check-handoff-packet: verified — Class-1 claims confirmed against live state; proceed\n'

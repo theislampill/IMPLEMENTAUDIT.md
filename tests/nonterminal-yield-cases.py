@@ -58,6 +58,37 @@ def write_case(root, changes=None, *, omit=(), suffix="", phase=True, legacy_and
     return root
 
 
+# The generated parser consumes the script path before the embedded reader
+# sees its operands. Select the exact physical consumer, never just its arity.
+def late_yield_condition(root):
+    return ('[ "$#" -eq 6 ] && [ "$1" = -B ] && [ "$2" = - ] '
+            '&& [ "${3##*/}" = validate-run-root.sh ] '
+            '&& [ "$5" = ' + shlex.quote(root.as_posix()) + ' ] '
+            '&& [ "${6##*/}" = yield-phases ] && [ "$4" = "${6%/*}/STATE.md" ]')
+
+
+def single_dependency_condition(root, mode):
+    # An extra destination means capture, not the later single-file check.
+    return ('[ "$#" -eq 8 ] && [ "$1" = -B ] && [ "$2" = - ] '
+            '&& [ "${3##*/}" = validate-run-root.sh ] '
+            '&& [ "$6" = ' + shlex.quote(root.as_posix()) + ' ] '
+            '&& [ "$7" = ' + shlex.quote(mode) + ' ]')
+
+
+# PATH wrappers see the physical arguments too. Read-set drift changes the
+# live source. The FIFO probe instead races the file actually opened.
+YIELD_WRAPPER_INPUTS = """\
+args = sys.argv[1:]
+boundary = None
+if len(args) == 6 and args[:2] == ['-B', '-'] and Path(args[2]).name == 'validate-run-root.sh':
+    state, middle, last = map(Path, args[3:])
+    if state == last/'STATE.md' and middle == last/'ROADMAP.md':
+        boundary, run = 'identity', last
+    elif state.name == 'STATE.md' and last == state.parent/'yield-phases':
+        boundary, run = 'predicate', middle
+"""
+
+
 def consumed_read_set_controls(parent, *, selected=None):
     """Changing an actually consumed dependency must revoke the yield result."""
     controls = []
@@ -121,7 +152,7 @@ def consumed_read_set_controls(parent, *, selected=None):
         schedule = family / 'schedule.bash'; trigger = family / 'trigger'
         mutation = 'from pathlib import Path; Path(' + repr(str(root / target)) + ').write_text(' + repr(replacement) + ')'
         schedule.write_text('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ] && [ "$3" = ' + shlex.quote(str(root / 'STATE.md')) + ' ]; then\n'
+            '  if ' + late_yield_condition(root) + '; then\n'
             '    command python -B -c ' + shlex.quote(mutation) + '\n'
             '    printf triggered > ' + shlex.quote(str(trigger)) + '\n'
             '  fi\n  command python "$@"\n}\nexport -f python\n')
@@ -366,9 +397,10 @@ def successor_review_controls(parent, *, selected=None):
         root, _, _, _ = fixture(name)
         trigger = parent/(name + '-trigger'); schedule = parent/(name + '-schedule.bash')
         source = 'from pathlib import Path;import sys;p=Path(sys.argv[1]);' + mutation
-        schedule.write_text('python() {\n  if [ "$#" -eq 7 ] && [ "$6" = --successor-owner ] && [ ! -f ' + shlex.quote(str(trigger)) + ' ]; then\n'
-            '    case "$7" in "${TMPDIR}/"*/check-cold-review-contract.sh)\n'
-            '      command python -B -c ' + shlex.quote(source) + ' "$7"\n'
+        schedule.write_text('python() {\n  if ' + single_dependency_condition(root, '--successor-owner') +
+            ' && [ ! -f ' + shlex.quote(str(trigger)) + ' ]; then\n'
+            '    case "$8" in "${TMPDIR}/"*/check-cold-review-contract.sh)\n'
+            '      command python -B -c ' + shlex.quote(source) + ' "$8"\n'
             '      printf triggered > ' + shlex.quote(str(trigger)) + ';;\n    esac\n  fi\n  command python "$@"\n}\nexport -f python\n')
         result = run(root, mode, {'BASH_ENV': str(schedule)})
         assert trigger.exists(), name + ': private owner qualification boundary was not reached'
@@ -530,7 +562,7 @@ def background_read_set_controls(parent, *, selected=None):
         schedule = parent / (name + '-schedule.bash')
         source = 'from pathlib import Path;root=Path(' + repr(str(root)) + ');chain=Path(' + repr(str(chain)) + ');' + mutation
         schedule.write_text('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ] && [ "$3" = ' + shlex.quote(str(root/'STATE.md')) + ' ]; then\n'
+            '  if ' + late_yield_condition(root) + '; then\n'
             '    command python -B -c ' + shlex.quote(source) + '\n'
             '    printf triggered > ' + shlex.quote(str(trigger)) + '\n'
             '  fi\n  command python "$@"\n}\nexport -f python\n')
@@ -937,8 +969,8 @@ def owner_timeout_controls(parent, *, selected=None):
         state = root / 'STATE.md'; state.write_bytes(state.read_bytes().replace(b'\r\n', b'\n'))
         schedule = parent / 'forced-owner-timeout.bash'; trigger = parent / 'forced-owner-timeout.trigger'
         schedule.write_bytes(('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ]; then\n'
-            '    case "$3" in */STATE.md) printf reached > ' + shlex.quote(trigger.as_posix()) + '; sleep 14 ;; esac\n'
+            '  if ' + late_yield_condition(root) + '; then\n'
+            '    case "$4" in */STATE.md) printf reached > ' + shlex.quote(trigger.as_posix()) + '; sleep 14 ;; esac\n'
             '  fi\n  ' + shlex.quote(Path(sys.executable).as_posix()) + ' "$@"\n}\nexport -f python\n').encode())
         before = inventory(root)
         # The command's whole temporary area is a private lease: whatever is
@@ -1006,8 +1038,8 @@ def owner_timeout_controls(parent, *, selected=None):
                             b'open(sys.argv[2],"w").write("finished")\n')
         real = shlex.quote(Path(sys.executable).as_posix())
         schedule.write_bytes(('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ]; then\n'
-            '    case "$3" in */STATE.md) ( ' + real + ' -B ' + shlex.quote(program.as_posix()) + ' '
+            '  if ' + late_yield_condition(root) + '; then\n'
+            '    case "$4" in */STATE.md) ( ' + real + ' -B ' + shlex.quote(program.as_posix()) + ' '
             + shlex.quote(identity.as_posix()) + ' ' + shlex.quote(beat.as_posix()) + ' & ); sleep 14 ;; esac\n'
             '  fi\n  ' + real + ' "$@"\n}\nexport -f python\n').encode())
         before = inventory(root); began = time.monotonic()
@@ -1056,8 +1088,8 @@ def owner_timeout_controls(parent, *, selected=None):
         # first, and the out-of-profile exit then ends the run as before.
         marks = [(parent / ('serial-precedence-mark-' + str(n))).as_posix() for n in (1, 2)]
         result = direct('serial-precedence-recheck',
-            '  if [ "$#" -eq 7 ] && [ "$6" = --optional ]; then\n'
-            '    case "$7" in\n'
+            '  if ' + single_dependency_condition(target, '--optional') + '; then\n'
+            '    case "$8" in\n'
             '      */' + first.name + '/.claimed) if [ -e ' + shlex.quote(marks[0]) + ' ]; then sleep 2; return 1; fi; : > ' + shlex.quote(marks[0]) + ' ;;\n'
             '      */' + second.name + '/.claimed) if [ -e ' + shlex.quote(marks[1]) + ' ]; then return 3; fi; : > ' + shlex.quote(marks[1]) + ' ;;\n'
             '    esac\n'
@@ -1073,8 +1105,8 @@ def owner_timeout_controls(parent, *, selected=None):
         drift = [first / 'STATE.md', second / '.claimed']
         kept = [path.read_bytes() for path in drift]
         result = direct('serial-precedence-drift',
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ]; then\n'
-            '    case "$3" in */STATE.md) '
+            '  if ' + late_yield_condition(target) + '; then\n'
+            '    case "$4" in */STATE.md) '
             + ' '.join("printf '\\n' >> " + shlex.quote(path.as_posix()) + ';' for path in drift) + ' ;; esac\n'
             '  fi\n')
         changed = [path.read_bytes() for path in drift]
@@ -1125,8 +1157,8 @@ def owner_timeout_controls(parent, *, selected=None):
                             b'open(sys.argv[2],"w").write("finished")\n')
         real = shlex.quote(Path(sys.executable).as_posix())
         schedule.write_bytes(('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ]; then\n'
-            '    case "$3" in */STATE.md) ( ' + real + ' -B ' + shlex.quote(program.as_posix()) + ' '
+            '  if ' + late_yield_condition(root) + '; then\n'
+            '    case "$4" in */STATE.md) ( ' + real + ' -B ' + shlex.quote(program.as_posix()) + ' '
             + shlex.quote(identity.as_posix()) + ' ' + shlex.quote(beat.as_posix()) + ' & ) ;; esac\n'
             '  fi\n  ' + real + ' "$@"\n}\nexport -f python\n').encode())
         before = inventory(root); began = time.monotonic()
@@ -1400,9 +1432,9 @@ def main():
         python = wrapper / "python"
         python.write_text("\n".join([
             "#!" + sys.executable, "from pathlib import Path", "import os,sys",
-            "args=[a for a in sys.argv[1:] if a != '-B']",
-            "if len(args)==3 and args[0]=='-' and args[1].endswith('/STATE.md'):",
-            "    state=Path(args[1])",
+            YIELD_WRAPPER_INPUTS,
+            "if boundary == 'predicate':",
+            "    state=run/'STATE.md'",
             "    state.write_text(state.read_text().replace('## Andon log','## Removed Andon log'))",
             "    Path(" + repr(str(trigger)) + ").write_text('observed')",
             "os.execv(" + repr(sys.executable) + ", [" + repr(sys.executable) + "] + sys.argv[1:])", ""
@@ -1421,12 +1453,12 @@ def main():
         python = phase_wrapper / "python"
         python.write_text("\n".join([
             "#!" + sys.executable, "from pathlib import Path", "import os,sys,subprocess",
-            "args=[a for a in sys.argv[1:] if a != '-B']",
-            "if len(args)==3 and args[0]=='-' and args[1].endswith('/STATE.md'):",
+            YIELD_WRAPPER_INPUTS,
+            "if boundary == 'predicate':",
             "    result=subprocess.run([sys.executable]+sys.argv[1:])",
-            "    phase=Path(args[2])/'phases/phase-1.md'",
+            "    phase=run/'phases/phase-1.md'",
             "    phase.write_text(phase.read_text()+'\\nPhase: 99\\n')",
-            "    (Path(args[2])/'schedule-triggered').write_text(str(result.returncode))",
+            "    (run/'schedule-triggered').write_text(str(result.returncode))",
             "    raise SystemExit(result.returncode)",
             "os.execv(sys.executable,[sys.executable]+sys.argv[1:])", ""
         ]))
@@ -1442,7 +1474,7 @@ def main():
         # The regular-file lstat can race an actual FIFO replacement. Exercise
         # both new open sites without altering the source being executed.
         if hasattr(os, "mkfifo"):
-            for stage, argument_count in (("initial", 4), ("predicate", 3)):
+            for stage, boundary in (("initial", "identity"), ("predicate", "predicate")):
                 race = write_case(parent / (stage + "-fifo-race"))
                 wrapper = parent / (stage + "-fifo-bin")
                 wrapper.mkdir()
@@ -1450,9 +1482,9 @@ def main():
                 python = wrapper / "python"
                 python.write_text("\n".join([
                     "#!" + sys.executable, "from pathlib import Path", "import os,sys,json",
-                    "args=[a for a in sys.argv[1:] if a != '-B']",
-                    "if len(args)==" + str(argument_count) + " and args[0]=='-' and args[1].endswith('/STATE.md'):",
-                    "    source=sys.stdin.read();state=Path(args[1]);prior_open=os.open",
+                    YIELD_WRAPPER_INPUTS,
+                    "if boundary == " + repr(boundary) + " and run == Path(" + repr(str(race)) + "):",
+                    "    source=sys.stdin.read();prior_open=os.open",
                     "    trigger=Path(" + repr(str(trigger)) + ")",
                     "    def scheduled_open(path,flags,*rest,**kw):",
                     "        if str(path)==str(state) and not trigger.exists():",
@@ -1460,7 +1492,7 @@ def main():
                     "            os.mkfifo(state)",
                     "            trigger.write_text(json.dumps({'scheduled':True,'nonblock':bool(flags & getattr(os,'O_NONBLOCK',0))}))",
                     "        return prior_open(path,flags,*rest,**kw)",
-                    "    os.open=scheduled_open;sys.argv=args",
+                    "    os.open=scheduled_open;sys.argv=args[1:]",
                     "    exec(compile(source,'<unchanged-yield-consumer>','exec'),{'__name__':'__main__'})",
                     "else:",
                     "    os.execv(sys.executable,[sys.executable]+sys.argv[1:])", ""
@@ -1479,6 +1511,8 @@ def main():
                 assert observed == {"scheduled": True, "nonblock": True}, observed
                 expected = "yield read-set unavailable" if stage == "initial" else "nonterminal yield refused"
                 assert process.returncode != 0 and expected in stderr and "nonregular" in stderr, stdout + stderr
+                if stage == "initial":
+                    assert "yield read-set capture failed" in stderr, stderr
                 fifo_count += 1
                 print("PASS " + stage + "-fifo-replacement-refused")
         else:

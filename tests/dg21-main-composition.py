@@ -39,7 +39,10 @@ def main():
             for field in ('_NATIVE_STATIC_OWNER_PROFILES_V1','_NATIVE_ROUTE_PRODUCER_PROFILES_V1'):
                 assert getattr(old_comp,field).items()<=getattr(new_comp,field).items(),(rev,path,field)
     selected = dict(transport.SOURCE_PROFILES_V1)
-    successor = selected.pop('dg18-record-structure-v10')
+    successor = selected.pop('dg18-strict-reader-v1')
+    record_structure = selected.pop('dg18-record-structure-v10')
+    assert record_structure == load(tr, "d3b5e689b868dae41ff417910a00e4d6dd182de1").SOURCE_PROFILES_V1['dg18-record-structure-v10']
+    assert record_structure in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((record_structure,)) == 1305225
     record_receiving = selected.pop('dg18-record-receiving-v1')
     assert record_receiving == load(tr, "060eeb1fce4ff8f4719c729120f6f911be2eff93").SOURCE_PROFILES_V1['dg18-record-receiving-v1']
     assert record_receiving in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((record_receiving,)) == 1246424
@@ -228,7 +231,7 @@ def main():
     assert previous in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((previous,)) == 1153585
     assert selected==expected
     assert successor in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1
-    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1305225
+    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1268294
     for name, size, digest, mode in successor:
         data=(ROOT/CORE/name).read_bytes()
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
@@ -250,7 +253,7 @@ def main():
     current=load('scripts/qualify-work-graph-c5-setup.py').hosted_current_owner(ROOT)
     assert current.Q.LOADED_COMPILER==(ROOT/C).read_bytes()
     current.CHECK()
-    assert current.SPEC['selection_origins']==dict(loader.R5_DG18_BUDGET10_ORIGINS)
+    assert current.SPEC['selection_origins']==dict(loader.R5_DG18_BUDGET11_ORIGINS)
     budget8=loader._Engine(loader.R5_HOSTED_PROFILE,source_revision=loader.R5_DG18_RECEIVING95_SOURCE_REVISION).load()
     assert budget8.SPEC['selection_origins']==dict(loader.R5_DG18_BUDGET8_ORIGINS)
     builder='scripts/package-contract.py'

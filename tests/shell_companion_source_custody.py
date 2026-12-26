@@ -26,7 +26,8 @@ EVIDENCE = os.environ.get("SHELL_CUSTODY_EVIDENCE")
 MEMBERS = ("claim-run.sh", "claim-run-rotation.py", "canonical_custody.py",
            "canonical_hot_projection.py", "canonical_rotation_inputs.py",
            "rotate-canonical-state.py", "validate-run-root.sh", "read-canonical-pair.py",
-           "validate-phase.sh", "check-respec-impact-set.sh")
+           "validate-phase.sh", "check-respec-impact-set.sh",
+           "record_syntax.py", "strict-reader.py")
 MARKER = "EXECUTED_UNSELECTED_COMPANION"
 
 OBSERVER = r'''

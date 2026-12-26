@@ -150,8 +150,30 @@ class AdmissionCases(Fixture, unittest.TestCase):
         self.assertGreaterEqual(final["recursive_inputs"]["resources"]["default_hygiene_bytes"] - second["default_hygiene_bytes"], 5 * 6 * 128)
 
     def test_deleted_invalid_utf8_line_cannot_hide_private_hygiene_allocation(self):
-        _, baseline = self.requirements()
+        populated, baseline = self.requirements()
         self.A.require_resource_capacity(baseline, self.session("baseline").LIMITS)
+        # Keep the complete populated subject. The second disposable copy
+        # differs only in the physical absence of the optional portal.
+        portal = self.source / "docs/portal"
+        probes = populated["recursive_inputs"]["projection"]["probes"]
+        self.assertEqual(probes["docs/portal"]["kind"], "DIRECTORY")
+        retained = {p: v for p, v in populated["files"].items() if not p.startswith("docs/portal/")}
+        self.assertEqual(len(populated["files"]) - len(retained), 54)
+        self.assertEqual(sum(v["bytes"] for p, v in populated["files"].items()
+                             if p.startswith("docs/portal/")), 548017)
+        reduced = self.base / "without-portal"
+        shutil.copytree(self.source, reduced, symlinks=True,
+                        ignore=lambda parent, names: ["portal"] if Path(parent) == portal.parent else [])
+        with mock.patch.object(self, "source", reduced):
+            witness, clean = self.requirements()
+            self.A.require_resource_capacity(clean, self.session("without-portal-baseline").LIMITS)
+        self.assertEqual(witness["files"], retained)
+        self.assertEqual(witness["recursive_inputs"]["projection"]["probes"]["docs/portal"]["kind"],
+                         "MISSING")
+        self.assertFalse(os.path.lexists(reduced / "docs/portal"))
+        recursive = sum(v["bytes"] for p, v in populated["files"].items()
+                        if p.startswith(("skills/", "fixtures/", "docs/portal/"))
+                        or p in ("README.md", "AGENTS.md"))
         cases = (("transcripts/audit-object-route-canary-transcript.md", b"AUDIT_VERIFY"),
                  ("negative-generic-roadmap.md", b"DMADV direction/design"))
         for index, (relative, marker) in enumerate(cases):
@@ -173,16 +195,39 @@ class AdmissionCases(Fixture, unittest.TestCase):
                 lower_bound = sum(len((name + ":" + str(n) + ": " + label + "\n").encode())
                                   for n in numbers)
                 path.write_bytes(raw)
-                _, reservation = self.requirements()
-                session = self.session("repaired-utf8-" + str(index))
-                with self.subTest(path=name):
-                    if index == 0:
-                        self.assertGreater(lower_bound, session.LIMITS["stream_bytes"])
-                    self.assertGreaterEqual(reservation["max_stderr_bytes"], lower_bound)
-                    with self.assertRaisesRegex(ValueError, "capacity"):
-                        session.run()
-                    self.assertEqual(session.dispatch_count, 0)
-                    self.assertEqual(list(session.output.rglob("dispatch.json")), [])
+                with self.subTest(path=name, portal="present"):
+                    self.assertLessEqual(len(raw), 1024**2)
+                    self.assertGreater(recursive + len(raw) - len(original), 8 * 1024**2)
+                    refusal = r"\Acombined recursive source entry/byte bound exceeded\Z"
+                    with self.assertRaisesRegex(ValueError, refusal):
+                        self.requirements()
+                    full = self.session("populated-" + str(index))
+                    with self.assertRaisesRegex(ValueError, refusal):
+                        full.run()
+                    self.assertEqual(full.dispatch_count, 0)
+                    self.assertEqual(list(full.output.rglob("dispatch.json")), [])
+
+                with self.subTest(path=name, portal="absent"), mock.patch.object(self, "source", reduced):
+                    twin = reduced / name
+                    self.assertEqual(twin.read_bytes(), original)
+                    try:
+                        twin.write_bytes(raw)
+                        self.assertEqual(twin.read_bytes(), path.read_bytes())
+                        state, reservation = self.requirements()
+                        self.assertEqual(state["recursive_inputs"]["projection"]["probes"]
+                                         ["docs/portal"]["kind"], "MISSING")
+                        session = self.session("repaired-utf8-" + str(index))
+                        if index == 0:
+                            self.assertGreater(lower_bound, session.LIMITS["stream_bytes"])
+                        self.assertGreaterEqual(reservation["max_stderr_bytes"], lower_bound)
+                        self.assertGreater(reservation["required_bytes"], session.LIMITS["scratch_bytes"])
+                        with self.assertRaisesRegex(
+                                ValueError, r"\Afinite-leaf temporary write set exceeds scratch capacity\Z"):
+                            session.run()
+                        self.assertEqual(session.dispatch_count, 0)
+                        self.assertEqual(list(session.output.rglob("dispatch.json")), [])
+                    finally:
+                        twin.write_bytes(original)
             finally:
                 path.write_bytes(original)
 

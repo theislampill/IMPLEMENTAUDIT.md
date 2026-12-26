@@ -33,6 +33,7 @@ _compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibi
 MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
 _managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
 
+STRICT_READER_PROFILE = 'dg18-strict-reader-v1'
 RECORD_STRUCTURE_PROFILE = 'dg18-record-structure-v10'
 RECORD_RECEIVING_PROFILE = 'dg18-record-receiving-v1'
 RECORD_GRAMMAR_PROFILE = 'dg18-record-grammar-v1'
@@ -1999,10 +2000,10 @@ class CompositeSourceCases(unittest.TestCase):
             self.assertEqual(set(selected.SOURCES),
                              {live_loader.LOADER, *live_loader.R5_DG18_STRUCTURE96_PINS})
             self.assertEqual(selected.SPEC["selection_origins"],
-                             dict(live_loader.R5_DG18_BUDGET10_ORIGINS))
+                             dict(live_loader.R5_DG18_BUDGET11_ORIGINS))
             for name in (loader.COMPILER, loader.COMPLETION, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_DG18_BUDGET10_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_DG18_BUDGET10_EXECUTION_SELECTION):
+                         live_loader.R5_DG18_BUDGET11_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_DG18_BUDGET11_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
@@ -2282,8 +2283,8 @@ class CompositeSourceCases(unittest.TestCase):
                             source_revision=live_loader.R5_DG18_BUDGET8_SOURCE_REVISION)
                     self.assertEqual(str(refusal.exception), "Unsupported fixed C5 execution member: " + member)
             for member, predecessor_member in (
-                    (live_loader.R5_DG18_BUDGET10_BASE_SELECTION, live_loader.R5_DG18_BUDGET8_BASE_SELECTION),
-                    (live_loader.R5_DG18_BUDGET10_EXECUTION_SELECTION, live_loader.R5_DG18_BUDGET8_EXECUTION_SELECTION)):
+                    (live_loader.R5_DG18_BUDGET11_BASE_SELECTION, live_loader.R5_DG18_BUDGET8_BASE_SELECTION),
+                    (live_loader.R5_DG18_BUDGET11_EXECUTION_SELECTION, live_loader.R5_DG18_BUDGET8_EXECUTION_SELECTION)):
                 def mixed(name, profile, source_revision):
                     data, identity, ancestors = capture(name, profile, source_revision)
                     if name == member:
@@ -3151,6 +3152,7 @@ class CompositeSourceCases(unittest.TestCase):
 
     def selected_core_continuity_profile(self, transport):
         names = (
+            STRICT_READER_PROFILE,
             RECORD_STRUCTURE_PROFILE, RECORD_RECEIVING_PROFILE, RECORD_GRAMMAR_PROFILE, RECORD_NARROW_PROFILE, RECORD_INPUT_PROFILE, RECORD_DOMAIN_PROFILE, CHAIN_SCOPE_PROFILE, LESSON_PROOF_PROFILE, RECORD_OWNER_PROFILE, RECORD_BINDING_PROFILE, LIVE_LINE_PROFILE, ANDON_LAYOUT_PROFILE, PHASE_RECORD_PROFILE, SELECTOR_SCOPE_PROFILE, LIVE_PHASE_PROFILE, PHYSICAL_MEMBER_PROFILE, RETAINED_IDENTITY_PROFILE, BANK_DISCOVERY_PROFILE, PHASE_CUSTODY_PROFILE, BATTERY_CORRECTIVE_PROFILE, SCALAR_PRODUCER_PROFILE, APOSTROPHE_ALIAS_PROFILE, ALIAS_BOUNDARY_PROFILE, QUOTE_WRAPPER_PROFILE, STAGE_READING_PROFILE, POSITIVE_DOMAIN_PROFILE, FIELD_OWNERSHIP_PROFILE, WRITER_EFFECTS_PROFILE, INVOCATION_ROLES_PROFILE, EXPANSION_EXTENT_PROFILE, COMMENT_BOUNDARY_PROFILE, DECLARATION_SYNTAX_PROFILE, STREAM_IDENTITY_PROFILE, CAPTURE_BANK_PROFILE, FENCE_BOUNDARY_PROFILE, HANDOFF_EXCLUSIVE_PROFILE, PHASE_OBSERVATION_PROFILE, DISCOVERY_PROFILE, EPOCH_SCOPE_PROFILE, RECORD_SELECTION_PROFILE, PHASE_MEMBERSHIP_PROFILE, PHASE_SELECTION_PROFILE, PHASE_SCOPE_PROFILE, PHASE_RECEIVING_PROFILE, PHASE_BOUNDARY_PROFILE, PHASE_DECLARATION_PROFILE, PHASE_PHYSICAL_PROFILE, PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
             MANAGED_NAMED_PROFILE,
             NATIVE_COMPATIBILITY_PROFILE,
@@ -3263,6 +3265,9 @@ class CompositeSourceCases(unittest.TestCase):
             imported = retained_profiles.pop(name)
             self.assertIn(imported, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
             self.assertTrue(transport._windows_core_profile_v1(imported))
+        strict_reader = retained_profiles.pop(STRICT_READER_PROFILE)
+        self.assertIn(strict_reader, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(strict_reader))
         record_structure = retained_profiles.pop(RECORD_STRUCTURE_PROFILE)
         self.assertIn(record_structure, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(record_structure))
@@ -3552,7 +3557,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(current[1], main_current[1])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
-        current_profile = transport.SOURCE_PROFILES_V1[RECORD_STRUCTURE_PROFILE]
+        current_profile = transport.SOURCE_PROFILES_V1[STRICT_READER_PROFILE]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in current_profile)
@@ -4455,7 +4460,7 @@ else:
         stop = load("selected_record_pin_guard", CORE / "host-stop-interlock.py")
         helper = CORE / "validate-run-root.sh"
         raw = helper.read_bytes()
-        expected = "76e976a82a53e0db36b0fa53aad6a6e0829b87a1e9f9e891a3941278bd3166f5"
+        expected = "cc4fadfd438ce589c32e236b9e640862ab37270017cb5f50588cc557ce311399"
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         policy = {"bash": "INERT_NO_EXECUTION", "validator_sha256": expected,
                   "binding": {"repository_identity": str(ROOT)},

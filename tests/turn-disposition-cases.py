@@ -146,9 +146,13 @@ def main():
                             'pass': bool(passed), 'output': output})
         def replace(path, old, new):
             path.write_text(path.read_text().replace(old, new))
+        def chained_copy(phase, number):
+            assert phase.count('# Phase 1') == phase.count('Depends on phases: none') == 1
+            return phase.replace('# Phase 1', f'# Phase {number}').replace(
+                'Depends on phases: none', f'Depends on phases: {number - 1}')
         def extra_phase(root, record, extra):
             phase = root/'phases/phase-1.md'
-            (root/'phases/phase-2.md').write_text(phase.read_text().replace('# Phase 1', '# Phase 2'))
+            (root/'phases/phase-2.md').write_text(chained_copy(phase.read_text(), 2))
             first = '| 1 | Fix greeting casing | none | done |'
             assert first in (root/'ROADMAP.md').read_text()
             replace(root/'ROADMAP.md', first, first + '\n| 2 | Update the readme | 1 | done |' + extra)
@@ -169,7 +173,7 @@ def main():
                 phase = phase.replace('Status recorded here.', 'Status: done').replace('- [ ]', '- [x]')
                 (root/'phases/phase-1.md').write_text(phase)
             for n in (2, 3):
-                body = phase.replace('# Phase 1', f'# Phase {n}')
+                body = chained_copy(phase, n)
                 if n == 3:
                     body = body.replace('Status: done', 'Status: ' + local)
                 (root/f'phases/phase-{n}.md').write_text(body)
@@ -178,6 +182,22 @@ def main():
             third = '| 3 | Third phase | 2 | ' + ('done' if declared else 'open') + ' |'
             road.write_text(text.replace(first, first + '\n| 2 | Update the readme | 1 | done |\n\n' + gap + third))
             if record.name == 'handoff.md':
+                # Preserve the exact unheaded row and gap as a structural veto.
+                # Do not submit the handoff until the original prerequisite passes.
+                rejected = subprocess.run(['bash', str(args.helper), str(root)], cwd=args.repo_root,
+                                          text=True, capture_output=True, timeout=30)
+                reason = ('strict resume mismatch: ROADMAP phase rows' if gap == 'One more:\n\n'
+                          else 'table row without a heading row and a line of dashes above it')
+                assert rejected.returncode == 1 and not rejected.stdout and reason in rejected.stderr, rejected
+                # Restore the third row under the single live header, keeping
+                # the intervening prose outside the table.
+                detached_row = '\n\n' + gap + third
+                assert road.read_text().count(detached_row) == 1
+                replace(road, detached_row, '\n' + third + '\n\n' + gap)
+                # The caller seals this packet only after the changes.
+                sender = 'sender_run_id: composed-control\n'
+                assert record.read_text().count(sender) == 1
+                replace(record, sender, f'sender_run_id: {root.name}\npending_effects_disposition: Phase 3 remains open\n')
                 subprocess.run(['bash', str(args.helper), str(root)], cwd=args.repo_root, check=True,
                                stdout=subprocess.DEVNULL, timeout=30)
 
@@ -191,9 +211,9 @@ def main():
         case('detached-done-file', 'TERMINAL_CLOSURE', False,
              lambda r,p: detached(r,p,'One more:\n\n','done'), contains=cure, expected_exit=1)
         for local in ('open','done'):
-            case('detached-restored-' + local, 'TERMINAL_CLOSURE', local == 'done',
+            case('detached-restored-' + local, 'TERMINAL_CLOSURE', False,
                  lambda r,p: detached(r,p,'| # | Phase | Depends on | Status |\n|---|---|---|---|\n',local,True),
-                 contains='nonterminal declared phase' if local == 'open' else '', expected_exit=int(local == 'open'))
+                 contains='nonterminal declared phase' if local == 'open' else 'table "phases" stands twice', expected_exit=1)
         for label, block in (('issue', '| # | Issue | Owner | Status |\n|---|---|---|---|\n| 1 | Ticket | team | open |'),
                              ('example', '~~~example\n| 1 | Example | none | open |\n~~~')):
             case('detached-' + label, 'TERMINAL_CLOSURE', True,
@@ -358,9 +378,12 @@ def main():
                         block = '  ## Notes\n' + other if form == 'notes' else illustrate(other)
                         text = text.replace('\n## Andon log', '\n' + block + '\n## Andon log')
                     state.write_text(text)
-                valid = form not in ('before', 'after')
+                shadow = role == 'TERMINAL_CLOSURE' and form == 'notes'
+                valid = form not in ('before', 'after') and not shadow
+                reason = ('strict-reader.py: REFUSE STATE.md: line 20: "Audit object state" in a layout that is not read.'
+                          if shadow else '' if valid else 'duplicate record field: ' + key)
                 case('r37-indented-' + role + form, role, valid, indented,
-                     contains='' if valid else 'duplicate record field: ' + key, expected_exit=int(not valid))
+                     contains=reason, expected_exit=int(not valid))
 
         def move_next_action(root, record):
             state = root / 'STATE.md'
@@ -474,8 +497,9 @@ def main():
                 lambda r,p,h=headers,v=values: decision_table(r,p,h,v,roadmap=True), contains='duplicate record table header')
         case('r37-closure-explanatory-duplicate-preserved', 'TERMINAL_CLOSURE', True,
             lambda r,p: decision_table(r,p,('Example','Value','Value'),('comparison','before','after')))
-        case('r37-closure-header-case-preserved', 'TERMINAL_CLOSURE', True,
-            lambda r,p: decision_table(r,p,('Finding','Status','status'),('Required C2 observation','closed','example')))
+        case('r37-closure-header-case-preserved', 'TERMINAL_CLOSURE', False,
+            lambda r,p: decision_table(r,p,('Finding','Status','status'),('Required C2 observation','closed','example')),
+            contains='strict-reader.py: REFUSE STATE.md: line 34: table "ledger" has a column twice.', expected_exit=1)
         case('r37-yield-ambiguous-ledger-is-not-closure', 'NONTERMINAL_YIELD', True,
             lambda r,p: decision_table(r,p,('Finding','Status','Status'),('Required C2 observation','open','closed')))
         case('r37-closure-andon-duplicate-outcome', 'TERMINAL_CLOSURE', False,
@@ -859,10 +883,11 @@ def main():
             if mode.startswith('inline'):
                 assert evidence in text
                 if mode=='inlineFail':text=text.replace(evidence,'- [fail] mismatch')
-                text=text.replace('IMPLEMENTAUDIT_PHASE_VERIFY','Earlier IMPLEMENTAUDIT_PHASE_VERIFY\n'+evidence+'\nPrior AGENTS_UPDATE_DECISION\n\nIMPLEMENTAUDIT_PHASE_VERIFY')
+                decoy = '~~~example\n' + evidence + '\n~~~' if mode == 'inlineExample' else evidence
+                text=text.replace('IMPLEMENTAUDIT_PHASE_VERIFY','Earlier IMPLEMENTAUDIT_PHASE_VERIFY\n'+decoy+'\nPrior AGENTS_UPDATE_DECISION\n\nIMPLEMENTAUDIT_PHASE_VERIFY')
             path.write_text(text)
         for mode in ('placeholder','inlineFail','inlineGood','deferNext','pending','padded','blank'):
-            reason=('' if mode=='inlineGood' else 'unverified required criterion' if mode in ('placeholder','inlineFail') else 'undeclared current phase')
+            reason=('task or result mark at the start of a line that is no result' if mode=='inlineGood' else 'unverified required criterion' if mode in ('placeholder','inlineFail') else 'undeclared current phase')
             case('bound-'+mode,'TERMINAL_CLOSURE',not reason,lambda r,p:cross(r,p,mode),
                  expected_exit=1 if reason else 0,contains=reason)
         def nested_capture(root,record):
@@ -893,13 +918,15 @@ def main():
             s=phase.read_text()
             old=next(line for line in s.splitlines() if line.startswith('- grep'))
             cmd='- echo verified > evidence/check.log 2>&1 \u2014 property: structural; scope: fixture; coverage: full; capture: evidence/check.log; expected: output line verified'
-            if root.name in ('example','fenced'):
-                cmd=('' if root.name=='fenced' else old+'\n')+'~~~\n'+cmd+'\n~~~'
+            if root.name in ('example','fenced','example-labelled'):
+                fence = '~~~example' if root.name == 'example-labelled' else '~~~'
+                cmd=('' if root.name=='fenced' else old+'\n')+fence+'\n'+cmd+'\n~~~'
             phase.write_text(s.replace(old,cmd))
             if root.name in ('present','wrong-line'):
                 (root/'evidence/check.log').write_text('verified\n' if root.name=='present' else 'not verified\n')
         for name,reason in [('present',''),('absent','declared capture unavailable: evidence/check.log'),
-                            ('wrong-line','lacks its expected output line'),('example',''),
+                            ('wrong-line','lacks its expected output line'),
+                            ('example','code block in part "Mandatory commands", which holds facts'),
                             ('fenced','Mandatory commands needs at least one')]:
             case(name,'TERMINAL_CLOSURE',not reason,command_example,contains=reason,expected_exit=int(bool(reason)))
         def bank_control(root, record, variant, expected):
@@ -959,8 +986,10 @@ def main():
                 (root/"evidence/check.log'").write_text(expected+'\n')
         mismatch = 'declared capture lacks its expected output line: evidence/check.log'
         for index, (variant, output, reason) in enumerate((
-                ('new-bank','verified',''), ('new-bank','verified appendix',mismatch),
-                ('continuation','verified appendix',''), ('continuation','verified',mismatch),
+                ('new-bank','verified','projection: duplicate section: Mandatory commands'),
+                ('new-bank','verified appendix',mismatch),
+                ('continuation','verified appendix','projection: duplicate section: Mandatory commands'),
+                ('continuation','verified',mismatch),
                 ('literal','Ready—done',''), ('literal','Ready-done',mismatch),
                 ('hash','verified',''), ('parameter','verified','full capture requires real operators'),
                 ('attached','verified','ambiguous command metadata boundary'),
@@ -1011,7 +1040,7 @@ def main():
             if root.name=='empty-proof':
                 s=s.replace('empty-proof: constructed second check','empty-proof: placeholder')
             path.write_text(s)
-        for name,reason in [('status','mismatched disposition'),('other-status',''),('link',''),
+        for name,reason in [('status','mismatched disposition'),('other-status','"Status" in a layout that is not read'),('link',''),
                             ('placeholder','unverified required criterion'),('label',''),('TLS',''),('empty-proof','unverified required criterion'),('criterion 2','unverified required criterion'),('placeholder-text','unverified required criterion'),
                             ('coldExample',''),('coldLive','absent-example.md'),('phase-example','')]:
             mode='NONTERMINAL_YIELD' if name.startswith('cold') or name=='phase-example' else 'TERMINAL_CLOSURE'
@@ -1277,6 +1306,33 @@ def main():
                  hook='rm "$file"; mkfifo "$file"; cat "$file" & reader_pid=$!; printf "%s %s\\n" "$$" "$reader_pid" > "${file}.pids"; wait "$reader_pid"')
         case('symlink-record', 'TERMINAL_CLOSURE', False,
              lambda r,p: (p.rename(r/'real-closure.md'), p.symlink_to('real-closure.md')) and None)
+
+        # Keep the original population in order. These controls isolate the
+        # illustrated result, illustrated command and real command boundary.
+        case('bound-inlineExample', 'TERMINAL_CLOSURE', True,
+             lambda r,p: cross(r,p,'inlineExample'), expected_exit=0)
+        case('example-labelled', 'TERMINAL_CLOSURE', True, command_example, expected_exit=0)
+
+        # Match the literal check.log row to the section break in both
+        # controls. The other command remains active in the same bank.
+        def single_bank(root, record, extend):
+            command_example(root, record)
+            path = root/'phases/phase-1.md'
+            text = path.read_text()
+            row, = [v for v in text.splitlines() if v.startswith('- echo verified')]
+            second = row.replace('verified', 'different').replace('check.log', 'other.log')
+            boundary = row + '\n\n## Evidence required\n'
+            assert text.count(boundary) == 1
+            note = '  appendix\n'
+            replacement = second + '\n' + row + '\n' + (note if extend else '')
+            replacement += '\n## Evidence required\n' + ('' if extend else note)
+            path.write_text(text.replace(boundary, replacement, 1))
+            (root/'evidence/check.log').write_text('verified appendix\n' if extend else 'verified\n')
+            (root/'evidence/other.log').write_text('different\n')
+        case('r37-single-bank-boundary', 'TERMINAL_CLOSURE', True,
+             lambda r,p: single_bank(r,p,False), expected_exit=0)
+        case('r37-single-bank-continuation', 'TERMINAL_CLOSURE', True,
+             lambda r,p: single_bank(r,p,True), expected_exit=0)
     print(json.dumps({'passed':sum(r['pass'] for r in results),'total':len(results),'results':results}, indent=2))
     return 0 if all(r['pass'] for r in results) else 1
 

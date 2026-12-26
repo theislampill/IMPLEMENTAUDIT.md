@@ -301,22 +301,81 @@ if bash skills/implementaudit/scripts/validate-run-root.sh --micro \
   exit 1
 fi
 
-bash skills/implementaudit/scripts/validate-run-root.sh --micro \
-  "$retro/unadjudicated-deferral/root" >/dev/null
-if bash skills/implementaudit/scripts/check-closure-surface.sh \
-  "$retro/unadjudicated-deferral/root/STATE.md" >/dev/null 2>&1; then
-  printf 'audit-object-routing-contract.test: unadjudicated retrospective deferral unexpectedly passed\n' >&2
+# A recorded unresolved event is neither a supported outcome spelling nor a close.
+micro=skills/implementaudit/scripts/validate-run-root.sh
+original="$retro/unadjudicated-deferral/root"
+if result="$(bash "$micro" --micro "$original" 2>&1)" ||
+   [[ $result != *'"outcome" has the value "unresolved"'* ]]; then
+  printf 'unexpected original outcome decision: %s\n' "$result" >&2
   exit 1
 fi
+
+# With a supported open spelling, the same unresolved duty still precludes completion.
+mkdir "$tmp/deferral-open"
+twin="$tmp/deferral-open/root"
+cp -R "$original" "$twin"
+derive_deferral_state() {
+  "${process_python[@]}" - "$original/STATE.md" "$twin/STATE.md" "$1" "$2" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+source, target, outcome, marker = sys.argv[1:]
+data = Path(source).read_bytes()
+row = b"| 1 | o1 | direct | failed-criterion | residual lacked disposition | record decision | closure checker | "
+data, rows = re.subn(rb"^" + re.escape(row + b"unresolved |") + rb"(?=\r?$)",
+                     row + outcome.encode("ascii") + b" |", data, flags=re.MULTILINE)
+data, ends = re.subn(rb"^AUDIT_COMPLETE(?=\r?$)", marker.encode("ascii"), data, flags=re.MULTILINE)
+if rows != 1 or ends != 1:
+    raise SystemExit(f"deferral fixture drift: expected one Andon row and one end marker, found {rows} and {ends}")
+Path(target).write_bytes(data)
+PY
+}
+derive_deferral_state 'open (rerun pending)' AUDIT_COMPLETE
+if result="$(bash "$micro" --micro "$twin" 2>&1)" ||
+   [[ $result != *'Andon row 1 (o1) has the outcome "open (rerun pending)"'* ]]; then
+  printf 'unexpected unresolved completion decision: %s\n' "$result" >&2
+  exit 1
+fi
+
+# The existing deferral explicitly needs owner adjudication. Retain its exact
+# bytes and use the non-success handoff marker only on the disposable copy.
+derive_deferral_state 'blocked (handoff condition)' AUDIT_HANDOFF
+cmp "$original/deferrals.jsonl" "$twin/deferrals.jsonl"
+bash "$micro" --micro "$twin" >/dev/null
+
+# A synthetic resolved Andon row clears the structural check while the
+# independent pending deferral still blocks AUDIT_COMPLETE.
+mkdir "$tmp/deferral-complete"
+complete_twin="$tmp/deferral-complete/root"
+cp -R "$original" "$complete_twin"
+(
+  twin="$complete_twin"
+  derive_deferral_state resolved AUDIT_COMPLETE
+)
+cmp "$original/deferrals.jsonl" "$complete_twin/deferrals.jsonl"
+bash "$micro" --micro "$complete_twin" >/dev/null
+for pending_root in "$original" "$twin" "$complete_twin"; do
+  if result="$(bash skills/implementaudit/scripts/check-closure-surface.sh \
+    "$pending_root/STATE.md" 2>&1)" ||
+     [[ $result != *"nonterminal disposition 'pending' blocks closure"* ]]; then
+    printf 'expected the pending deferral to block closure at %s: %s\n' "$pending_root" "$result" >&2
+    exit 1
+  fi
+done
 
 bash skills/implementaudit/scripts/validate-run-root.sh --micro \
   "$retro/retired-with-reason/root" >/dev/null
 bash skills/implementaudit/scripts/check-closure-surface.sh \
   "$retro/retired-with-reason/root/STATE.md" >/dev/null
 
-if bash skills/implementaudit/scripts/check-closure-surface.sh \
-  "$retro/uncited-could-not-verify/root/STATE.md" >/dev/null 2>&1; then
+if result="$(bash skills/implementaudit/scripts/check-closure-surface.sh \
+  "$retro/uncited-could-not-verify/root/STATE.md" 2>&1)"; then
   printf 'audit-object-routing-contract.test: unadjudicated could-not-verify unexpectedly passed\n' >&2
+  exit 1
+fi
+if [[ $result != *"nonterminal disposition 'unresolved' blocks closure"* ]]; then
+  printf 'uncited deferral did not reach the unresolved veto: %s\n' "$result" >&2
   exit 1
 fi
 

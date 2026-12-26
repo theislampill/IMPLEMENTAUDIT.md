@@ -2414,12 +2414,13 @@ native-acquisition predicate; a broad earlier exception does not establish it.
   786432 bytes with the same 2000-byte reserve (784432 usable). See
   package/budgets/dg18-v8-owner-approval.md. Revision 9 retained that standalone
   cap and increased only the plugin to 851968 bytes with 849968 usable.
-  Preserve package/budgets/dg18-v9-owner-approval.md. Revision 10 retains
-  the plugin cap and raises standalone to 851968 after a measured 785368
-  bytes left only 1064 of the required 2000 bytes. Apply 849968 usable
-  bytes per role under package/budgets/dg18-v10-owner-approval.md
-  at build and verification. Retain the triggering refusal. Never round a
-  later measurement into a new cap. The actual full
+  Preserve package/budgets/dg18-v9-owner-approval.md. Revision 10 retained
+  the plugin cap and raised standalone to 851968 after a measured 785368
+  bytes left only 1064 of the required 2000 bytes. Keep package/budgets/dg18-v10-owner-approval.md
+  as history. Revision 11 permits 917,504 bytes for the plugin (915,504 usable) and 917,504 for standalone (915,504 usable).
+  Apply package/budgets/dg18-v11-owner-approval.md with the 2000-byte reserve
+  at build and verification. Retain the triggering refusal. A measurement alone
+  does not change an adopted cap. The actual full
   final plugin and standalone Zopfli artifacts and their member growth remain
   required. Historical package failures and previous budget records are intact;
   this source policy change is not a measured fit claim.
@@ -2427,7 +2428,9 @@ native-acquisition predicate; a broad earlier exception does not establish it.
   A builder change also changes the semantic-preservation evidence manifest
   and the hosted C5 base selection. The V56 loader selects the revision 8
   builder via its own base and execution members. V55 retains revision 7.
-  The current V96 source selects the revision 10 pair as a unit. Verify
+  The current V96 source selects the revision 11 pair as a unit. Its
+  payload includes record_syntax.py and strict-reader.py (78 plugin and
+  75 standalone members). Preserve older payloads and the V95 selection. Verify
   the builder pin and both origins against the preserved revision 8 family.
   The setup owner checks the loader length and digest before selecting
   a tuple. Mixed members must refuse before producer dispatch. See
@@ -2906,7 +2909,7 @@ limitations remain historical evidence. The maintained operator procedure is
 - Source receiving supplies no compatibility qualification, native operation,
   controller, auth, provider, original C5 or JOIN authority. Existing source
   allocations remain unchanged. The historical revision 7 cap/reserve
-  applies to earlier evidence. Revisions 8 and 9 remain historical. Revision 10 applies prospectively. The final
+  applies to earlier evidence. Revisions 8, 9 and 10 remain historical. Revision 11 applies prospectively. The final
   native handback and single generated closure must be frozen together.
 
 
@@ -3375,6 +3378,38 @@ conflicting labels in tests/phase-validation.test.sh and
 tests/turn-disposition-cases.py. In tests/run-root-validation.test.sh,
 a later pass cancels only the corresponding failure. The terminal
 route still requires one ordered result per criterion.
+
+On resume, the structural check and `strict-reader.py` must agree on
+the selected STATE, ROADMAP, phases and referenced records. Compare
+facts on the captured bytes. A changed selection or lost custody
+invalidates the observation. Recheck before relying on it.
+
+A nonterminal yield may return `PAUSE ONLY` when the record check is
+incomplete, but only if the stop check independently confirms the
+current fields and excludes conflicting endings. The direct and composed
+results must agree. A pause grants no authority to resume or write.
+Resolve the discrepancy before continuing.
+
+On terminal closure, `validate-run-root.sh` can hold a supplementary
+structural refusal while the earlier closure checks supply their own
+diagnostics. Only the exact negative response for this call qualifies.
+Timeouts and malformed responses fail immediately. A held refusal
+always prevents a disposition. A direct report inspection on an open
+run checks the superseded plans and cited partial captures, and can
+print an open-run notice followed by `ok`. It cannot establish closure.
+The terminal route requires DONE and verified closure together.
+See `check_observation` in `strict-reader.py`, the closing checks in
+`check-closure-surface.sh`, and the yield, disposition and closure
+controls in `tests/nonterminal-yield-cases.py`,
+`tests/turn-disposition-cases.py` and `tests/closure-surface-contract.test.sh`.
+
+In `apply-observed-mutation.sh`, a single patch constructs the change
+and the receipt from the same captured region and replacement bytes.
+The target and authorization inputs remain live even if an operand also
+plays one of those roles. Batch evidence and target identities must
+still match through each applicable check. Earlier committed rows stay
+committed if a later row refuses. See the patch capture and replacement
+batch controls in `tests/observation-bound-mutation-integrity.test.sh`.
 
 The continuity reader distinguishes a missing controller folder from
 an absent controller. Stop on a missing folder and restore the same
@@ -3872,7 +3907,16 @@ their protocol as text blocks in the absence of a live protocol. Keep
 marker-order and response-record tests distinct from the independently
 implemented B2n synthetic score checks.
 
-Record syntax has a source and seven independently transported projections.
+Record syntax has one generator and seven consumer projections. The
+phase validator retains its inline command rows. To stay within its
+262,144-byte transport limit, the run validator loads the identical
+projection from the generated sibling `scripts/record_syntax.py` inside
+the skill. It checks the bounded regular file, pinned byte length and digest
+before executing exactly the captured buffer. A missing, changed or
+unreadable dependency refuses the affected check. Restore the complete
+matched installation before retrying. Claim-only and claim-custody-only
+operations do not load this grammar. Older transports retain their exact
+sources. Source parity does not prove a particular installed route ran.
 Run `python scripts/record-syntax.py --write` after changing that source.
 The default check rejects drift in any projection. Keep physical reads,
 hash inputs, tentative observations and issuing decisions local to their

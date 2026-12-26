@@ -225,14 +225,67 @@ erow, irow = sys.argv[2], sys.argv[3]
 s = p.read_text(encoding="utf-8")
 anchor = "| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|"
 if erow:
-    s = s.replace(anchor, anchor + "\n" + erow)
+    if s.count(anchor + "\n") != 1:
+        raise SystemExit("expected one epoch header and separator")
+    s = s.replace(anchor, anchor + "\n" + erow, 1)
 ianchor = "| Instr | Reference | Kind | Authority | Subject | Issued epoch | Status | Status evidence | Supersedes/by | Scope end |\n|---|---|---|---|---|---|---|---|---|---|"
 if irow:
-    s = s.replace(ianchor, ianchor + "\n" + irow)
+    if s.count(ianchor + "\n") != 1:
+        raise SystemExit("expected one instruction header and separator")
+    s = s.replace(ianchor, ianchor + "\n" + irow, 1)
 p.write_text(s, encoding="utf-8")
 PY
-  if bash "$helper" "$tmp/$name" >/dev/null 2>&1; then got=pass; else got=fail; fi
-  [ "$got" = "$want" ] || fail "case $name: wanted $want, got $got"
+  local rc=0 reason='' out="$tmp/$name.out" err="$tmp/$name.err"
+  case "$name" in
+    ok_rows|ok_standing)
+      # Keep the original bytes separately. Only the two admissible controls
+      # select the epoch already present in the table.
+      cp -R "$tmp/$name" "$tmp/$name-stale"
+      "${py_cmd[@]}" -I -B - "$tmp/$name/STATE.md" "$epoch_row" <<'PY'
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+# Match whole physical lines and replace only the selector value.
+lines = p.read_bytes().splitlines(keepends=True)
+cursor = b"Current epoch: G0001"
+row = sys.argv[2].encode("utf-8")
+values = [line.rstrip(b"\r\n") for line in lines]
+if values.count(cursor) != 1 or not row.startswith(b"| e2 |") or values.count(row) != 1:
+    raise SystemExit("expected one initial cursor and one e2 boundary")
+index = values.index(cursor)
+lines[index] = b"Current epoch: e2" + lines[index][len(cursor):]
+p.write_bytes(b"".join(lines))
+PY
+      ;;
+    bad_prov) reason='epoch row(s) with invalid boundary provenance: e2' ;;
+    bad_generation) reason='malformed durable generation identities: g0002' ;;
+    zero_generation) reason='malformed durable generation identities: G0000' ;;
+    bad_kind|bad_status) reason='instruction row(s) with invalid kind/status token: i1' ;;
+    bare_satisfied|bare_revoked) reason='instruction row(s) with terminal status but no status evidence: i1' ;;
+    *) fail "unexpected epoch case: $name" ;;
+  esac
+  bash "$helper" "$tmp/$name" >"$out" 2>"$err" || rc=$?
+  if [[ $want == fail ]]; then
+    if [[ $rc != 1 || -s $out || -z $reason ]] ||
+       ! grep -Fxq "validate-run-root: STATE.md $reason" "$err"; then
+      cat "$out" "$err" >&2
+      fail "case $name: expected original refusal '$reason', got exit $rc"
+    fi
+    return 0
+  fi
+  if [[ $want != pass || $rc != 0 ]] || ! grep -Fxq 'validate-run-root: ok' "$out"; then
+    cat "$out" "$err" >&2
+    fail "case $name: expected matching e2 to pass, got exit $rc"
+  fi
+
+  # Neither row may silently serve a different selected epoch.
+  rc=0
+  bash "$helper" "$tmp/$name-stale" >"$out.stale" 2>"$err.stale" || rc=$?
+  if [[ $rc != 1 || -s $out.stale ]] ||
+     ! grep -Fq 'strict-reader.py: READ, not complete: the current epoch "G0001" has no row in its table,' "$err.stale"; then
+    cat "$out.stale" "$err.stale" >&2
+    fail "case $name-stale: expected missing G0001, got exit $rc"
+  fi
 }
 
 # 3. Valid epoch + applicability rows pass: honest compaction provenance,

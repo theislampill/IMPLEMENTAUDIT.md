@@ -678,29 +678,36 @@ PY
       || fail "--tree must be a full 40-hex SHA"
     case "$artifact" in -*) artifact="./$artifact" ;; esac
     [ -f "$artifact" ] || fail "artifact not found: $artifact"
+    # Keep the first physical anchor and every existing refusal. Demand
+    # live support from the same bytes before printing success.
+    views="$(mktemp -d)" || fail "cannot allocate artifact capture"
+    captured=$views/raw
+    trap 'rm -f -- "$captured" "$views/success"; rm -d -- "$views"' EXIT
+    cat < "$artifact" > "$captured" || fail "cannot read artifact: $artifact"
     # Every anchor-shaped token must be EXACTLY 40 hex — the same format
     # rule --row enforces. Without this, `Anchor: <sha><extra-hex>` was
     # accepted via first-40-chars truncation while the identical token in
     # a row was flagged (Fable review of PR #23).
-    malformed="$(grep -oE '(Anchor: *|@)[0-9a-f]{7,}' "$artifact" \
+    malformed="$(grep -oE '(Anchor: *|@)[0-9a-f]{7,}' "$captured" \
       | sed -E 's/^(Anchor: *|@)//' | grep -vE '^[0-9a-f]{40}$' || true)"
     [ -z "$malformed" ] || fail \
       "artifact $artifact carries anchor token(s) that are not full 40-hex SHAs: $(printf '%s' "$malformed" | tr '\n' ' ')"
-    anchor="$(grep -oE '(Anchor: *|@)[0-9a-f]{40}' "$artifact" \
+    anchor="$(grep -oE '(Anchor: *|@)[0-9a-f]{40}' "$captured" \
       | grep -oE '[0-9a-f]{40}' | head -n 1 || true)"
     [ -n "$anchor" ] || fail \
       "artifact $artifact names no full-SHA anchor — unanchored artifacts are not current-state evidence"
+    declared_bound_digest=""
     if [ -n "$bound_surfaces" ]; then
-      bound_digest_lines="$(grep -Ec '^Bound-Surfaces-SHA256: [0-9a-f]{64}$' "$artifact" || true)"
+      bound_digest_lines="$(grep -Ec '^Bound-Surfaces-SHA256: [0-9a-f]{64}$' "$captured" || true)"
       [ "$bound_digest_lines" -eq 1 ] \
         || fail "artifact must bind exactly one Bound-Surfaces-SHA256 when --bound-surfaces is used"
-      declared_bound_digest="$(sed -n 's/^Bound-Surfaces-SHA256: //p' "$artifact")"
+      declared_bound_digest="$(sed -n 's/^Bound-Surfaces-SHA256: //p' "$captured")"
       if command -v python >/dev/null 2>&1; then py_cmd=(python)
       elif command -v python3 >/dev/null 2>&1; then py_cmd=(python3)
       elif command -v py >/dev/null 2>&1; then py_cmd=(py -3)
       else fail "python, python3, or py -3 is required for --bound-surfaces"
       fi
-      "${py_cmd[@]}" - "$anchor" "$tree" "$bound_surfaces" "$declared_bound_digest" <<'PY'
+      "${py_cmd[@]}" - "$anchor" "$tree" "$bound_surfaces" "$declared_bound_digest" > "$views/success" <<'PY'
 import fnmatch
 import hashlib
 import os
@@ -821,12 +828,60 @@ print(
     f"changed={len(changed)} bound-surfaces={len(patterns)}"
 )
 PY
-      exit 0
-    fi
-    if [ "$anchor" != "$tree" ]; then
+    elif [ "$anchor" != "$tree" ]; then
       fail "REFUSED: artifact is anchored to $anchor but offered for $tree — re-gather evidence on the current state"
     fi
-    printf 'check-evidence-anchor: artifact anchored to the offered tree\n'
+
+    # An example cannot attest a commit or bind a manifest. Other verdict
+    # text retains the physical-token grammar, including unlabelled blocks.
+    # Never promote a later, different commit reference over the old anchor.
+    proof="$(LC_ALL=C awk -v wanted="$anchor" -v digest="$declared_bound_digest" '
+      BEGIN {
+        token="(Anchor: *|@)"
+        for(j=0;j<40;j++)token=token "[0-9a-f]"
+        pad="([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)"
+      }
+      function inspect(line,first, t,info) {
+        t=line
+        if(NR==1 && first)sub(/^\357\273\277/,"",t)
+        sub(/^[ \t]*/,"",t);sub(/[ \t]*$/,"",t)
+        if(fence!="") {
+          if(index(t,fence)==1 && t~/^(\140\140\140+|~~~+)$/) {fence="";example=0;return}
+        } else {
+          sub(/^([-*+]|[0-9]+[.])[ \t]*/,"",t)
+          if(match(t,/^(\140\140\140+|~~~+)/)) {
+            info=substr(t,RLENGTH+1)
+            if(substr(t,1,1)!="\140" || index(info,"\140")==0) {
+              fence=substr(t,1,RLENGTH)
+              sub("^" pad "+","",info);sub(pad "+$","",info)
+              example=tolower(info)=="example"
+            }
+          }
+        }
+        if(example)return
+        if(first && line=="Bound-Surfaces-SHA256: " digest)bound=1
+        if(!found && match(line,token)) {
+          found=1
+          agrees=("x" substr(line,RSTART+RLENGTH-40,40)=="x" wanted)
+        }
+      }
+      {
+        n=split($0,part,/\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+        for(i=1;i<=n;i++)inspect(part[i],i==1)
+      }
+      END {print !agrees ? "anchor" : digest!="" && !bound ? "digest" : "live"}
+    ' < "$captured")" || fail "cannot inspect live artifact evidence"
+    case "$proof" in
+      live) ;;
+      anchor) fail "artifact $artifact lacks a matching live full-SHA anchor outside examples" ;;
+      digest) fail "artifact must bind Bound-Surfaces-SHA256 outside examples" ;;
+      *) fail "incomplete artifact evidence inspection" ;;
+    esac
+    if [ -n "$bound_surfaces" ]; then
+      cat < "$views/success"
+    else
+      printf 'check-evidence-anchor: artifact anchored to the offered tree\n'
+    fi
     ;;
   --window)
     intent="${2:-}"

@@ -404,6 +404,51 @@ def captured_python_library(helper, content):
         return True
     return False
 
+def check_strict_routes(row):
+    # Review the exact captured program at each consuming call site. Do not
+    # import any code from the data checkout to infer a source route.
+    helper = "strict-reader.py"
+    if (row["class"], row["owner"], row["caller"]) != ("I", "V", "scripts/validate-phase.sh"):
+        raise SystemExit("check-helper-reachability: incorrect strict reader route")
+    raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
+    if not raw or raw != projection_payloads["canonical_plugin"]["skills/implementaudit/scripts/" + helper]:
+        raise SystemExit("check-helper-reachability: strict reader projection mismatch")
+    for caller in ("validate-phase.sh", "validate-run-root.sh",
+                   "check-handoff-packet.sh", "check-closure-surface.sh"):
+        _, body = selected_owner("scripts/" + caller, helper, "caller")
+        start = "def strict_read(script_dir, args, inputs, facts=None):\n"
+        last = '        raise ValueError("strict-reader.py: " + str(exc)) from exc\n'
+        load = start + body.partition(start)[2].partition(last)[0] + last
+        normalized = load.replace(hashlib.sha256(raw).hexdigest(), "@SHA@").replace(str(len(raw)), "@SIZE@")
+        if (body.count(start) != 1 or body.count(last) != 1
+                or hashlib.sha256(normalized.encode()).hexdigest() != "4290eed223a230c649777585aef1b8d34f28521750716b7153ca976e3df1b309"
+                or not re.search(r"(?m)^ +(?:(?:if not |[A-Za-z_]+ *= *)?)strict_read\(", body)):
+            raise SystemExit("check-helper-reachability: missing strict loader or call in " + caller)
+
+def check_command_grammar(row):
+    # Source-level proof for the root stdin program. Never execute a module
+    # supplied by --repo-root to discover what it does.
+    helper = "record_syntax.py"
+    if (row["class"], row["owner"], row["caller"]) != ("I", "V", "scripts/validate-run-root.sh"):
+        raise SystemExit("check-helper-reachability: command grammar route changed")
+    raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
+    if not raw or raw != projection_payloads["canonical_plugin"]["skills/implementaudit/scripts/" + helper]:
+        raise SystemExit("check-helper-reachability: command grammar projection mismatch")
+    # Bind the complete reviewed loader independently of the source generator.
+    # Only the length, bounded read and payload hash vary with grammar changes.
+    name, function, expected = "validate-run-root.sh", "live_record_syntax", 9
+    _, content = selected_owner("scripts/" + name, helper, "caller")
+    start = "def _load_command_rows():"
+    end = "del _load_command_rows"
+    loader = content.partition(start)[2].partition(end)[0]
+    normalized = (start + loader + end).replace(hashlib.sha256(raw).hexdigest(), "@SHA@")
+    normalized = normalized.replace(str(len(raw) + 1), "@READ@").replace(str(len(raw)), "@SIZE@")
+    program = content.partition(function + "() {")[2].partition("\nPY\n")[0]
+    if (content.count(start) != 1 or content.count(end) != 1 or start not in program
+            or end not in program or content.count(' - "${BASH_SOURCE[0]}"') != expected
+            or hashlib.sha256(normalized.encode()).hexdigest() != "aaf79adbe147cde021e840e637d366088d3b5ea16f7a0ffe7cc3c25fdd40d118"):
+        raise SystemExit("check-helper-reachability: command grammar loader differs: " + name)
+
 def captured_shell_companion(helper, content):
     # Recognize the reviewed buffer launcher as an actual shell command. Do not
     # admit arbitrary -c text or a filename mention. The token pin excludes only
@@ -599,6 +644,12 @@ for helper in helpers:
     helper_lines = [index for index, line in enumerate(non_route_lines) if helper in line]
     if not helper_lines:
         raise SystemExit(f"check-helper-reachability: dispatch owner does not name helper {helper}: {owner_text}")
+    if helper == "strict-reader.py":
+        check_strict_routes(row)
+        continue
+    if helper == "record_syntax.py":
+        check_command_grammar(row)
+        continue
     if helper == "resolve-internal-skill.py" and applicability == "internal-library":
         expected_owner = "S#governor-routed-internal-cognition"
         expected_arguments = "--governor SKILL.md --child <child>"

@@ -154,11 +154,11 @@ def validate_archive(raw_path, role):
     path = Path(raw_path)
     budget = source_package["budgets"][role]
     cap, reserve = budget["cap_bytes"], budget["reserve_bytes"]
-    if source_package["budget_revision"]["revision"] != 10:
-        raise SystemExit(f"{role} budget is not the prospective DG18 revision 10")
-    approved = {"canonical_plugin": 851968, "standalone_compatibility": 851968}
+    if source_package["budget_revision"]["revision"] != 11:
+        raise SystemExit(f"{role} budget is not the prospective DG18 revision 11")
+    approved = {"canonical_plugin": 917504, "standalone_compatibility": 917504}
     if (cap, reserve, budget["owner"]) != (approved[role], 2000, "DG18"):
-        raise SystemExit(f"{role} cap and reserve differ from the approved DG18 revision 10 budget")
+        raise SystemExit(f"{role} cap and reserve differ from the approved DG18 revision 11 budget")
     if path.stat().st_size > cap - reserve:
         raise SystemExit(f"{role} exceeds its approved cap or consumes its required reserve")
 

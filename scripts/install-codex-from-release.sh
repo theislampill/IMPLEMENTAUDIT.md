@@ -416,6 +416,14 @@ with zipfile.ZipFile(asset) as zf:
             {"name": "audit-implement", "maintainer_only": True, "directly_invocable": False},
             {"name": "audit-andon", "maintainer_only": False, "directly_invocable": True},
         ]
+        # The generated command grammar first ships with runtime 0.4.1.
+        # Earlier archives contain self-contained validators.
+        validator_inputs = [] if numeric_version(package.get("runtime_version")) < (0, 4, 1) else [
+            "scripts/record_syntax.py", "scripts/strict-reader.py",
+        ]
+        for member in validator_inputs:
+            if member not in names:
+                raise SystemExit(f"asset missing validator dependency: {member}")
         if package.get("package_name") != "implementaudit":
             raise SystemExit("package name must be implementaudit")
         if package.get("runtime_version") != expected_version:
@@ -568,6 +576,7 @@ with zipfile.ZipFile(asset) as zf:
             "templates/tools.md",
             "templates/context.md",
         ]
+        required_installed.extend(validator_inputs)
 
         moved_predecessor = False
         installed_new = False

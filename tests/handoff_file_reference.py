@@ -104,6 +104,7 @@ def main():
             copied.mkdir()
             active_scorer = copied / SCORER.name
             shutil.copyfile(SCORER, active_scorer)
+            shutil.copyfile(SCORER.with_name("strict-reader.py"), copied / "strict-reader.py")
             companion = copied / "canonical_custody.py"
             exact = SCORER.with_name(companion.name).read_bytes()
             companion.write_bytes(exact)

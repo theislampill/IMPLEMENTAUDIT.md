@@ -2,7 +2,7 @@
   "schema_version": 2,
   "package_evidence": {
     "builder_path": "scripts/package-contract.py",
-    "builder_sha256": "44f97585f4bef18d6efce47ecc88a4f72cfa3bc858202691f1011e8dd6959f14",
+    "builder_sha256": "0879b7855ea3b433106cd7ffc80ff819f51469929cd84fd8f10e423cf9bbb502",
     "repo_only_instrumentation": [
       "fixtures/semantic-preservation/cases.json",
       "fixtures/semantic-preservation/evaluate.py",
@@ -225,7 +225,7 @@
           "held_out": {
             "path": "scripts/install-codex-from-release.sh",
             "revision": "WORKTREE",
-            "sha256": "b3586fbbc617cb5844a4b170c6e7e197113aedcfe7848c83ea1817d806e87322",
+            "sha256": "a91ff2405ee7955233e5cbd990852bf0eae53071e4d18dae3208859af16d0f94",
             "anchor": "references/lean-operating-discipline.md"
           }
         }

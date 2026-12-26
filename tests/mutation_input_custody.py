@@ -49,7 +49,9 @@ if original_open in os.supports_dir_fd:
 
 
 def run_case(base, role, kind):
-    fixture = Fixture(base)
+    # Select the same operation before controller activation and receipt minting.
+    operation = "patch" if role in {"region", "replacement"} else "replace"
+    fixture = Fixture(base, operation=operation)
     # This family tests ordinary v2 inputs, retaining controller currentness.
     fixture.fence_path.unlink()
     preimage = fixture.repo / "artifacts/preimage.bin"
@@ -57,10 +59,7 @@ def run_case(base, role, kind):
     inputs = {"preimage": preimage, "candidate": fixture.candidate}
     command = fixture.command()
     command[command.index("--preimage") + 1] = str(preimage)
-    if role in {"region", "replacement"}:
-        phase = fixture.run / "phases/phase-1.md"
-        phase.write_text(phase.read_text().replace('"operation":"replace"',
-                                                  '"operation":"patch"'))
+    if operation == "patch":
         inputs["region"] = fixture.repo / "artifacts/region.bin"
         inputs["replacement"] = fixture.repo / "artifacts/replacement.bin"
         inputs["region"].write_bytes(PREIMAGE)
@@ -85,6 +84,7 @@ def run_case(base, role, kind):
     (base / "stderr.txt").write_text(result.stderr)
     (base / "exit.txt").write_text(str(result.returncode) + "\n")
     payload = json.loads(result.stdout)
+    require(payload["operation"] == operation, "ordinary input used the wrong operation")
     target = (fixture.repo / "target").read_bytes()
     if kind == "none":
         require(result.returncode == 0 and payload["status"] == "COMMITTED"

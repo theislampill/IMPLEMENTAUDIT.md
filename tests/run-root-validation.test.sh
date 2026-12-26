@@ -127,6 +127,10 @@ phase = full / "phases/phase-1.md"
 start = phase.read_text(encoding="utf-8").replace("Status recorded here.", "Status: done")
 criterion = "app.txt first line reads 'Hello'"
 verify = "IMPLEMENTAUDIT_PHASE_VERIFY\n"
+slot = "Criteria results, mandatory command outputs, cleanliness readback recorded here."
+if start.count(slot) != 1 or start.count(verify + slot + "\n") != 1:
+    raise SystemExit("expected one verification placeholder")
+with_result = start.replace(slot, f"- [pass] {criterion}: constructed greeting fixture first-line check")
 missing = "declared capture is missing"
 evidence = full / "evidence"
 evidence.mkdir(exist_ok=True)
@@ -135,12 +139,21 @@ for mark in ("- [x]", "1.", "+", "*", ">"):
     phase.write_bytes(start.replace("## Mandatory commands\n", "## Mandatory commands\n" + command + "\n").encode())
     expect("validate-run-root", [full], missing)
     log = evidence / "run.log"
+    phase.write_bytes(with_result.replace("## Mandatory commands\n", "## Mandatory commands\n" + command + "\n").encode())
+    expect("validate-run-root", [full], missing)
     log.write_text("unit checks completed\n")
     expect("validate-run-root", [full])
     log.unlink()
 for later, reason in ((criterion, None), ("another criterion", "phase has unverified required criterion")):
     results = f"- [fail] {criterion} -> wrong case\n- [pass] {later}: rerun\n"
-    phase.write_bytes(start.replace(verify, verify + results).encode())
+    history = start.replace(verify, verify + results)
+    if later == criterion:
+        # Preserve both ordered results. Remove only the stray template sentence.
+        marker = verify + results + slot + "\n"
+        if history.count(marker) != 1:
+            raise SystemExit("expected one placeholder after the matched rerun")
+        history = history.replace(marker, verify + results, 1)
+    phase.write_bytes(history.encode())
     expect("validate-run-root", [full], reason)
 
 # A literal line is still checked on the selected file after path recognition.
@@ -157,6 +170,11 @@ for separator in ("/", "\\"):
         cause = None if text == "Hello" else "declared capture lacks its expected output line"
         if separator == "\\" and sys.platform != "win32":
             cause = "expected output requires canonical run-local evidence"
+        if separator == "/":
+            phase.write_bytes(with_result.replace(line, entry).encode())
+            if text == "Goodbye":
+                expect("validate-run-root", [full], cause)
+                phase.write_bytes(start.replace(line, entry).encode())
         expect("validate-run-root", [full], cause)
 
 # The same log cannot prove two phases. Distinct logs pass.
@@ -166,6 +184,15 @@ phase.write_bytes(finished.encode())
 second = full / "phases/phase-2.md"
 for number in (1, 2):
     (evidence / f"phase-{number}-check.log").write_text("ok\n")
+    if number == 2:
+        if original.count("| 1 | Fix greeting casing | none | pending |") != 1:
+            raise SystemExit("missing phase-1 declaration in duplicate-capture fixture")
+        road.write_text(original.replace("| 1 | Fix greeting casing | none | pending |",
+                                         "| 1 | Fix greeting casing | none | pending |\n| 2 | Independent check | none | done |"))
+        finished = with_result.replace("## Mandatory commands\n", "## Mandatory commands\n" + row + "\n")
+        phase.write_bytes(finished.encode())
+        second.write_bytes(finished.replace("# Phase 1", "# Phase 2").encode())
+        expect("validate-run-root", [full], "phase-1.md and of another one in phase-2.md")
     second.write_bytes(finished.replace("# Phase 1", "# Phase 2").replace("phase-1-check", f"phase-{number}-check").encode())
     expect("validate-run-root", [full], "phase-1.md and of another one in phase-2.md" if number == 1 else None)
 
@@ -192,7 +219,7 @@ bash skills/implementaudit/scripts/validate-phase.sh --explain >/dev/null
 from pathlib import Path
 import shutil,tempfile,subprocess
 with tempfile.TemporaryDirectory() as tmp:
- for name,expected in [('base',0),('heading',0),('bad-id',1),('bad-case',1),('example',0),('legacy',0),('occ',0),('foreign',1),('traversal',1)]:
+ for name,expected in [('base',0),('heading',0),('bad-id',1),('bad-case',1),('example',0),('unlabelled',1),('live',1),('legacy',0),('occ',0),('foreign',1),('traversal',1)]:
   root=Path(tmp)/name
   shutil.copytree('fixtures/run-root-example',root)
   f=root/'STATE.md'
@@ -200,10 +227,14 @@ with tempfile.TemporaryDirectory() as tmp:
   if name=='heading':t+='\n## Occurrence Resolution and Residuals\nOccurrence resolution: resolved\n'
   if name.startswith('bad'):
    t+='\nCurrent epoch: e1\n## '+('Context epochs and instruction applicability' if name=='bad-id' else 'Context Epochs and Instruction Applicability')+'\n| i1 | source | invalid | a | b | c | active | d |\n'
-  if name=='example':t+='\n~~~\n## Occurrence resolution and residuals\nOccurrence resolution: example\n~~~\n'
+  if name in ('example','unlabelled','live'):
+   body='## Occurrence resolution and residuals\nOccurrence resolution: example\n'
+   if name=='live':t+='\n'+body
+   else:t+='\n~~~'+('example' if name=='example' else '')+'\n'+body+'~~~\n'
   if name in ('legacy','occ'):
    h=t.index('## Andon log');e=t.index('\n## ',h+1)
-   t=t[:h]+'## Andon log\n\n| # | '+('Occ | ' if name=='occ' else '')+'Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome |\n| 1 | '+('o1 | ' if name=='occ' else '')+'1 | transport-infrastructure | model substitution: first -> second | record | self-report | resolved |\n'+t[e:]+'\nmodel-identity: requested_model: first | actual_model: second | evidence: self-report | claims: IDENTITY_UNBOUND\n'
+   t=t[:h]+'## Andon log\n\n| # | '+('Occ | ' if name=='occ' else '')+'Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome |\n'
+   t+='|'+'---|'*(8 if name=='occ' else 7)+'\n| 1 | '+('o1 | ' if name=='occ' else '')+'1 | transport-infrastructure | model substitution: first -> second | record | self-report | resolved |\n'+t[e:]+'\nmodel-identity: requested_model: first | actual_model: second | evidence: self-report | claims: IDENTITY_UNBOUND\n'
   f.write_bytes(t.replace('\n','\r\n').encode() if name=='heading' else t.encode())
   if name in ('foreign','traversal'):
    external=Path(tmp)/'other.log'
@@ -212,8 +243,10 @@ with tempfile.TemporaryDirectory() as tmp:
    (root/'phases/phase-1.md').write_text(f'IMPLEMENTAUDIT_PHASE_START\n## Mandatory commands\n- true > {cap} 2>&1 \u2014 property: structural; scope: fixture; coverage: full; capture: {cap}; expected: exit 0\nIMPLEMENTAUDIT_PHASE_VERIFY\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: done\n')
   p=subprocess.run(['bash','skills/implementaudit/scripts/validate-run-root.sh',root],capture_output=True,text=True)
   reason={'bad-id':'invalid kind/status token','bad-case':'invalid kind/status token',
+          'unlabelled':'strict-reader.py: REFUSE STATE.md: line 31: code block in part "Ledger", which holds facts.',
+          'live':'validate-run-root: STATE.md invalid Occurrence resolution: Occurrence resolution: example',
           'traversal':'foreign repository capture','foreign':'foreign repository capture'}.get(name,'')
-  if p.returncode!=expected or reason not in p.stderr:
+  if p.returncode!=expected or reason not in p.stderr or (name in ('unlabelled','live') and p.stdout):
    raise SystemExit(f"{name}: unexpected exit {p.returncode} {p.stderr}")
 
 PY
@@ -241,6 +274,9 @@ if output=$(bash "$helper" "$tmp/no-bank" 2>&1) || [[ $output != *'ROADMAP names
   printf 'run-root-validation.test: missing bank lost a declared phase\n' >&2; exit 1
 fi
 sed -i '/^| 1 |/d' "$tmp/no-bank/ROADMAP.md"
+# The empty-bank control also has no current dispatch, as in the intake case.
+sed -i -e 's/^| Phase | 1 |$/| Phase | intake |/' \
+       -e 's/^| Status | READY_TO_DISPATCH |$/| Status | open |/' "$tmp/no-bank/STATE.md"
 bash "$helper" "$tmp/no-bank"
 mkdir "$tmp/good/phases/unreadable"
 if [[ $(uname -s) == Linux && $EUID != 0 ]]; then
@@ -322,6 +358,89 @@ for duplicate in phase status section; do
   fi
 done
 
+# These checks distinguish a rejected record from a missing prerequisite.
+expect_root_refusal() {
+  local subject="$1" rc=0 reason
+  shift
+  bash "$repo_root/$helper" "$subject" >"$tmp/root.out" 2>"$tmp/root.err" || rc=$?
+  if [[ $rc != 1 || -s "$tmp/root.out" || $# == 0 ]]; then
+    printf 'expected refusal of %s, got %s\n' "$subject" "$rc" >&2
+    cat "$tmp/root.out" "$tmp/root.err" >&2
+    exit 1
+  fi
+  for reason in "$@"; do
+    if ! grep -Fq -- "$reason" "$tmp/root.err"; then
+      printf 'missing diagnostic for %s: %s\n' "$subject" "$reason" >&2
+      cat "$tmp/root.err" >&2
+      exit 1
+    fi
+  done
+}
+
+# A declared synthetic plan. The only criterion is the retained output
+# of the fixture's printf. Never infer permission to perform real work.
+write_observation_phase() {
+  local dir="$1" number="$2" status="$3" operand="$4" mark=' ' result=''
+  if [[ $status == done ]]; then
+    mark=x
+    result='- [pass] Retain the producer line: synthetic printf output is producer exit 0'
+  elif [[ $status != open ]]; then
+    exit 1
+  fi
+  cat >"$dir/phases/phase-$number.md" <<EOF
+# Phase $number — Check the captured line
+
+IMPLEMENTAUDIT_PHASE_START
+Task: check fixture output
+Type: brownfield
+Run root: ${dir##*/}
+Baseline ref: HEAD
+Owner/source: evidence/mandatory.log
+Depends on phases: none
+
+## Work
+
+Record a single synthetic producer line.
+
+## Implementation steps
+
+- Step 1: Record the line — target: evidence/mandatory.log; change: write the fixture line; verify: read the capture; expected: producer exit 0
+
+## Scope boundaries
+
+Only the synthetic capture is in scope.
+
+## STOP conditions
+
+Stop on missing or different output.
+
+## Acceptance criteria
+
+- [$mark] Retain the producer line
+
+## Mandatory commands
+
+- printf '%s\n' 'producer exit 0' > $operand 2>&1 — property: structural; scope: fixture; coverage: full; capture: $operand; expected: exit 0
+
+## Evidence required
+
+The synthetic capture must contain the exact line.
+
+## Rollback / defer path
+
+Discard the disposable copy.
+
+IMPLEMENTAUDIT_PHASE_VERIFY
+$result
+AGENTS_UPDATE_DECISION
+Decision: not warranted
+CONTINUITY_DECISION
+Decision: none
+IMPLEMENTAUDIT_PHASE_DONE
+Status: $status
+EOF
+}
+
 decoy_root="$tmp/n07-other-table-status"
 cp -R "$case_root" "$decoy_root"
 sed -i '1i ## Prior phase notes\n\n| Status | BLOCKED |\n' "$decoy_root/STATE.md"
@@ -330,8 +449,18 @@ if output="$(bash "$helper" "$decoy_root" 2>&1)" ||
   printf 'run-root-validation.test: N07 unrelated Status row masked current readiness\n%s\n' "$output" >&2
   exit 1
 fi
+# Only the labelled illustration can be ignored after the real row settles.
+noted="$tmp/n07-labelled-notes"
+cp -R "$decoy_root" "$noted"
+grep -Fxq '| Status | BLOCKED |' "$noted/STATE.md"
+sed -i '/^| Status | BLOCKED |$/i ~~~example' "$noted/STATE.md"
+sed -i '/^| Status | BLOCKED |$/a ~~~' "$noted/STATE.md"
+expect_root_refusal "$noted" 'current Andon occurrence prevents dispatch'
 sed -i 's/open (rerun pending)/resolved/' "$decoy_root/STATE.md"
-bash "$helper" "$decoy_root"
+expect_root_refusal "$decoy_root" 'strict-reader.py: REFUSE STATE.md: line 3: "Status" in a layout that is not read.'
+sed -i 's/open (rerun pending)/resolved/' "$noted/STATE.md"
+sed '/^~~~example$/d; /^~~~$/d' "$noted/STATE.md" | cmp - "$decoy_root/STATE.md"
+bash "$helper" "$noted"
 
 legacy_ready_root="$tmp/n07-legacy-ready-without-phase"
 cp -R fixtures/run-root/no-sentinel-legacy/root "$legacy_ready_root"
@@ -353,7 +482,16 @@ if output="$(bash "$helper" "$active_legacy" 2>&1)" ||
 fi
 mkdir -p "$active_legacy/phases"
 printf '# Phase 7\nStatus: open\n' > "$active_legacy/phases/phase-7.md"
-bash "$helper" "$active_legacy"
+expect_root_refusal "$active_legacy" 'ROADMAP.md does not list a phase for the file phases/phase-7.md'
+declared="$tmp/n07-legacy-listed"
+cp -R "$active_legacy" "$declared"
+printf '| Phase | Objective | Status |\n|---|---|---|\n| 7 | Bound | open |\n' >>"$declared/ROADMAP.md"
+expect_root_refusal "$declared" 'REFUSE phases/phase-7.md: line 2: "Status" in a layout that is not read.'
+# Keep the same legacy STATE. Supply a plan with matching dependencies.
+printf '| # | Phase | Depends on | Status |\n|---|---|---|---|\n| 7 | Bound | none | open |\n' >"$declared/ROADMAP.md"
+write_observation_phase "$declared" 7 open evidence/mandatory.log
+cmp "$active_legacy/STATE.md" "$declared/STATE.md"
+bash "$helper" "$declared"
 
 # Row identity must be bound before a later legacy row can affect readiness.
 legacy_identity_root="$tmp/n07-legacy-row-identity"
@@ -380,7 +518,21 @@ fi
 scope_root="$tmp/n07-scope"
 cp -R "$legacy_duplicate_root" "$scope_root"
 sed -i 's/^| Phase | 1 |/| Phase | `2` |/' "$scope_root/STATE.md"
-bash "$helper" "$scope_root"
+# Hold the selected phase fixed while changing just the failure operand.
+declared_scope="$tmp/n07-declared-scope"
+cp -R "$scope_root" "$declared_scope"
+sed -i '/^| 1 | Fix greeting casing |/a | 2 | Inspect a separate surface | none | pending |' "$declared_scope/ROADMAP.md"
+grep -Fxq '| 2 | Inspect a separate surface | none | pending |' "$declared_scope/ROADMAP.md"
+sed 's/^# Phase 1 /# Phase 2 /' "$declared_scope/phases/phase-1.md" > "$declared_scope/phases/phase-2.md"
+grep -q '^# Phase 2 ' "$declared_scope/phases/phase-2.md"
+bash "$helper" "$declared_scope"
+sed -i 's/^| 1 | 1 | failed-criterion |/| 1 | `2` | failed-criterion |/' "$declared_scope/STATE.md"
+if output=$(bash "$helper" "$declared_scope" 2>&1) ||
+   ! grep -Fq 'current Andon occurrence prevents dispatch' <<<"$output"; then
+  printf 'run-root-validation.test: declared quoted current failure must still block\n%s\n' "$output" >&2
+  exit 1
+fi
+# Repeat the original adverse input on the unmodified legacy phase bank.
 sed -i 's/^| 1 | 1 | failed-criterion |/| 1 | `2` | failed-criterion |/' "$scope_root/STATE.md"
 if output="$(bash "$helper" "$scope_root" 2>&1)" ||
    ! grep -Fq 'current Andon occurrence prevents dispatch' <<<"$output"; then
@@ -462,6 +614,39 @@ Status: $status
 EOF
 }
 
+# This checks only the declaration. The capture and its contents are judged separately.
+capture_declaration() {
+  "${py_cmd[@]}" -I -B - "$1" "$tmp/without-declaration.md" <<'PY' || exit 1
+from pathlib import Path
+import sys
+spec, saved = map(Path, sys.argv[1:])
+raw = spec.read_bytes()
+heading = b"## Mandatory commands\n"
+verify = b"IMPLEMENTAUDIT_PHASE_VERIFY\n"
+if raw.count(heading) != 1 or raw.count(verify) != 1 or b"## Acceptance criteria" in raw:
+    raise SystemExit("capture fixture requires one unaugmented command section and verification marker")
+command = raw.split(heading)[1].split(verify)[0]
+if b"capture: " not in command.lower():
+    raise SystemExit("capture fixture lost its operand")
+saved.write_bytes(raw)
+spec.write_bytes(raw.replace(heading, b"## Acceptance criteria\n- Declare the capture path\n" + heading)
+                    .replace(verify, verify + b"- [pass] Declare the capture path: the command names its capture field\n"))
+PY
+}
+
+# A missing or blank log must still lose on the same positive-ready metadata.
+capture_refusal_twin() {
+  local root_dir="$1" reason="$2" rc=0 log
+  local target="$root_dir/phases/phase-1.md"
+  capture_declaration "$target"
+  log=$(bash "$helper" "$root_dir" 2>&1) || rc=$?
+  cp "$tmp/without-declaration.md" "$target" || exit 1
+  if [[ $rc != 1 || $log != *"DONE phase phase-1.md declared capture is $reason:"* ]]; then
+    printf 'run-root-validation.test: expected %s capture refusal, got %s\n%s\n' "$reason" "$rc" "$log" >&2
+    exit 1
+  fi
+}
+
 # M03. A retained failure cannot satisfy an explicit phase output requirement.
 mkdir -p "$tmp/smoke-b-result/evidence"
 cp -r "$tmp/good/." "$tmp/smoke-b-result/"
@@ -474,7 +659,9 @@ if output="$(bash "$helper" "$tmp/smoke-b-result" 2>&1)" ||
   exit 1
 fi
 printf 'work verified\n' > "$tmp/smoke-b-result/evidence/smoke-b.log"
+capture_declaration "$tmp/smoke-b-result/phases/phase-1.md"
 bash "$helper" "$tmp/smoke-b-result"
+cp "$tmp/without-declaration.md" "$tmp/smoke-b-result/phases/phase-1.md"
 
 (
   root="$tmp/smoke-b-result"
@@ -494,6 +681,7 @@ bash "$helper" "$tmp/smoke-b-result"
       printf 'literal field lost in %s row\n' "$form" >&2; exit 1
     fi
     printf 'work verified\n' > "$log"
+    capture_declaration "$spec"
     bash "$helper" "$root"
   done
   for form in status duplicate alias; do
@@ -525,6 +713,7 @@ bash "$helper" "$tmp/smoke-b-result"
       { printf 'IMPLEMENTAUDIT_PHASE_START\n## Mandatory commands\n- %s — coverage: full; capture: <run-root>/evidence/smoke-b.log; expected: output line work verified\n' "$cmd"
         printf 'IMPLEMENTAUDIT_PHASE_VERIFY\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: done\n'
       } > "$spec"
+      if [[ $operand == smoke-b ]]; then capture_declaration "$spec"; fi
       before=$(sha256sum "$spec" "$root"/evidence/*.log)
       rc=0
       output=$(bash "$helper" "$root" 2>&1) || rc=$?
@@ -570,6 +759,7 @@ esac
   printf 'stale\n' > "$origin/evidence/line.log"
   for name in evidence/line.log evidence/real/../line.log "$origin/evidence/line.log" .IMPLEMENTAUDIT/runs/example/evidence/line.log; do
     write_capture_phase "$copy/phases/phase-1.md" done "$name"
+    capture_declaration "$copy/phases/phase-1.md"
     bash "$helper" --retained-run "$origin" "$copy"
   done
   for name in evidence/line.log/ evidence/line.log/. evidence/absent/../line.log evidence/line.log/../line.log; do
@@ -580,7 +770,9 @@ esac
   done
   write_capture_phase "$copy/phases/phase-1.md" done evidence/line.log
   sed -i 's/expected: exit 0$/expected: output line measured/' "$copy/phases/phase-1.md"
+  capture_declaration "$copy/phases/phase-1.md"
   bash "$helper" --retained-run "$origin" "$copy"
+  cp "$tmp/without-declaration.md" "$copy/phases/phase-1.md"
   printf 'measured\n' > "$origin/evidence/line.log"
   printf 'stale\n' > "$copy/evidence/line.log"
   rc=0
@@ -608,7 +800,9 @@ esac
     echo 'cross-phase duplicate not discriminated' >&2; exit 1
   fi
   mv "$root/phases/phase-2.md" "$tmp/prior-phase.txt"
+  capture_declaration "$spec"
   bash "$helper" "$root"
+  cp "$tmp/without-declaration.md" "$spec"
   sed -i "/^- true/{p;s@evidence/@$root/evidence/@g;}" "$spec"
   if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *'duplicate capture'* ]]; then
     echo 'absolute capture alias not discriminated' >&2; exit 1
@@ -624,6 +818,8 @@ if bash "$helper" "$tmp/done-capture-missing" >/dev/null 2>&1; then
   exit 1
 fi
 
+capture_refusal_twin "$tmp/done-capture-missing" missing
+
 mkdir -p "$tmp/legacy-roadmap-done-missing"
 cp -r "$tmp/done-capture-missing/." "$tmp/legacy-roadmap-done-missing/"
 sed -i '/^Status: done$/d' "$tmp/legacy-roadmap-done-missing/phases/phase-1.md"
@@ -631,11 +827,9 @@ sed -i 's/| 1 |  |  | - |  |  |  | open |/| 1 | legacy | owner | - | smoke | smo
   "$tmp/legacy-roadmap-done-missing/ROADMAP.md"
 sed -i '1i| 1 | unrelated numbered row | open |' \
   "$tmp/legacy-roadmap-done-missing/ROADMAP.md"
-if bash "$helper" "$tmp/legacy-roadmap-done-missing" >/dev/null 2>&1; then
-  printf 'run-root-validation.test: legacy ROADMAP-terminal phase with missing capture must fail\n' >&2
-  exit 1
-fi
+expect_root_refusal "$tmp/legacy-roadmap-done-missing" 'DONE phase phase-1.md declared capture is missing:'
 
+unheaded='REFUSE ROADMAP.md: line 1: table row without a heading row and a line of dashes above it.'
 (
   root="$tmp/lowercase-status"
   cp -r "$tmp/legacy-roadmap-done-missing" "$root"
@@ -643,35 +837,58 @@ fi
   if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"declared capture is missing"* ]]; then exit 1; fi
   mkdir -p "$root/evidence"
   echo ok > "$root/evidence/mandatory.log"
-  bash "$helper" "$root"
+  expect_root_refusal "$root" "$unheaded"
 )
 
 mkdir -p "$tmp/roadmap-complete-semicolon"
 cp -r "$tmp/legacy-roadmap-done-missing/." "$tmp/roadmap-complete-semicolon/"
 sed -i 's/focused PASS/complete; finalized/' \
   "$tmp/roadmap-complete-semicolon/ROADMAP.md"
-if bash "$helper" "$tmp/roadmap-complete-semicolon" >/dev/null 2>&1; then
-  printf 'run-root-validation.test: ROADMAP complete-semicolon phase with missing capture must fail\n' >&2
-  exit 1
-fi
+expect_root_refusal "$tmp/roadmap-complete-semicolon" 'DONE phase phase-1.md declared capture is missing:'
 
 mkdir -p "$tmp/historical-local-status"
 cp -r "$tmp/legacy-roadmap-done-missing/." "$tmp/historical-local-status/"
 printf 'Status: FINDINGS_CLOSED_PASS\n' \
   >> "$tmp/historical-local-status/phases/phase-1.md"
-if bash "$helper" "$tmp/historical-local-status" >/dev/null 2>&1; then
-  printf 'run-root-validation.test: unknown historical status must fall back to terminal ROADMAP\n' >&2
-  exit 1
-fi
+expect_root_refusal "$tmp/historical-local-status" 'DONE phase phase-1.md declared capture is missing:'
 
 mkdir -p "$tmp/explicit-nonterminal-status"
 cp -r "$tmp/historical-local-status/." "$tmp/explicit-nonterminal-status/"
 sed -i 's/Status: FINDINGS_CLOSED_PASS/Status: open/' \
   "$tmp/explicit-nonterminal-status/phases/phase-1.md"
-bash "$helper" "$tmp/explicit-nonterminal-status" >/dev/null || {
-  printf 'run-root-validation.test: explicit nonterminal status must suppress ROADMAP fallback\n' >&2
-  exit 1
-}
+expect_root_refusal "$tmp/explicit-nonterminal-status" "$unheaded"
+if [[ -e "$tmp/explicit-nonterminal-status/evidence/mandatory.log" ]]; then exit 1; fi
+
+# Keep the competing issue separate. The numbered plan has a lower-case
+# status header. Only a completed phase needs its retained output here.
+for state in done open; do
+  headed="$tmp/headed-status-$state"
+  cp -R "$tmp/good" "$headed"
+  cat > "$headed/ROADMAP.md" <<EOF
+# Synthetic roadmap
+
+## Scope-creep register
+
+| # | Issue | Location | Recommendation | Status |
+|---|---|---|---|---|
+| 1 | unrelated numbered row | notes | keep separate | open |
+
+## Phases
+
+| Phase | Objective | Owner/source | Depends on | Smoke A | Smoke B | Review | status |
+|---|---|---|---|---|---|---|---|
+| 1 | Check the captured line | fixture | none | print | verify | not applicable: synthetic fixture | $state |
+EOF
+  write_observation_phase "$headed" 1 "$state" evidence/mandatory.log
+  test ! -e "$headed/evidence/mandatory.log"
+  if [[ $state == done ]]; then
+    expect_root_refusal "$headed" 'DONE phase phase-1.md declared capture is missing:'
+    mkdir -p "$headed/evidence"
+    printf '%s\n' 'producer exit 0' > "$headed/evidence/mandatory.log"
+    grep -Fxq 'producer exit 0' "$headed/evidence/mandatory.log"
+  fi
+  bash "$helper" "$headed"
+done
 
 mkdir -p "$tmp/done-capture-blank/evidence"
 cp -r "$tmp/good/." "$tmp/done-capture-blank/"
@@ -683,6 +900,8 @@ if bash "$helper" "$tmp/done-capture-blank" >/dev/null 2>&1; then
   exit 1
 fi
 
+capture_refusal_twin "$tmp/done-capture-blank" blank
+
 mkdir -p "$tmp/done-capture-whitespace/evidence"
 cp -r "$tmp/good/." "$tmp/done-capture-whitespace/"
 write_capture_phase "$tmp/done-capture-whitespace/phases/phase-1.md" done \
@@ -693,11 +912,14 @@ if bash "$helper" "$tmp/done-capture-whitespace" >/dev/null 2>&1; then
   exit 1
 fi
 
+capture_refusal_twin "$tmp/done-capture-whitespace" blank
+
 mkdir -p "$tmp/done-capture-present/evidence"
 cp -r "$tmp/good/." "$tmp/done-capture-present/"
 write_capture_phase "$tmp/done-capture-present/phases/phase-1.md" done \
   '<run-root>/evidence/mandatory.log'
 printf 'producer exit 0\n' > "$tmp/done-capture-present/evidence/mandatory.log"
+capture_declaration "$tmp/done-capture-present/phases/phase-1.md"
 bash "$helper" "$tmp/done-capture-present" >/dev/null || {
   printf 'run-root-validation.test: DONE phase with nonblank capture must pass\n' >&2
   exit 1
@@ -710,12 +932,24 @@ write_capture_phase "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/phases/phas
   '../repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log'
 printf 'producer exit 0\n' \
   > "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log"
-bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null || {
-  printf 'run-root-validation.test: repo-relative capture from absolute run root must pass\n' >&2
-  exit 1
+# At every original path and CWD check the qualified spelling first.
+# Swap only the phase for a complete capture control, then restore it
+# before any of the original foreign-root or alias mutations.
+qualified_root="$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example"
+cp "$qualified_root/phases/phase-1.md" "$tmp/qualified-phase"
+qualified_pair() {
+  local dir="$1" file="$1/phases/phase-1.md"
+  cmp "$tmp/qualified-phase" "$file" || exit 1
+  expect_root_refusal "$dir" 'REFUSE phases/phase-1.md: line 6: "Status" has the value "PASS - focused gates".'
+  grep -Fxq 'producer exit 0' "$dir/evidence/mandatory.log" || exit 1
+  write_observation_phase "$dir" 1 done '../repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log'
+  bash "$repo_root/$helper" "$dir" >/dev/null || exit 1
+  cp "$tmp/qualified-phase" "$file" || exit 1
+  cmp "$tmp/qualified-phase" "$file" || exit 1
 }
-(cd "$tmp" && bash "$repo_root/$helper" repo-relative/.IMPLEMENTAUDIT/runs/example)
-(cd "$tmp/repo-relative" && bash "$repo_root/$helper" .IMPLEMENTAUDIT/runs/example)
+qualified_pair "$qualified_root"
+(cd "$tmp" || exit 1; qualified_pair repo-relative/.IMPLEMENTAUDIT/runs/example)
+(cd "$tmp/repo-relative" || exit 1; qualified_pair .IMPLEMENTAUDIT/runs/example)
 spec="$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/phases/phase-1.md"
 sed -i 's@../repo-relative/@../OTHER/@g' "$spec"
 if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&1) ||
@@ -739,7 +973,7 @@ if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&
   exit 1
 fi
 sed -i 's@../other/evidence@../repo-relative/.IMPLEMENTAUDIT/runs/example/evidence@g' "$spec"
-bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
+qualified_pair "$qualified_root"
 # A link at the capture or above it inside the run reads somewhere else.
 (
   root="$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example"
@@ -808,7 +1042,7 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
     printf 'run-root-validation.test: NOTE hard-link control not run: this platform creates no hard link here\n' >&2
   fi
   mv "$outside/mandatory.log" "$root/evidence/mandatory.log"
-  bash "$helper" "$root" >/dev/null
+  qualified_pair "$root"
   # A parent segment in the run root spelling never turns a contained
   # capture into a foreign one. Canonical selection refuses that spelling
   # first wherever it owns the ancestry walk.
@@ -818,19 +1052,21 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
   fi
 )
 rm "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log"
-if bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null 2>&1; then
-  printf 'run-root-validation.test: descriptive PASS status with missing capture must fail\n' >&2
-  exit 1
-fi
+expect_root_refusal "$qualified_root" 'DONE phase phase-1.md declared capture is missing:'
+write_observation_phase "$qualified_root" 1 done '../repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log'
+expect_root_refusal "$qualified_root" 'DONE phase phase-1.md declared capture is missing:'
+cp "$tmp/qualified-phase" "$qualified_root/phases/phase-1.md"
 
 mkdir -p "$tmp/unresolved-variable"
 cp -r "$tmp/good/." "$tmp/unresolved-variable/"
 write_capture_phase "$tmp/unresolved-variable/phases/phase-1.md" done \
   '$EVIDENCE_ROOT/legacy.log'
+capture_declaration "$tmp/unresolved-variable/phases/phase-1.md"
 bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
   printf 'run-root-validation.test: unresolved legacy capture variable must remain compatible\n' >&2
   exit 1
 }
+cp "$tmp/without-declaration.md" "$tmp/unresolved-variable/phases/phase-1.md"
 
 # Quote removal must not convert a literal filename into a legacy
 # variable reference. Reject missing and blank files before positive credit.
@@ -841,9 +1077,12 @@ bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
   spec="$root/phases/phase-1.md"
   sed -i "s@true > [^ ]*@true > '$path'@" "$spec"
   if bash "$helper" "$root" >/dev/null 2>&1; then exit 1; fi
+  capture_refusal_twin "$root" missing
   printf '   \n' > "$root/$path"
   if bash "$helper" "$root" >/dev/null 2>&1; then exit 1; fi
+  capture_refusal_twin "$root" blank
   printf 'verified\n' > "$root/$path"
+  capture_declaration "$spec"
   bash "$helper" "$root"
 )
 
@@ -864,15 +1103,17 @@ bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
                  "check <<< input > $path 2>&1" "check > $path 2>&1 <<< input" \
                  "check >| $path 2>&1" "check 1> $path 2>&1" "check >& $path" \
                  "set -o pipefail; check 2>&1 | tee -a \"$path\""; do
-    row "$command"
+    row "$command" || exit 1
+    capture_declaration "$spec"
     bash "$helper" "$root" >/dev/null || { printf 'historical recorder refused: %s\n' "$command" >&2; exit 1; }
   done
   # An incomplete redirect after the file proves no recorder either.
   for command in "check $path" "check < $path" "check <& $path" "check 2>& $path" check \
                  "check 2>&1 | time -o \"$path\" tee evidence/other.log" "check > $path >" "check > $path 2>" \
                  "check > $path > 2>&1" "check > $path > >" "check > $path 2> >&1"; do
-    row "$command"
+    row "$command" || exit 1
     if bash "$helper" "$root" >/dev/null 2>&1; then printf 'literal lookup bypassed: %s\n' "$command" >&2; exit 1; fi
+    capture_refusal_twin "$root" missing
   done
   # Either separator leaves the evidence directory for an expected line.
   printf '%s\n' IMPLEMENTAUDIT_PHASE_START '## Mandatory commands' \
@@ -884,7 +1125,8 @@ bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
   mkdir -p "$root/"'$EVIDENCE_ROOT'
   printf 'verified\n' > "$root/$path"
   for command in "check $path" "check < $path" check; do
-    row "$command"
+    row "$command" || exit 1
+    capture_declaration "$spec"
     bash "$helper" "$root" >/dev/null || { printf 'literal file refused: %s\n' "$command" >&2; exit 1; }
   done
 ) || {
@@ -969,59 +1211,76 @@ if bash "$helper" "$tmp/empty" >/dev/null 2>&1; then
   exit 1
 fi
 
-# 5. Occurrence linkage (#5).
-# 5a. A LEGACY Andon table (no Occ column) remains valid and resumable.
-mkdir -p "$tmp/legacy"
-cp -r "$tmp/good/." "$tmp/legacy/"
-"${py_cmd[@]}" - "$tmp/legacy/STATE.md" <<'PY'
-import sys
+# 5. Occurrence linkage (#5). The eight-cell separator alone is also
+# a prefix of the ten-cell instruction separator. Replace the pair only.
+"${py_cmd[@]}" - "$tmp" <<'PY'
+import shutil, sys
 from pathlib import Path
-p = Path(sys.argv[1])
-s = p.read_text(encoding="utf-8")
-s = s.replace(
-    "| # | Occ | Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome |",
-    "| # | Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome |")
-s = s.replace("|---|---|---|---|---|---|---|---|",
-              "|---|---|---|---|---|---|---|")
-p.write_text(s, encoding="utf-8")
+
+work = Path(sys.argv[1])
+source = (work / "good/STATE.md").read_bytes()
+header = (b"\n| # | Occ | Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome |\n"
+          b"|---|---|---|---|---|---|---|---|\n")
+legacy = (b"\n| # | Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome |\n"
+          b"|---|---|---|---|---|---|---|\n")
+if source.count(header) != 1:
+    raise SystemExit("expected exactly one complete Andon header and separator")
+before, after = source.split(header)
+first = b"| 1 | o1 | 2 | failed-criterion | dup landing gate | dedupe | rerun gate | resolved |"
+second = b"| 2 | o1 | 2 | evidence-mismatch | zero machine rows | regenerate | rerun extract | resolved |"
+cases = {
+    "legacy": legacy,
+    "plural": header + first + b"\n" + second + b"\n",
+    "noocc": header + first.replace(b"| o1 |", b"|  |", 1) + b"\n",
+    "surplus": header + first + b" extra |\n",
+    "multiclass": header + b"| 1 | o1 | 2 | failed-criterion, regression | two defects one row | c | r | resolved |\n",
+}
+for name, table in cases.items():
+    root = work / name
+    shutil.copytree(work / "good", root)
+    state = root / "STATE.md"
+    if state.read_bytes() != source:
+        raise SystemExit(f"{name}: unexpected source STATE")
+    state.write_bytes(before + table + after)
+    # Preserve the two old adverse whole inputs as separate controls. Only
+    # these historical twins include the unintended second insertion.
+    if name in ("noocc", "multiclass"):
+        other = (b"\n| Instr | Reference | Kind | Authority | Subject | Issued epoch | Status | Status evidence | Supersedes/by | Scope end |\n"
+                 b"|---|---|---|---|---|---|---|---|---|---|\n")
+        if after.count(other) != 1:
+            raise SystemExit("historical Andon control needs the original instruction table")
+        row = table[len(header):].rstrip(b"\n")
+        rule = header.splitlines()[-1]
+        broken = other.replace(rule, rule + b"\n" + row, 1)
+        previous = after.replace(other, broken, 1)
+        prior = work / (name + "-original")
+        shutil.copytree(work / "good", prior)
+        (prior / "STATE.md").write_bytes(before + table + previous)
 PY
-bash "$helper" "$tmp/legacy" >/dev/null \
+
+expect_andon_refusal() {
+  local name="$1" reason="$2" rc=0
+  bash "$helper" "$tmp/$name" 2>"$tmp/$name.err" || rc=$?
+  cat "$tmp/$name.err" >&2
+  if [[ $rc != 1 ]] || ! grep -Fxq "validate-run-root: ERROR: $reason" "$tmp/$name.err"; then
+    printf 'run-root-validation.test: %s expected exit 1 and %s, got exit %s\n' "$name" "$reason" "$rc" >&2
+    exit 1
+  fi
+}
+
+# 5a. A LEGACY Andon table (no Occ column) remains valid and resumable.
+bash "$helper" "$tmp/legacy" \
   || { printf 'run-root-validation.test: legacy Andon table must stay valid\n' >&2; exit 1; }
 
 # 5b. A new-format table with linked plural rows (shared Occ id) passes.
-mkdir -p "$tmp/plural"
-cp -r "$tmp/good/." "$tmp/plural/"
-"${py_cmd[@]}" - "$tmp/plural/STATE.md" <<'PY'
-import sys
-from pathlib import Path
-p = Path(sys.argv[1])
-s = p.read_text(encoding="utf-8")
-s = s.replace("|---|---|---|---|---|---|---|---|",
-              "|---|---|---|---|---|---|---|---|\n"
-              "| 1 | o1 | 2 | failed-criterion | dup landing gate | dedupe | rerun gate | resolved |\n"
-              "| 2 | o1 | 2 | evidence-mismatch | zero machine rows | regenerate | rerun extract | resolved |")
-p.write_text(s, encoding="utf-8")
-PY
-bash "$helper" "$tmp/plural" >/dev/null \
+bash "$helper" "$tmp/plural" \
   || { printf 'run-root-validation.test: linked plural rows must pass\n' >&2; exit 1; }
 
 # 5c. A new-format row with an EMPTY Occ id fails (linkage required).
-mkdir -p "$tmp/noocc"
-cp -r "$tmp/good/." "$tmp/noocc/"
-"${py_cmd[@]}" - "$tmp/noocc/STATE.md" <<'PY'
-import sys
-from pathlib import Path
-p = Path(sys.argv[1])
-s = p.read_text(encoding="utf-8")
-s = s.replace("|---|---|---|---|---|---|---|---|",
-              "|---|---|---|---|---|---|---|---|\n"
-              "| 1 |  | 2 | failed-criterion | dup landing gate | dedupe | rerun gate | resolved |")
-p.write_text(s, encoding="utf-8")
-PY
-if bash "$helper" "$tmp/noocc" >/dev/null 2>&1; then
-  printf 'run-root-validation.test: new-format row without Occ id must fail\n' >&2
-  exit 1
-fi
+expect_andon_refusal noocc 'STATE.md Andon log rows missing an Occ occurrence id: 1'
+expect_andon_refusal noocc-original 'STATE.md Andon log rows missing an Occ occurrence id: 1'
+# An extra cell fails independently, with a populated occurrence ID.
+expect_andon_refusal surplus 'malformed Andon record row: expected exact durable log row'
 
 # 6. Occurrence resolution + residual dispositions (#6).
 res_case() {  # name, occurrence-line, residual-rows, expectation(pass|fail)
@@ -1073,22 +1332,8 @@ res_case res_badocc "mostly-resolved" "" fail
 # row is what makes Occ linkage meaningful — plural defects record one
 # row per class sharing an Occ id, never a multi-class cell (Fable
 # review of PR #26).
-mkdir -p "$tmp/multiclass"
-cp -r "$tmp/good/." "$tmp/multiclass/"
-"${py_cmd[@]}" - "$tmp/multiclass/STATE.md" <<'PY'
-import sys
-from pathlib import Path
-p = Path(sys.argv[1])
-s = p.read_text(encoding="utf-8")
-s = s.replace("|---|---|---|---|---|---|---|---|",
-              "|---|---|---|---|---|---|---|---|\n"
-              "| 1 | o1 | 2 | failed-criterion, regression | two defects one row | c | r | resolved |")
-p.write_text(s, encoding="utf-8")
-PY
-if bash "$helper" "$tmp/multiclass" >/dev/null 2>&1; then
-  printf 'run-root-validation.test: comma-separated multi-class row must fail\n' >&2
-  exit 1
-fi
+expect_andon_refusal multiclass 'STATE.md Andon log rows with a non-single-token Class: 1'
+expect_andon_refusal multiclass-original 'STATE.md Andon log rows with a non-single-token Class: 1'
 
 # 6f. A transferred residual with NO receiving owner fails — a transfer
 # nobody receives silently evaporates (Fable review of PR #27).
@@ -1246,12 +1491,29 @@ printf '%s\n' "$sibling_output" | grep -Fq 'old-root' || {
   exit 1
 }
 
-# 7f. Superseded and explicitly parallel siblings are valid controls.
-bash "$helper" --micro "$fixture_root/sibling-dispositioned/root" >/dev/null || {
+# 7f. A valid sibling disposition cannot fill an empty current Andon log.
+expect_micro_refusal() {
+  local root="$1" reason="$2" rc=0 message
+  message=$(bash "$helper" --micro "$root" 2>&1) || rc=$?
+  if [[ $rc != 1 || $message != *"$reason"* || $message == *"validate-run-root: ok"* ]]; then
+    printf 'run-root-validation.test: expected micro refusal %s for %s, got %s: %s\n' "$reason" "$root" "$rc" "$message" >&2
+    exit 1
+  fi
+}
+rowless_reason='NOTHING TO CHECK: STATE.md has no Andon row'
+for sibling_case in sibling-dispositioned sibling-declared-parallel; do
+  expect_micro_refusal "$fixture_root/$sibling_case/root" "$rowless_reason"
+  cp -R "$fixture_root/$sibling_case" "$tmp/$sibling_case"
+  # Keep the original claim timestamp and peer. Supply the one-row STATE only.
+  cmp "$fixture_root/$sibling_case/root/STATE.md" "$tmp/$sibling_case/root/STATE.md"
+  sed '7d' "$fixture_root/micro-conformant/root/STATE.md" | cmp - "$tmp/$sibling_case/root/STATE.md"
+  cp "$fixture_root/micro-conformant/root/STATE.md" "$tmp/$sibling_case/root/STATE.md"
+done
+bash "$helper" --micro "$tmp/sibling-dispositioned/root" >/dev/null || {
   printf 'run-root-validation.test: dispositioned sibling expected PASS\n' >&2
   exit 1
 }
-bash "$helper" --micro "$fixture_root/sibling-declared-parallel/root" >/dev/null || {
+bash "$helper" --micro "$tmp/sibling-declared-parallel/root" >/dev/null || {
   printf 'run-root-validation.test: declared-parallel sibling expected PASS\n' >&2
   exit 1
 }
@@ -1269,6 +1531,9 @@ if output=$(bash "$helper" --micro "$tmp/parallel/root" 2>&1) || [[ $output != *
   exit 1
 fi
 printf 'PARALLEL: independent objective authorized by owner\n' >>"$peer"
+expect_micro_refusal "$tmp/parallel/root" "$rowless_reason"
+sed '7d' "$fixture_root/micro-conformant/root/STATE.md" | cmp - "$tmp/parallel/root/STATE.md"
+cp "$fixture_root/micro-conformant/root/STATE.md" "$tmp/parallel/root/STATE.md"
 bash "$helper" --micro "$tmp/parallel/root"
 
 for reason in blank explicit; do
@@ -1348,14 +1613,41 @@ for update in 'pending; prior-owner/source=eval/third.py | - | open (rerun pendi
     exit 1
   fi
 done
+
+# Independent synthetic positive. All three repairs already have the same
+# owner and a resolved outcome. Align only their classes and the title.
+settled="$tmp/settled-recurrence/root"
+mkdir -p "$tmp/settled-recurrence"
+cp -R "$fixture_root/recurrence-3-different-classes/root" "$settled"
+sed -e '1s/^# Three different classes$/# Three resolved occurrences of one class/' \
+    -e 's/^| 2 | o2 | direct | evidence-mismatch |/| 2 | o2 | direct | regression |/' \
+    -e 's/^| 3 | o3 | direct | failed-criterion |/| 3 | o3 | direct | regression |/' \
+    "$settled/STATE.md" >"$tmp/resolved-no-decision.md"
+[[ $(tail -n 1 "$tmp/resolved-no-decision.md") == AUDIT_COMPLETE ]] || exit 1
+[[ $(grep -c '^| [123] | o[123] | direct | regression |.*| resolved |$' "$tmp/resolved-no-decision.md") == 3 ]]
+grep -Fxq '# Three resolved occurrences of one class' "$tmp/resolved-no-decision.md"
+cp "$tmp/resolved-no-decision.md" "$settled/STATE.md"
+expect_micro_refusal "$settled" 'Mechanism-replacement decision:'
+if output=$(bash "$helper" --ledger "$settled/STATE.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "resolved recurrence without its decision was not discriminated: $output" >&2
+  exit 1
+fi
 for decision_fixture in \
   recurrence-3-with-replace-decision \
   recurrence-3-with-continue-decision \
   recurrence-3-with-convergence-escalation; do
-  bash "$helper" --micro "$fixture_root/$decision_fixture/root" >/dev/null || {
-    printf 'run-root-validation.test: %s expected PASS\n' "$decision_fixture" >&2
-    exit 1
-  }
+  escalated_root="$fixture_root/$decision_fixture/root"
+  # Check the decision independently of the unresolved occurrence.
+  bash "$helper" --ledger "$escalated_root/STATE.md" >/dev/null
+  expect_micro_refusal "$escalated_root" 'READ, not complete: Andon row 3 (o3) has the outcome "escalated (cites #1, #2)"'
+
+  # Supply just the original decision to the independent resolved control.
+  decision=$(grep '^Mechanism-replacement decision:' "$escalated_root/STATE.md")
+  [[ -n $decision && $decision != *$'\n'* ]] || exit 1
+  sed '$d' "$tmp/resolved-no-decision.md" >"$settled/STATE.md"
+  printf '%s\n\nAUDIT_COMPLETE\n' "$decision" >>"$settled/STATE.md"
+  bash "$helper" --ledger "$settled/STATE.md" >/dev/null
+  bash "$helper" --micro "$settled" >/dev/null
 done
 
 bash "$helper" --micro "$fixture_root/recurrence-3-different-files/root" >/dev/null || {
@@ -1617,10 +1909,7 @@ printf '%s\n' "$new_intent" \
   '    state: open' \
   > "$window_root/background/chain-a/launch-intent.md"
 printf 'running\n' > "$window_root/background/chain-a/chain-status.txt"
-if bash "$helper" "$window_root" >/dev/null 2>&1; then
-  printf 'run-root-validation.test: terminal root with open verification window must fail\n' >&2
-  exit 1
-fi
+expect_root_refusal "$window_root" 'verification window remains open at run-root closure'
 
 sed -i '/^| Status | DONE |/a `| Status | open |`' "$window_root/STATE.md"
 if output=$(bash "$helper" "$window_root" 2>&1) || [[ $output != *"verification window remains open"* ]]; then
@@ -1634,20 +1923,97 @@ if output=$(bash "$helper" "$window_root" 2>&1) || [[ $output != *"verification 
 fi
 sed -i 's/| `Status` | DONE |/| Status | open |/' "$window_root/STATE.md"
 printf '\n~~~\n| Status | DONE |\n~~~\n' >>"$window_root/STATE.md"
-bash "$helper" "$window_root"
+inline_status='REFUSE STATE.md: line 12: "Status" in a layout that is not read.'
+expect_root_refusal "$window_root" "$inline_status"
+cp -R "$window_root" "$tmp/window-open-original"
 sed -i 's/| Status | open |/| Status | DONE |/' "$window_root/STATE.md"
 
 sed -i 's/state: open/state: closed/' "$window_root/background/chain-a/launch-intent.md"
-if bash "$helper" "$window_root" >/dev/null 2>&1; then
-  printf 'run-root-validation.test: closed declaration without receipt must fail\n' >&2
-  exit 1
-fi
+receipt_file='closed verification window lacks chain.done'
+receipt_time='closed verification window lacks a full-SHA closed_at'
+expect_root_refusal "$window_root" "$receipt_file" "$receipt_time"
 sed -i '/state: closed/i\    closed_at: 0123456789abcdef0123456789abcdef01234567' "$window_root/background/chain-a/launch-intent.md"
 touch "$window_root/background/chain-a/chain.done"
-bash "$helper" "$window_root" >/dev/null || {
-  printf 'run-root-validation.test: terminal root with closed verification window must pass\n' >&2
-  exit 1
-}
+expect_root_refusal "$window_root" "$inline_status"
+
+# Vary only the inline illustration or fenced sample. Earlier open-run
+# controls also changed the fenced value to open. Keep those separately.
+"${py_cmd[@]}" -I -B - "$tmp" "$window_root" <<'PY'
+from pathlib import Path
+import shutil, sys
+tmp, closed = map(Path, sys.argv[1:])
+for source, stage, value in ((tmp / 'window-open-original', 'open', b'open'), (closed, 'closed', b'DONE')):
+    state = (source / 'STATE.md').read_bytes()
+    inline = b'`| Status | ' + value + b' |`\n'
+    live = b'| Status | ' + value + b' |\n'
+    fence = b'\n~~~\n| Status | DONE |\n~~~\n'
+    if state.count(live + inline) != 1 or state.count(inline) != 1 or not state.endswith(fence):
+        raise SystemExit("expected one immediate inline sample and the trailing DONE example")
+    no_inline = state.replace(inline, b'', 1)
+    copies = {'none': no_inline[:-len(fence)], 'fence': no_inline, 'inline': state[:-len(fence)]}
+    if stage == 'open':
+        for label, raw_state in (('both-open', state), ('fence-open', no_inline)):
+            copies[label] = raw_state[:-len(fence)] + fence.replace(b'DONE', b'open')
+    for label, content in copies.items():
+        twin = tmp / ('window-' + stage + '-' + label)
+        shutil.copytree(source, twin)
+        (twin / 'STATE.md').write_bytes(content)
+PY
+for variation in none fence fence-open; do
+  bash "$helper" "$tmp/window-open-$variation"
+done
+expect_root_refusal "$tmp/window-open-inline" "$inline_status"
+expect_root_refusal "$tmp/window-open-both-open" "$inline_status"
+expect_root_refusal "$tmp/window-closed-inline" "$inline_status"
+for variation in none fence; do
+  expect_root_refusal "$tmp/window-closed-$variation" 'READ, not complete: STATE.md does not say the Phase.'
+done
+
+# A complete synthetic terminal control. The selected phase proves its
+# one declared output, independently of the two window receipt fields.
+complete_window="$tmp/complete-window"
+cp -R "$tmp/window-closed-none" "$complete_window"
+write_observation_phase "$complete_window" 1 done evidence/mandatory.log
+mkdir -p "$complete_window/evidence"
+printf '%s\n' 'producer exit 0' > "$complete_window/evidence/mandatory.log"
+grep -Fxq 'producer exit 0' "$complete_window/evidence/mandatory.log"
+cat > "$complete_window/ROADMAP.md" <<'EOF'
+# Completed synthetic capture
+
+| Phase | Objective | Owner/source | Depends on | Smoke A | Smoke B | Review | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | Check the captured line | fixture | none | print | verify | not applicable: synthetic fixture | done |
+EOF
+"${py_cmd[@]}" -I -B - "$complete_window/STATE.md" <<'PY'
+from pathlib import Path
+import sys
+path = Path(sys.argv[1])
+data = path.read_bytes()
+for old, new in (
+    (b'| Phase |  |\n| Status | DONE |\n| Audit object state | open |',
+     b'| Phase | 1 |\n| Status | DONE |\n| Audit object state | terminal verified closure |'),
+    (b'| Continuity decision | pending |', b'| Continuity decision | none |'),
+    (b'## AGENTS_UPDATE_DECISION\n\nStatus: pending\n\nReason:\n',
+     b'## AGENTS_UPDATE_DECISION\n\nStatus: not warranted\n\nReason: This synthetic check changes no project rules.\n'),
+    (b'## CONTINUITY_DECISION\n\nStatus: pending\n\nReason:\n',
+     b'## CONTINUITY_DECISION\n\nStatus: none\n\nReason: The disposable fixture leaves no project work.\n'),
+):
+    if data.count(old) != 1:
+        raise SystemExit("terminal fixture input changed")
+    data = data.replace(old, new, 1)
+path.write_bytes(data)
+PY
+chain="$complete_window/background/chain-a"
+grep -Fxq '    state: closed' "$chain/launch-intent.md"
+grep -Fxq '    closed_at: 0123456789abcdef0123456789abcdef01234567' "$chain/launch-intent.md"
+test -f "$chain/chain.done"
+bash "$helper" "$complete_window"
+cp -R "$complete_window" "$tmp/window-without-time"
+sed -i '/^    closed_at: /d' "$tmp/window-without-time/background/chain-a/launch-intent.md"
+expect_root_refusal "$tmp/window-without-time" "$receipt_time"
+cp -R "$complete_window" "$tmp/window-without-marker"
+rm "$tmp/window-without-marker/background/chain-a/chain.done"
+expect_root_refusal "$tmp/window-without-marker" "$receipt_file"
 
 # 11. An optional re-spec impact set is routed through the shared validator.
 cp -r "$tmp/good/." "$tmp/respec-invalid/"
@@ -1969,6 +2335,7 @@ mkdir -p "$installed_validator_dir" "$installed_template_dir"
 cp "$helper" "$installed_validator_dir/validate-run-root.sh"
 cp skills/implementaudit/scripts/read-canonical-pair.py "$installed_validator_dir/"
 cp skills/implementaudit/scripts/canonical_custody.py "$installed_validator_dir/"
+cp skills/implementaudit/scripts/{record_syntax.py,strict-reader.py} "$installed_validator_dir/"
 cp skills/implementaudit/templates/* "$installed_template_dir/"
 bash "$installed_validator_dir/validate-run-root.sh" \
   "$retained_review_fixtures" >/dev/null || {

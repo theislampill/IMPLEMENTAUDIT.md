@@ -222,7 +222,8 @@ for mutation in missing-reserve reduced-reserve unapproved-revision \
     changed-sixth-history changed-sixth-reserve-history missing-sixth-history \
     changed-seventh-history changed-eighth-history missing-eighth-history changed-eighth-reserve-history \
     changed-ninth-history missing-ninth-history changed-ninth-reserve-history \
-    unexpected-current-as-history historical-v9 historical-v8 historical-v7 historical-v5 historical-v6 missing-history; do
+    changed-tenth-history missing-tenth-history changed-tenth-reserve-history \
+    unexpected-current-as-history historical-v10 historical-v9 historical-v8 historical-v7 historical-v5 historical-v6 missing-history; do
   fixture="$tmp/$mutation"
   make_fixture "$fixture"
   python - "$fixture/package/implementaudit-package.json" "$mutation" <<'PY'
@@ -239,7 +240,7 @@ if mutation == "missing-reserve":
 elif mutation == "reduced-reserve":
     data["budgets"]["canonical_plugin"]["reserve_bytes"] = 1999
 elif mutation == "unapproved-revision":
-    data.setdefault("budget_revision", {})["revision"] = 11
+    data.setdefault("budget_revision", {})["revision"] = 12
 elif mutation == "missing-revision":
     data.pop("budget_revision", None)
 elif mutation == "substituted-approval":
@@ -263,7 +264,7 @@ elif mutation == "changed-sixth-reserve-history":
 elif mutation == "missing-sixth-history":
     data["budget_history"].pop("6")
 elif mutation == "unexpected-current-as-history":
-    data["budget_history"]["10"] = data["budgets"]
+    data["budget_history"]["11"] = data["budgets"]
 elif mutation == "changed-seventh-history":
     data["budget_history"]["7"]["canonical_plugin"]["cap_bytes"] = 786432
 elif mutation == "changed-eighth-history":
@@ -278,6 +279,24 @@ elif mutation == "missing-ninth-history":
     data["budget_history"].pop("9")
 elif mutation == "changed-ninth-reserve-history":
     data["budget_history"]["9"]["standalone_compatibility"]["reserve_bytes"] = 1999
+elif mutation == "changed-tenth-history":
+    data["budget_history"]["10"]["canonical_plugin"]["cap_bytes"] = 917504
+elif mutation == "missing-tenth-history":
+    data["budget_history"].pop("10")
+elif mutation == "changed-tenth-reserve-history":
+    data["budget_history"]["10"]["standalone_compatibility"]["reserve_bytes"] = 1999
+elif mutation == "historical-v10":
+    data["budget_revision"] = {
+        "revision": 10,
+        "applicability": "prospective",
+        "owner": "DG18",
+        "supersedes_revision": 9,
+        "owner_approval": {
+            "path": "package/budgets/dg18-v10-owner-approval.md",
+            "sha256": "9891f13214e09a2ba3153aa27bb8a8bd5bb7b561a7457271b0c28399c1ddc5a6"
+        }
+    }
+    data["budgets"] = copy.deepcopy(data["budget_history"]["10"])
 elif mutation == "historical-v9":
     data["budget_revision"] = {
         "revision": 9,
@@ -363,10 +382,10 @@ expect_budget_reject canonical_plugin not-an-integer "artifact byte size is not 
 expect_budget_reject standalone_compatibility -1 "artifact byte size must be non-negative"
 
 for role in canonical_plugin standalone_compatibility; do
-  # Revision 10 keeps independent caps and the full reserve.
+  # Revision 11 keeps independent caps and the full reserve.
   case "$role" in
-    canonical_plugin) cap=851968 ;;
-    standalone_compatibility) cap=851968 ;;
+    canonical_plugin) cap=917504 ;;
+    standalone_compatibility) cap=917504 ;;
   esac
   limit=$((cap - 2000))
   bash "$checker" --check-budget-size "$role" "$limit"
@@ -448,6 +467,25 @@ if hashlib.sha256(Path("package/budgets/dg18-v8-owner-approval.md").read_bytes()
     raise SystemExit("historical revision 8 approval changed")
 if hashlib.sha256(Path("package/budgets/dg18-v9-owner-approval.md").read_bytes()).hexdigest() != "a07cc0ac853e011d4c99f49ef6101e1f4ec035e3d0b2fb718e9e573e7cb0dfe2":
     raise SystemExit("historical revision 9 approval changed")
+if hashlib.sha256(Path("package/budgets/dg18-v10-owner-approval.md").read_bytes()).hexdigest() != "9891f13214e09a2ba3153aa27bb8a8bd5bb7b561a7457271b0c28399c1ddc5a6":
+    raise SystemExit("historical revision 10 approval changed")
+historical_v10 = {"budgets": contract["budget_history"]["10"]}
+for role in ("canonical_plugin", "standalone_compatibility"):
+    owner.enforce_budget_size(historical_v10, role, 849968)
+    cases = [(849969, "required reserve"), (851968, "required reserve"),
+             (851969, "exceeds reviewed cap")]
+    if role == "canonical_plugin":
+        cases.append((909306, "exceeds reviewed cap"))
+    if role == "standalone_compatibility":
+        cases.append((904565, "exceeds reviewed cap"))
+    for size, reason in cases:
+        try:
+            owner.enforce_budget_size(historical_v10, role, size)
+        except owner.ContractError as error:
+            if reason not in str(error):
+                raise SystemExit("historical revision 10 refusal changed")
+        else:
+            raise SystemExit("historical revision 10 failure became a pass")
 historical_v9 = {"budgets": contract["budget_history"]["9"]}
 for role, cap in (("canonical_plugin", 851968), ("standalone_compatibility", 786432)):
     owner.enforce_budget_size(historical_v9, role, cap - 2000)

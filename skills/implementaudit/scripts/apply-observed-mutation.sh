@@ -284,7 +284,7 @@ def load_generation_identity(controller, token, control):
     }
 
 
-def current_controller_binding():
+def current_controller_binding(retain_receipt=False):
     marker = RUN / ".controller"
     identity = path_identity(marker)
     same = lambda l, r: os.path.normcase(os.path.abspath(native_input(l))) == os.path.normcase(os.path.abspath(r))
@@ -336,9 +336,13 @@ def current_controller_binding():
         return "STALE_CONTINUITY_RECEIPT", control, None
     # Ordinary work retains every historical receipt accepted by its owner.
     # Only the selected protected route requires a canonical generation token.
-    if not protected_route_requested:
-        return None, control, None
     token = current.stdout.rstrip("\r\n")
+    if not protected_route_requested:
+        if retain_receipt and not re.fullmatch(
+                rf"refs/implementaudit/continuity-receipts/{re.escape(controller)}/[A-Za-z0-9-]+@(?:[0-9a-f]{{40}}|[0-9a-f]{{64}})\n",
+                current.stdout):
+            return "STALE_CONTINUITY_RECEIPT", control, None
+        return None, control, token if retain_receipt else None
     generation = load_generation_identity(controller, token, control)
     if generation is None:
         return "STALE_CONTINUITY_RECEIPT", control, None
@@ -404,16 +408,19 @@ RUN = Path(os.path.abspath(REPO / RUN)) if not RUN.is_absolute() else Path(os.pa
 PHASE_FILE = RUN / "phases" / f"phase-{args.phase}.md"
 
 
-def validator(command):
-    completed = subprocess.run(command, text=True, capture_output=True, check=False)
+def validator(command, reason):
+    try:
+        completed = subprocess.run(command, text=True, capture_output=True, check=False, timeout=120)
+    except subprocess.TimeoutExpired:
+        raise InputCaptureRefusal("VALIDATOR_TIMEOUT")
     if completed.returncode != 0:
         sys.stderr.write(f"apply-observed-mutation: validator failed ({completed.returncode}): {command[1]}\n")
         if completed.stdout:
             sys.stderr.write(completed.stdout)
         if completed.stderr:
             sys.stderr.write(completed.stderr)
-        raise SystemExit(64)
-    return completed.stdout.strip()
+        raise InputCaptureRefusal(reason)
+    return completed.stdout
 
 
 class InputCaptureRefusal(Exception):
@@ -441,7 +448,7 @@ def read_input_capture(path, limit=None):
         if not stat.S_ISREG(opened.st_mode) or common(before) != common(opened):
             raise InputCaptureRefusal("INPUT_CUSTODY_UNSAFE")
         with os.fdopen(fd, "rb", closefd=False) as stream:
-            data = stream.read() if limit is None else stream.read(limit + 1)
+            data = stream.read((opened.st_size if limit is None else limit) + 1)
         after = os.fstat(fd)
         current = os.lstat(path)
         if (witness(opened) != witness(after) or witness(before) != witness(current)
@@ -449,9 +456,110 @@ def read_input_capture(path, limit=None):
             raise InputCaptureRefusal("OBSERVED_INPUT_DRIFT", 65)
         if limit is not None and len(data) > limit:
             raise InputCaptureRefusal("BATCH_INPUT_TOO_LARGE")
+        if len(data) != opened.st_size:
+            raise InputCaptureRefusal("OBSERVED_INPUT_DRIFT", 65)
         return data, witness(after)
     finally:
         os.close(fd)
+
+
+def observe_claim():
+    output = validator([BASH_EXE, bash_path(SCRIPT_DIR / "validate-run-root.sh"),
+                        "--claim-observation", bash_path(native_input(RAW_RUN)),
+                        "--repo-root", bash_path(native_input(RAW_REPO))], "CLAIM_CUSTODY_REFUSED")
+    captured = read_input_capture(RUN / ".claimed")
+    if output != digest(captured[0]) + "\n":
+        raise InputCaptureRefusal("CLAIM_CUSTODY_REFUSED")
+    return captured
+
+
+def claim_fields(captured):
+    return dict(row.split("=", 1) for row in captured[0].decode("utf-8").splitlines())
+
+
+def input_stamp(captured):
+    data, physical = captured
+    return [digest(data), list(physical)]
+
+
+def phase_bank(folder):
+    for path in folder.iterdir():
+        info = path.lstat()
+        if stat.S_ISLNK(info.st_mode) or is_reparse(info):
+            raise InputCaptureRefusal("INPUT_CUSTODY_UNSAFE")
+        if stat.S_ISDIR(info.st_mode):
+            yield from phase_bank(path)
+        elif path.suffix.lower() == ".md":
+            yield path.relative_to(RUN).as_posix()
+
+
+def check_inputs(inputs):
+    # Temporary native view inodes change on every selection. The canonical
+    # selector independently verifies its complete resolution and views.
+    native = {"native-STATE.md", "native-ROADMAP.md", "resolution.json"} if "resolution.json" in inputs else set()
+    if not safe_directory_chain(PHASE_FILE.parent, RUN):
+        raise InputCaptureRefusal("INPUT_CUSTODY_UNSAFE")
+    required = {".claimed", *phase_bank(PHASE_FILE.parent)} | (native or {"STATE.md", "ROADMAP.md"})
+    records = {n for n in inputs if n.startswith("@record/")}
+    for name in records:
+        rel = name[len("@record/"):]
+        if (not rel or Path(rel).is_absolute() or Path(rel).drive or ".." in Path(rel).parts
+                or Path(rel).as_posix()!=rel or "\\" in rel or ":" in rel):
+            raise InputCaptureRefusal("PHASE_AUTHORITY_REFUSED")
+    if set(inputs) - records != required or PHASE_FILE.relative_to(RUN).as_posix() not in inputs:
+        raise InputCaptureRefusal("PHASE_AUTHORITY_DRIFT", 65)
+    for name, stamp in inputs.items():
+        if name in native:
+            if not (isinstance(stamp, list) and len(stamp) == 2 and stamp[1] == []
+                    and re.fullmatch("[0-9a-f]{64}", stamp[0])):
+                raise InputCaptureRefusal("PHASE_AUTHORITY_REFUSED")
+        elif name in records:
+            path = REPO / name[len("@record/"):]
+            if canonical(stamp) != canonical(input_stamp(read_input_capture(path, 1000000))):
+                raise InputCaptureRefusal("OBSERVED_INPUT_DRIFT", 65)
+        elif canonical(stamp) != canonical(input_stamp(read_input_capture(RUN / name))):
+            raise InputCaptureRefusal("OBSERVED_INPUT_DRIFT", 65)
+
+
+def observe_authority(step, capture, live=True):
+    text = validator([BASH_EXE, bash_path(SCRIPT_DIR / "validate-phase.sh"),
+                      "--mutation-live" if live else "--mutation-observation", bash_path(PHASE_FILE),
+                      "--phase", str(args.phase), "--step", str(step),
+                      "--repo-root", bash_path(REPO), "--run-root", bash_path(RUN)], "PHASE_AUTHORITY_REFUSED")
+    answer = strict_json(text.encode("utf-8"))
+    refused = InputCaptureRefusal("PHASE_AUTHORITY_REFUSED")
+    if (not isinstance(answer, dict) or set(answer) != {"inputs", "projection", "owner_source", "baseline_ref", "live"}
+            or answer["live"] is not live or not isinstance(answer["inputs"], dict)
+            or any(not isinstance(answer[k], str) or not answer[k] for k in ("owner_source", "baseline_ref"))):
+        raise refused
+    inputs = answer["inputs"]
+    projection = answer["projection"]
+    if (not isinstance(projection, dict) or set(projection) != {"schema", "phase", "step", "run_root", "operation",
+            "source", "destination", "mutation_scope", "authority_binding_sha256"}
+            or projection["schema"] != "implementaudit.phase-mutation-authority.v1"
+            or type(projection["phase"]) is not int or projection["phase"] != args.phase
+            or type(projection["step"]) is not int or projection["step"] != step
+            or projection["run_root"] != RUN.relative_to(REPO).as_posix()
+            or projection["operation"] not in {"replace", "patch", "move", "delete"}
+            or not isinstance(projection["source"], str)
+            or (projection["operation"] == "move" and not isinstance(projection["destination"], str))
+            or (projection["operation"] != "move" and projection["destination"] is not None)):
+        raise refused
+    scope = projection["mutation_scope"]
+    paths = (projection["source"], projection["destination"])
+    if (not isinstance(scope, dict) or list(scope) != ["in", "out"]
+            or any(not isinstance(group, list) or any(not isinstance(p, str) or not p for p in group)
+                   or group != sorted(set(group)) for group in scope.values())
+            or any(p not in scope["in"] or p in scope["out"] for p in paths if p is not None)
+            or paths[0] == paths[1]):
+        raise refused
+    binding = dict(projection, schema="implementaudit.phase-mutation-authority-binding.v1",
+                   claim_id=claim_id, owner_source=answer["owner_source"], baseline_ref=answer["baseline_ref"])
+    expected = binding.pop("authority_binding_sha256")
+    if digest(canonical(binding)) != expected or inputs.get(".claimed") != input_stamp(capture):
+        raise refused
+    check_inputs(inputs)
+    return projection, inputs
 
 
 def replacement_batch_preflight(emit=True):
@@ -474,11 +582,7 @@ def replacement_batch_preflight(emit=True):
     Refusal = InputCaptureRefusal
     read_capture = read_input_capture
 
-    def request(command, reason):
-        try:
-            return validator(command)
-        except SystemExit:
-            raise Refusal(reason)
+    shared_inputs = generation = None
 
     def capture(path, limit=None):
         path = Path(path)
@@ -513,18 +617,14 @@ def replacement_batch_preflight(emit=True):
             return
         raise Refusal(reason, code)
 
-    claim_command = [BASH_EXE, bash_path(SCRIPT_DIR / "validate-run-root.sh"),
-                     "--claim-only", bash_path(native_input(RAW_RUN)),
-                     "--repo-root", bash_path(native_input(RAW_REPO))]
     try:
-        request(claim_command, "CLAIM_CUSTODY_REFUSED")
-        claim_data = capture(RUN / ".claimed")[0]
-        claim_id = dict(row.split("=", 1) for row in claim_data.decode("utf-8").splitlines())["claim_id"]
+        claim_capture = captures[RUN / ".claimed"] = observe_claim()
+        claim_id = claim_fields(claim_capture)["claim_id"]
         result["claim_id"] = claim_id
         for path in (PHASE_FILE, RUN / "STATE.md", RUN / "ROADMAP.md"):
             capture(path)
         protected_route_requested = False
-        failure, controller, generation = current_controller_binding()
+        failure, controller, generation = current_controller_binding(retain_receipt=True)
         if failure:
             raise Refusal(failure, 65)
         result["controller_identity"] = controller
@@ -559,11 +659,11 @@ def replacement_batch_preflight(emit=True):
             if step in steps:
                 raise Refusal("DUPLICATE_STEP")
             steps.add(step)
-            projection = json.loads(request([
-                BASH_EXE, bash_path(SCRIPT_DIR / "validate-phase.sh"),
-                "--mutation-authority", bash_path(PHASE_FILE), "--phase", str(args.phase),
-                "--step", str(step), "--repo-root", bash_path(REPO), "--run-root", bash_path(RUN),
-            ], "PHASE_AUTHORITY_REFUSED"))
+            projection, inputs = observe_authority(step, claim_capture, live=not emit)
+            if shared_inputs is None:
+                shared_inputs = inputs
+            if inputs != shared_inputs:
+                raise Refusal("PHASE_AUTHORITY_DRIFT", 65)
             if projection.get("operation") != "replace" or projection.get("destination") is not None:
                 raise Refusal("REPLACE_ONLY")
             if projection.get("source") != row["source"]:
@@ -594,16 +694,16 @@ def replacement_batch_preflight(emit=True):
             result["checked_rows"] += 1
         result.pop("refused_row", None)
         phase_hook("replacement-batch-recheck")
-        request(claim_command, "CLAIM_CUSTODY_REFUSED")
+        input_map_drift = False
+        if observe_claim() != claim_capture:
+            raise Refusal("OBSERVED_INPUT_DRIFT", 65)
         for row in result["rows"]:
-            projection = json.loads(request([
-                BASH_EXE, bash_path(SCRIPT_DIR / "validate-phase.sh"),
-                "--mutation-authority", bash_path(PHASE_FILE), "--phase", str(args.phase),
-                "--step", str(row["step"]), "--repo-root", bash_path(REPO), "--run-root", bash_path(RUN),
-            ], "PHASE_AUTHORITY_REFUSED"))
+            projection, inputs = observe_authority(row["step"], claim_capture, live=not emit)
             if projection != row["authority"]:
                 raise Refusal("PHASE_AUTHORITY_DRIFT", 65)
-        failure, current_controller, current_generation = current_controller_binding()
+            if inputs != shared_inputs:
+                input_map_drift = True
+        failure, current_controller, current_generation = current_controller_binding(retain_receipt=True)
         if failure:
             raise Refusal(failure, 65)
         if current_controller != controller or current_generation != generation:
@@ -616,6 +716,10 @@ def replacement_batch_preflight(emit=True):
         current_rc, current_head = git_read(["rev-parse", "--verify", "HEAD"])
         if current_rc != 0 or current_head != head:
             raise Refusal("REPOSITORY_IDENTITY_DRIFT", 65)
+        # Do not hide a changed projection, controller or observed file
+        # behind a change in the larger set of authorization inputs.
+        if input_map_drift:
+            raise Refusal("PHASE_AUTHORITY_DRIFT", 65)
         result["input_observations"] = [
             {"path": os.fspath(path), **simple_identity(data)}
             for path, (data, physical) in captures.items()
@@ -624,17 +728,14 @@ def replacement_batch_preflight(emit=True):
         code = 0
     except Refusal as error:
         result["reason_code"], code = error.reason, error.code
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
         result["reason_code"], code = "INPUT_CUSTODY_UNAVAILABLE", 64
     if not emit:
         rows = batch.get("rows", []) if isinstance(batch, dict) else []
-        return result, code, {"rows": rows if isinstance(rows, list) else [], "captures": captures}
+        return result, code, {"rows": rows if isinstance(rows, list) else [], "captures": captures,
+                              "inputs": shared_inputs, "receipt": generation}
     print(json.dumps(result, separators=(",", ":"), ensure_ascii=False))
     raise SystemExit(code)
-
-
-if args.preflight_replacements is not None:
-    replacement_batch_preflight()
 
 
 def strict_json(raw):
@@ -845,6 +946,9 @@ def replacement_batch_apply():
                 "step": row["step"], "source": row["source"], "authority": observed["authority"],
                 "repository_head": preflight["repository_head"], "controller_identity": preflight["controller_identity"],
                 "shared": [captured_record(path) for path in shared_paths],
+                "inputs": selected["inputs"], "receipt": selected["receipt"],
+                "batch": captured_record(Path(os.path.abspath(native_input(args.apply_replacements)))),
+                "target": captured_record(repo_path(row["source"])),
                 "evidence": {key: captured_record(repo_path(row[key])) for key in ("preimage", "candidate")},
             }
             command = [sys.executable, "-c", REPLACEMENT_CHILD_BOOTSTRAP, SCRIPT_DIR_RAW, BASH_EXE_RAW,
@@ -882,46 +986,22 @@ def replacement_batch_apply():
     raise SystemExit(code)
 
 
+if args.preflight_replacements is not None:
+    replacement_batch_preflight()
 if args.apply_replacements is not None:
     replacement_batch_apply()
 
 
-validator(
-    [
-        BASH_EXE,
-        bash_path(SCRIPT_DIR / "validate-run-root.sh"),
-        "--claim-only",
-        bash_path(native_input(RAW_RUN)),
-        "--repo-root",
-        bash_path(native_input(RAW_REPO)),
-    ]
-)
-authority_text = validator(
-    [
-        BASH_EXE,
-        bash_path(SCRIPT_DIR / "validate-phase.sh"),
-        "--mutation-authority",
-        bash_path(PHASE_FILE),
-        "--phase",
-        str(args.phase),
-        "--step",
-        str(args.step),
-        "--repo-root",
-        bash_path(REPO),
-        "--run-root",
-        bash_path(RUN),
-    ]
-)
 try:
-    authority_projection = json.loads(authority_text)
-except json.JSONDecodeError:
-    sys.stderr.write("apply-observed-mutation: phase authority emitted invalid JSON\n")
+    claim_capture = observe_claim()
+    claim_bytes = claim_capture[0]
+    claim = claim_fields(claim_capture)
+    claim_id = claim["claim_id"]
+    authority_projection, authority_inputs = observe_authority(args.step, claim_capture)
+except (InputCaptureRefusal, OSError, ValueError, KeyError, TypeError, RecursionError) as error:
+    sys.stderr.write(f"apply-observed-mutation: cannot establish live authority: {error}\n")
     raise SystemExit(64)
 
-claim_bytes = (RUN / ".claimed").read_bytes()
-claim_rows = claim_bytes.decode("utf-8").splitlines()
-claim = dict(row.split("=", 1) for row in claim_rows)
-claim_id = claim["claim_id"]
 operation = authority_projection["operation"]
 source_name = authority_projection["source"]
 destination_name = authority_projection["destination"]
@@ -937,32 +1017,29 @@ def identity_rows(paths):
 
 
 source_initial = path_identity(SOURCE) if SOURCE is not None else {"kind": "absent"}
-pre_rows = identity_rows([(source_name, SOURCE)]) if SOURCE is not None else []
+pre_rows = [{"path": source_name, "identity": source_initial}] if SOURCE is not None else []
 candidate_rows = []
 candidate_data = None
 preimage_data = None
 reason = "NONE"
 
 
-batch_evidence_captures = {}
+evidence_captures = {}
+patch_operands = set()
 
 
-def evidence_bytes(raw):
+def evidence_bytes(raw, *, patch_operand=False):
     if not raw:
         return None
-    path = Path(native_input(raw))
-    if "_BATCH_RESTRICTION" in globals():
-        path = Path(os.path.abspath(path))
-        try:
-            if path not in batch_evidence_captures:
-                batch_evidence_captures[path] = read_input_capture(path)
-            return batch_evidence_captures[path][0]
-        except (InputCaptureRefusal, OSError):
-            return None
+    path = Path(os.path.abspath(native_input(os.fspath(raw))))
     try:
-        # Ordinary inputs need the same physical capture as batch evidence.
-        # A pathname check followed by read_bytes can consume a replacement.
-        return read_input_capture(path)[0]
+        if path not in evidence_captures:
+            evidence_captures[path] = read_input_capture(path)
+            if patch_operand and path != SOURCE:
+                patch_operands.add(path)
+        if not patch_operand:
+            patch_operands.discard(path)
+        return evidence_captures[path][0]
     except (InputCaptureRefusal, OSError):
         return None
 
@@ -974,14 +1051,15 @@ elif operation == "move" and (
 ):
     reason = "SCOPE_NOT_AUTHORIZED"
 
+current_data = evidence_bytes(SOURCE) if SOURCE is not None else None
 if operation in {"replace", "delete", "move"}:
     preimage_data = evidence_bytes(args.preimage)
     if preimage_data is None:
         reason = reason if reason != "NONE" else "PREIMAGE_REQUIRED"
 elif operation == "patch":
-    current = regular_bytes(SOURCE) if SOURCE is not None else None
-    region = evidence_bytes(args.region)
-    replacement = evidence_bytes(args.replacement)
+    current = current_data
+    region = evidence_bytes(args.region, patch_operand=True)
+    replacement = evidence_bytes(args.replacement, patch_operand=True)
     try:
         offset = int(args.offset)
     except (TypeError, ValueError):
@@ -1133,13 +1211,35 @@ def emit_no_effect(status, why, transaction=None):
     raise SystemExit(EXITS[status])
 
 
+def agrees(observation, path, captured):
+    data, physical = captured
+    return (isinstance(observation, dict) and set(observation) == {"path", "identity", "physical"}
+            and observation["path"] == os.fspath(path)
+            and isinstance(observation["physical"], list) and all(type(value) is int for value in observation["physical"])
+            and observation["identity"] == simple_identity(data) and observation["physical"] == list(physical))
+
+
+def batch_target_failure():
+    """Check physical target identity even for equal bytes and NO_CHANGE."""
+    if "_BATCH_RESTRICTION" not in globals():
+        return None
+    try:
+        if (SOURCE is None or not agrees(_BATCH_RESTRICTION["target"], SOURCE, evidence_captures[SOURCE])
+                or read_input_capture(SOURCE) != evidence_captures[SOURCE]):
+            return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
+    except (InputCaptureRefusal, OSError, ValueError, TypeError, KeyError, SystemExit):
+        return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
+    return None
+
+
 def batch_restriction_failure():
     """Narrow the actual ordinary grant before NO_CHANGE or transaction effects."""
     if "_BATCH_RESTRICTION" not in globals():
         return None
     restriction = _BATCH_RESTRICTION
     fields = {"schema", "source_execution", "repo_root", "run_root", "claim_id", "phase", "step", "source",
-              "authority", "repository_head", "controller_identity", "shared", "evidence"}
+              "authority", "repository_head", "controller_identity", "shared", "evidence",
+              "inputs", "receipt", "batch", "target"}
     if (not isinstance(restriction, dict) or set(restriction) != fields
             or restriction["schema"] != "implementaudit.replacement-batch-restriction.v1"
             or restriction["source_execution"] != simple_identity(_MUTATION_SOURCE)
@@ -1148,7 +1248,8 @@ def batch_restriction_failure():
             or not isinstance(restriction["evidence"], dict) or set(restriction["evidence"]) != {"preimage", "candidate"}):
         return "REJECTED_NO_MUTATION", "BATCH_RESTRICTION_INVALID"
     identity = {"repo_root": os.fspath(REPO), "run_root": os.fspath(RUN), "claim_id": claim_id,
-                "phase": args.phase, "step": args.step, "source": source_name, "authority": authority_projection}
+                "phase": args.phase, "step": args.step, "source": source_name, "authority": authority_projection,
+                "inputs": authority_inputs}
     if (any(restriction[key] != value for key, value in identity.items())
             or operation != "replace" or destination_name is not None):
         return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
@@ -1158,37 +1259,28 @@ def batch_restriction_failure():
     if restriction["controller_identity"] is not None:
         shared_paths.append(RUN / ".controller")
 
-    def agrees(observation, path, captured):
-        data, physical = captured
-        return (isinstance(observation, dict) and set(observation) == {"path", "identity", "physical"}
-                and observation["path"] == os.fspath(path)
-                and isinstance(observation["physical"], list) and all(type(value) is int for value in observation["physical"])
-                and observation["identity"] == simple_identity(data) and observation["physical"] == list(physical))
-
     try:
         if len(restriction["shared"]) != len(shared_paths):
             return "REJECTED_NO_MUTATION", "BATCH_RESTRICTION_INVALID"
+        batch = Path(restriction["batch"]["path"])
+        if not batch.is_absolute() or not agrees(restriction["batch"], batch, read_input_capture(batch, 1048576)):
+            return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
         for observation, path in zip(restriction["shared"], shared_paths):
             if not agrees(observation, path, read_input_capture(path)):
                 return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
         for key, data in (("preimage", preimage_data), ("candidate", candidate_data)):
             path = Path(os.path.abspath(native_input(getattr(args, key))))
-            captured = batch_evidence_captures.get(path)
+            captured = evidence_captures.get(path)
             if captured is None or data is None or data != captured[0] or not agrees(restriction["evidence"][key], path, captured):
                 return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
             # Retain and use the first captured buffer; a later path change
             # refuses rather than silently replacing that buffer.
             if read_input_capture(path) != captured:
                 return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
-        projection = strict_json(validator([
-            BASH_EXE, bash_path(SCRIPT_DIR / "validate-phase.sh"), "--mutation-authority", bash_path(PHASE_FILE),
-            "--phase", str(args.phase), "--step", str(args.step), "--repo-root", bash_path(REPO), "--run-root", bash_path(RUN),
-        ]).encode("utf-8"))
-        if projection != restriction["authority"]:
-            return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
-        failure, controller, generation = current_controller_binding()
+        failure, controller, generation = current_controller_binding(retain_receipt=True)
         rc, head = git_read(["rev-parse", "--verify", "HEAD"])
-        if failure or controller != restriction["controller_identity"] or rc != 0 or head.strip() != restriction["repository_head"]:
+        if (failure or controller != restriction["controller_identity"] or generation != restriction["receipt"]
+                or rc != 0 or head.strip() != restriction["repository_head"]):
             return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
     except (InputCaptureRefusal, OSError, ValueError, TypeError, KeyError, SystemExit):
         return "CONFLICT_REBASE", "BATCH_INPUT_DRIFT"
@@ -1202,7 +1294,8 @@ if batch_failure is not None:
 
 if reason != "NONE":
     emit_no_effect("REJECTED_NO_MUTATION", reason)
-current_data = regular_bytes(SOURCE)
+if current_data is None or simple_identity(current_data) != {k: source_initial[k] for k in ("byte_length", "sha256")}:
+    emit_no_effect("CONFLICT_REBASE", "PREIMAGE_DRIFT")
 if operation in {"replace", "delete", "move"} and current_data != preimage_data:
     status = (
         "REJECTED_NO_MUTATION"
@@ -1212,6 +1305,11 @@ if operation in {"replace", "delete", "move"} and current_data != preimage_data:
         else "CONFLICT_REBASE"
     )
     emit_no_effect(status, "PREIMAGE_DRIFT")
+# Classify a changed preimage before the additional physical identity
+# check. Neither failure can reach a no-op or a transaction.
+batch_failure = batch_target_failure()
+if batch_failure is not None:
+    emit_no_effect(*batch_failure)
 transaction_id = f"{claim_id}-p{args.phase}-s{args.step}"
 TX_PARENT = RUN / "mutation-transactions"
 TX = TX_PARENT / transaction_id
@@ -1907,9 +2005,13 @@ def write_new(path, data, on_mutated=None, on_durable=None, effect_rows=None, sy
         authorise(path, "fsync")
         os.fsync(handle.fileno())
         record_applied(path, "fsync", path_identity(path), path_identity(path), rows[2])
+        if path == AUTHORITY:
+            authority_object = common(os.fstat(handle.fileno()))[:2]
     if sync_parent:
         fsync_dir(path.parent)
         notify_durable(on_durable, path, "write")
+    if path == AUTHORITY:
+        return authority_object
 
 
 def unlink(path, on_mutated=None, on_durable=None, effect_row=None, sync_parent=True):
@@ -2119,6 +2221,48 @@ def emit_transaction_conflict(reason_code):
     raise SystemExit(EXITS["CONFLICT_REBASE"])
 
 
+initial_controller = current_controller_binding(retain_receipt=True)
+if initial_controller[0]:
+    emit_no_effect("UNSUPPORTED_OWNER_DECISION", initial_controller[0])
+
+
+def revalidation_failure(after_init=False, effect=False):
+    """Refuse drift before creating a transaction, journalling, or touching the target."""
+    try:
+        failure = batch_restriction_failure() or batch_target_failure()
+        if failure:
+            return failure
+        if current_controller_binding(retain_receipt=True) != initial_controller:
+            return "CONFLICT_REBASE", "POINTER_RECEIPT_DRIFT"
+        if (effect and "resolution.json" not in authority_inputs
+                and not any(n.startswith("@record/") for n in authority_inputs)):
+            # Under the same writer locks the exact decision remains reusable
+            # only for unchanged inputs, membership, custody and receipt.
+            check_inputs(authority_inputs)
+        else:
+            if (observe_claim() != claim_capture or
+                    observe_authority(args.step, claim_capture) != (authority_projection, authority_inputs)):
+                return "CONFLICT_REBASE", "PHASE_AUTHORITY_DRIFT"
+        if after_init:
+            data, physical = read_input_capture(AUTHORITY)
+            if data != authority_data or physical[:2] != authority_object or physical[5] != 1:
+                return "CONFLICT_REBASE", "PHASE_AUTHORITY_DRIFT"
+        for path, captured in evidence_captures.items():
+            # A single patch uses the captured region and replacement for
+            # both the candidate and its receipt. Their paths are not live
+            # in that role. The target and all authority checks stay live.
+            if (operation == "patch" and "_BATCH_RESTRICTION" not in globals()
+                    and path != SOURCE and path in patch_operands):
+                continue
+            if read_input_capture(path) != captured:
+                return "CONFLICT_REBASE", "PREIMAGE_DRIFT" if path == SOURCE else "OBSERVED_INPUT_DRIFT"
+        if DESTINATION is not None and path_identity(DESTINATION).get("kind") != "absent":
+            return "CONFLICT_REBASE", "DESTINATION_EXISTS"
+    except (InputCaptureRefusal, OSError, ValueError, TypeError, KeyError, RecursionError):
+        return "CONFLICT_REBASE", "PHASE_AUTHORITY_DRIFT"
+    return None
+
+
 phase_hook("pre-transaction")
 if path_identity(TX).get("kind") != "absent":
     emit_transaction_conflict("PHASE_AUTHORITY_IN_PROGRESS_OR_REPLAY")
@@ -2289,12 +2433,12 @@ if fence_failure is not None:
         emit_no_effect("ROLLBACK_FAILED_WITH_RESIDUE", "GATE_RELEASE_FAILURE")
     emit_no_effect(fence_status, fence_reason)
 # The gate may have waited for another cooperating writer. Recheck the
-# retained preflight restrictions before any transaction/authority creation.
-batch_failure = batch_restriction_failure()
-if batch_failure is not None:
+# retained inputs and grant before any transaction/authority creation.
+failure = revalidation_failure()
+if failure is not None:
     if release_window_gate():
         emit_no_effect("ROLLBACK_FAILED_WITH_RESIDUE", "GATE_RELEASE_FAILURE")
-    emit_no_effect(*batch_failure)
+    emit_no_effect(*failure)
 try:
     initialise_authority_guard()
 except (OSError, ValueError):
@@ -2314,7 +2458,8 @@ except FileExistsError:
 except OSError:
     emit_initialisation_failure()
 try:
-    write_new(AUTHORITY, canonical(authority_record()), mark_init_authority)
+    authority_data = canonical(authority_record())
+    authority_object = write_new(AUTHORITY, authority_data, mark_init_authority)
     fsync_dir(TX)
 except OSError:
     emit_initialisation_failure()
@@ -2618,9 +2763,17 @@ try:
         time.sleep(0.05)
         if not source_observation_unchanged() or path_identity(DESTINATION).get("kind") != "absent":
             final_result("CONFLICT_REBASE", "PREIMAGE_DRIFT")
-        persist_journal("PLANNED")
-        require_first_protected_effect_generation_fence()
-        phase_hook("first-protected-effect-boundary")
+
+    failure = revalidation_failure(after_init=True)
+    if failure is not None:
+        final_result(*failure)
+    persist_journal("PLANNED")
+    require_first_protected_effect_generation_fence()
+    phase_hook("first-protected-effect-boundary")
+    failure = revalidation_failure(after_init=True, effect=True)
+    if failure is not None:
+        final_result(*failure)
+    if operation == "move":
         try:
             link(SOURCE, DESTINATION, mark_move_destination_published)
         except FileExistsError:
@@ -2637,9 +2790,6 @@ try:
         unlink(SOURCE)
         final_result("COMMITTED")
 
-    persist_journal("PLANNED")
-    require_first_protected_effect_generation_fence()
-    phase_hook("first-protected-effect-boundary")
     replace(SOURCE, BACKUP, mark_displaced)
     persist_journal("DISPLACEMENT_DURABLE", [BACKUP])
     if fault == "after-displacement":

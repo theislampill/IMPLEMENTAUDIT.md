@@ -344,6 +344,40 @@ out4="$(bash "$vrr" "$seed" 2>&1 || true)"
 printf '%s' "$out4" | grep -q 'anchor' \
   || fail "short-sha anchor NOT flagged by validator"
 
+# The appended rows above are outside the Ledger. Check the same rows in
+# their table, where a structural refusal cannot mask the full anchor.
+(
+  ledger="$tmp/anchor-ledger"
+  cp -R "$seed" "$ledger"
+  python - "$repo_root/skills/implementaudit/templates/STATE.md" "$ledger/STATE.md" "$tmp/short-state.md" "$full" <<'PY'
+import sys
+from pathlib import Path
+
+template, state, short = map(Path, sys.argv[1:4])
+raw = template.read_bytes()
+header = (b"## Ledger\n\n| # | Finding | Priority | Action | Status | Evidence | Depends on | Follow-up |\n"
+          b"|---|---|---:|---|---|---|---|---|\n")
+full = b"| 1 | f | 1 | a | open | grep @" + sys.argv[4].encode("ascii") + b" | - | - |\n"
+abbreviated = b"| 2 | f | 1 | a | open | grep @0123456f | - | - |\n"
+if raw.count(header) != 1 or state.read_bytes() != raw + full + abbreviated:
+    raise SystemExit("expected one Ledger heading and the original two appended rows")
+state.write_bytes(raw.replace(header, header + full, 1))
+short.write_bytes(raw.replace(header, header + full + abbreviated, 1))
+PY
+  bash "$vrr" "$ledger" >"$tmp/full.out" 2>"$tmp/full.err" ||
+    fail "full-sha Ledger row was refused: $(cat "$tmp/full.err")"
+  [[ ! -s "$tmp/full.err" && $(cat "$tmp/full.out") == 'validate-run-root: ok' ]] ||
+    fail "full-sha Ledger row did not pass cleanly"
+
+  cp "$tmp/short-state.md" "$ledger/STATE.md"
+  rc=0
+  bash "$vrr" "$ledger" >"$tmp/short.out" 2>"$tmp/short.err" || rc=$?
+  [[ $rc == 1 && ! -s "$tmp/short.out" ]] || fail "short-sha Ledger row returned unexpected status or stdout"
+  printf '%s\n' 'validate-run-root: STATE.md evidence anchor(s) not full 40-hex SHAs: @0123456f' \
+    'validate-run-root: ERROR: state evidence validation failed' 'validate-run-root: 1 error(s)' |
+    cmp -s - "$tmp/short.err" || fail "unexpected short-sha refusal: $(cat "$tmp/short.err")"
+)
+
 # #76 R3-F1/F2: capture, intended command, and landed verification share one
 # process, so no stale, forged, substituted, or reusable receipt exists.
 mkdir "$tmp/mutation-repo"

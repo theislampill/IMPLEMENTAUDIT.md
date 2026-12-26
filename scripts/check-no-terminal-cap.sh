@@ -44,6 +44,7 @@ else
 fi
 
 "${py_cmd[@]}" - <<'PY'
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -151,12 +152,24 @@ for path in paths:
         text = path.read_text(encoding="utf-8")
     except (UnicodeDecodeError, OSError):
         continue
+    # The third legacy spelling is data in one reviewed declaration.
+    # Bind all five consuming lines too, so an extra use cannot inherit
+    # that exception. A partial scan without this reader has no exemption.
+    reader = path.as_posix() == "skills/implementaudit/scripts/strict-reader.py"
+    declaration = "HANDOFF_MARKERS = ('AUDIT_HANDOFF', 'ANDON_HANDOFF', 'FAILURE_HANDOFF')"
+    if reader:
+        uses = sorted(row for row in text.splitlines() if "HANDOFF_MARKERS" in row)
+        if (uses.count(declaration) != 1 or len(uses) != 6
+                or hashlib.sha256("\n".join(uses).encode()).hexdigest() != "e78e473781f2cd65220fdda3a65fe67ddce378fd4b5eb3ed7728b713fd32dc92"):
+            violations.append(f"{path.as_posix()}: legacy handoff parser uses differ from the reviewed set")
     for lineno, line in enumerate(text.splitlines(), start=1):
         lowered = line.lower()
         for term in ALWAYS_FORBIDDEN:
             if term in lowered:
                 violations.append(f"{path.as_posix()}:{lineno}: disallowed public-claim terminal-cap wording: {term!r}")
         for term in FORBIDDEN:
+            if term == "failure_handoff" and reader and line == declaration:
+                continue
             # Two parser predicates recognize conflicting legacy handoffs.
             if term == "failure_handoff" and (path.as_posix(), line) in (
                 ("skills/implementaudit/scripts/validate-run-root.sh", "        handoff=any(m in claims for m in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF'))"),
