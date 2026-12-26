@@ -2576,7 +2576,7 @@ if __name__ == "__main__":
                        for case in group)
         if not names:
             raise SystemExit("typed_publication_test: no tests enumerated")
-        import fresh_process_tests
+        fresh_process_tests = load("fresh_process_tests", HERE / "fresh_process_tests.py")
         failed = fresh_process_tests.failures(pathlib.Path(__file__).resolve(), names)
         print(f"typed_publication_test: fresh-process invocations with exit 0: {len(names) - len(failed)}/{len(names)} (includes skips; see individual results)")
         if failed:

@@ -32,8 +32,9 @@ QARCH_PROFILE = "DOCS_PORTAL_TEST_V7"
 IMKE_PROFILE = "DOCS_PORTAL_TEST_V8"
 LINEAGE_PROFILE = "DOCS_PORTAL_TEST_V9"
 CLAIM_SCAN_PROFILE = "DOCS_PORTAL_TEST_V10"
-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V11"
-PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, QARCH_PROFILE, IMKE_PROFILE, LINEAGE_PROFILE, CLAIM_SCAN_PROFILE, CURRENT_PROFILE)
+ATTR_PROFILE = "DOCS_PORTAL_TEST_V11"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V12"
+PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, QARCH_PROFILE, IMKE_PROFILE, LINEAGE_PROFILE, CLAIM_SCAN_PROFILE, ATTR_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
@@ -93,9 +94,13 @@ SOURCE_CONTRACTS[CLAIM_SCAN_PROFILE] = SOURCE_CONTRACTS[LINEAGE_PROFILE] | {
 # V11 parses each distinct page text once in the checker, without line positions,
 # and skips the verdict pattern where no verdict word occurs. The diagnostics, the
 # 49 portal invocations and the V1-V10 bindings are unchanged.
-SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[CLAIM_SCAN_PROFILE] | {
+SOURCE_CONTRACTS[ATTR_PROFILE] = SOURCE_CONTRACTS[CLAIM_SCAN_PROFILE] | {
     'scripts/check-docs-portal.py': 'ea5e8e657b5bde26b02302beee92cc0f2ac9b0dc50e445519ac4568d21a3eefe',
     'scripts/check-public-claim-boundaries.sh': 'b3372dd941d79dde8bd93ca8d0dd81a4177bd8af0a7db486aaf8f6249fc5dfed',
+}
+# V12 shares one bounded page cache for shell and link checks.
+SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[ATTR_PROFILE] | {
+    'scripts/check-docs-portal.py': '43f2cf3562d02c14978585427f81207ab7af8ce2ad5072ed7591c649c61c6296',
 }
 
 

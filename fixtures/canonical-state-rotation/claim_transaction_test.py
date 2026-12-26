@@ -1718,7 +1718,10 @@ if __name__ == "__main__":
                        for case in group)
         if not names:
             raise SystemExit("claim_transaction_test: no tests enumerated")
-        import fresh_process_tests
+        spec = importlib.util.spec_from_file_location(
+            "fresh_process_tests", Path(__file__).resolve().with_name("fresh_process_tests.py"))
+        fresh_process_tests = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(fresh_process_tests)
         failed = fresh_process_tests.failures(Path(__file__).resolve(), names)
         print(f"claim_transaction_test: fresh-process invocations with exit 0: {len(names) - len(failed)}/{len(names)} (includes skips; see individual results)")
         if failed:
