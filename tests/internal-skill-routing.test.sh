@@ -46,7 +46,7 @@ def frontmatter(path: Path) -> tuple[dict[str, str], str]:
 
 governor_path = Path("skills/implementaudit/SKILL.md")
 governor_meta, governor = frontmatter(governor_path)
-if governor_meta.get("name") != "implementaudit" or governor_meta.get("version") != "0.4.0":
+if governor_meta.get("name") != "implementaudit" or governor_meta.get("version") != "0.4.1":
     fail("governor identity/version drift")
 
 opening = governor.partition("Run invariants:")[0]
@@ -254,8 +254,8 @@ for name, contract in children.items():
     meta, text = frontmatter(path)
     if meta.get("name") != name:
         fail(f"{path.as_posix()}: frontmatter name mismatch")
-    if meta.get("version") != "0.4.0":
-        fail(f"{path.as_posix()}: runtime version must be 0.4.0")
+    if meta.get("version") != "0.4.1":
+        fail(f"{path.as_posix()}: runtime version must be 0.4.1")
     if contract["description"] not in meta.get("description", ""):
         fail(f"{path.as_posix()}: trigger-accurate description missing")
     direct_entry = (

@@ -60,20 +60,78 @@ HOSTED_R5_N07_LOADER_PIN = {'bytes': 66221, 'sha256': '6f51a1a4b85f410258180f0ed
 HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN = {'bytes': 84755, 'sha256': '3d14d02940239c49e590e82cc04c76af14ae958ae3e5ef83b0949b53d7ec7c74'}
 HOSTED_R5_BUDGET6_LOADER_PIN = {'bytes': 93055, 'sha256': 'd557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb'}
 HOSTED_R5_ROUTE_REF_LOADER_PIN = {'bytes': 94468, 'sha256': 'eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595'}
+HOSTED_R5_DG18_COMPILER_BOUND_LOADER_PIN = {'bytes': 100057, 'sha256': '162d9562af2c60bad58c6210184bf341bb4e67b6c229099fcc804649c6eb707b'}
+HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN = {'bytes': 102035, 'sha256': '015b9be09fa9a8eba7072e00349bfb87d99a9e50e4c1b3efd8d117430a7a0106'}
+HOSTED_R5_DG18_NAMED_LOADER_PIN = {'bytes': 98998, 'sha256': '5c73b9173bd9154c5c3d3d1a04ae794a9b29fdea5e76879bdc0780b9d47728d1'}
+HOSTED_R5_DG18_PRINCIPAL_LOADER_PIN = {'bytes': 97415, 'sha256': '28a92b71f03585d6c0a9aa2c926ab139b84c1ce450c868b236b71deaff7091ca'}
+HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN = {'bytes': 95756, 'sha256': '84d4336ed07fe2de525fa58cb8d3593a7a34732c0e60a2633d8978a05b7a1f9c'}
 HOSTED_R5_SSS_PACKAGE_LOADER_PIN = {'bytes': 95966, 'sha256': 'bb1aebebc0497c1bde742c81d3a64197eb58eb91cd3be1c86ad86d04a8f1c790'}
 # BWP is a separate current producer; the SSS held pair remains historical.
 HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN = {'bytes': 96951, 'sha256': 'a6773573ebb3e42da185651e6fdf3a2a6d542b2b9143a541e92653fbdbc1a389'}
 # The corrected metadata producers have their own exact held loader buffer.
 HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN = {'bytes': 98579, 'sha256': '6390d8e9446c7a82c9e0c60e4819c3915618551db8ec8191e63e16c513798a95'}
+HOSTED_R5_DG18_FINAL_COMPOSED_LOADER_PIN = {'bytes': 108418, 'sha256': 'b355f9c5b36183052a0619166f82ddd6da801c4892e5e137d8ba86f84a692619'}
+HOSTED_R5_DG18_CLAIM_SCOPE_LOADER_PIN = {'bytes': 109486, 'sha256': '4aa9c44c49d758eb4d7542ed1d2bda76b826066eaefe790578d1894144a185b0'}
 HOSTED_R5_R0007_RECURRENCE_LOADER_PIN = {'bytes': 99442, 'sha256': 'be48712c7c40aa54e39936d0edca8bf8a63f8fe599320814391cbb3b392bd217'}
 # R0010 binds its changed release producer without rebinding either predecessor.
 HOSTED_R5_R0010_RELEASE_IDENTITY_LOADER_PIN = {'bytes': 101178, 'sha256': 'c718c687d6a9b462b5a13f291ae250ff919c3f07bcee281d53864d0b466a8f9f'}
 
 HOSTED_R5_COMMISSION03_CLOSURE_LOADER_PIN = {'bytes': 102581, 'sha256': '7015bc3b70b9c9a9c0d6efb70883b727be1fce58608ba62c1936bbb133bf0002'}
-
+HOSTED_R5_DG18_REALHOST_0175_LOADER_PIN = {'bytes': 121675, 'sha256': 'b1ef24e17fa6701a625ecaa223e4f3e1720004198ecc1fc0e437713ede909662'}
+HOSTED_R5_DG18_FINAL_ADMISSION_LOADER_PIN = {'bytes': 123912, 'sha256': 'b3e8789a78e98c21c59dbfa08d5924856b9b4f2799a1be339d0693ef02b59ace'}
+HOSTED_R5_DG18_ORDINARY_PROGRESS_LOADER_PIN = {'bytes': 126188, 'sha256': '739375f886bd482a0424d64f1143b48fb96931f4051ab4021fdffeb95a414f89'}
+HOSTED_R5_DG18_TYPED_CONTINUITY_LOADER_PIN = {'bytes': 128441, 'sha256': '75ecf9014f58acb4313cae31c50e378e513ed51680c1f46ea78d00dacaf40a8a'}
+HOSTED_R5_DG18_SELECTED_ACTION_LOADER_PIN = {'bytes': 130671, 'sha256': '87d24c91f818689e5abc94071d37fb3c5cd88d3a7d04f47f6a2db5af306acd0b'}
+HOSTED_R5_DG18_SERIAL_ARCHIVE_LOADER_PIN = {'bytes': 132878, 'sha256': 'f80d0d161e9670f2d97814b9cd40b148140c7dbc5f670517a743fecedade01cb'}
+HOSTED_R5_DG18_RECEIVING_LOADER_PIN = {'bytes': 134970, 'sha256': '2bcb8cadcd1e948e0f1bfaf5af9c46316209a5afb2777804e86af895b33a8ed7'}
 HOSTED_R5_COMMISSION03_POSIX_POPULATION_LOADER_PIN = {'bytes': 104094, 'sha256': '5a1e882fa94f4eefa4be587406c68682dfd32968ecc33a059c7796d824a0891f'}
-
 HOSTED_R5_COMMISSION03_EVENT_WAIT_LOADER_PIN = {'bytes': 105544, 'sha256': '90def4fac4853447eb8982b69f8234d623b2d24d097075928e41851d4f571c16'}
+HOSTED_R5_DG21_COMPOSED_LOADER_PIN = {'bytes': 142470, 'sha256': '21e03ee9467f5c4674f4ad4ae91170bde9091a12f9f31808cda827d88ca3b39b'}
+HOSTED_R5_DG18_BUDGET8_LOADER_PIN = {'bytes': 144352, 'sha256': 'edd66012f59524bb241bf0abe63c9a04f35f8d24a8966777344e28883ba9e17f'}
+HOSTED_R5_DG18_DISCOVERY_LOADER_PIN = {'bytes': 145371, 'sha256': '24a3c7c53b707cdee045eca47bdfab899054993fdfa831b86ec0077f5bae7314'}
+HOSTED_R5_DG18_PROJECTION_LOADER_PIN = {'bytes': 146390, 'sha256': 'cb1b0bf3a4502e02abc79dede52a8c0bfd4942b90dfc206892ad656945d1b7d9'}
+HOSTED_R5_DG18_EXCLUSIVE_LOADER_PIN = {'bytes': 147420, 'sha256': '3b70832199bfdbb90ecd1a166729243604b0342d8e27fb22c58f0ee94f3af0c9'}
+HOSTED_R5_DG18_FENCE_BOUNDARY_LOADER_PIN = {'bytes': 148518, 'sha256': '67c1d5628ee6eae778b3175f6c278c88b257b2e16c007f4f477e2edf788e4769'}
+HOSTED_R5_DG18_CAPTURE_LOADER_PIN = {'bytes': 149543, 'sha256': 'e088f05d5711ba5feaf00b48c1004243e26e114fe511d0a7fc13b165633024aa'}
+HOSTED_R5_DG18_STREAM_LOADER_PIN = {'bytes': 150542, 'sha256': 'ad2a4583a6fb9d7fa8f6453b0d21ffda09480b95c14184f913d8ad4dada13d38'}
+HOSTED_R5_DG18_DECLARATION_LOADER_PIN = {'bytes': 151585, 'sha256': '781ca806b0604877633927cf6f8654c806635c0ed3d6abf9be20651f397ebb69'}
+HOSTED_R5_DG18_COMMENT_LOADER_PIN = {'bytes': 152592, 'sha256': 'b5fd0b9f40f7d78b8d08ab07e44e75e8bf9c1ea9ab241fb1aa01ca2ce1a3e631'}
+HOSTED_R5_DG18_EXTENT_LOADER_PIN = {'bytes': 153579, 'sha256': '7aaa84f40105ff067183d9927f61d5773f665e08d732f3fa8c47eaa9283aae8b'}
+HOSTED_R5_DG18_INVOCATION_LOADER_PIN = {'bytes': 154610, 'sha256': '2da0f00c1e8835871a4dc8f2c5e2192806cc6ff3c01a802a906f8fadf81d32a4'}
+HOSTED_R5_DG18_WRITERS_LOADER_PIN = {'bytes': 155636, 'sha256': 'dccff82a7b5cef92478ee612a7473f142a42becae809a1f88a99129339838e1e'}
+HOSTED_R5_DG18_OWNERSHIP_LOADER_PIN = {'bytes': 156675, 'sha256': '3af6ecd682758056204c83df9ed587fef9a8c2cbe19624415c8899ca81dbb3d3'}
+HOSTED_R5_DG18_DOMAIN_LOADER_PIN = {'bytes': 157710, 'sha256': 'a21fd46dfba5448b4b09f982359eba10106b03333d01933a107c8933139454d5'}
+HOSTED_R5_DG18_READING_LOADER_PIN = {'bytes': 158753, 'sha256': '27b3cb3ccc57d223a975d0d4172b7764e1d053cc73dbdd34b81acac61e91b11e'}
+HOSTED_R5_DG18_WRAPPER_LOADER_PIN = {'bytes': 159803, 'sha256': 'c3f5c48f2fb12a67e16496a348f83171d7764248711c78a54a13ea67b79454ae'}
+HOSTED_R5_DG18_ALIAS_LOADER_PIN = {'bytes': 160850, 'sha256': '642155a92c88368c2b15a03e38fe894600e1e16e48151ebb0abf7c1f9742cc46'}
+HOSTED_R5_DG18_APOSTROPHE_LOADER_PIN = {'bytes': 161939, 'sha256': '9e818b3c0575bc001521ab7aa14a50b78f1c40d5fe4ea8f56c705300bdc1e663'}
+HOSTED_R5_DG18_SCALAR_LOADER_PIN = {'bytes': 163011, 'sha256': '635529fc21cf7a731c592d06639debcd10f55c50e804117a84d4eaa97d6c1346'}
+HOSTED_R5_DG18_BATTERY_LOADER_PIN = {'bytes': 164042, 'sha256': '84f3d797c11f501811e9fdab4c3bf1b18e9b10f3c40c79db10db49e8f6e37f44'}
+HOSTED_R5_DG18_CUSTODY_LOADER_PIN = {'bytes': 165051, 'sha256': '91d821296fc404a361fa0d7f2455e822825d142451ce7852433f74e93f09d76c'}
+HOSTED_R5_DG18_DISCOVERY79_LOADER_PIN = {'bytes': 166098, 'sha256': '225a25e69853bb38ff46cc47b03541187b420751fa8dc431a7c5491db18705b7'}
+HOSTED_R5_DG18_SNAPSHOT80_LOADER_PIN = {'bytes': 167150, 'sha256': '434d3af1fe0ddb845330ee8f89c9414da2f338483b88c9fc133572dabb2c1838'}
+HOSTED_R5_DG18_MEMBER81_LOADER_PIN = {'bytes': 168182, 'sha256': '36303d77b296edd2d0eae8b3cf28babd2c3940ba4ce68468ae5df87e6483a4df'}
+HOSTED_R5_DG18_LIVE82_LOADER_PIN = {'bytes': 169186, 'sha256': '9c89769a0b0bfcbfd33944ebcfab2601123eee776d62cd7c5c497e18ef397e92'}
+HOSTED_R5_DG18_SCOPE83_LOADER_PIN = {'bytes': 170201, 'sha256': 'e3abcc5cc8edc62b0eff8cc6203749a5aaea6dd49458f56c47cb7e13ad7a7aeb'}
+HOSTED_R5_DG18_RECORD84_LOADER_PIN = {'bytes': 171221, 'sha256': 'ba1bfeee5308738bf90bdbbd2db56b298e86e575b22ffc21b98302409d5be250'}
+HOSTED_R5_DG18_LAYOUT85_LOADER_PIN = {'bytes': 172243, 'sha256': 'f1861e2fee2ab5c563235b21d0a001790a2326e5a72b0b7fc41aa5e8ad5d7850'}
+HOSTED_R5_DG18_LINE86_LOADER_PIN = {'bytes': 173245, 'sha256': '6e0dced54792bde038bdd8b608fa106b2e7534c0a999a8b978782f14e913a61c'}
+HOSTED_R5_DG18_BIND87_LOADER_PIN = {'bytes': 174253, 'sha256': '809f4f0a2587a30be278efcdd9b2115f34c0614e2099900d938f159edaf616e2'}
+HOSTED_R5_DG18_OWNER88_LOADER_PIN = {'bytes': 175264, 'sha256': '69bdc6704d8aa160f735719c2c9f6f3094935b398965b32030ab5f0defc794ef'}
+HOSTED_R5_DG18_PROOF89_LOADER_PIN = {'bytes': 176277, 'sha256': 'be00df78757b1436b7bbabe708201ea2981c44dc530e10145de31a31e252f02f'}
+HOSTED_R5_DG18_CHAIN90_LOADER_PIN = {'bytes': 177288, 'sha256': '70c07c69df38a9846eb0ac30733e173a8f23633131e67f6a79a7005527c4ea40'}
+HOSTED_R5_DG18_DOMAIN91_LOADER_PIN = {'bytes': 178310, 'sha256': '70717ed30863a656994dd6f2f71929713a3df9e699112562af840e40bdbf4a9c'}
+HOSTED_R5_DG18_INPUT92_LOADER_PIN = {'bytes': 179325, 'sha256': '27216e5f0623e709694055432a4c2ffaa4d00c7a4881682c316cb83387ae7337'}
+HOSTED_R5_DG18_NARROW93_LOADER_PIN = {'bytes': 180351, 'sha256': '5e226dcb787cf98a53ca4dbfc8a79f4b6e3b258da20de895b084ae117a329f3d'}
+HOSTED_R5_DG18_GRAMMAR94_LOADER_PIN = {'bytes': 181384, 'sha256': '14a495f18960ea742f19612b96a9d609ff02e9470a45d3caf9a62e66c0ca421f'}
+HOSTED_R5_DG18_RECEIVING95_LOADER_PIN = {'bytes': 182437, 'sha256': 'a65ba7af474250ecc99106e8b630044b45ca0896faafefb04949d3f5babdb275'}
+HOSTED_R5_DG18_STRUCTURE96_LOADER_PIN = {'bytes': 184225, 'sha256': 'c9265d94b3058ec17f029005dcbb64cc69e328c0e68ded7bc99dd949ab25a29b'}
+
+HOSTED_R5_DG18_LIFECYCLE_LOADER_PIN = {'bytes': 137062, 'sha256': '22e437c372ff824147ff7e414402f8dec634fb36727d2068c79aa5681399e3fe'}
+HOSTED_R5_DG18_MANAGED_NAMED_LOADER_PIN = {'bytes': 119478, 'sha256': 'dcd2f13295db0b9d0412bd3d72e81cea882e47cdd2bd42c6fe10d8de739c7ce0'}
+HOSTED_R5_DG18_NATIVE_COMPATIBILITY_LOADER_PIN = {'bytes': 118102, 'sha256': '8a8540b7fbbbb1ea250195f59745aa38de36b9fc00388a04130896f65fac4510'}
+HOSTED_R5_DG18_COMPLEMENTARY_LOADER_PIN = {'bytes': 115756, 'sha256': '2cd49419f8831663e8cf02603360db965a7e328bee1ac62034b57f1bf5f57bf5'}
+HOSTED_R5_DG18_R0007_COMBINED_LOADER_PIN = {'bytes': 111245, 'sha256': '48c1b5165766b252248d5ceb80b4f258eb0e47c336b1da02b5ec3575fec30767'}
 HOSTED_R5_F_CURRENT_LOADER_PIN = {'bytes': 91684, 'sha256': '68fbb5db2e73d33b02550b0a298ce028a537ba703eb6d0cd866cf1e66dc1bf6c'}
 HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN = {'bytes': 86773, 'sha256': '128a5d7aa7fbb7ce99c924e29ea2188ec50d095953e3c412941401a1c7b14b3f'}
 HOSTED_R5_HOST02_RUNTIME_LOADER_PIN = {'bytes': 82932, 'sha256': 'ebd225fcfed711cb0546203000977b13489c10eaa89399e947b83d220281ac65'}
@@ -110,7 +168,8 @@ def hosted_current_owner(root):
                 HOSTED_R5_SEALED_QUALIFIER_LOADER_PIN, HOSTED_R5_STAGE_B_COMPILER_LOADER_PIN,
                 HOSTED_R5_CANONICAL02_RUNTIME_LOADER_PIN, HOSTED_R5_HOST02_RUNTIME_LOADER_PIN,
                 HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN, HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN,
-                HOSTED_R5_F_CURRENT_LOADER_PIN, HOSTED_R5_BUDGET6_LOADER_PIN, HOSTED_R5_ROUTE_REF_LOADER_PIN, HOSTED_R5_SSS_PACKAGE_LOADER_PIN, HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN, HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN, HOSTED_R5_R0007_RECURRENCE_LOADER_PIN, HOSTED_R5_R0010_RELEASE_IDENTITY_LOADER_PIN, HOSTED_R5_COMMISSION03_CLOSURE_LOADER_PIN, HOSTED_R5_COMMISSION03_POSIX_POPULATION_LOADER_PIN, HOSTED_R5_COMMISSION03_EVENT_WAIT_LOADER_PIN)
+                HOSTED_R5_F_CURRENT_LOADER_PIN, HOSTED_R5_BUDGET6_LOADER_PIN, HOSTED_R5_ROUTE_REF_LOADER_PIN,
+                HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN, HOSTED_R5_DG18_PRINCIPAL_LOADER_PIN, HOSTED_R5_DG18_NAMED_LOADER_PIN, HOSTED_R5_DG18_COMPILER_BOUND_LOADER_PIN, HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN, HOSTED_R5_SSS_PACKAGE_LOADER_PIN, HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN, HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN, HOSTED_R5_DG18_FINAL_COMPOSED_LOADER_PIN, HOSTED_R5_DG18_CLAIM_SCOPE_LOADER_PIN, HOSTED_R5_R0007_RECURRENCE_LOADER_PIN, HOSTED_R5_DG18_R0007_COMBINED_LOADER_PIN, HOSTED_R5_R0010_RELEASE_IDENTITY_LOADER_PIN, HOSTED_R5_COMMISSION03_CLOSURE_LOADER_PIN, HOSTED_R5_DG18_COMPLEMENTARY_LOADER_PIN, HOSTED_R5_DG18_NATIVE_COMPATIBILITY_LOADER_PIN, HOSTED_R5_DG18_MANAGED_NAMED_LOADER_PIN, HOSTED_R5_DG18_REALHOST_0175_LOADER_PIN, HOSTED_R5_DG18_FINAL_ADMISSION_LOADER_PIN, HOSTED_R5_DG18_ORDINARY_PROGRESS_LOADER_PIN, HOSTED_R5_DG18_TYPED_CONTINUITY_LOADER_PIN, HOSTED_R5_DG18_SELECTED_ACTION_LOADER_PIN, HOSTED_R5_DG18_SERIAL_ARCHIVE_LOADER_PIN, HOSTED_R5_DG18_RECEIVING_LOADER_PIN, HOSTED_R5_DG18_LIFECYCLE_LOADER_PIN, HOSTED_R5_COMMISSION03_EVENT_WAIT_LOADER_PIN, HOSTED_R5_COMMISSION03_POSIX_POPULATION_LOADER_PIN, HOSTED_R5_DG21_COMPOSED_LOADER_PIN, HOSTED_R5_DG18_BUDGET8_LOADER_PIN, HOSTED_R5_DG18_DISCOVERY_LOADER_PIN, HOSTED_R5_DG18_PROJECTION_LOADER_PIN, HOSTED_R5_DG18_EXCLUSIVE_LOADER_PIN, HOSTED_R5_DG18_FENCE_BOUNDARY_LOADER_PIN, HOSTED_R5_DG18_CAPTURE_LOADER_PIN, HOSTED_R5_DG18_STREAM_LOADER_PIN, HOSTED_R5_DG18_DECLARATION_LOADER_PIN, HOSTED_R5_DG18_COMMENT_LOADER_PIN, HOSTED_R5_DG18_EXTENT_LOADER_PIN, HOSTED_R5_DG18_INVOCATION_LOADER_PIN, HOSTED_R5_DG18_WRITERS_LOADER_PIN, HOSTED_R5_DG18_OWNERSHIP_LOADER_PIN, HOSTED_R5_DG18_DOMAIN_LOADER_PIN, HOSTED_R5_DG18_READING_LOADER_PIN, HOSTED_R5_DG18_WRAPPER_LOADER_PIN, HOSTED_R5_DG18_ALIAS_LOADER_PIN, HOSTED_R5_DG18_APOSTROPHE_LOADER_PIN, HOSTED_R5_DG18_SCALAR_LOADER_PIN, HOSTED_R5_DG18_BATTERY_LOADER_PIN, HOSTED_R5_DG18_CUSTODY_LOADER_PIN, HOSTED_R5_DG18_DISCOVERY79_LOADER_PIN, HOSTED_R5_DG18_SNAPSHOT80_LOADER_PIN, HOSTED_R5_DG18_MEMBER81_LOADER_PIN, HOSTED_R5_DG18_LIVE82_LOADER_PIN, HOSTED_R5_DG18_SCOPE83_LOADER_PIN, HOSTED_R5_DG18_RECORD84_LOADER_PIN, HOSTED_R5_DG18_LAYOUT85_LOADER_PIN, HOSTED_R5_DG18_LINE86_LOADER_PIN, HOSTED_R5_DG18_BIND87_LOADER_PIN, HOSTED_R5_DG18_OWNER88_LOADER_PIN, HOSTED_R5_DG18_PROOF89_LOADER_PIN, HOSTED_R5_DG18_CHAIN90_LOADER_PIN, HOSTED_R5_DG18_DOMAIN91_LOADER_PIN, HOSTED_R5_DG18_INPUT92_LOADER_PIN, HOSTED_R5_DG18_NARROW93_LOADER_PIN, HOSTED_R5_DG18_GRAMMAR94_LOADER_PIN, HOSTED_R5_DG18_RECEIVING95_LOADER_PIN, HOSTED_R5_DG18_STRUCTURE96_LOADER_PIN)
         if not stat.S_ISREG(opening[2]) or opening[3] != 1 or opening[4] not in tuple(pin['bytes'] for pin in pins):
             raise ValueError('hosted current loader pin differs')
         raw = os.pread(fd, max(pin['bytes'] for pin in pins) + 1, 0)
@@ -143,21 +202,198 @@ def hosted_current_owner(root):
         elif observed == HOSTED_R5_WINDOWS_INITIALIZATION_LOADER_PIN:
             current = module._Engine(module.R4_BUILD_CACHE_PROFILE,
                 source_revision=module.R5_WINDOWS_INITIALIZATION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_REALHOST_0175_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_REALHOST_0175_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_FINAL_ADMISSION_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_FINAL_ADMISSION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_ORDINARY_PROGRESS_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_ORDINARY_PROGRESS_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_TYPED_CONTINUITY_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_TYPED_CONTINUITY_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_SELECTED_ACTION_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_SELECTED_ACTION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_SERIAL_ARCHIVE_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_SERIAL_ARCHIVE_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_RECEIVING_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_RECEIVING_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_LIFECYCLE_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_LIFECYCLE_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_COMMISSION03_EVENT_WAIT_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_COMMISSION03_EVENT_WAIT_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_COMMISSION03_POSIX_POPULATION_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_STRUCTURE96_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_STRUCTURE96_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_RECEIVING95_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_RECEIVING95_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_GRAMMAR94_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_GRAMMAR94_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_NARROW93_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_NARROW93_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_INPUT92_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_INPUT92_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_DOMAIN91_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_DOMAIN91_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_CHAIN90_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_CHAIN90_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_PROOF89_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_PROOF89_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_OWNER88_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_OWNER88_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_BIND87_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_BIND87_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_LINE86_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_LINE86_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_LAYOUT85_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_LAYOUT85_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_RECORD84_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_RECORD84_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_SCOPE83_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_SCOPE83_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_LIVE82_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_LIVE82_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_MEMBER81_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_MEMBER81_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_SNAPSHOT80_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_SNAPSHOT80_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_DISCOVERY79_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_DISCOVERY79_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_CUSTODY_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_CUSTODY_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_BATTERY_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_BATTERY_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_SCALAR_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_SCALAR_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_APOSTROPHE_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_APOSTROPHE_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_ALIAS_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_ALIAS_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_WRAPPER_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_WRAPPER_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_READING_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_READING_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_DOMAIN_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_DOMAIN_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_OWNERSHIP_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_OWNERSHIP_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_WRITERS_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_WRITERS_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_INVOCATION_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_INVOCATION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_EXTENT_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_EXTENT_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_COMMENT_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_COMMENT_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_DECLARATION_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_DECLARATION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_STREAM_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_STREAM_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_CAPTURE_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_CAPTURE_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_FENCE_BOUNDARY_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_FENCE_BOUNDARY_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_EXCLUSIVE_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_EXCLUSIVE_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_PROJECTION_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_PROJECTION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_DISCOVERY_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_DISCOVERY_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_BUDGET8_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_BUDGET8_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG21_COMPOSED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG21_COMPOSED_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_MANAGED_NAMED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_MANAGED_NAMED_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_NATIVE_COMPATIBILITY_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_COMPLEMENTARY_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_COMPLEMENTARY_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_COMMISSION03_CLOSURE_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_COMMISSION03_CLOSURE_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_R0010_RELEASE_IDENTITY_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_R0007_COMBINED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_R0007_COMBINED_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_R0007_RECURRENCE_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_R0007_RECURRENCE_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_CLAIM_SCOPE_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_CLAIM_SCOPE_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_FINAL_COMPOSED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_FINAL_COMPOSED_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_OPEN_VERIFIED_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_COMPILER_BOUND_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_COMPILER_BOUND_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_NAMED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_NAMED_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_PRINCIPAL_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_PRINCIPAL_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_WINDOW_CLOCK_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_TRIFECTA_METADATA_SOURCE_REVISION).load()

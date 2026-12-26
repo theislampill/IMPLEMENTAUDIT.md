@@ -128,7 +128,7 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
             entries['capture-error.txt'] = (type(error).__name__ + ': ' + str(error) + '\n').encode()
             emit_bundle(self._testMethodName, entries, complete=False)
             raise
-        emit_bundle(self._testMethodName, entries)
+        emit_bundle(self._testMethodName, entries, complete=self.setup_error is None)
 
     def collect_evidence(self, entries):
         def collect(directory, prefix):
@@ -142,8 +142,11 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
 
         # Only the owned run inputs and reader output, never the repository or
         # .git/config, environment values, credentials, or unrelated directories.
-        roots = [self.run] if hasattr(self, 'run') else sorted((self.repo / '.IMPLEMENTAUDIT/runs').glob('*'))
+        # Before claim succeeds, self.run is unittest.TestCase.run.
+        roots = [self.run] if 'run' in vars(self) else sorted((self.repo / '.IMPLEMENTAUDIT/runs').glob('*'))
         for number, run in enumerate(roots):
+            if run.is_symlink():
+                self.fail('unexpected aliased fixture root')
             if run.is_dir():
                 collect(run, 'inputs/' + str(number))
         entries.update({'initial/' + name: raw for name, raw in self.initial_inputs.items()})
@@ -192,6 +195,7 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
         self.evidence, late = author_inputs(self.run, self.git('rev-parse', 'HEAD'))
         phase = self.write_phase()
         phase_bytes = phase.read_bytes().replace(b'- [ ]', b'- [x]').replace(b'Status recorded here.', b'Status: done')
+        phase_bytes = phase_bytes.replace(b'Criteria results, mandatory command outputs, cleanliness readback recorded here.', b"- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check")
         change = (lambda text: text.replace('| received-source-17 |', '| different-source |')) if wrong_selected else None
         self.resolution = self.make_real_generation(native=True, native_status='DONE', state_edit=change,
                                                    extra_artifacts={'phases/phase-1.md': phase_bytes})
@@ -240,7 +244,9 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
         print('closure-deferral-canonical-control: ' + json.dumps({key: record[key] for key in
               ('case', 'expected_admission', 'exit', 'stdout', 'stderr', 'unchanged')}, sort_keys=True), flush=True)
         self.assertEqual(before, after, name + ': consumed source/input mutation')
-        self.assertEqual(result.returncode == 0, want, name + '\n' + record['stdout'] + record['stderr'])
+        unsupported = diagnostic == 'unsupported unmapped canonical record dependency'
+        expected_exit = 0 if want else (3 if unsupported else 1)
+        self.assertEqual(result.returncode, expected_exit, name + '\n' + record['stdout'] + record['stderr'])
         if diagnostic:
             self.assertIn(diagnostic, record['stderr'], name + ': wrong refusing owner')
         if terminal and want:

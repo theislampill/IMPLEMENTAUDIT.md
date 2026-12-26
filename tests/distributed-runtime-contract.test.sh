@@ -280,11 +280,13 @@ PY_INIT_STDERR
   write_bytes "$case_repo/artifacts/candidate.bin" "$candidate_hex"
   phase_file="$run_root/phases/phase-1.md"
   mkdir -p "$run_root/phases" "$run_root/mutation-fences"
-  "${py_cmd[@]}" - \
+  local initial_state
+  initial_state="$("${py_cmd[@]}" - \
     "$repo_root/fixtures/phase-validation/valid-full-spec.md" "$phase_file" \
     "$run_rel" "$source_path" "$run_root/ROADMAP.md" "$run_root/STATE.md" \
     "$controller_generation" "$(git -C "$case_repo" rev-parse HEAD)" \
     "$(git -C "$case_repo" rev-parse 'HEAD^{tree}')" <<'PY'
+import hashlib
 import json
 import re
 import sys
@@ -292,12 +294,20 @@ from pathlib import Path
 
 source_file, output_file, run_rel, source, roadmap_file, state_file, epoch, head, tree = sys.argv[1:]
 text = Path(source_file).read_text(encoding="utf-8")
+# The fixture describes a future step. No results have been observed yet.
+text, completed = text.split("\nIMPLEMENTAUDIT_PHASE_VERIFY\n")
+if "\nStatus: done\n" not in completed:
+    raise SystemExit("unexpected completed phase fixture")
+text += ("\nIMPLEMENTAUDIT_PHASE_VERIFY\n\nAGENTS_UPDATE_DECISION\n\n"
+         "CONTINUITY_DECISION\n\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: open\n")
 text = text.replace("Phase: 1 of 3", "Phase: 1 of 1")
 text = text.replace("Run root: .IMPLEMENTAUDIT/runs/add-settings-Xy9Zq1", f"Run root: {run_rel}")
 text = text.replace("Baseline ref: abc123def456", "Baseline ref: HEAD")
 text = text.replace("Owner/source: src/routes/settings.ts", "Owner/source: issue:#200 D48-C02")
 needle = "- Step 1: Create the settings route — target: src/routes/settings.ts (registerSettingsRoutes); change: add GET /api/settings handler behind requireAuth from src/middleware/auth.ts; verify: npm run build; expected: exit 0 with no errors"
 authority = json.dumps({"operation": "replace", "source": source, "destination": None}, separators=(",", ":"))
+if text.count(needle) != 1:
+    raise SystemExit("phase authority anchor is not unique")
 text = text.replace(needle, needle + "\n  mutation-authority: " + authority)
 scope = json.dumps({"in": [source], "out": ["README.md"]}, separators=(",", ":"))
 text = text.replace("In scope: src/routes/settings.ts, tests/settings.test.ts, src/app.ts", "In scope: D48-C02 protected mutation fixture\nMutation scope: " + scope)
@@ -312,13 +322,34 @@ state = state.replace("| Next action |  |", "| Next action | exercise protected 
 state = re.sub(r"^Current epoch: .+$", f"Current epoch: {epoch}", state, flags=re.M)
 anchor = "| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|"
 row = f"| {epoch} | new-session | 2026-08-20T00:00:00Z | repo at `{head}` / `{tree}` | yes | D48-C02 fixture reconciliation complete |"
-state_path.write_text(state.replace(anchor, anchor + "\n" + row), encoding="utf-8", newline="\n")
+if state.count(anchor) != 1 or state.count("| Phase | 1 |") != 1 or state.count("| Status | open |") != 1:
+    raise SystemExit("expected one initial epoch table and open phase 1")
+initial = state.replace(anchor, anchor + "\n" + row).encode("utf-8")
+state_path.write_bytes(initial)
+print(hashlib.sha256(initial).hexdigest())
 PY
+)" || return 1
 
   "${py_cmd[@]}" "$repo_root/fixtures/controller-initialization/author_checkpoint.py" \
     --repo "$case_repo" --run-root "$run_rel" --source "$repo_root" \
     --purpose "Qualify $case_id protected mutation fence on this disposable source" \
     --next-action 'exercise protected mutation fence' --activate-only >/dev/null || return 1
+  # Activate the open plan before entering the step. Bind the real resume
+  # receipt to the resulting cursor, never to an earlier STATE.
+  "${py_cmd[@]}" - "$run_root/STATE.md" "$initial_state" <<'PY' || return 1
+import hashlib
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+initial = path.read_bytes()
+if hashlib.sha256(initial).hexdigest() != sys.argv[2]:
+    raise SystemExit("activation changed the initial STATE")
+active = initial.replace(b"| Status | open |", b"| Status | IN_PHASE |", 1)
+path.write_bytes(active)
+if active == initial or path.read_bytes() != active:
+    raise SystemExit("active phase was not recorded")
+PY
   receipt="$(cd "$case_repo" && bash "$claim_owner" \
     --resume-controller d48-c02 --boundary new-session --epoch "$controller_generation")" \
     || return 1

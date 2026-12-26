@@ -1,0 +1,339 @@
+{
+  "report_state": "PARTIAL",
+  "authority_ceiling": "NONE",
+  "binary_sha256": "d8b4eb85b7df544a72d690779048ec5eff60c1475f00cdd4f73d0c473634967b",
+  "classification": "REAL_HARNESS_CONTROLLED_PROVIDER",
+  "fresh_authentic_native_observation": false,
+  "registration": {
+    "case": "registration",
+    "classification": "REAL_HARNESS_CONTROLLED_PROVIDER",
+    "authority_ceiling": "NONE",
+    "native_argv": [
+      "/harness/claude",
+      "-p",
+      "Local capability control; return only the fixture marker, do not call any tool or agent.",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-partial-messages",
+      "--permission-prompts",
+      "none",
+      "--settings",
+      "/lab/config/registration.settings.json",
+      "--tools",
+      "Read,Agent",
+      "--agents",
+      "/lab/config/agents.json",
+      "--restricted"
+    ],
+    "deadline_seconds": 20,
+    "grace_seconds": 5,
+    "supervisor_namespace_pid": 2,
+    "started_at": "2026-12-03T18:38:28.942702+00:00",
+    "signals": [],
+    "native_namespace_pid": 3,
+    "native_returncode": 0,
+    "elapsed_seconds": 0.6870334429986542,
+    "stdout_bytes": 8291,
+    "stderr_bytes": 0,
+    "stdout_sha256": "7865c9847262f51de109318a50b20d6a9ba85efa29f303af9aa9be6c8399226b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exact_child_waited": true,
+    "event_types": [
+      "assistant",
+      "result",
+      "stream_event",
+      "system"
+    ],
+    "terminal_results": [
+      {
+        "duration_api_ms": 24,
+        "stop_reason": "end_turn",
+        "session_id": "81dee46a-f4f4-43af-b4ae-f044a95a1748",
+        "total_cost_usd": 0.00051105,
+        "usage": {
+          "input_tokens": 101,
+          "cache_creation_input_tokens": 21,
+          "cache_read_input_tokens": 31,
+          "output_tokens": 8,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-sonnet-4-6": {
+            "inputTokens": 101,
+            "outputTokens": 8,
+            "cacheReadInputTokens": 31,
+            "cacheCreationInputTokens": 21,
+            "webSearchRequests": 0,
+            "costUSD": 0.00051105,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "claude-sonnet-4-6",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 1,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "REGISTRATION_ONLY_CONSTRUCTED_RESPONSE",
+        "ttft_ms": 94,
+        "type": "result",
+        "duration_ms": 150,
+        "uuid": "8aa81f30-2228-4f27-9ce9-5fbadc7b6f19",
+        "begun_message_ids": [
+          "msg_supplemental_registration"
+        ],
+        "ttft_stream_ms": 92,
+        "time_to_request_ms": 82,
+        "first_content_frame_ms": 92,
+        "queued_turn_count": 0,
+        "result_index": 0,
+        "model_usage_since_last_result": {
+          "claude-sonnet-4-6": {
+            "inputTokens": 101,
+            "outputTokens": 8,
+            "cacheReadInputTokens": 31,
+            "cacheCreationInputTokens": 21,
+            "webSearchRequests": 0,
+            "costUSD": 0.00051105,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "claude-sonnet-4-6",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "written_at": "2026-12-03T18:38:29.588Z"
+      }
+    ],
+    "stream_event_types": [
+      "message_start",
+      "content_block_start",
+      "content_block_delta",
+      "content_block_stop",
+      "message_delta",
+      "message_stop"
+    ],
+    "non_json_stdout_lines": 0,
+    "inits": [
+      {
+        "session_id": "81dee46a-f4f4-43af-b4ae-f044a95a1748",
+        "claude_code_version": "2.1.333",
+        "tools": [
+          "Task",
+          "Read"
+        ],
+        "agents": [
+          "claude",
+          "dg18-registration-canary",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup"
+        ],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "served_by_anthropic": false
+      }
+    ],
+    "terminal_outcome": "SEE_NATIVE_RESULT_RECORDS"
+  },
+  "stalled_stream": {
+    "case": "stalled-stream",
+    "classification": "REAL_HARNESS_CONTROLLED_PROVIDER",
+    "authority_ceiling": "NONE",
+    "native_argv": [
+      "/harness/claude",
+      "-p",
+      "Local capability control; return only the fixture marker, do not call any tool or agent.",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-partial-messages",
+      "--permission-prompts",
+      "none",
+      "--settings",
+      "/lab/config/stalled-stream.settings.json",
+      "--tools",
+      ""
+    ],
+    "deadline_seconds": 4,
+    "grace_seconds": 5,
+    "supervisor_namespace_pid": 2,
+    "started_at": "2026-12-03T18:38:29.664769+00:00",
+    "signals": [
+      {
+        "name": "SIGTERM",
+        "target": "exact_owned_native_child",
+        "pid": 3,
+        "after_seconds": 4.004401703001349
+      }
+    ],
+    "native_namespace_pid": 3,
+    "supervisor_deadline_reached": true,
+    "native_returncode": 143,
+    "elapsed_seconds": 4.057935409000493,
+    "stdout_bytes": 4638,
+    "stderr_bytes": 0,
+    "stdout_sha256": "defc41a59a72ac8ff562dcc97c48ebe7b7d58f1212d4c8def03be425334e65ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exact_child_waited": true,
+    "event_types": [
+      "stream_event",
+      "system"
+    ],
+    "terminal_results": [],
+    "stream_event_types": [
+      "message_start",
+      "content_block_start",
+      "content_block_delta"
+    ],
+    "non_json_stdout_lines": 0,
+    "inits": [
+      {
+        "session_id": "a9dd9a08-bb8a-4c95-9771-e3a82145715a",
+        "claude_code_version": "2.1.333",
+        "tools": [],
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup"
+        ],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "served_by_anthropic": false
+      }
+    ],
+    "terminal_outcome": "NO_NATIVE_RESULT_OBSERVED; TURN_COMPLETION_NOT_ESTABLISHED"
+  },
+  "listener": {
+    "address": [
+      "127.0.0.1",
+      41801
+    ],
+    "owner_pid": 2,
+    "forwards_requests": false,
+    "classification": "CONSTRUCTED_PROVIDER",
+    "os_network_confinement": false,
+    "listener_closed": true,
+    "thread_alive": false,
+    "connect_ex_after_close": 111,
+    "received_requests": 2
+  },
+  "kit_files": [
+    {
+      "name": "README.md",
+      "sha256": "ff442d17244051babce86ec5558b4b38cbca2b0f832ec599ad1ced63d1cf145a"
+    },
+    {
+      "name": "agents.json",
+      "sha256": "f40fcd46ccebfee5aef85e637ec6fd97c81dd8223d651acffa04475d72711ac7"
+    },
+    {
+      "name": "capture_hook.py",
+      "sha256": "1956c366c12b4c77c3e6e8ace8b27feee62a7e08f0758a50e13aee0c7a2928b7"
+    },
+    {
+      "name": "native_supervisor.py",
+      "sha256": "14b0a229a1eda945d3875bd9719899e0c2d41a17967eaba5f2710dd1a37c065b"
+    },
+    {
+      "name": "qualify.py",
+      "sha256": "308fc0683303f97801febb932ab2583ec2c4a3d0940c2b17153b22cbe8e898ac"
+    }
+  ]
+}

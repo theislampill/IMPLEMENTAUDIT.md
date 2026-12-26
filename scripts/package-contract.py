@@ -45,14 +45,11 @@ C02_CORE_SCRIPTS = (
     "canonical_custody.py", "canonical_hot_projection.py", "canonical_rotation_inputs.py",
     "claim-run.sh", "claim-run-rotation.py", "compile-work-graph.py", "host-session-binding.py",
     "read-canonical-pair.py", "rotate-canonical-state.py", "validate-run-root.sh",
+    "record_syntax.py", "strict-reader.py", "validate-phase.sh",
 )
 PROSPECTIVE_OR_PEERS = {
-    "compaction-source-owner-codex-app.py": (
-        189440, "3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd",
-    ),
-    "owned_stdio_loop.py": (
-        18733, "6b69bf799489cbb73b575cb1c932e81a8431f3542bc5758bdf33b6a043a72ebf",
-    ),
+    "compaction-source-owner-codex-app.py": (253368, 'b94a5a1e443beb2492aaa061aa1be50f3e541634312b7a8ebdfe8ede1e6aac23'),
+    "owned_stdio_loop.py": (41118, '7aec291f2474d9d0154e95144ca9c82d0d4f4534b7675581c4ef314f64d30abf'),
 }
 EXPECTED_REQUIRED_SKILLS = [
     "implementaudit",
@@ -144,13 +141,13 @@ R003A_BUDGETS = {
     for role, budget in R0039_BUDGETS.items()
 }
 EXPECTED_BUDGET_REVISION = {
-    "revision": 6,
+    "revision": 11,
     "applicability": "prospective",
-    "owner": "PR255_COMPOSITE",
-    "supersedes_revision": 5,
+    "owner": "DG18",
+    "supersedes_revision": 10,
     "owner_approval": {
-        "path": "package/budgets/pr255-v6-owner-approval.md",
-        "sha256": "473e69644d4ff99d125c9569971c87cc8c90d0510a6991eed35ef00bf7e80b86"
+        "path": "package/budgets/dg18-v11-owner-approval.md",
+        "sha256": "525c37dc37177514fc577b162a3d9b6bbac93147849161960e296f8a50136318"
     }
 }
 PR255_V4_BUDGETS = {
@@ -162,9 +159,29 @@ PR255_V5_BUDGETS = {
     **PR255_V4_BUDGETS,
     "canonical_plugin": {**PR255_V4_BUDGETS["canonical_plugin"], "reserve_bytes": 1240},
 }
-EXPECTED_BUDGETS = {
+PR255_V6_BUDGETS = {
     role: {**budget, "cap_bytes": 655360}
     for role, budget in PR255_V4_BUDGETS.items()
+}
+DG18_V7_BUDGETS = {
+    role: {**budget, "cap_bytes": 720896, "owner": "DG18"}
+    for role, budget in PR255_V6_BUDGETS.items()
+}
+DG18_V8_BUDGETS = {
+    role: {**budget, "cap_bytes": 786432}
+    for role, budget in DG18_V7_BUDGETS.items()
+}
+DG18_V9_BUDGETS = {
+    "canonical_plugin": {**DG18_V8_BUDGETS["canonical_plugin"], "cap_bytes": 851968},
+    "standalone_compatibility": {**DG18_V8_BUDGETS["standalone_compatibility"], "cap_bytes": 786432},
+}
+DG18_V10_BUDGETS = {
+    "canonical_plugin": {**DG18_V9_BUDGETS["canonical_plugin"], "cap_bytes": 851968},
+    "standalone_compatibility": {**DG18_V9_BUDGETS["standalone_compatibility"], "cap_bytes": 851968},
+}
+EXPECTED_BUDGETS = {
+    "canonical_plugin": {**DG18_V10_BUDGETS["canonical_plugin"], "cap_bytes": 917504},
+    "standalone_compatibility": {**DG18_V10_BUDGETS["standalone_compatibility"], "cap_bytes": 917504},
 }
 TEXT_SUFFIXES = {".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
 INVENTORY_NAME = "IMPLEMENTAUDIT_INVENTORY.json"
@@ -248,8 +265,8 @@ def validate_contract(root: Path) -> dict[str, Any]:
     require_equal("package_name", contract.get("package_name"), "implementaudit")
     require_equal("publisher", contract.get("publisher"), EXPECTED_PUBLISHER)
     require_equal("marketplace", contract.get("marketplace"), EXPECTED_MARKETPLACE)
-    require_equal("runtime_version", contract.get("runtime_version"), "0.4.0")
-    require_equal("release_family", contract.get("release_family"), "v0.4.0.0")
+    require_equal("runtime_version", contract.get("runtime_version"), "0.4.1")
+    require_equal("release_family", contract.get("release_family"), "v0.4.1.0")
     require_equal("public_governor", contract.get("public_governor"), "implementaudit")
     require_equal("public_entrypoint", contract.get("public_entrypoint"), "/implementaudit")
     require_equal("required_skills", contract.get("required_skills"), EXPECTED_REQUIRED_SKILLS)
@@ -270,7 +287,9 @@ def validate_contract(root: Path) -> dict[str, Any]:
     )
     require_equal("budget_history", contract.get("budget_history"),
                   {"1": HISTORICAL_BUDGETS, "2": R0039_BUDGETS, "3": R003A_BUDGETS,
-                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS})
+                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS, "6": PR255_V6_BUDGETS,
+                   "7": DG18_V7_BUDGETS, "8": DG18_V8_BUDGETS, "9": DG18_V9_BUDGETS,
+                   "10": DG18_V10_BUDGETS})
     require_equal("budgets", contract.get("budgets"), EXPECTED_BUDGETS)
     require_equal(
         "generic_activegraph_dependency",
@@ -1013,7 +1032,7 @@ def installed_member_mode_matches(path: Path, expected_mode: int) -> bool:
     )
 
 
-def read_installed_inventory(target: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+def read_installed_inventory(target: Path, *, predecessor: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
     if target.is_symlink() or not target.is_dir():
         raise ContractError("installed plugin target must be a real directory")
     inventory = load_json(target / INVENTORY_NAME)
@@ -1060,8 +1079,24 @@ def read_installed_inventory(target: Path) -> tuple[dict[str, Any], dict[str, An
         raise ContractError(
             f"installed plugin population mismatch: missing={missing} extra={extra}"
         )
+    # The published 0.4.0 installer used ZipFile.extractall. It created
+    # ordinary files with the process umask and did not apply ZIP modes.
+    # Accept that layout only on upgrade from the exact published inventory.
+    legacy_mode = None
+    if predecessor and os.name == "posix" and package.get("runtime_version") == "0.4.0":
+        raw = (target / INVENTORY_NAME).read_bytes()
+        if (hashlib.sha256(raw).hexdigest() ==
+                "c63b9869d9587bfb18e1508f550d0349f808b49b89fa46446bc7df266479e55f"
+                and inventory == json.loads(raw)):
+            modes = {stat.S_IMODE((target / name).lstat().st_mode) for name in expected_paths}
+            if len(modes) == 1:
+                mode = modes.pop()
+                if mode & ~0o666 == 0:
+                    legacy_mode = mode
     for name in expected_paths:
         expected_mode = 0o755 if name.startswith("skills/implementaudit/scripts/") else 0o644
+        if legacy_mode is not None:
+            expected_mode = legacy_mode
         if not installed_member_mode_matches(target / name, expected_mode):
             raise ContractError(f"installed plugin member mode mismatch: {name}")
     return package, inventory
@@ -1124,7 +1159,7 @@ def install_plugin(
 
     predecessor: tuple[dict[str, Any], dict[str, Any]] | None = None
     if target.exists() or target.is_symlink():
-        predecessor = read_installed_inventory(target)
+        predecessor = read_installed_inventory(target, predecessor=True)
         prior_package, prior_inventory = predecessor
         prior_version = numeric_version(prior_package.get("runtime_version"))
         next_version = numeric_version(incoming_package.get("runtime_version"))

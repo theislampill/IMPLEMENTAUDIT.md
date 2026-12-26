@@ -136,6 +136,11 @@ Standing gate owners: `check-action-selection-contract.sh`,
   qualification, in-place asset/checksum/body/tag correction, public
   download/install readback, and R001D row 14 owner waiver are recorded complete.
 
+## v0.4.1.0 candidate
+
+- [Release report](archive/v0.4.1.0-release-report.md) for the 0.4.1 runtime,
+  including upgrade guidance, prior evidence and the limits of inspection.
+
 ## v0.4.0.0 published release evidence
 
 - `docs/audits/archive/v0.4.0.0-release-report.md` - published identity

@@ -1,0 +1,20 @@
+[
+  {
+    "function": "check_rotation_observation_v1",
+    "historical_sha256": "f21d774fe56470ca0fb2b845abee9079acae9c7d5db5926a382abd83d4430484",
+    "candidate_sha256": "f21d774fe56470ca0fb2b845abee9079acae9c7d5db5926a382abd83d4430484",
+    "unchanged": true
+  },
+  {
+    "function": "rotation_trigger_v1",
+    "historical_sha256": "52d4e98a0befa9063d70e54cd0f892db9ef9f28505aa642a1db49c86524239c0",
+    "candidate_sha256": "52d4e98a0befa9063d70e54cd0f892db9ef9f28505aa642a1db49c86524239c0",
+    "unchanged": true
+  },
+  {
+    "function": "rotation_payoff_v1",
+    "historical_sha256": "b75fb1513421e576e9947ea2d3617fee2d6dc84b6383e68899d37e2be1f469ea",
+    "candidate_sha256": "b75fb1513421e576e9947ea2d3617fee2d6dc84b6383e68899d37e2be1f469ea",
+    "unchanged": true
+  }
+]

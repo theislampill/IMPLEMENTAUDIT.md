@@ -1,0 +1,7 @@
+test_c02_packaging_materializes_unselected_canonical_producer (__main__.CompositeSourceCases.test_c02_packaging_materializes_unselected_canonical_producer) ... ok
+test_prospective_or_materialization_selects_only_its_unselected_aliases (__main__.CompositeSourceCases.test_prospective_or_materialization_selects_only_its_unselected_aliases) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 5.467s
+
+OK

@@ -80,6 +80,79 @@ cp fixtures/cold-review/issue-86-runtime-non-verdict-replacement.md \
   "$successor_root/issue-86-runtime-non-verdict-replacement.md"
 bash scripts/check-cold-review-contract.sh --run-root "$successor_root" \
   >/dev/null 2>&1 || fail "#86 run-root mode rejected carried provisional findings"
+packet="$successor_root/issue-86-runtime-non-verdict-replacement.md"
+sed -i 's/^## Andon log/##\tAndon log/' "$successor_root/STATE.md"
+bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null \
+  || fail "tab-separated Andon heading lost its occurrence"
+sed -i '/^| 1 | o1/i ##\tNotes' "$successor_root/STATE.md"
+rc=0
+out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) || rc=$?
+[[ $rc == 1 && $out == *"predecessor_occurrence must resolve"* ]] \
+  || fail "Notes supplied transport evidence or wrong refusal: $rc $out"
+write_transport_state "$successor_root"
+(
+  cp "$packet" "$successor_root/untouched.txt"
+  sed -i '/^## finding-a/i ```' "$packet"
+  printf '```\n' >> "$packet"
+  if out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) ||
+     [[ $out != *"contained heading"* ]]; then fail "fenced provisional finding"; fi
+  sed -n '/^## finding-a/,$p' "$successor_root/untouched.txt" >> "$packet"
+  bash scripts/check-cold-review-contract.sh --run-root "$successor_root" || fail "genuine plus fenced"
+  cp "$successor_root/untouched.txt" "$packet"
+)
+second="$(sed -n 's/^successor-review: attempt: 1 /successor-review: attempt: 2 /p' "$packet")"
+printf '%s\n' "$second" >> "$packet"
+bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1 ||
+  fail "#86 rejected a second complete attempt"
+cp "$successor_root/STATE.md" "$successor_root/original.txt"
+sed -i '/^| 1 | o1/a | 2 | o2 | 1 | failed-criterion | failure |\n| 3 | o2 | 1 | evidence-mismatch | reference |' "$successor_root/STATE.md"
+bash scripts/check-cold-review-contract.sh --run-root "$successor_root" || fail "linked classes"
+sed -i '/^| 1 | o1/a | 4 | o1 | 1 | evidence-mismatch | other |' "$successor_root/STATE.md"
+bash scripts/check-cold-review-contract.sh --run-root "$successor_root" || fail "cited multi-class occurrence"
+sed -i 's/transport-infrastructure/failed-criterion/g' "$successor_root/STATE.md"
+if out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) ||
+   [[ $out != *"must resolve to a transport-infrastructure Andon row"* ]]; then fail "missing transport class"; fi
+cp "$successor_root/original.txt" "$successor_root/STATE.md"
+# A shorter literal does not close a longer fence. An indented closer does.
+(
+  cp "$packet" "$successor_root/matched.txt"
+  for opener in '````' '~~~'; do
+    printf '%s\n```\n %s\nsuccessor-review: malformed\n' "$opener" "$opener" >> "$packet"
+    rc=0
+    out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) || rc=$?
+    if [[ $rc != 1 || $out != *"successor-review malformed field: malformed"* ]]; then
+      fail "live row after closed fence"
+    fi
+    cp "$successor_root/matched.txt" "$packet"
+  done
+)
+
+# The attempt group must remain coherent even without a runtime lane row.
+cp "$packet" "$successor_root/baseline.txt"
+for mode in absent executed; do
+  sed '/^lane-status:/d' "$successor_root/baseline.txt" > "$packet"
+  if [[ $mode == executed ]]; then echo 'lane-status: executed' >> "$packet"; fi
+  bash scripts/check-cold-review-contract.sh --run-root "$successor_root" ||
+    fail "matching attempts with $mode lane"
+  cp "$packet" "$successor_root/matching.txt"
+  for change in 'provisional_findings_carried: none' 'origin_detail: unrelated'; do
+    field=${change%%:*}
+    sed "/^successor-review: attempt: 2 /s/$field: [^|]*/$change /" "$successor_root/matching.txt" > "$packet"
+    if out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) ||
+       [[ $out != *"cannot change $field"* ]]; then fail "$mode failed to discriminate $field"; fi
+  done
+done
+cp "$successor_root/baseline.txt" "$packet"
+sed -i '/^successor-review: attempt: 2 /s/provisional_findings_carried: .*/provisional_findings_carried: none/' "$packet"
+if bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1; then
+  fail "#86 first attempt hid dropped findings in the second"
+fi
+sed -i '/^successor-review: attempt: 2 /d' "$packet"
+printf '%s\n' "$second" | sed 's/origin_detail: interruption/origin_detail: unrelated/' >> "$packet"
+if bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1; then
+  fail "#86 accepted changed failure origin in the second attempt"
+fi
+sed -i '/^successor-review: attempt: 2 /d' "$packet"
 sed -i 's|provisional_findings_carried: issue-86-runtime-non-verdict-replacement.md#finding-a|provisional_findings_carried: none|' \
   "$successor_root/issue-86-runtime-non-verdict-replacement.md"
 if bash scripts/check-cold-review-contract.sh --run-root "$successor_root" \

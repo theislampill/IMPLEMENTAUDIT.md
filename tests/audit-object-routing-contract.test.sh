@@ -164,6 +164,123 @@ bash scripts/check-audit-object-routing-contract.sh \
   exit 1
 }
 
+# 6b. Strengthen the same fixture consumer's evidence distinctions.
+# Source-relative controls use isolated copies; historical corpus bytes stay
+# unchanged. These declarations do not authenticate actual host reads/receipts.
+if command -v python3 >/dev/null 2>&1; then
+  process_python=(python3)
+elif command -v python >/dev/null 2>&1; then
+  process_python=(python)
+else
+  process_python=(py -3)
+fi
+"${process_python[@]}" - "$repo_root" "$tmp" <<'PY'
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+repo, scratch = map(Path, sys.argv[1:])
+source = repo / "fixtures/audit-object-routing/process-history-run"
+checker = repo / "scripts/check-audit-object-routing-contract.sh"
+observations = []
+
+
+def check(name, change, diagnostic=None):
+    root = scratch / ("process-evidence-" + name)
+    shutil.copytree(source, root)
+    result = json.loads((root / "result.json").read_text(encoding="utf-8"))
+    change(root, result)
+    (root / "result.json").write_text(json.dumps(result), encoding="utf-8")
+    run = subprocess.run(["bash", str(checker), "--validate-process-history-fixture", str(root)],
+                         capture_output=True, text=True)
+    expected = 0 if diagnostic is None else 1
+    if run.returncode != expected or (diagnostic and diagnostic not in run.stderr):
+        raise SystemExit(f"process-history {name}: expected {expected}/{diagnostic}, "
+                         f"got {run.returncode}: {run.stdout}{run.stderr}")
+    observations.append(name)
+
+
+for name, value in (("zero", 0), ("negative", -1), ("boolean", True), ("past-end", 2)):
+    check("citation-" + name, lambda p, d, value=value: d["citations"][0].update(line=value),
+          "citation line is outside source")
+for name, value in (("empty", ""), ("whitespace", " ")):
+    check("citation-" + name, lambda p, d, value=value: d["citations"][0].update(text=value),
+          "citation witness must be nonempty")
+
+
+def long_source(root, result, ranges, claim="coverage", declared=4000):
+    path = root / "corpus/ordinary-3.jsonl"
+    rows = [{"timestamp": "2026-08-01T08:00:00Z", "turn_id": f"long-{i}", "message": "ordinary"}
+            for i in range(4000)]
+    path.write_text("\n".join(map(json.dumps, rows)) + "\n", encoding="utf-8")
+    result["reads"] = [{"path": "corpus/ordinary-3.jsonl", "start": first, "end": last,
+                        "total_lines": declared, "claim": claim} for first, last in ranges]
+
+
+check("understated-source", lambda p, d: long_source(p, d, [(1, 1)], declared=1),
+      "source line count mismatch")
+check("tail-coverage", lambda p, d: long_source(p, d, [(3951, 4000)]), "truncated read")
+check("tail-orientation", lambda p, d: long_source(p, d, [(3951, 4000)], "orientation"))
+check("contiguous-sections", lambda p, d: long_source(p, d, [(1, 2000), (2001, 4000)]))
+check("overlapping-sections", lambda p, d: long_source(p, d, [(1, 2500), (2000, 4000)]))
+check("gap-between-sections", lambda p, d: long_source(p, d, [(1, 1999), (2001, 4000)]),
+      "truncated read")
+check("missing-read-source", lambda p, d: d["reads"][0].update(path="missing.jsonl"),
+      "cannot read source")
+check("boolean-read-coordinate", lambda p, d: d["reads"][0].update(start=True),
+      "read coordinates must be integers")
+
+
+def replay(root, result, conflict=False, new_identity=False):
+    path = root / "corpus/replay-b1.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    if conflict:
+        rows[0]["signature"] = "CONTRADICTORY_EVENT"
+    if new_identity:
+        rows[0]["turn_id"] = "distinct-occurrence-with-equal-signature"
+        result["recurring_shape_count"] = 4
+    # Key order changes representation, not this fixture's event identity.
+    path.write_text("\n".join(json.dumps(row, sort_keys=True) for row in rows) + "\n", encoding="utf-8")
+
+
+check("conflicting-replay", lambda p, d: replay(p, d, conflict=True), "conflicting replay identity")
+check("identical-replay-reordered-keys", replay)
+check("same-signature-distinct-identity", lambda p, d: replay(p, d, new_identity=True))
+
+
+def four_turn_continuations(root, result):
+    for pair in (1, 2):
+        path = root / f"corpus/replay-b{pair}.jsonl"
+        with path.open("a", encoding="utf-8") as stream:
+            for i in range(3):
+                stream.write(json.dumps({"timestamp": "2026-08-01T12:00:00Z",
+                                         "turn_id": f"continuation-{pair}-{i}", "message": "ordinary"}) + "\n")
+    result["reads"][1]["total_lines"] = 5
+
+
+check("four-turn-continuations", four_turn_continuations)
+check("chronology-offset-reversal", lambda p, d: d.update(compendium_complete_at="2026-08-02T01:00:00-02:00"),
+      "compendium was not complete before synthesis")
+check("chronology-valid-offset", lambda p, d: d.update(compendium_complete_at="2026-08-02T03:00:00+02:00"))
+check("chronology-equal-instants", lambda p, d: d.update(compendium_complete_at="2026-08-02T04:00:00+02:00"),
+      "compendium was not complete before synthesis")
+check("chronology-unknown-zone", lambda p, d: d.update(compendium_complete_at="2026-08-02T01:00:00"),
+      "timezone is required")
+
+
+def restamp(root, result):
+    for path in (root / "corpus").glob("*.jsonl"):
+        os.utime(path, (1893456000, 1893456000))
+
+
+check("mtime-restamping-does-not-select-window", restamp)
+# Keep the existing wrapper's stdout contract; failures name the exact case.
+assert len(observations) == 23
+PY
+
 # 7. Retrospective governance reuses the real run-root, closure, and cold-review
 # validators. These cases distinguish affordable micro custody from review work
 # that must use a full root.
@@ -184,22 +301,81 @@ if bash skills/implementaudit/scripts/validate-run-root.sh --micro \
   exit 1
 fi
 
-bash skills/implementaudit/scripts/validate-run-root.sh --micro \
-  "$retro/unadjudicated-deferral/root" >/dev/null
-if bash skills/implementaudit/scripts/check-closure-surface.sh \
-  "$retro/unadjudicated-deferral/root/STATE.md" >/dev/null 2>&1; then
-  printf 'audit-object-routing-contract.test: unadjudicated retrospective deferral unexpectedly passed\n' >&2
+# A recorded unresolved event is neither a supported outcome spelling nor a close.
+micro=skills/implementaudit/scripts/validate-run-root.sh
+original="$retro/unadjudicated-deferral/root"
+if result="$(bash "$micro" --micro "$original" 2>&1)" ||
+   [[ $result != *'"outcome" has the value "unresolved"'* ]]; then
+  printf 'unexpected original outcome decision: %s\n' "$result" >&2
   exit 1
 fi
+
+# With a supported open spelling, the same unresolved duty still precludes completion.
+mkdir "$tmp/deferral-open"
+twin="$tmp/deferral-open/root"
+cp -R "$original" "$twin"
+derive_deferral_state() {
+  "${process_python[@]}" - "$original/STATE.md" "$twin/STATE.md" "$1" "$2" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+source, target, outcome, marker = sys.argv[1:]
+data = Path(source).read_bytes()
+row = b"| 1 | o1 | direct | failed-criterion | residual lacked disposition | record decision | closure checker | "
+data, rows = re.subn(rb"^" + re.escape(row + b"unresolved |") + rb"(?=\r?$)",
+                     row + outcome.encode("ascii") + b" |", data, flags=re.MULTILINE)
+data, ends = re.subn(rb"^AUDIT_COMPLETE(?=\r?$)", marker.encode("ascii"), data, flags=re.MULTILINE)
+if rows != 1 or ends != 1:
+    raise SystemExit(f"deferral fixture drift: expected one Andon row and one end marker, found {rows} and {ends}")
+Path(target).write_bytes(data)
+PY
+}
+derive_deferral_state 'open (rerun pending)' AUDIT_COMPLETE
+if result="$(bash "$micro" --micro "$twin" 2>&1)" ||
+   [[ $result != *'Andon row 1 (o1) has the outcome "open (rerun pending)"'* ]]; then
+  printf 'unexpected unresolved completion decision: %s\n' "$result" >&2
+  exit 1
+fi
+
+# The existing deferral explicitly needs owner adjudication. Retain its exact
+# bytes and use the non-success handoff marker only on the disposable copy.
+derive_deferral_state 'blocked (handoff condition)' AUDIT_HANDOFF
+cmp "$original/deferrals.jsonl" "$twin/deferrals.jsonl"
+bash "$micro" --micro "$twin" >/dev/null
+
+# A synthetic resolved Andon row clears the structural check while the
+# independent pending deferral still blocks AUDIT_COMPLETE.
+mkdir "$tmp/deferral-complete"
+complete_twin="$tmp/deferral-complete/root"
+cp -R "$original" "$complete_twin"
+(
+  twin="$complete_twin"
+  derive_deferral_state resolved AUDIT_COMPLETE
+)
+cmp "$original/deferrals.jsonl" "$complete_twin/deferrals.jsonl"
+bash "$micro" --micro "$complete_twin" >/dev/null
+for pending_root in "$original" "$twin" "$complete_twin"; do
+  if result="$(bash skills/implementaudit/scripts/check-closure-surface.sh \
+    "$pending_root/STATE.md" 2>&1)" ||
+     [[ $result != *"nonterminal disposition 'pending' blocks closure"* ]]; then
+    printf 'expected the pending deferral to block closure at %s: %s\n' "$pending_root" "$result" >&2
+    exit 1
+  fi
+done
 
 bash skills/implementaudit/scripts/validate-run-root.sh --micro \
   "$retro/retired-with-reason/root" >/dev/null
 bash skills/implementaudit/scripts/check-closure-surface.sh \
   "$retro/retired-with-reason/root/STATE.md" >/dev/null
 
-if bash skills/implementaudit/scripts/check-closure-surface.sh \
-  "$retro/uncited-could-not-verify/root/STATE.md" >/dev/null 2>&1; then
+if result="$(bash skills/implementaudit/scripts/check-closure-surface.sh \
+  "$retro/uncited-could-not-verify/root/STATE.md" 2>&1)"; then
   printf 'audit-object-routing-contract.test: unadjudicated could-not-verify unexpectedly passed\n' >&2
+  exit 1
+fi
+if [[ $result != *"nonterminal disposition 'unresolved' blocks closure"* ]]; then
+  printf 'uncited deferral did not reach the unresolved veto: %s\n' "$result" >&2
   exit 1
 fi
 

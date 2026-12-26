@@ -433,7 +433,13 @@ def rel_href(current: dict, target: dict | str) -> str:
     return rel
 
 
-class AttrCollector(HTMLParser):
+class PageParser(HTMLParser):
+    def updatepos(self, i: int, j: int) -> int:
+        """Skip line and column counting: no collector reads a position."""
+        return j
+
+
+class AttrCollector(PageParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
@@ -451,7 +457,7 @@ class AttrCollector(HTMLParser):
         self.handle_starttag(tag, attrs)
 
 
-class H2Collector(HTMLParser):
+class H2Collector(PageParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
@@ -464,7 +470,7 @@ class H2Collector(HTMLParser):
             self.ids.append(data["id"])
 
 
-class LinkCollector(HTMLParser):
+class LinkCollector(PageParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[dict] = []
@@ -491,18 +497,25 @@ class LinkCollector(HTMLParser):
         self._current = None
 
 
-def collect_attrs(html: str) -> AttrCollector:
-    collector = AttrCollector()
-    collector.feed(html)
-    return collector
+class PageAttributes:
+    """One bounded cache for the shell and link passes. Always reread targets."""
 
+    def __init__(self) -> None:
+        self.by_text: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {}
+        self.chars = 0
 
-def ids_in(html: str) -> list[str]:
-    return collect_attrs(html).ids
-
-
-def refs_in(html: str) -> list[str]:
-    return collect_attrs(html).refs
+    def read(self, html: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+        cached = self.by_text.get(html)
+        if cached is not None:
+            return cached
+        parser = AttrCollector()
+        parser.feed(html)
+        result = (tuple(parser.ids), tuple(parser.refs))
+        cost = len(html) + sum(len(values) + sum(map(len, values)) for values in result)
+        if len(self.by_text) < 128 and self.chars + cost <= 32 * 1024 * 1024:
+            self.by_text[html] = result
+            self.chars += cost
+        return result
 
 
 def h2_ids_in(html: str) -> list[str]:
@@ -587,14 +600,10 @@ def local_target(out_dir: Path, html_path: Path, href: str) -> tuple[Path | None
     return out_dir / Path(normalized), fragment, True
 
 
-def validate_links(out_dir: Path, html_files: list[Path]) -> None:
-    max_cached_targets = 128
-    max_cached_chars = 32 * 1024 * 1024
-    ids_by_target: dict[Path, tuple[str, set[str], int]] = {}
-    cached_chars = 0
+def validate_links(out_dir: Path, html_files: list[Path], attributes: PageAttributes) -> None:
     for html_path in html_files:
         html_text = html_path.read_text(encoding="utf-8")
-        for href in refs_in(html_text):
+        for href in attributes.read(html_text)[1]:
             target, fragment, is_local = local_target(out_dir, html_path, href)
             if not is_local:
                 continue
@@ -609,18 +618,7 @@ def validate_links(out_dir: Path, html_files: list[Path]) -> None:
             if fragment and target.suffix.lower() == ".html":
                 # Reread each target so link checks still observe content changes.
                 target_html = target.read_text(encoding="utf-8")
-                cached = ids_by_target.get(target)
-                if cached is not None and cached[0] == target_html:
-                    target_ids = cached[1]
-                else:
-                    if cached is not None:
-                        cached_chars -= cached[2]
-                        del ids_by_target[target]
-                    target_ids = set(ids_in(target_html))
-                    entry_chars = len(target_html) + len(target_ids) + sum(map(len, target_ids))
-                    if len(ids_by_target) < max_cached_targets and cached_chars + entry_chars <= max_cached_chars:
-                        ids_by_target[target] = (target_html, target_ids, entry_chars)
-                        cached_chars += entry_chars
+                target_ids = attributes.read(target_html)[0]
                 if fragment not in target_ids:
                     fail(
                         f"{html_path.relative_to(out_dir).as_posix()}: "
@@ -628,7 +626,7 @@ def validate_links(out_dir: Path, html_files: list[Path]) -> None:
                     )
 
 
-def validate_page_shell(out_dir: Path, site: dict, ordered: list[dict], pages_by_id: dict) -> list[Path]:
+def validate_page_shell(out_dir: Path, site: dict, ordered: list[dict], pages_by_id: dict, attributes: PageAttributes) -> list[Path]:
     html_files = []
     expected_html = {page_output(out_dir, page).resolve() for page in ordered}
     actual_html = {path.resolve() for path in out_dir.rglob("*.html")}
@@ -811,7 +809,7 @@ def validate_page_shell(out_dir: Path, site: dict, ordered: list[dict], pages_by
             if "Changelog" in foot_inner or "Source" in foot_inner or re.search(r">\s*Release\s+v", foot_inner):
                 fail(f"{rel}: compact footer links should not duplicate release proof metadata")
 
-        ids = ids_in(html_text)
+        ids = list(attributes.read(html_text)[0])
         duplicates = sorted({value for value in ids if ids.count(value) > 1})
         if duplicates:
             fail(f"{rel}: duplicate ids: {duplicates}")
@@ -1232,7 +1230,7 @@ def validate_content(out_dir: Path, html_files: list[Path]) -> None:
     combined_lower = combined.lower()
     for path in html_files:
         text = path.read_text(encoding="utf-8")
-        bad = next((ch for ch in text if ord(ch) > 127), None)
+        bad = None if text.isascii() else next(ch for ch in text if ord(ch) > 127)
         if bad:
             fail(f"{path.relative_to(out_dir).as_posix()}: generated HTML contains non-ASCII character U+{ord(bad):04X}")
         for table_match in re.finditer(r"<table\b[\s\S]*?</table>", text, flags=re.IGNORECASE):
@@ -1516,8 +1514,10 @@ def main() -> None:
     site, ordered, pages_by_id = load_site(repo_root())
     validate_site_model(site, ordered)
     validate_metadata(out_dir, site, ordered)
-    html_files = validate_page_shell(out_dir, site, ordered, pages_by_id)
-    validate_links(out_dir, html_files)
+    attributes = PageAttributes()
+    html_files = validate_page_shell(out_dir, site, ordered, pages_by_id, attributes)
+    validate_links(out_dir, html_files, attributes)
+    del attributes
     validate_content(out_dir, html_files)
 
     if _failures:

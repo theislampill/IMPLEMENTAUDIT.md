@@ -14,7 +14,7 @@ Usage:
     --checksum CHECKSUMS.txt \
     --host codex|claude \
     --host-root ISOLATED_ROOT \
-    [--version 0.4.0] [--allow-downgrade]
+    [--version 0.4.1] [--allow-downgrade]
 
 Run this helper from a clean checkout at the archive inventory's exact
 source.commit; the embedded contract, commit/tree and payload must match.
@@ -33,7 +33,7 @@ asset=""
 checksum=""
 host=""
 host_root=""
-expected_version="0.4.0"
+expected_version="0.4.1"
 allow_downgrade=""
 
 while [ "$#" -gt 0 ]; do
@@ -53,8 +53,8 @@ done
 [ -n "$checksum" ] || fail "--checksum is required"
 [ -n "$host" ] || fail "--host is required"
 [ -n "$host_root" ] || fail "--host-root is required"
-[ "$expected_version" = "0.4.0" ] \
-  || fail "--version must match canonical runtime 0.4.0"
+[ "$expected_version" = "0.4.1" ] \
+  || fail "--version must match canonical runtime 0.4.1"
 [ -f "$asset" ] && [ ! -L "$asset" ] \
   || fail "asset must be a regular non-symlink file"
 [ -f "$checksum" ] && [ ! -L "$checksum" ] \
@@ -95,6 +95,7 @@ args=(--install-plugin "$host" "$host_root" "$asset")
 if [ -n "$allow_downgrade" ]; then
   args+=("$allow_downgrade")
 fi
-"${py_cmd[@]}" scripts/package-contract.py "${args[@]}"
+# A folder name that the console cannot show must not fail a finished install.
+PYTHONIOENCODING=":backslashreplace" "${py_cmd[@]}" scripts/package-contract.py "${args[@]}"
 
 printf 'install-plugin-from-release: staged-copy proof complete; native host discovery not claimed\n'

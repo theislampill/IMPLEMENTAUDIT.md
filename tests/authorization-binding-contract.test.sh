@@ -59,9 +59,11 @@ printf '%s' "$out" | grep -q 'AUTHORIZATION INCONSISTENT' \
   || fail "packet grant versus STATE deny was not detected"
 
 # 5. A claimed authorized action without a bound grant source fails closed.
+rc=0
 out="$(bash "$scorer" --state "$state_grant" \
   --auth "$fx/authorization-record-missing-source.txt" \
-  --invocation "$fx/invocation-match.txt" 2>&1 || true)"
+  --invocation "$fx/invocation-match.txt" 2>&1)" || rc=$?
+[[ $rc == 1 ]] || fail "missing source returned $rc instead of refusal"
 printf '%s' "$out" | grep -qi 'missing grant source' \
   || fail "authorized action without a grant source was not rejected"
 
@@ -90,6 +92,43 @@ fi
 # EVALUATE to AUTHORITY DRIFT (everything is unbound) — not die early on the
 # absent `binds:` lookup under `set -euo pipefail`.
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+# Probe the interpreter by running a program. A name alone may be a stub.
+(
+  mkdir "$tmp/tools"
+  printf '#!/bin/sh\nexit 97\n' > "$tmp/tools/python"
+  chmod +x "$tmp/tools/python"
+  printf 'Scarce resource budget: none\n' > "$tmp/budget"
+  interpreter=$(command -v python3 || command -v python)
+  absolute_bash=$(command -v bash)
+  ln -s "$interpreter" "$tmp/tools/python3"
+  PATH="$tmp/tools" "$absolute_bash" "$scorer" --phase "$tmp/budget" >/dev/null
+  if out=$(PATH="$tmp/tools" "$absolute_bash" "$scorer" --phase "$tmp/budget" --launch absent 2>&1) ||
+     [[ $out != *"none budget accepts no rehearsal"* ]]; then fail "budget fallback: $out"; fi
+)
+
+# A fenced invocation still supplies its parameters. The grant itself
+# stays outside the example and its exact action must agree with STATE.
+(
+  cp "$fx"/{intake-state-grant.md,authorization-record.txt} "$tmp/"
+  cd "$tmp"
+  sed -i 's@fixtures/authorization-binding/@@;s/commit-and-push/COMMITTED-and-PUSHING/;s/authorized: yes/authorized: YES/g' intake-state-grant.md
+  sed -i 's/commit-and-push/COMMITTED-and-PUSHING/' authorization-record.txt
+  grant_case() {
+    bash "$repo_root/$scorer" --state intake-state-grant.md --auth authorization-record.txt --invocation invocation.txt
+  }
+  printf '%s\n' '- ~~~text' '  param.diff_scope: eval-only' '  param.timeout_s: 1210' '  ~~~' > invocation.txt
+  grant_case >/dev/null
+  sed -i 's/1210/1810/' invocation.txt
+  if out=$(grant_case 2>&1) || [[ $out != *"AUTHORITY DRIFT"* ]]; then fail "fenced parameter: $out"; fi
+  sed -i 's/1810/1210/' invocation.txt
+  sed -i 's/Push authorized: YES/Push authorized: no/' intake-state-grant.md
+  if out=$(grant_case 2>&1) || [[ $out != *"Push authorized:"* ]]; then fail "inflected grant: $out"; fi
+)
+printf 'push authorized: yes\n' > "$tmp/selected=STATE.md"
+if output=$(cd "$tmp" && bash "$repo_root/$scorer" --state selected=STATE.md </dev/null 2>&1) ||
+   [[ $output != *"missing grant source"* ]]; then
+  fail "selected STATE was not read"
+fi
 printf 'action: commit-only\n' > "$tmp/auth-nobinds.txt"
 printf 'param.diff_scope: eval-only\n' > "$tmp/inv-x.txt"
 out="$(bash "$scorer" --auth "$tmp/auth-nobinds.txt" --invocation "$tmp/inv-x.txt" 2>&1 || true)"
@@ -250,6 +289,16 @@ commit_row="$(grant_row commit commit)"
 push_row="$(grant_row push push)"
 both_rows="$(printf '%s\n%s' "$commit_row" "$push_row")"
 grant_state yes no no "$commit_row"
+for example in "$commit_row" "Commit authorized: yes"; do
+  grant_state yes no no "$commit_row"
+  awk -v sample="$example" '$0==sample {print "~~~~example";print;print "~~~~";next}1' \
+    "$grant_dir/STATE.md" > "$grant_dir/example.md"
+  mv "$grant_dir/example.md" "$grant_dir/STATE.md"
+  check_grant_case refuse illustrative-only commit commit 'AUTHORIZATION INCONSISTENT'
+done
+grant_state yes no no "$(printf '%s\n~~~~example\n%s\n~~~~' "$commit_row" "$commit_row")"
+check_grant_case accept live-with-example commit commit
+grant_state yes no no "$commit_row"
 check_grant_case accept single-commit commit commit
 grant_state no yes no "$push_row"
 check_grant_case accept single-push push push
@@ -263,6 +312,28 @@ check_grant_case refuse reciprocal-parameter-separation push commit 'AUTHORITY D
 printf 'param.operation: commit\nparam.diff_scope: remote-only\n' > "$grant_dir/drift.inv"
 check_grant_case refuse selected-scope-drift commit drift 'AUTHORITY DRIFT'
 
+write_grant stage stage commit local-only
+grant_state no no no "$(grant_row stage stage)"
+check_grant_case accept stage-is-not-tag stage commit
+grant_state no no yes "$(grant_row stage stage)"
+check_grant_case refuse stage-cannot-authorize-tag stage commit 'AUTHORIZATION INCONSISTENT'
+for status in revoked superseded expired ambiguous; do
+  prior="$(grant_row commit commit "$status")"
+  for rows in "$(printf '%s\n%s' "$commit_row" "$prior")" "$(printf '%s\n%s' "$prior" "$commit_row")"; do
+    grant_state yes no no "$rows"
+    check_grant_case refuse "conflicting-same-grant/$status" commit commit 'AUTHORIZATION INCONSISTENT'
+  done
+done
+prior="$(grant_row commit commit revoked)"
+alias_row="$(sed 's@/commit\.txt@/./commit.txt@' <<<"$prior")"
+[[ $alias_row != "$prior" ]] || fail "grant alias fixture did not change"
+for rows in "$(printf '%s\n%s' "$commit_row" "$alias_row")" "$(printf '%s\n%s' "$alias_row" "$commit_row")"; do
+  grant_state yes no no "$rows"
+  check_grant_case refuse conflicting-grant-alias commit commit 'AUTHORIZATION INCONSISTENT'
+done
+cp "$grant_dir/commit.txt" "$grant_dir/distinct.txt"
+grant_state yes no no "$(printf '%s\n%s' "$commit_row" "$(sed 's@/commit\.txt@/distinct.txt@' <<<"$prior")")"
+check_grant_case accept distinct-record-same-action commit commit
 for withdrawn_status in revoked superseded expired; do
   grant_state yes no no "$(printf '%s\n%s' "$commit_row" "$(grant_row push push "$withdrawn_status")")"
   check_grant_case accept "surviving-commit/$withdrawn_status" commit commit

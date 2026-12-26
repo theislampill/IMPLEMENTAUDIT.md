@@ -38,6 +38,9 @@ def write_case(root, changes=None, *, omit=(), suffix="", phase=True, legacy_and
         "Last completed step": "Smoke A input validation",
     }
     values.update(changes or {})
+    if phase and values["Status"] == "DONE":
+        path = root / "phases/phase-1.md"
+        path.write_text(path.read_text().replace('Criteria results, mandatory command outputs, cleanliness readback recorded here.', "- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check"))
     rows = [f"| {key} | {value} |" for key, value in values.items() if key not in omit]
     (root / "STATE.md").write_text(
         "# State\n\n## Current phase\n\n| Field | Value |\n|---|---|\n"
@@ -53,6 +56,37 @@ def write_case(root, changes=None, *, omit=(), suffix="", phase=True, legacy_and
         shutil.rmtree(root / "phases")
         (root / "ROADMAP.md").write_text("# Roadmap\nIntake decision remains open.\n")
     return root
+
+
+# The generated parser consumes the script path before the embedded reader
+# sees its operands. Select the exact physical consumer, never just its arity.
+def late_yield_condition(root):
+    return ('[ "$#" -eq 6 ] && [ "$1" = -B ] && [ "$2" = - ] '
+            '&& [ "${3##*/}" = validate-run-root.sh ] '
+            '&& [ "$5" = ' + shlex.quote(root.as_posix()) + ' ] '
+            '&& [ "${6##*/}" = yield-phases ] && [ "$4" = "${6%/*}/STATE.md" ]')
+
+
+def single_dependency_condition(root, mode):
+    # An extra destination means capture, not the later single-file check.
+    return ('[ "$#" -eq 8 ] && [ "$1" = -B ] && [ "$2" = - ] '
+            '&& [ "${3##*/}" = validate-run-root.sh ] '
+            '&& [ "$6" = ' + shlex.quote(root.as_posix()) + ' ] '
+            '&& [ "$7" = ' + shlex.quote(mode) + ' ]')
+
+
+# PATH wrappers see the physical arguments too. Read-set drift changes the
+# live source. The FIFO probe instead races the file actually opened.
+YIELD_WRAPPER_INPUTS = """\
+args = sys.argv[1:]
+boundary = None
+if len(args) == 6 and args[:2] == ['-B', '-'] and Path(args[2]).name == 'validate-run-root.sh':
+    state, middle, last = map(Path, args[3:])
+    if state == last/'STATE.md' and middle == last/'ROADMAP.md':
+        boundary, run = 'identity', last
+    elif state.name == 'STATE.md' and last == state.parent/'yield-phases':
+        boundary, run = 'predicate', middle
+"""
 
 
 def consumed_read_set_controls(parent, *, selected=None):
@@ -118,7 +152,7 @@ def consumed_read_set_controls(parent, *, selected=None):
         schedule = family / 'schedule.bash'; trigger = family / 'trigger'
         mutation = 'from pathlib import Path; Path(' + repr(str(root / target)) + ').write_text(' + repr(replacement) + ')'
         schedule.write_text('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ] && [ "$3" = ' + shlex.quote(str(root / 'STATE.md')) + ' ]; then\n'
+            '  if ' + late_yield_condition(root) + '; then\n'
             '    command python -B -c ' + shlex.quote(mutation) + '\n'
             '    printf triggered > ' + shlex.quote(str(trigger)) + '\n'
             '  fi\n  command python "$@"\n}\nexport -f python\n')
@@ -206,6 +240,7 @@ def successor_review_controls(parent, *, selected=None):
         ('dropped-finding', 1, 'replacement packet did not carry'),
         ('unaltered-deterministic', 1, 'materially unaltered packet'),
         ('foreign-occurrence', 1, 'predecessor_occurrence must resolve'),
+        ('data-is-not-header', 1, 'predecessor_occurrence must resolve'),
         ('invalid-finding', 1, 'exact finding-record'),
     ]
     for name, code, reason in stable:
@@ -219,7 +254,11 @@ def successor_review_controls(parent, *, selected=None):
             previous = hashlib.sha256(current.read_bytes()).hexdigest(); current.write_bytes(prior.read_bytes())
             record.write_text(record.read_text().replace(previous, hashlib.sha256(current.read_bytes()).hexdigest()).replace('packet_alteration: scope-narrowed+evidence-by-reference', 'packet_alteration: none'))
             if name == 'transient-unchanged': record.write_text(record.read_text().replace('content-deterministic', 'transient'))
-        elif name == 'foreign-occurrence':
+        elif name in ('foreign-occurrence','data-is-not-header'):
+            if name == 'data-is-not-header':
+                state = root/'STATE.md'
+                state.write_text(state.read_text().replace('Hold affected review | checkpoint C1', 'Occ | Class') +
+                                 '\n| 2 | o3 | 1 | regression | separate failure | o2 | transport-infrastructure | resolved |\n')
             record.write_text(record.read_text().replace('predecessor_occurrence: o1', 'predecessor_occurrence: o2'))
         elif name == 'invalid-finding':
             path = root/'review-inputs/findings.md'; path.write_text(path.read_text().replace('status: provisional', 'status: resolved'))
@@ -358,9 +397,10 @@ def successor_review_controls(parent, *, selected=None):
         root, _, _, _ = fixture(name)
         trigger = parent/(name + '-trigger'); schedule = parent/(name + '-schedule.bash')
         source = 'from pathlib import Path;import sys;p=Path(sys.argv[1]);' + mutation
-        schedule.write_text('python() {\n  if [ "$#" -eq 7 ] && [ "$6" = --successor-owner ] && [ ! -f ' + shlex.quote(str(trigger)) + ' ]; then\n'
-            '    case "$7" in "${TMPDIR}/"*/check-cold-review-contract.sh)\n'
-            '      command python -B -c ' + shlex.quote(source) + ' "$7"\n'
+        schedule.write_text('python() {\n  if ' + single_dependency_condition(root, '--successor-owner') +
+            ' && [ ! -f ' + shlex.quote(str(trigger)) + ' ]; then\n'
+            '    case "$8" in "${TMPDIR}/"*/check-cold-review-contract.sh)\n'
+            '      command python -B -c ' + shlex.quote(source) + ' "$8"\n'
             '      printf triggered > ' + shlex.quote(str(trigger)) + ';;\n    esac\n  fi\n  command python "$@"\n}\nexport -f python\n')
         result = run(root, mode, {'BASH_ENV': str(schedule)})
         assert trigger.exists(), name + ': private owner qualification boundary was not reached'
@@ -522,7 +562,7 @@ def background_read_set_controls(parent, *, selected=None):
         schedule = parent / (name + '-schedule.bash')
         source = 'from pathlib import Path;root=Path(' + repr(str(root)) + ');chain=Path(' + repr(str(chain)) + ');' + mutation
         schedule.write_text('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ] && [ "$3" = ' + shlex.quote(str(root/'STATE.md')) + ' ]; then\n'
+            '  if ' + late_yield_condition(root) + '; then\n'
             '    command python -B -c ' + shlex.quote(source) + '\n'
             '    printf triggered > ' + shlex.quote(str(trigger)) + '\n'
             '  fi\n  command python "$@"\n}\nexport -f python\n')
@@ -929,8 +969,8 @@ def owner_timeout_controls(parent, *, selected=None):
         state = root / 'STATE.md'; state.write_bytes(state.read_bytes().replace(b'\r\n', b'\n'))
         schedule = parent / 'forced-owner-timeout.bash'; trigger = parent / 'forced-owner-timeout.trigger'
         schedule.write_bytes(('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ]; then\n'
-            '    case "$3" in */STATE.md) printf reached > ' + shlex.quote(trigger.as_posix()) + '; sleep 14 ;; esac\n'
+            '  if ' + late_yield_condition(root) + '; then\n'
+            '    case "$4" in */STATE.md) printf reached > ' + shlex.quote(trigger.as_posix()) + '; sleep 14 ;; esac\n'
             '  fi\n  ' + shlex.quote(Path(sys.executable).as_posix()) + ' "$@"\n}\nexport -f python\n').encode())
         before = inventory(root)
         # The command's whole temporary area is a private lease: whatever is
@@ -998,8 +1038,8 @@ def owner_timeout_controls(parent, *, selected=None):
                             b'open(sys.argv[2],"w").write("finished")\n')
         real = shlex.quote(Path(sys.executable).as_posix())
         schedule.write_bytes(('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ]; then\n'
-            '    case "$3" in */STATE.md) ( ' + real + ' -B ' + shlex.quote(program.as_posix()) + ' '
+            '  if ' + late_yield_condition(root) + '; then\n'
+            '    case "$4" in */STATE.md) ( ' + real + ' -B ' + shlex.quote(program.as_posix()) + ' '
             + shlex.quote(identity.as_posix()) + ' ' + shlex.quote(beat.as_posix()) + ' & ); sleep 14 ;; esac\n'
             '  fi\n  ' + real + ' "$@"\n}\nexport -f python\n').encode())
         before = inventory(root); began = time.monotonic()
@@ -1048,8 +1088,8 @@ def owner_timeout_controls(parent, *, selected=None):
         # first, and the out-of-profile exit then ends the run as before.
         marks = [(parent / ('serial-precedence-mark-' + str(n))).as_posix() for n in (1, 2)]
         result = direct('serial-precedence-recheck',
-            '  if [ "$#" -eq 7 ] && [ "$6" = --optional ]; then\n'
-            '    case "$7" in\n'
+            '  if ' + single_dependency_condition(target, '--optional') + '; then\n'
+            '    case "$8" in\n'
             '      */' + first.name + '/.claimed) if [ -e ' + shlex.quote(marks[0]) + ' ]; then sleep 2; return 1; fi; : > ' + shlex.quote(marks[0]) + ' ;;\n'
             '      */' + second.name + '/.claimed) if [ -e ' + shlex.quote(marks[1]) + ' ]; then return 3; fi; : > ' + shlex.quote(marks[1]) + ' ;;\n'
             '    esac\n'
@@ -1065,8 +1105,8 @@ def owner_timeout_controls(parent, *, selected=None):
         drift = [first / 'STATE.md', second / '.claimed']
         kept = [path.read_bytes() for path in drift]
         result = direct('serial-precedence-drift',
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ]; then\n'
-            '    case "$3" in */STATE.md) '
+            '  if ' + late_yield_condition(target) + '; then\n'
+            '    case "$4" in */STATE.md) '
             + ' '.join("printf '\\n' >> " + shlex.quote(path.as_posix()) + ';' for path in drift) + ' ;; esac\n'
             '  fi\n')
         changed = [path.read_bytes() for path in drift]
@@ -1117,8 +1157,8 @@ def owner_timeout_controls(parent, *, selected=None):
                             b'open(sys.argv[2],"w").write("finished")\n')
         real = shlex.quote(Path(sys.executable).as_posix())
         schedule.write_bytes(('python() {\n'
-            '  if [ "$#" -eq 4 ] && [ "$1" = -B ] && [ "$2" = - ]; then\n'
-            '    case "$3" in */STATE.md) ( ' + real + ' -B ' + shlex.quote(program.as_posix()) + ' '
+            '  if ' + late_yield_condition(root) + '; then\n'
+            '    case "$4" in */STATE.md) ( ' + real + ' -B ' + shlex.quote(program.as_posix()) + ' '
             + shlex.quote(identity.as_posix()) + ' ' + shlex.quote(beat.as_posix()) + ' & ) ;; esac\n'
             '  fi\n  ' + real + ' "$@"\n}\nexport -f python\n').encode())
         before = inventory(root); began = time.monotonic()
@@ -1279,6 +1319,84 @@ def main():
                             + background_read_set_controls(parent) + successor_review_controls(parent)
                             + owner_timeout_controls(parent) + windows_containment_controls(parent)
                             + interlock_containment_controls(parent))
+        # Hold the specification and the log fixed while varying only the
+        # selector. Cover the direct reader and its disposition consumer.
+        for index, (selector, edit, reason) in enumerate((
+                ("1", "", ""), ("\x601\x60", "", ""), ("0", "", "unsupported phase identity"),
+                ("01", "", "unsupported phase identity"), ("\x6002\x60", "", "unsupported phase identity"),
+                ("\u0662", "", "unsupported phase identity"),
+                ("1", "\nPhase: 02\n", "unsupported phase identity"),
+                ("1", "\nPhase: 2\n", "phase identity differs"),
+                ("1", "\nPhase:\u00a02\n", "phase identity differs"),
+                ("1", "\nphase : \x602\x60\n", "phase identity differs"),
+                ("1", "\n# Phase\u200302\n", "unsupported phase identity"),
+                ("\u00a01\u2003", "\nPhase:\u00a01\n", ""),
+                ("1", "\n~~~\nPhase:\u00a02\n~~~\n", ""),
+                ("1", "\n~~~\nPhase: 02\n~~~\n", ""))):
+            for legacy in (True,False):
+                rec = log.replace("| 1 | i17 |", "| 1 |") if legacy else log
+                selected = write_case(parent / f"identity-{index}-{legacy}",
+                                      interruption | {"Phase": selector}, legacy_andon=legacy, suffix=rec)
+                phase_path = selected/'phases/phase-1.md'
+                if edit:
+                    phase_path.write_text(phase_path.read_text()+edit)
+                before = inventory(selected)
+                for mode in (["--nonterminal-yield"], ["--turn-disposition","NONTERMINAL_YIELD"]):
+                    result = subprocess.run(["bash", str(HELPER), *mode, str(selected)], text=True,
+                                            capture_output=True, timeout=30)
+                    assert result.returncode == int(bool(reason)), (index,mode,result)
+                    if reason:
+                        assert reason in result.stderr and not result.stdout.strip(), (index,mode,result)
+                    elif mode[0] == "--turn-disposition":
+                        assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
+                    assert inventory(selected) == before
+        print("PASS numeric selector and live heading contrasts (56 observations)")
+        for index, (values, legacy, rec, reason) in enumerate((
+                (intake | {"Phase":"\u00a0\x60intake\x60\u00a0"}, False, "", ""),
+                (intake | {"Phase":"\u00a0\x60 \x60\u00a0"}, False, "", "missing concrete Phase"),
+                (intake | {"Phase":"\u2003pending\u2003"}, False, "", "missing concrete Phase"),
+                (interruption, False, log.replace("i17", "2"), ""),
+                (interruption, True, log.replace("i17", "2"), "exact durable log row"))):
+            selected = write_case(parent / f"scope-{index}", values, legacy_andon=legacy,
+                                  phase=bool(rec), suffix=rec)
+            before = inventory(selected)
+            for mode in (["--nonterminal-yield"], ["--turn-disposition","NONTERMINAL_YIELD"]):
+                result = subprocess.run(["bash", str(HELPER), *mode, str(selected)], text=True,
+                                        capture_output=True, timeout=30)
+                assert result.returncode == int(bool(reason)), (index, mode, result)
+                if reason:
+                    assert reason in result.stderr and not result.stdout.strip(), (index, mode, result)
+                elif mode[0] == "--turn-disposition":
+                    assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
+                assert inventory(selected) == before
+        print("PASS phase presence and Andon layout contrasts (10 observations)")
+        # Keep the inherited parser controls above. These governing twins
+        # bind a canonical class, separator and data row to each header.
+        for legacy in (True, False):
+            for number, suffix, reason in (("1", "", ""), ("2", "", "exact durable log row"),
+                                           ("1", " extra", "malformed Andon record row")):
+                event = log.replace("i17 | 1 | input-contract", f"o17 | {number} | failed-criterion")
+                if legacy:
+                    event = event.replace("| o17 |", "|")
+                selected = write_case(parent / f"layout-{legacy}-{number}-{bool(suffix)}", interruption,
+                                      legacy_andon=legacy, suffix=event.rstrip()+suffix+"\n")
+                if legacy:
+                    state = selected/'STATE.md'
+                    state.write_text(state.read_text().replace("|"+"---|"*8, "|"+"---|"*7))
+                width = 7 if legacy else 8
+                lines = (selected/'STATE.md').read_text().splitlines()[-3:]
+                assert all(line.count("|") == width+1 for line in lines) and "failed-criterion" in lines[-1]
+                before = inventory(selected)
+                for mode in (["--nonterminal-yield"], ["--turn-disposition","NONTERMINAL_YIELD"]):
+                    result = subprocess.run(["bash", str(HELPER), *mode, str(selected)], text=True,
+                                            capture_output=True, timeout=30)
+                    assert result.returncode == int(bool(reason)), (legacy, number, mode, result)
+                    if reason:
+                        assert reason in result.stderr and not result.stdout.strip(), result
+                    elif mode[0] == "--turn-disposition":
+                        assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
+                    assert inventory(selected) == before
+        print("PASS canonical Andon layout twins (12 observations)")
         for index, (name, want, changes, kwargs, suffix) in enumerate(cases):
             root = write_case(parent / str(index), changes, suffix=suffix, **kwargs)
             before = inventory(root)
@@ -1314,9 +1432,9 @@ def main():
         python = wrapper / "python"
         python.write_text("\n".join([
             "#!" + sys.executable, "from pathlib import Path", "import os,sys",
-            "args=[a for a in sys.argv[1:] if a != '-B']",
-            "if len(args)==3 and args[0]=='-' and args[1].endswith('/STATE.md'):",
-            "    state=Path(args[1])",
+            YIELD_WRAPPER_INPUTS,
+            "if boundary == 'predicate':",
+            "    state=run/'STATE.md'",
             "    state.write_text(state.read_text().replace('## Andon log','## Removed Andon log'))",
             "    Path(" + repr(str(trigger)) + ").write_text('observed')",
             "os.execv(" + repr(sys.executable) + ", [" + repr(sys.executable) + "] + sys.argv[1:])", ""
@@ -1335,12 +1453,12 @@ def main():
         python = phase_wrapper / "python"
         python.write_text("\n".join([
             "#!" + sys.executable, "from pathlib import Path", "import os,sys,subprocess",
-            "args=[a for a in sys.argv[1:] if a != '-B']",
-            "if len(args)==3 and args[0]=='-' and args[1].endswith('/STATE.md'):",
+            YIELD_WRAPPER_INPUTS,
+            "if boundary == 'predicate':",
             "    result=subprocess.run([sys.executable]+sys.argv[1:])",
-            "    phase=Path(args[2])/'phases/phase-1.md'",
+            "    phase=run/'phases/phase-1.md'",
             "    phase.write_text(phase.read_text()+'\\nPhase: 99\\n')",
-            "    (Path(args[2])/'schedule-triggered').write_text(str(result.returncode))",
+            "    (run/'schedule-triggered').write_text(str(result.returncode))",
             "    raise SystemExit(result.returncode)",
             "os.execv(sys.executable,[sys.executable]+sys.argv[1:])", ""
         ]))
@@ -1356,7 +1474,7 @@ def main():
         # The regular-file lstat can race an actual FIFO replacement. Exercise
         # both new open sites without altering the source being executed.
         if hasattr(os, "mkfifo"):
-            for stage, argument_count in (("initial", 4), ("predicate", 3)):
+            for stage, boundary in (("initial", "identity"), ("predicate", "predicate")):
                 race = write_case(parent / (stage + "-fifo-race"))
                 wrapper = parent / (stage + "-fifo-bin")
                 wrapper.mkdir()
@@ -1364,9 +1482,9 @@ def main():
                 python = wrapper / "python"
                 python.write_text("\n".join([
                     "#!" + sys.executable, "from pathlib import Path", "import os,sys,json",
-                    "args=[a for a in sys.argv[1:] if a != '-B']",
-                    "if len(args)==" + str(argument_count) + " and args[0]=='-' and args[1].endswith('/STATE.md'):",
-                    "    source=sys.stdin.read();state=Path(args[1]);prior_open=os.open",
+                    YIELD_WRAPPER_INPUTS,
+                    "if boundary == " + repr(boundary) + " and run == Path(" + repr(str(race)) + "):",
+                    "    source=sys.stdin.read();prior_open=os.open",
                     "    trigger=Path(" + repr(str(trigger)) + ")",
                     "    def scheduled_open(path,flags,*rest,**kw):",
                     "        if str(path)==str(state) and not trigger.exists():",
@@ -1374,7 +1492,7 @@ def main():
                     "            os.mkfifo(state)",
                     "            trigger.write_text(json.dumps({'scheduled':True,'nonblock':bool(flags & getattr(os,'O_NONBLOCK',0))}))",
                     "        return prior_open(path,flags,*rest,**kw)",
-                    "    os.open=scheduled_open;sys.argv=args",
+                    "    os.open=scheduled_open;sys.argv=args[1:]",
                     "    exec(compile(source,'<unchanged-yield-consumer>','exec'),{'__name__':'__main__'})",
                     "else:",
                     "    os.execv(sys.executable,[sys.executable]+sys.argv[1:])", ""
@@ -1393,8 +1511,37 @@ def main():
                 assert observed == {"scheduled": True, "nonblock": True}, observed
                 expected = "yield read-set unavailable" if stage == "initial" else "nonterminal yield refused"
                 assert process.returncode != 0 and expected in stderr and "nonregular" in stderr, stdout + stderr
+                if stage == "initial":
+                    assert "yield read-set capture failed" in stderr, stderr
                 fifo_count += 1
                 print("PASS " + stage + "-fifo-replacement-refused")
+            # At the same predicate boundary, replace the live file instead.
+            # The retained predicate can finish, but the live recheck must refuse.
+            race = write_case(parent / "live-predicate-fifo-race")
+            live = race / "STATE.md"
+            trigger = parent / "live-predicate-fifo-trigger"
+            wrapper = parent / "live-predicate-fifo-bin"
+            wrapper.mkdir()
+            python = wrapper / "python"
+            python.write_text("\n".join([
+                "#!" + sys.executable, "from pathlib import Path", "import os,sys",
+                YIELD_WRAPPER_INPUTS,
+                "if boundary == 'predicate' and run == Path(" + repr(str(race)) + "):",
+                "    live=run/'STATE.md'",
+                "    assert state != live and state.is_file()",
+                "    live.rename(live.with_suffix('.regular-preimage'))",
+                "    os.mkfifo(live)",
+                "    Path(" + repr(str(trigger)) + ").write_text(str(live))",
+                "os.execv(sys.executable,[sys.executable]+sys.argv[1:])", ""
+            ]))
+            python.chmod(0o700)
+            result = _bounded(["bash", str(HELPER), "--nonterminal-yield", str(race)],
+                              environment={"PATH": str(wrapper) + os.pathsep + os.environ["PATH"]}, seconds=5)
+            assert trigger.read_text() == str(live) and live.is_fifo() and live.with_suffix(".regular-preimage").is_file()
+            assert result.returncode == 1 and "yield read-set unavailable: unsafe yield read-set member" in result.stderr \
+                and "yield read-set recheck failed" in result.stderr, result.stdout + result.stderr
+            fifo_count += 1
+            print("PASS live-predicate-fifo-replacement-refused")
         else:
             print("SKIP FIFO race controls: host has no mkfifo")
     print(f"nonterminal-yield-cases: ok ({len(cases) + 5 + fifo_count + dependency_count} record controls; native Stop UNVERIFIED)")

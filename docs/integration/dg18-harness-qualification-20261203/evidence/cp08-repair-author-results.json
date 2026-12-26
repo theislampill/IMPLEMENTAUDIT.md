@@ -1,0 +1,310 @@
+{
+  "full_registry": "NOT_RUN_BY_THIS_LANE",
+  "independent_review": "PENDING",
+  "native_authority": "NONE",
+  "results": [
+    {
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_all_and_missing",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_changed_join",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_duplicate_owner_after_shutdown",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_extra_whitespace",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_native_entry_refuses_unclaimed_run",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_stale_duplicate_foreign",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_truncated",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_worker_failure",
+          "status": "ERROR"
+        }
+      ],
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/native-join-completion-cases.py"
+      ],
+      "counts": {
+        "ERROR": 7,
+        "FAIL": 0,
+        "ok": 1,
+        "skipped": 0
+      },
+      "cwd": "<task>/dg18",
+      "environment": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<task>/cp08-recovery/tmp"
+      },
+      "exit_code": 1,
+      "id": "original-bank-red",
+      "log_sha256": "9e53cc3add65f842dc1d70e3e580d99ddeeb4db71ed82fa4e6c85a23e2b985fb",
+      "scope": "constructed offline JOIN/source controls; no native host or inference",
+      "temporary_children_remaining": [],
+      "wall_seconds": 0.2848309229998449
+    },
+    {
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_changed_and_foreign_compilers_refuse_before_acquisition",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_current_compiler_reaches_acquisition_without_dispatch",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_current_reader_rejects_historical_compiler",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_historical_reader_keeps_its_exact_source_context",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_source_alias_and_multiple_links_remain_refused",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_native_entry_refuses_unclaimed_run",
+          "status": "FAIL"
+        }
+      ],
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/native-join-completion-cases.py",
+        "SourceAdmissionCases",
+        "JoinCases.test_native_entry_refuses_unclaimed_run"
+      ],
+      "counts": {
+        "ERROR": 2,
+        "FAIL": 1,
+        "ok": 3,
+        "skipped": 0
+      },
+      "cwd": "<task>/dg18",
+      "environment": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<task>/cp08-recovery/tmp"
+      },
+      "exit_code": 1,
+      "id": "new-controls-red",
+      "log_sha256": "0ea7e203d113408fea03f72cae39af5a30e6181fb7d34c108d63dabb55d28f64",
+      "scope": "constructed offline JOIN/source controls; no native host or inference",
+      "temporary_children_remaining": [],
+      "wall_seconds": 0.43379261100017175
+    },
+    {
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_changed_and_foreign_compilers_refuse_before_acquisition",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_current_compiler_reaches_acquisition_without_dispatch",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_current_reader_rejects_historical_compiler",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_historical_reader_keeps_its_exact_source_context",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_source_alias_and_multiple_links_remain_refused",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_native_entry_refuses_unclaimed_run",
+          "status": "ok"
+        }
+      ],
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/native-join-completion-cases.py",
+        "SourceAdmissionCases",
+        "JoinCases.test_native_entry_refuses_unclaimed_run"
+      ],
+      "counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "ok": 6,
+        "skipped": 0
+      },
+      "cwd": "<task>/dg18",
+      "environment": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<task>/cp08-recovery/tmp"
+      },
+      "exit_code": 0,
+      "id": "focused-green",
+      "log_sha256": "b947f7ebb39c7d6c4a4a242d15c8f9d257b04aa1fded54c39e32122c9092d8f5",
+      "scope": "constructed offline JOIN/source controls; no native host or inference",
+      "temporary_children_remaining": [],
+      "wall_seconds": 0.3852004919999672
+    },
+    {
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_all_and_missing",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_changed_join",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_duplicate_owner_after_shutdown",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_extra_whitespace",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_native_entry_refuses_unclaimed_run",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_stale_duplicate_foreign",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_truncated",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.JoinCases.test_worker_failure",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_changed_and_foreign_compilers_refuse_before_acquisition",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_current_compiler_reaches_acquisition_without_dispatch",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_current_reader_rejects_historical_compiler",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_historical_reader_keeps_its_exact_source_context",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceAdmissionCases.test_source_alias_and_multiple_links_remain_refused",
+          "status": "ok"
+        }
+      ],
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/native-join-completion-cases.py"
+      ],
+      "counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "ok": 13,
+        "skipped": 0
+      },
+      "cwd": "<task>/dg18",
+      "environment": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<task>/cp08-recovery/tmp"
+      },
+      "exit_code": 0,
+      "id": "offline-bank-green",
+      "log_sha256": "f122aa6f954502b04425665cf0b4794aa86f1727f6421157683c7ea97897c263",
+      "scope": "constructed offline JOIN/source controls; no native host or inference",
+      "temporary_children_remaining": [],
+      "wall_seconds": 2.4616890369998146
+    }
+  ],
+  "role": "AUTHOR",
+  "schema": "dg18.cp08-author-results.v1"
+}

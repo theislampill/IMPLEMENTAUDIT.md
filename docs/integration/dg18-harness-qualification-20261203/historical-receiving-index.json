@@ -1,0 +1,34 @@
+[
+  {
+    "source_url": "https://github.com/theislampill/ilm/blob/7427baea9d6abf0c3e7176c58844060f61d4f9c2/evidence/implementaudit/owner-native/20261130/F-55954bd7/issue-215/F-RECEIVING-CENSUS-55954bd7.md",
+    "git_blob": "bc4ef0bcaddff950c77d291efbe74a2c032b011f",
+    "bytes": 16400,
+    "sha256": "25cea30cfd77ae9a523ca07e1baf72308ac5ac217dd159f9a84764749536f34a",
+    "receiving": "Full text read; historical scoped evidence only. Private raw body excluded from public packet."
+  },
+  {
+    "source_url": "https://github.com/theislampill/ilm/blob/7427baea9d6abf0c3e7176c58844060f61d4f9c2/evidence/implementaudit/owner-native/20261130/F-55954bd7/issue-215/INDEPENDENT-F-55954bd7-REVIEW.md",
+    "git_blob": "f08490bd90024dfbc81977d50c8e26941ca98c05",
+    "bytes": 16699,
+    "sha256": "ac0033b8b802f03008d9d84df86c04dfa1b319d36548f1608de3eb4ff533f244",
+    "receiving": "Full text read; historical scoped evidence only. Private raw body excluded from public packet."
+  },
+  {
+    "ref": "7427baea9d6abf0c3e7176c58844060f61d4f9c2",
+    "relative_link_retrievals": [
+      {
+        "relative_path": "F-VERIFICATION-MAP-55954bd7.md",
+        "result": "HTTP_404"
+      },
+      {
+        "relative_path": "../closure-advisory-records/EARLIER-ACCEPTANCE-TRACE.md",
+        "result": "HTTP_404"
+      },
+      {
+        "relative_path": "dg18-cost/COST-55954bd7-RECONCILED.json",
+        "result": "HTTP_404"
+      }
+    ],
+    "interpretation": "These exact relative targets were unavailable at the linked commit; no other path or absent original award body is inferred."
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "status": "RED_REPRODUCED",
+  "kit_sha256": "170fa08ea7f2c2d5ec21cf2ce38947961d7631033e9685f2e2b6098729989c2e",
+  "scope": "MOCKED_LAUNCH_AND_LISTENER_ONLY; NO_NATIVE_PROCESS_OR_NETWORK",
+  "cause": "Existing sentinel permits reuse; failed current wrappers ignored; summary reads previous native artifacts without current-run binding",
+  "current_wrapper_failures": [
+    {
+      "case": "registration",
+      "wrapper_returncode": 127,
+      "wrapper_stdout": "",
+      "wrapper_stderr": "MOCK_CURRENT_RUN_LAUNCH_FAILURE",
+      "wrapper_waited": true,
+      "native_launched": false
+    },
+    {
+      "case": "stalled-stream",
+      "wrapper_returncode": 127,
+      "wrapper_stdout": "",
+      "wrapper_stderr": "MOCK_CURRENT_RUN_LAUNCH_FAILURE",
+      "wrapper_waited": true,
+      "native_launched": false
+    }
+  ],
+  "prior_native_records_reused": true,
+  "summary_classification": "REAL_HARNESS_CONTROLLED_PROVIDER",
+  "summary_report_state": "PARTIAL",
+  "summary_source_kit_sha256": "93b152728aae758264a428147df27d5e68afdd580a8123fa74752a47966c7127",
+  "stdout": "{\"report\": \"<isolated-task>/reviews/public-kit-run/stale-reuse-control/reports/summary.json\", \"listener_closed\": true, \"request_count\": 0, \"authority_ceiling\": \"NONE\"}\n",
+  "source_sha256": "93b152728aae758264a428147df27d5e68afdd580a8123fa74752a47966c7127"
+}

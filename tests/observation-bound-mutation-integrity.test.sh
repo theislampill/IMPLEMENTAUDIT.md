@@ -34,6 +34,25 @@ prepared_step=1
 helper_api=v2
 
 fail() { printf 'observation-bound-mutation-integrity: %s\n' "$*" >&2; exit 1; }
+# Reach the real argument parser with a nonworking first interpreter.
+# An unknown operand keeps both probes strictly before any mutation.
+(
+  tools="$tmp/interpreters"
+  mkdir "$tools"
+  printf '#!/bin/sh\nexit 71\n' > "$tools/python3"
+  chmod +x "$tools/python3"
+  ln -s "$(command -v "$python_bin")" "$tools/python"
+  probe=(bash "$canonical_helper" --repo-root "$tmp" --run-root "$tmp" --phase 1 --step 1 --unknown)
+  rc=0
+  output=$(PATH="$tools:$PATH" "${probe[@]}" 2>&1) || rc=$?
+  [[ $rc == 64 && $output == *"unknown arguments"* ]] || fail "interpreter fallback: $rc $output"
+  mv "$tools/python" "$tools/working"
+  cp "$tools/python3" "$tools/python"
+  cp "$tools/python3" "$tools/py"
+  rc=0
+  output=$(PATH="$tools:$PATH" "${probe[@]}" 2>&1) || rc=$?
+  [[ $rc == 77 && $output == *"Python 3 is required"* ]] || fail "interpreter refusal: $rc $output"
+)
 status_exit() { case "$1" in COMMITTED|NO_CHANGE) echo 0;; REJECTED_NO_MUTATION) echo 64;; CONFLICT_REBASE) echo 65;; MUTATION_FAILED_NO_STATE_CHANGE) echo 70;; MUTATION_FAILED_ROLLED_BACK) echo 71;; POST_STATE_MISMATCH_ROLLED_BACK) echo 72;; RECOVERY_REQUIRED) echo 73;; ROLLBACK_CONFLICT) echo 74;; ROLLBACK_FAILED_WITH_RESIDUE) echo 75;; POST_COMMIT_DRIFT) echo 76;; UNSUPPORTED_OWNER_DECISION) echo 77;; *) fail "unknown status $1";; esac; }
 wait_bounded() { local pid="$1" label="$2" ticks=0; while kill -0 "$pid" 2>/dev/null && [ "$ticks" -lt 500 ]; do sleep .02; ticks=$((ticks+1)); done; if kill -0 "$pid" 2>/dev/null; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fail "$label timed out"; fi; wait "$pid" || true; }
 
@@ -66,6 +85,7 @@ artifact() { local name="$1" hex="$2"; local p="$fixture_repo/artifacts/$name"; 
 
 setup() {
   local controller="${1:-}" claim_args=('r36-observation-bound-mutation')
+  phase_counter=0  # Number authorities within this freshly claimed run.
   rm -rf -- "$fixture_repo"
   mkdir -p "$fixture_repo/artifacts"
   git -C "$fixture_repo" init -q
@@ -134,45 +154,85 @@ PY
 # helper receives only the phase/step selector plus operation evidence; it
 # never receives the operation, source, or destination as caller authority.
 prepare_authority() {
-  local operation="$1" source="$2" destination="$3" phase_file run_rel
+  local phase_file run_rel
+  [[ $# == 3 || $# == 6 ]] || fail 'expected one operation triple or two peer triples'
   phase_counter=$((phase_counter + 1)); prepared_phase="$phase_counter"; prepared_step=1
   run_rel="${run_root#$fixture_repo/}"
   mkdir -p "$run_root/phases"
   phase_file="$run_root/phases/phase-$prepared_phase.md"
-  "$python_bin" - "$repo_root/fixtures/phase-validation/valid-full-spec.md" "$phase_file" "$run_rel" "$prepared_phase" "$operation" "$source" "$destination" <<'PY'
+  "$python_bin" - "$repo_root/fixtures/phase-validation/valid-full-spec.md" "$phase_file" "$run_rel" "$prepared_phase" "$@" <<'PY' || fail 'cannot prepare live phase'
 import json,sys
 from pathlib import Path
-source_file,out,run_rel,phase_text,operation,source,destination=sys.argv[1:]
-phase=int(phase_text); destination=None if destination=='-' else destination
+source_file,out,run_rel,phase_text,*operations=sys.argv[1:]
+phase=int(phase_text)
 text=Path(source_file).read_text(encoding='utf-8')
 text=text.replace('Phase: 1 of 3',f'Phase: {phase} of {phase}')
 text=text.replace('Run root: .IMPLEMENTAUDIT/runs/add-settings-Xy9Zq1',f'Run root: {run_rel}')
 text=text.replace('Baseline ref: abc123def456','Baseline ref: HEAD')
 text=text.replace('Owner/source: src/routes/settings.ts','Owner/source: issue:#167')
-authority=json.dumps({'operation':operation,'source':source,'destination':destination},separators=(',',':'))
-needle='- Step 1: Create the settings route — target: src/routes/settings.ts (registerSettingsRoutes); change: add GET /api/settings handler behind requireAuth from src/middleware/auth.ts; verify: npm run build; expected: exit 0 with no errors'
-text=text.replace(needle,needle+'\n  mutation-authority: '+authority)
-paths=sorted([source]+([] if destination is None else [destination]),key=lambda x:x.encode())
+# Keep the required marker layout, never the exemplar's verification claims.
+text, finished = text.split('\nIMPLEMENTAUDIT_PHASE_VERIFY\n')
+if '\nStatus: done\n' not in finished: raise SystemExit('unexpected completed fixture')
+text += '\nIMPLEMENTAUDIT_PHASE_VERIFY\n\nAGENTS_UPDATE_DECISION\n\nCONTINUITY_DECISION\n\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: open\n'
+paths=set()
+for step,(operation,source,destination) in enumerate(zip(*[iter(operations)]*3),1):
+    destination=None if destination=='-' else destination
+    paths.add(source)
+    if destination is not None: paths.add(destination)
+    authority=json.dumps({'operation':operation,'source':source,'destination':destination},separators=(',',':'))
+    needle,=[line for line in text.splitlines() if line.startswith(f'- Step {step}: ')]
+    text=text.replace(needle,needle+'\n  mutation-authority: '+authority)
+paths=sorted(paths,key=str.encode)
 scope=json.dumps({'in':paths,'out':['README.md']},separators=(',',':'))
 text=text.replace('In scope: src/routes/settings.ts, tests/settings.test.ts, src/app.ts','In scope: R0024 fixture mutation evidence\nMutation scope: '+scope)
 Path(out).write_text(text,encoding='utf-8')
 PY
-  if [ "$prepared_phase" = 1 ]; then
-    sed -i '/^| 1 | Receive verified fresh custody and perform the declared receiving task |/d' "$run_root/ROADMAP.md"
-  fi
-  printf '| %s | R0024 observation-bound mutation fixture |\n' "$prepared_phase" >> "$run_root/ROADMAP.md"
+  # Populate the actual phase table. The last table in the full template
+  # is the scope-creep register and its numbers are unrelated.
+  "$python_bin" - "$run_root/ROADMAP.md" "$prepared_phase" "$run_rel" <<'PY' || fail 'cannot select current phase'
+from pathlib import Path
+import sys
+path=Path(sys.argv[1])
+number=sys.argv[2]
+lines=path.read_text(encoding='utf-8').splitlines(keepends=True)
+header,=[i for i,line in enumerate(lines) if line.startswith(('| Phase | Objective |','| # | Phase |'))]
+end=header+2
+if number=='1' and lines[end].startswith('| 1 | Receive verified fresh custody and perform the declared receiving task |'):
+    del lines[end]
+while end<len(lines) and lines[end].startswith('|'):
+    end+=1
+tail='none | open' if lines[header].startswith('| # |') else ' | - |  |  |  | open'
+lines.insert(end,f'| {number} | R0024 observation-bound mutation fixture | {tail} |\n')
+path.write_text(''.join(lines),encoding='utf-8')
+# The controller was activated while open. Select the live cursor before
+# refreshing its receipt. A later authority gets a distinct phase number.
+state=path.with_name('STATE.md')
+text=state.read_text(encoding='utf-8')
+run=sys.argv[3]
+def set_current(name,expected,value):
+    global text
+    rows=[line for line in text.splitlines() if line.startswith(f'| {name} |')]
+    if len(rows)!=1 or rows[0] not in {f'| {name} | {v} |' for v in expected}:
+        raise SystemExit('unexpected fixture '+name)
+    text=text.replace(rows[0],f'| {name} | {value} |')
+first=number=='1'
+set_current('Run root',('',run) if first else (run,),run)
+set_current('Phase',('','1') if first else (str(int(number)-1),),number)
+set_current('Status',('open',) if first else ('IN_PHASE',),'IN_PHASE')
+state.write_text(text,encoding='utf-8')
+PY
   if [ -f "$run_root/.controller" ]; then
     local controller epoch receipt
     controller="$(sed -n 's/^controller_id=//p' "$run_root/.controller")"
     printf -v epoch 'G%04X' "$((phase_counter + 1))"
-    "$python_bin" - "$run_root/STATE.md" "$epoch" \
+    "$python_bin" - "$run_root/STATE.md" "$epoch" "$prepared_phase" \
       "$(git -C "$fixture_repo" rev-parse HEAD)" "$(git -C "$fixture_repo" rev-parse 'HEAD^{tree}')" <<'PY'
 import re,sys
 from pathlib import Path
-p=Path(sys.argv[1]); epoch,head,tree=sys.argv[2:]
+p=Path(sys.argv[1]); epoch,number,head,tree=sys.argv[2:]
 s=p.read_text(encoding='utf-8')
 s=re.sub(r'^Current epoch: .+$',f'Current epoch: {epoch}',s,flags=re.M)
-s=re.sub(r'^\| Next action \|.*\|$',f'| Next action | execute phase {epoch[1:]} under refreshed continuity |',s,flags=re.M)
+s=re.sub(r'^\| Next action \|.*\|$',f'| Next action | execute phase {number} under refreshed continuity |',s,flags=re.M)
 anchor='| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|'
 row=f'| {epoch} | manual-resume | 2026-08-13T00:01:00Z | repo at `{head}` / `{tree}` | yes | phase authority and roadmap reconciled |'
 p.write_text(s.replace(anchor,anchor+'\n'+row),encoding='utf-8')
@@ -185,6 +245,13 @@ PY
       || fail 'phase continuity receipt verification failed'
   fi
   bash "$repo_root/skills/implementaudit/scripts/validate-phase.sh" --mutation-authority "$phase_file" --phase "$prepared_phase" --step "$prepared_step" --repo-root "$fixture_repo" --run-root "$run_root" >/dev/null || fail "authority factory produced invalid phase $prepared_phase"
+  if [ "$#" -eq 6 ]; then
+    local peer_step
+    for peer_step in 1 2; do
+      bash "$repo_root/skills/implementaudit/scripts/validate-phase.sh" --mutation-live "$phase_file" --phase "$prepared_phase" --step "$peer_step" --repo-root "$fixture_repo" --run-root "$run_root" >/dev/null ||
+        fail "peer $peer_step is ineligible in phase $prepared_phase"
+    done
+  fi
 }
 
 write_window_intent() {
@@ -261,6 +328,12 @@ window_interlock_heldouts() {
   setup; write_window_intent closed target
   pre="$(artifact window-closed-pre 4142434445)"; cand="$(artifact window-closed-candidate 4e4557)"
   invoke R36-WINDOW-closed COMMITTED replace target - "$cand" 4e4557 --preimage "$pre" --candidate "$cand"
+
+  setup; write_window_intent closed fixture-seed
+  printf 'later ordinary edit\n' > "$fixture_repo/fixture-seed"
+  pre="$(artifact window-later-pre 4142434445)"; cand="$(artifact window-later-candidate 4e4557)"
+  invoke R36-WINDOW-later-disjoint COMMITTED replace target - "$cand" 4e4557 --preimage "$pre" --candidate "$cand"
+  grep -Fxq 'later ordinary edit' "$fixture_repo/fixture-seed" || fail 'later disjoint edit lost'
 
   setup; mkdir -p "$run_root/background/window-chain"; printf 'verification_window: malformed\n' >"$run_root/background/window-chain/launch-intent.md"
   pre="$(artifact window-malformed-pre 4142434445)"; cand="$(artifact window-malformed-candidate 4e4557)"
@@ -915,16 +988,61 @@ SH
   printf 'R36_MUTANT_SELF_CHECK=PASS golden-json-without-mutation=killed\n'
 }
 
+# Inspecting the historical binding does not grant current execution.
+live_cursor_controls() {
+  local status pre candidate actual out="$tmp/cursor.out" err="$tmp/cursor.err"
+  for status in blank wrong open READY_TO_DISPATCH DONE; do
+    setup
+    pre="$(artifact cursor-pre 4142434445)"; candidate="$(artifact cursor-candidate 4e4557)"
+    prepare_authority replace target -
+    case "$status" in
+      blank) sed -i 's/^| Phase | 1 |$/| Phase |  |/' "$run_root/STATE.md" ;;
+      wrong) sed -i 's/^| Phase | 1 |$/| Phase | 2 |/' "$run_root/STATE.md" ;;
+      *) sed -i "s/^| Status | IN_PHASE |$/| Status | $status |/" "$run_root/STATE.md" ;;
+    esac
+    bash "$repo_root/skills/implementaudit/scripts/validate-phase.sh" --mutation-authority "$run_root/phases/phase-1.md" --phase 1 --step 1 --repo-root "$fixture_repo" --run-root "$run_root" >/dev/null ||
+      fail "cursor $status changed the historical projection"
+    actual=0
+    bash "$helper" --repo-root "$fixture_repo" --run-root "$run_root" --phase 1 --step 1 --preimage "$pre" --candidate "$candidate" >"$out" 2>"$err" || actual=$?
+    [ "$actual" -eq 64 ] && [ ! -s "$out" ] && grep -Fq 'live mutation requires IN_PHASE and the requested current phase' "$err" ||
+      fail "cursor $status did not reach the live phase veto"
+    [ ! -e "$run_root/mutation-transactions" ] || fail "cursor $status created a transaction"
+    assert_hex "cursor $status target" "$fixture_repo/target" 4142434445
+  done
+}
+
 concurrent_destination() {
+  # On distinct fresh claims prove that either selector can win from the
+  # same initial bytes. No test of a selector consumes the race claim.
+  local source step hex peer_hex peer pre
+  for source in a b; do
+    setup
+    if [ "$source" = a ]; then step=1; hex=41; peer=b; peer_hex=42
+    else step=2; hex=42; peer=a; peer_hex=41; fi
+    pre="$(artifact "$source-pre" "$hex")"
+    prepare_authority move a destination move b destination
+    bash "$helper" --repo-root "$fixture_repo" --run-root "$run_root" --phase "$prepared_phase" --step "$step" --preimage "$pre" >"$tmp/twin-$source.out" ||
+      fail "destination twin $source did not commit"
+    "$python_bin" - "$tmp/twin-$source.out" "$source" "$prepared_phase" "$step" <<'PY'
+import json,sys
+from pathlib import Path
+out,source,phase,step=sys.argv[1:]
+r=json.loads(Path(out).read_bytes())
+if (r['phase'],r['step'],r['operation'],r['source_path'],r['destination_path'],r['status'],r['residue'])!=(int(phase),int(step),'move',source,'destination','COMMITTED',[]):
+    raise SystemExit('wrong destination twin receipt')
+PY
+    assert_hex twin-destination "$fixture_repo/destination" "$hex"
+    assert_hex twin-loser "$fixture_repo/$peer" "$peer_hex"
+    assert_hex twin-source "$fixture_repo/$source" -
+  done
   setup
   local pa pb barrier="$tmp/barrier-destination"; pa="$(artifact a-pre 41)"; pb="$(artifact b-pre 42)"; rm -rf "$barrier"; mkdir "$barrier"
-  local pid_a pid_b phase_a phase_b
-  prepare_authority move a destination; phase_a="$prepared_phase"
-  prepare_authority move b destination; phase_b="$prepared_phase"
+  local pid_a pid_b
+  prepare_authority move a destination move b destination
   for source in a b; do (
     : >"$barrier/$source.ready"; while [ ! -f "$barrier/release" ]; do sleep .02; done
-    phase="$phase_b"; [ "$source" = a ] && phase="$phase_a"
-    set +e; bash "$helper" --repo-root "$fixture_repo" --run-root "$run_root" --phase "$phase" --step 1 --preimage "$( [ "$source" = a ] && echo "$pa" || echo "$pb" )" >"$barrier/$source.out" 2>"$barrier/$source.err"; echo $? >"$barrier/$source.exit"
+    step=2; [ "$source" = a ] && step=1
+    set +e; bash "$helper" --repo-root "$fixture_repo" --run-root "$run_root" --phase "$prepared_phase" --step "$step" --preimage "$( [ "$source" = a ] && echo "$pa" || echo "$pb" )" >"$barrier/$source.out" 2>"$barrier/$source.err"; echo $? >"$barrier/$source.exit"
   ) &
   [ "$source" = a ] && pid_a=$! || pid_b=$!
   done
@@ -936,6 +1054,7 @@ from pathlib import Path
 b,r=map(Path,sys.argv[1:]); rows=[]
 for n in ('a','b'):
  code=int((b/f'{n}.exit').read_text()); rec=json.loads((b/f'{n}.out').read_text()); rows.append((n,code,rec['status'],rec.get('reason_code'),rec.get('residue'),(b/f'{n}.err').read_text()))
+ if (rec['phase'],rec['step'],rec['source_path'],rec['destination_path'])!=(1,1 if n=='a' else 2,n,'destination'): raise SystemExit('R36-CONCURRENCY selector mismatch')
 # Both loser timings are valid: overlap after transaction entry is a rebase
 # conflict; a winner that publishes first is rejected at the no-effect
 # destination preflight. Neither may retain residue or mutate the losing source.
@@ -961,15 +1080,14 @@ PY
 opposing_moves() {
   setup
   local pa pb barrier="$tmp/barrier-opposing"; pa="$(artifact opposing-a 41)"; pb="$(artifact opposing-b 42)"; rm -rf "$barrier"; mkdir "$barrier"
-  local pid_a pid_b phase_a phase_b
-  prepare_authority move a b; phase_a="$prepared_phase"
-  prepare_authority move b a; phase_b="$prepared_phase"
+  local pid_a pid_b step
+  prepare_authority move a b move b a
   for source in a b; do (
     : >"$barrier/$source.ready"; while [ ! -f "$barrier/release" ]; do sleep .02; done
     destination=b; [ "$source" = b ] && destination=a
     pre="$pb"; [ "$source" = a ] && pre="$pa"
-    phase="$phase_b"; [ "$source" = a ] && phase="$phase_a"
-    set +e; bash "$helper" --repo-root "$fixture_repo" --run-root "$run_root" --phase "$phase" --step 1 --preimage "$pre" >"$barrier/$source.out" 2>"$barrier/$source.err"; echo $? >"$barrier/$source.exit"
+    step=2; [ "$source" = a ] && step=1
+    set +e; bash "$helper" --repo-root "$fixture_repo" --run-root "$run_root" --phase "$prepared_phase" --step "$step" --preimage "$pre" >"$barrier/$source.out" 2>"$barrier/$source.err"; echo $? >"$barrier/$source.exit"
   ) &
   [ "$source" = a ] && pid_a=$! || pid_b=$!
   done
@@ -981,6 +1099,8 @@ from pathlib import Path
 b,r=map(Path,sys.argv[1:])
 for n in ('a','b'):
  if int((b/f'{n}.exit').read_text()) != 64 or json.loads((b/f'{n}.out').read_text())['status'] != 'REJECTED_NO_MUTATION': raise SystemExit('R36-OPPOSING did not fail closed')
+ rec=json.loads((b/f'{n}.out').read_text())
+ if rec['reason_code']!='DESTINATION_EXISTS' or rec['residue'] or rec['actual_effect_set']: raise SystemExit('R36-OPPOSING wrong refusal or effects')
 if (r/'a').read_bytes()!=b'A' or (r/'b').read_bytes()!=b'B': raise SystemExit('R36-OPPOSING changed either source')
 PY
 }
@@ -2038,7 +2158,7 @@ PY
   # blocks on the unchanged governed-writer gate, then observes the restored
   # public lock as busy.
   setup; pre="$(artifact gate-peer-pre 4142434445)"; cand="$(artifact gate-peer-candidate 4e4557)"; derived="$(instrumented_helper)"; barrier="$tmp/gate-peer"; mkdir "$barrier"
-  prepare_authority replace target -; local gate_phase_a="$prepared_phase"; stdout="$tmp/gate-peer-a.out"; stderr="$tmp/gate-peer-a.err"
+  prepare_authority replace target - replace target -; local gate_phase_a="$prepared_phase"; stdout="$tmp/gate-peer-a.out"; stderr="$tmp/gate-peer-a.err"
   (set +e; IMPLEMENTAUDIT_R36_TEST_BARRIER_DIR="$barrier" IMPLEMENTAUDIT_R36_TEST_FAULT_STAGE=lock-directory-aba-peer bash "$derived" --repo-root "$fixture_repo" --run-root "$run_root" --phase "$gate_phase_a" --step 1 --preimage "$pre" --candidate "$cand" >"$stdout" 2>"$stderr"; echo $? >"$barrier/a.exit") & local gate_pid_a=$!
   ticks=0; while [ ! -f "$barrier/acquired" ] && [ "$ticks" -lt 500 ]; do sleep .02; ticks=$((ticks+1)); done; [ "$ticks" -lt 500 ] || { wait_bounded "$gate_pid_a" 'R0024 gate first helper'; fail 'R0024 gate first helper did not acquire locks'; }
   local gate_lock gate_owner gate_token gate_inode
@@ -2049,8 +2169,8 @@ PY
 )"; gate_owner="$gate_lock/owner"; [ -f "$gate_owner" ] || fail 'R0024 gate first helper did not acquire the shared target lock'; gate_token="$(<"$gate_owner")"; mv "$gate_lock" "$gate_lock.original"; mkdir "$gate_lock"; printf '%s' "$gate_token" >"$gate_lock/owner"; gate_inode="$(stat -c %i "$gate_lock/owner")"; : >"$barrier/replace"
   ticks=0; while [ ! -f "$barrier/mismatch" ] && [ "$ticks" -lt 500 ]; do sleep .02; ticks=$((ticks+1)); done; [ "$ticks" -lt 500 ] || { : >"$barrier/finish"; wait_bounded "$gate_pid_a" 'R0024 gate first helper'; fail 'R0024 gate first helper did not reach mismatch adjudication'; }
   local peer_pre peer_cand peer_stdout peer_stderr gate_pid_b reoccupied_inode
-  peer_pre="$(artifact gate-peer-second-pre 4e4557)"; peer_cand="$(artifact gate-peer-second-candidate 50454552)"; prepare_authority replace target -; local gate_phase_b="$prepared_phase"; peer_stdout="$tmp/gate-peer-b.out"; peer_stderr="$tmp/gate-peer-b.err"
-  (set +e; bash "$helper" --repo-root "$fixture_repo" --run-root "$run_root" --phase "$gate_phase_b" --step 1 --preimage "$peer_pre" --candidate "$peer_cand" >"$peer_stdout" 2>"$peer_stderr"; echo $? >"$barrier/b.exit") & gate_pid_b=$!
+  peer_pre="$(artifact gate-peer-second-pre 4e4557)"; peer_cand="$(artifact gate-peer-second-candidate 50454552)"; peer_stdout="$tmp/gate-peer-b.out"; peer_stderr="$tmp/gate-peer-b.err"
+  (set +e; bash "$helper" --repo-root "$fixture_repo" --run-root "$run_root" --phase "$gate_phase_a" --step 2 --preimage "$peer_pre" --candidate "$peer_cand" >"$peer_stdout" 2>"$peer_stderr"; echo $? >"$barrier/b.exit") & gate_pid_b=$!
   sleep .2; kill -0 "$gate_pid_b" 2>/dev/null || fail 'R0024 governed peer did not remain excluded by namespace gate'; [ ! -f "$barrier/b.exit" ] || fail 'R0024 governed peer completed inside protected restore window'
   mkdir "$gate_lock"; printf 'public-reoccupier' >"$gate_lock/owner"; reoccupied_inode="$(stat -c %i "$gate_lock/owner")"
   : >"$barrier/finish"; wait_bounded "$gate_pid_a" 'R0024 gate first helper'; wait_bounded "$gate_pid_b" 'R0024 gate second helper'
@@ -2414,8 +2534,16 @@ def fixture(name, controller=False):
         for name in ['STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md', 'sidecars.md', 'tools.md', 'context.md']:
             shutil.copyfile(root / 'skills/implementaudit/templates' / name, run / name)
         roadmap = run / 'ROADMAP.md'
-        roadmap.write_text(roadmap.read_text().replace('| 1 |  |  | - |  |  |  | open |\n', '') + '| 1 | Replacement preflight |\n')
+        roadmap.write_text(roadmap.read_text().replace('| 1 |  |  | - |  |  |  | open |', '| 1 | Replacement preflight |  | - |  |  |  | open |'))
+        # This route observes only. Retain a precise cursor without granting execution.
+        state_path = run / 'STATE.md'
+        initial = state_path.read_text()
+        require(initial.count('| Run root |  |') == initial.count('| Phase |  |') == 1, 'preflight cursor drift')
+        state_path.write_text(initial.replace('| Run root |  |', f'| Run root | {run_rel} |').replace('| Phase |  |', '| Phase | 1 |'))
     phase = (root / 'fixtures/phase-validation/valid-full-spec.md').read_text()
+    phase, finished = phase.split('\nIMPLEMENTAUDIT_PHASE_VERIFY\n')
+    require('\nStatus: done\n' in finished, 'unexpected completed fixture')
+    phase += '\nIMPLEMENTAUDIT_PHASE_VERIFY\n\nAGENTS_UPDATE_DECISION\n\nCONTINUITY_DECISION\n\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: open\n'
     phase = phase.replace('Phase: 1 of 3', 'Phase: 1 of 1').replace('Run root: .IMPLEMENTAUDIT/runs/add-settings-Xy9Zq1', 'Run root: ' + run_rel)
     phase = phase.replace('Baseline ref: abc123def456', 'Baseline ref: HEAD').replace('Owner/source: src/routes/settings.ts', 'Owner/source: issue:#200 replacement preflight')
     phase = phase.replace('In scope: src/routes/settings.ts, tests/settings.test.ts, src/app.ts', 'In scope: a, b\nMutation scope: {"in":["a","b"],"out":["README.md"]}')
@@ -2608,12 +2736,18 @@ args = parser.parse_args()
 carrier = Path(CARRIER)
 out = Path(args.output)
 raw = carrier.read_bytes()
+state = (Path(args.run_root) / 'STATE.md').read_bytes()
+scope = json.dumps({'scope': 'CONSTRUCTED_SELECTION_INPUT_NOT_NATIVE_AUTHORITY'}).encode()
 if args.verify_current:
-    if (out / 'native-ROADMAP.md').read_bytes() != raw:
+    if ((out / 'native-ROADMAP.md').read_bytes() != raw or
+            (out / 'native-STATE.md').read_bytes() != state or
+            (out / 'resolution.json').read_bytes() != scope):
         raise SystemExit(1)
 else:
     out.mkdir(parents=True, exist_ok=True)
     (out / 'native-ROADMAP.md').write_bytes(raw)
+    (out / 'native-STATE.md').write_bytes(state)
+    (out / 'resolution.json').write_bytes(scope)
 with Path(TRACE).open('a', encoding='utf-8') as stream:
     stream.write(json.dumps({'verify_current': args.verify_current, 'carrier_sha256': hashlib.sha256(raw).hexdigest(), 'scope': 'CONSTRUCTED_SELECTION_INPUT_NOT_NATIVE_AUTHORITY'}) + '\\n')
 '''
@@ -2735,8 +2869,11 @@ def fixture(name):
     for promised in ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md', 'sidecars.md', 'tools.md', 'context.md'):
         shutil.copyfile(root / 'skills/implementaudit/templates' / promised, run / promised)
     roadmap = run / 'ROADMAP.md'
-    roadmap.write_text(roadmap.read_text().replace('| 1 |  |  | - |  |  |  | open |\n', '') + '| 1 | R0030 ordered consumer fixture |\n')
+    roadmap.write_text(roadmap.read_text().replace('| 1 |  |  | - |  |  |  | open |', '| 1 | R0030 ordered consumer fixture |  | - |  |  |  | open |'))
     phase = (root / 'fixtures/phase-validation/valid-full-spec.md').read_text()
+    phase, finished = phase.split('\nIMPLEMENTAUDIT_PHASE_VERIFY\n')
+    require('\nStatus: done\n' in finished, 'unexpected completed fixture')
+    phase += '\nIMPLEMENTAUDIT_PHASE_VERIFY\n\nAGENTS_UPDATE_DECISION\n\nCONTINUITY_DECISION\n\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: open\n'
     phase = phase.replace('Phase: 1 of 3', 'Phase: 1 of 1').replace('Run root: .IMPLEMENTAUDIT/runs/add-settings-Xy9Zq1', 'Run root: ' + run_rel)
     phase = phase.replace('Baseline ref: abc123def456', 'Baseline ref: HEAD').replace('Owner/source: src/routes/settings.ts', 'Owner/source: issue:#200 ordinary ordered consumer')
     phase = phase.replace('In scope: src/routes/settings.ts, tests/settings.test.ts, src/app.ts',
@@ -2748,6 +2885,13 @@ def fixture(name):
             {'operation': 'replace', 'source': target, 'destination': None}, separators=(',', ':')))
     (run / 'phases').mkdir()
     (run / 'phases/phase-1.md').write_text(phase)
+    state_path = run / 'STATE.md'
+    initial = state_path.read_text()
+    require(all(initial.count(row) == 1 for row in ('| Run root |  |', '| Phase |  |', '| Status | open |')),
+            'ordered fixture cursor drift')
+    state_path.write_text(initial.replace('| Run root |  |', f'| Run root | {run_rel} |')
+                          .replace('| Phase |  |', '| Phase | 1 |')
+                          .replace('| Status | open |', '| Status | IN_PHASE |'))
     (repo / 'artifacts').mkdir()
     rows = []
     for step, target in enumerate(('row-a', 'row-b', 'row-c'), 1):
@@ -3027,6 +3171,7 @@ PY_ORDERED_REPLACEMENT
 
 state_family() {
   local pre cand region repl
+  live_cursor_controls
   setup; pre="$(artifact c1-pre 414243)"; cand="$(artifact c1-candidate 5a)"; invoke R36-C1 REJECTED_NO_MUTATION replace target - "$cand" 4142434445 --preimage "$pre" --candidate "$cand"
   setup; pre="$(artifact c2-pre 4142434445)"; cand="$(artifact c2-candidate 5a)"; write_hex "$fixture_repo/target" 494e54455256454e494e47; invoke R36-C2 CONFLICT_REBASE replace target - "$cand" 494e54455256454e494e47 --preimage "$pre" --candidate "$cand"
   # C3 is intentionally collapsed into the actual invariant: a byte-equal,

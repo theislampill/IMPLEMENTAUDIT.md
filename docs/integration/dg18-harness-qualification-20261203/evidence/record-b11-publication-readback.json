@@ -1,0 +1,11 @@
+{
+  "published_head": "fb25d7aeaef0bf45700de5fe61d65d8e15bf7cb5",
+  "tree": "e5e8f89cd49ca3a1dea18f46e818f2ff4333860b",
+  "parent": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+  "local_same_tree_precursor": "1b464f8f65dbddb6cdbabf651c9976f2320d9fc4",
+  "local_head": "fb25d7aeaef0bf45700de5fe61d65d8e15bf7cb5",
+  "clean": true,
+  "remote_git_readback": true,
+  "draft_pr": 329,
+  "base": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-audit-pending.py",
+    "awarded_commit": "8ee4ae44d67eb7ac8e8c7d8530c455ae1768605b",
+    "awarded_blob_oid": "b15f9abb70dcee4dd2c7c0f9376be6064ebed3dc",
+    "awarded_bytes": 67827,
+    "awarded_sha256": "729f7eb108b30647bf62e19d71be4cd10e41486af020a6dc69b8aa6295d8aee5",
+    "current_exists": true,
+    "current_sha256": "729f7eb108b30647bf62e19d71be4cd10e41486af020a6dc69b8aa6295d8aee5",
+    "unchanged": true
+  },
+  {
+    "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-prior-protocol.py",
+    "awarded_commit": "8ee4ae44d67eb7ac8e8c7d8530c455ae1768605b",
+    "awarded_blob_oid": "b304a32e7717dd1be018ed4723831cf8a61ed475",
+    "awarded_bytes": 13416,
+    "awarded_sha256": "4c7100bc6e80a84801dbef38132782462440f7d7229ae084ae6f948e98a6057d",
+    "current_exists": true,
+    "current_sha256": "4c7100bc6e80a84801dbef38132782462440f7d7229ae084ae6f948e98a6057d",
+    "unchanged": true
+  },
+  {
+    "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-result-observation.py",
+    "awarded_commit": "8ee4ae44d67eb7ac8e8c7d8530c455ae1768605b",
+    "awarded_blob_oid": "1fe1bcadb2e96256b5ba4572c7114296b628b55b",
+    "awarded_bytes": 161350,
+    "awarded_sha256": "a68145e62a0a81dfb02fc48f72cefaf3740e499bf6b85bd70f5d30cc64a038c1",
+    "current_exists": true,
+    "current_sha256": "a68145e62a0a81dfb02fc48f72cefaf3740e499bf6b85bd70f5d30cc64a038c1",
+    "unchanged": true
+  },
+  {
+    "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-source-owner-codex-app.py",
+    "awarded_commit": "8ee4ae44d67eb7ac8e8c7d8530c455ae1768605b",
+    "awarded_blob_oid": "21ff4e4caa1a05ec3c592ef84a062a23c2dfe0f8",
+    "awarded_bytes": 185531,
+    "awarded_sha256": "5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8",
+    "current_exists": true,
+    "current_sha256": "5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8",
+    "unchanged": true
+  }
+]

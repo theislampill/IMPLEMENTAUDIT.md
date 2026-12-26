@@ -1,0 +1,200 @@
+{
+  "schema": "bounded-public-projection-v1",
+  "work_orders": [
+    "R-000C/#270",
+    "R-0023/#312"
+  ],
+  "dependency": "R-001D/#302, especially activation, derived topic population, five dispositions and prepublication limits; no commissioning or reopening of that whole issue",
+  "scope": "All material topics of this candidate source delta only; no complete current-public-site or new release claim",
+  "population_definition": "Material distinct user/maintainer topics derived from all changed runtime/evaluator/test/package and public-source owners",
+  "population_size": 7,
+  "examined_count": 7,
+  "enumeration_source": "git diff of actual candidate plus exact controlling owners; topic identity is the distinct consumer consequence, not file count",
+  "state": "PREPUBLICATION_FROZEN_SOURCE; independent exact-candidate receiving pending",
+  "rows": [
+    {
+      "id": "P01",
+      "topic": "Tagged behavioral acceptance declarations",
+      "audience_job": "Phase authors need an unambiguous textual/non-textual declaration and paired textual controls.",
+      "authoritative_owners": [
+        {
+          "path": "skills/implementaudit/scripts/validate-phase.sh",
+          "sha256": "ede00db88b35222f7d67ae349a4063453e3f566cfb92b7b4917ebc6ab2953374"
+        },
+        {
+          "path": "skills/implementaudit/templates/phase-goal.txt",
+          "sha256": "04081b2879c67b20e626b6117353260b6367f29d0f7ece5833b6fd16d051a4bc"
+        }
+      ],
+      "README_disposition": "discoverably-delegated",
+      "documentation_disposition": "present-correct",
+      "discovery_and_reason": "CHANGELOG.md Unreleased; README.md links the changelog; canonical phase template defines the field and limits.",
+      "transition": "prepublication-current",
+      "actual_published_state": "NOT_CLAIMED",
+      "independent_receiving": "PENDING"
+    },
+    {
+      "id": "P02",
+      "topic": "E5 polarity and authored sibling controls",
+      "audience_job": "Evaluation maintainers need actual predicate discrimination and prompt-independent controls.",
+      "authoritative_owners": [
+        {
+          "path": "eval/candidate_matrix_acceptance.py",
+          "sha256": "8b996ea8a72ecf0322ad0489b85b9960bc4a31389e87e136851f97d541871d58"
+        },
+        {
+          "path": "eval/candidate_matrix_rederive.py",
+          "sha256": "51d27852d62635d1933322ffb588e1fa13c81be9584f9d0c4c945eec39d1f268"
+        },
+        {
+          "path": "eval/test_acceptance_siblings.py",
+          "sha256": "0b62bb009e67ca3c67888932875daf938e388e08418edd23d3fc2386a2692af4"
+        }
+      ],
+      "README_disposition": "not-user-facing",
+      "documentation_disposition": "present-correct",
+      "discovery_and_reason": "Internal deterministic qualification instruments; CHANGELOG.md records the repair without a native/model success claim; fixture README files carry their contracts.",
+      "transition": "prepublication-current",
+      "actual_published_state": "NOT_CLAIMED",
+      "independent_receiving": "PENDING"
+    },
+    {
+      "id": "P03",
+      "topic": "Conditional evidence rules and direct entry",
+      "audience_job": "Audit users receive applicable measurement/model/joint-system rules with cheap authoritative predicates and no universal study.",
+      "authoritative_owners": [
+        {
+          "path": "skills/implementaudit/SKILL.md",
+          "sha256": "c13a363d426fc509885d6f05582841e8857417251208cd85b450d0f5338ba935"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "sha256": "72e4c8ec90c93f27726b9cb7216e58f8b1f08a7a0680689a4be60259414a8bf1"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "sha256": "1af184fc34000b4419f9d484c279975ba85bd5537c92008f9b15d1b02389c5a1"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "sha256": "6cec3b01e4a85f4f117bdcfceff09ac1b03f34985dfe9467db3e8323c249521b"
+        }
+      ],
+      "README_disposition": "discoverably-delegated",
+      "documentation_disposition": "present-correct",
+      "discovery_and_reason": "CHANGELOG.md links the operative conditional evidence owner; README current-product evaluator-integrity paragraph delegates runtime detail to canonical references.",
+      "transition": "prepublication-current",
+      "actual_published_state": "NOT_CLAIMED",
+      "independent_receiving": "PENDING"
+    },
+    {
+      "id": "P04",
+      "topic": "Independent layered security protection",
+      "audience_job": "Security reviewers distinguish shared bypasses from independent barriers and keep the one-control/recovery cheap path.",
+      "authoritative_owners": [
+        {
+          "path": "skills/implementaudit/references/audit-playbook.md",
+          "sha256": "cdae2657b845dda9729f6c44fed5b3e334e7c96e846190a70a5253918d4abe68"
+        }
+      ],
+      "README_disposition": "discoverably-delegated",
+      "documentation_disposition": "present-correct",
+      "discovery_and_reason": "CHANGELOG.md links the conditional security profile with its real trigger, consequence, cheap path and limits.",
+      "transition": "prepublication-current",
+      "actual_published_state": "NOT_CLAIMED",
+      "independent_receiving": "PENDING"
+    },
+    {
+      "id": "P05",
+      "topic": "Package and bootstrap capacity preservation",
+      "audience_job": "Maintainers need exact caps/reserves and source-preserving reductions; users receive no new install/update capability claim.",
+      "authoritative_owners": [
+        {
+          "path": "package/implementaudit-package.json",
+          "sha256": "c4844781b4063e02f8fbe33dea67937d3efb3c913f726583c10a0d41387f9c2e"
+        },
+        {
+          "path": "scripts/package-contract.py",
+          "sha256": "506d52a9e12261c295a1bf0fe16e4cf4c382ec06335feeb8806f404396568c1f"
+        },
+        {
+          "path": "skills/implementaudit/scripts/validate-run-root.sh",
+          "sha256": "d774fdf9dd48a89e824d0a4d2e611b2ea51e2c7677d2ae5e0309f83ecd46c1c1"
+        },
+        {
+          "path": "skills/implementaudit/scripts/check-closure-surface.sh",
+          "sha256": "e8a2c9bd91dd55050a56c3ba6e2d1e17925d93641cf3029fb69bc39f64b139c7"
+        }
+      ],
+      "README_disposition": "not-user-facing",
+      "documentation_disposition": "not-user-facing",
+      "discovery_and_reason": "CHANGELOG.md records preserved executable behavior/rendered meaning. Existing install/package descriptions remain unchanged; exact qualification evidence lives in this audit record.",
+      "transition": "prepublication-current",
+      "actual_published_state": "NOT_CLAIMED",
+      "independent_receiving": "PENDING"
+    },
+    {
+      "id": "P06",
+      "topic": "Disposable test checkout materialization",
+      "audience_job": "Qualification maintainers need full Git/index/payload identities without materializing an unused research corpus.",
+      "authoritative_owners": [
+        {
+          "path": "eval/test_campaign_freeze_preflight.py",
+          "sha256": "d5297b181227e448c49fb2eb285181d0f473da4fb5d1a1db2be9d345a1ae3d38"
+        }
+      ],
+      "README_disposition": "not-user-facing",
+      "documentation_disposition": "not-user-facing",
+      "discovery_and_reason": "Test-only resource repair; no runtime host permission, native capability or reduced evaluated population is claimed. Final test proof remains pending at this record version.",
+      "transition": "prepublication-current",
+      "actual_published_state": "NOT_CLAIMED",
+      "independent_receiving": "PENDING"
+    },
+    {
+      "id": "P07",
+      "topic": "Current source versus immutable published release",
+      "audience_job": "Users distinguish candidate/current-source repairs from released payloads and actual native/acceptance evidence.",
+      "authoritative_owners": [
+        {
+          "path": "CHANGELOG.md",
+          "sha256": "1ab50e88207ebb51bee60c947dd24af890a83a6258b2850e2b422c86135ddbdd"
+        },
+        {
+          "path": "README.md",
+          "sha256": "fad040ab9b8953e6139f5e2bc404436944a1c4dbc816750c1f78662dce637767"
+        },
+        {
+          "path": "docs/portal/site.json",
+          "sha256": "87ffcb31aad4c4c3e8529ebd459d6f71495663af1ac21557bd0a5c2dedebab07"
+        },
+        {
+          "path": "docs/portal/pages/what-it-is.html",
+          "sha256": "7d4f653a221fd6316795162b3f6e2ea148c6f53078379be1435e18db9d2aec29"
+        },
+        {
+          "path": "docs/portal/pages/success-and-proof.html",
+          "sha256": "0f66f3f0b54104abad866240981bfa04d8bf1c4513bb1bbb853b25a67e04f2b1"
+        }
+      ],
+      "README_disposition": "present-correct",
+      "documentation_disposition": "present-correct",
+      "discovery_and_reason": "Unreleased change log expressly binds native and published-asset acceptance to separate qualified subjects; README retains immutable v0.4.0.0 asset/source pairing. No release/tag/assets changed.",
+      "transition": "prepublication-current",
+      "actual_published_state": "NOT_CLAIMED",
+      "independent_receiving": "PENDING"
+    }
+  ],
+  "unchanged_boundaries": [
+    "No published tag/release/asset mutation",
+    "No native behavior PASS by source prose",
+    "No universal research/method effectiveness or public corpus-completeness claim",
+    "No restoration of R001D historical waived model row14 or admission of prospective21–28"
+  ],
+  "discriminator": "Non-author final receiving must challenge whether each distinct source consequence has a truthful carrier/disposition and whether any current/native/release claim exceeds its subject. Existing public-claim gate0 is a separate lower-layer check, not semantic completeness.",
+  "evidence": [
+    "evidence/composed-repaired/public/producer.json",
+    "evidence/composed-repaired/retention/producer.json",
+    "evidence/composed-repaired/package/producer.json"
+  ],
+  "diagram_disposition": "NOT_APPLICABLE: no diagram, rendered layout or visual meaning changed; ordinary prose and links only."
+}

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Original74 finite source contract; no native-host acceptance claim."""
 import importlib.util
+import json
 import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,6 +45,10 @@ class Fixture(R.RecursiveFixture):
 
 
 class AdmissionCases(Fixture, unittest.TestCase):
+    # Complete retained original117 fixtures, selected only at construction.
+    # Current skills/engine and the existing other operands remain separate.
+    HISTORICAL_NATIVE_INTEGRATION_FIXTURES = True
+
     def test_complete_all_fixtures_skills_portal_optional_files_and_modes(self):
         for tree in ("fixtures", "skills", "docs/portal"):
             added = self.source / tree / ".hidden/.binary"
@@ -143,8 +150,30 @@ class AdmissionCases(Fixture, unittest.TestCase):
         self.assertGreaterEqual(final["recursive_inputs"]["resources"]["default_hygiene_bytes"] - second["default_hygiene_bytes"], 5 * 6 * 128)
 
     def test_deleted_invalid_utf8_line_cannot_hide_private_hygiene_allocation(self):
-        _, baseline = self.requirements()
+        populated, baseline = self.requirements()
         self.A.require_resource_capacity(baseline, self.session("baseline").LIMITS)
+        # Keep the complete populated subject. The second disposable copy
+        # differs only in the physical absence of the optional portal.
+        portal = self.source / "docs/portal"
+        probes = populated["recursive_inputs"]["projection"]["probes"]
+        self.assertEqual(probes["docs/portal"]["kind"], "DIRECTORY")
+        retained = {p: v for p, v in populated["files"].items() if not p.startswith("docs/portal/")}
+        self.assertEqual(len(populated["files"]) - len(retained), 54)
+        self.assertEqual(sum(v["bytes"] for p, v in populated["files"].items()
+                             if p.startswith("docs/portal/")), 548017)
+        reduced = self.base / "without-portal"
+        shutil.copytree(self.source, reduced, symlinks=True,
+                        ignore=lambda parent, names: ["portal"] if Path(parent) == portal.parent else [])
+        with mock.patch.object(self, "source", reduced):
+            witness, clean = self.requirements()
+            self.A.require_resource_capacity(clean, self.session("without-portal-baseline").LIMITS)
+        self.assertEqual(witness["files"], retained)
+        self.assertEqual(witness["recursive_inputs"]["projection"]["probes"]["docs/portal"]["kind"],
+                         "MISSING")
+        self.assertFalse(os.path.lexists(reduced / "docs/portal"))
+        recursive = sum(v["bytes"] for p, v in populated["files"].items()
+                        if p.startswith(("skills/", "fixtures/", "docs/portal/"))
+                        or p in ("README.md", "AGENTS.md"))
         cases = (("transcripts/audit-object-route-canary-transcript.md", b"AUDIT_VERIFY"),
                  ("negative-generic-roadmap.md", b"DMADV direction/design"))
         for index, (relative, marker) in enumerate(cases):
@@ -166,16 +195,39 @@ class AdmissionCases(Fixture, unittest.TestCase):
                 lower_bound = sum(len((name + ":" + str(n) + ": " + label + "\n").encode())
                                   for n in numbers)
                 path.write_bytes(raw)
-                _, reservation = self.requirements()
-                session = self.session("repaired-utf8-" + str(index))
-                with self.subTest(path=name):
-                    if index == 0:
-                        self.assertGreater(lower_bound, session.LIMITS["stream_bytes"])
-                    self.assertGreaterEqual(reservation["max_stderr_bytes"], lower_bound)
-                    with self.assertRaisesRegex(ValueError, "capacity"):
-                        session.run()
-                    self.assertEqual(session.dispatch_count, 0)
-                    self.assertEqual(list(session.output.rglob("dispatch.json")), [])
+                with self.subTest(path=name, portal="present"):
+                    self.assertLessEqual(len(raw), 1024**2)
+                    self.assertGreater(recursive + len(raw) - len(original), 8 * 1024**2)
+                    refusal = r"\Acombined recursive source entry/byte bound exceeded\Z"
+                    with self.assertRaisesRegex(ValueError, refusal):
+                        self.requirements()
+                    full = self.session("populated-" + str(index))
+                    with self.assertRaisesRegex(ValueError, refusal):
+                        full.run()
+                    self.assertEqual(full.dispatch_count, 0)
+                    self.assertEqual(list(full.output.rglob("dispatch.json")), [])
+
+                with self.subTest(path=name, portal="absent"), mock.patch.object(self, "source", reduced):
+                    twin = reduced / name
+                    self.assertEqual(twin.read_bytes(), original)
+                    try:
+                        twin.write_bytes(raw)
+                        self.assertEqual(twin.read_bytes(), path.read_bytes())
+                        state, reservation = self.requirements()
+                        self.assertEqual(state["recursive_inputs"]["projection"]["probes"]
+                                         ["docs/portal"]["kind"], "MISSING")
+                        session = self.session("repaired-utf8-" + str(index))
+                        if index == 0:
+                            self.assertGreater(lower_bound, session.LIMITS["stream_bytes"])
+                        self.assertGreaterEqual(reservation["max_stderr_bytes"], lower_bound)
+                        self.assertGreater(reservation["required_bytes"], session.LIMITS["scratch_bytes"])
+                        with self.assertRaisesRegex(
+                                ValueError, r"\Afinite-leaf temporary write set exceeds scratch capacity\Z"):
+                            session.run()
+                        self.assertEqual(session.dispatch_count, 0)
+                        self.assertEqual(list(session.output.rglob("dispatch.json")), [])
+                    finally:
+                        twin.write_bytes(original)
             finally:
                 path.write_bytes(original)
 
@@ -253,6 +305,71 @@ class AdmissionCases(Fixture, unittest.TestCase):
             (self.source / "fixtures" / (".total-" + str(index))).write_bytes(b"x" * bounds["file_bytes"])
         with self.assertRaisesRegex(ValueError, "bound"):
             self.snapshot()
+
+
+class ConstructionSelectionCases(unittest.TestCase):
+    def test_only_native_admission_opts_in_and_terminal_entry_stays_compatible(self):
+        self.assertIs(AdmissionCases.HISTORICAL_NATIVE_INTEGRATION_FIXTURES, True)
+        self.assertIs(AdmissionCases.HISTORICAL_TERMINAL_FIXTURES, False)
+        self.assertIs(AdmissionCases.SOURCE_ADMISSION_ONLY, True)
+        self.assertIs(AdmissionCases._historical_fixtures_constructor(), R.H.copy_original117_admission_fixtures)
+        for fixture in (Fixture, LiveCases):
+            with self.subTest(fixture=fixture.__name__):
+                self.assertIs(fixture.HISTORICAL_NATIVE_INTEGRATION_FIXTURES, False)
+                self.assertIs(fixture.HISTORICAL_TERMINAL_FIXTURES, False)
+                self.assertIsNone(fixture._historical_fixtures_constructor())
+        self.assertIs(LiveCases.SOURCE_ADMISSION_ONLY, False)
+        self.assertIs(R.TerminalAdmission.HISTORICAL_NATIVE_INTEGRATION_FIXTURES, False)
+        self.assertIs(R.TerminalAdmission._historical_fixtures_constructor(), R.H.copy_original117_terminal_fixtures)
+
+    def test_native_historical_selection_refuses_other_profile_live_or_ambiguous_flags(self):
+        for profile, admission, terminal in ((R.CAPABILITY, True, False),
+                                             (PROFILE, False, False), (PROFILE, True, True)):
+            fixture = type("InvalidHistoricalSelection", (R.RecursiveFixture,), dict(
+                PROFILE=profile, SOURCE_ADMISSION_ONLY=admission,
+                HISTORICAL_NATIVE_INTEGRATION_FIXTURES=True, HISTORICAL_TERMINAL_FIXTURES=terminal))
+            with self.subTest(profile=profile, admission=admission, terminal=terminal):
+                with self.assertRaisesRegex(ValueError, "exclusive source-admission selection"):
+                    fixture._historical_fixtures_constructor()
+
+
+@unittest.skipUnless(os.name == "posix", "complete current POSIX source acquisition")
+class CurrentSourceCases(unittest.TestCase):
+    def test_actual_current_native_recursive_population_keeps_the_original_bound(self):
+        helper, _ = R.shared.load("current_native_bounds", R.HELPER)
+        contract = helper.contract_for(PROFILE)["recursive"]
+        bounds = contract["bounds"]
+        root_sizes = {name: [path.stat().st_size for path in (ROOT / name).rglob("*") if path.is_file()]
+                      for name in contract["roots"]}
+        optional_sizes = {name: (ROOT / name).stat().st_size for name in contract["optional_files"]
+                          if (ROOT / name).is_file()}
+        size = sum(map(sum, root_sizes.values())) + sum(optional_sizes.values())
+        limit = bounds["total_bytes"]
+        self.assertEqual(limit, 8 * 1024**2)
+        self.assertEqual(bounds["file_bytes"], 1024**2)
+        individually_over = any(sum(sizes) > limit or max(sizes, default=0) > bounds["file_bytes"]
+                                for sizes in root_sizes.values())
+        with mock.patch.object(R.P, "acquire_runtime", side_effect=AssertionError("unexpected current-source runtime")) as runtime, \
+                mock.patch.object(R.Q.VerifierTaskSession, "_execute", side_effect=AssertionError("unexpected current-source dispatch")) as dispatch, \
+                mock.patch.object(subprocess, "Popen", side_effect=AssertionError("unexpected current-source launch")) as launch:
+            if individually_over:
+                with self.assertRaisesRegex(ValueError, "^source input byte/entry bound exceeded$"):
+                    helper.snapshot_recursive_inputs(R.P, ROOT, {}, contract)
+                outcome = "REFUSED_OVER_BOUND"
+            elif size > limit:
+                with self.assertRaisesRegex(ValueError, "combined recursive source entry/byte bound"):
+                    helper.snapshot_recursive_inputs(R.P, ROOT, {}, contract)
+                outcome = "REFUSED_OVER_BOUND"
+            else:
+                helper.snapshot_recursive_inputs(R.P, ROOT, {}, contract)
+                outcome = "SOURCE_ACQUIRED_ONLY"
+        runtime.assert_not_called()
+        dispatch.assert_not_called()
+        launch.assert_not_called()
+        print(json.dumps(dict(scope="CURRENT_NATIVE_RECURSIVE_SOURCE_ONLY", profile=PROFILE,
+            bytes=size, limit=limit, root_bytes={name: sum(sizes) for name, sizes in root_sizes.items()},
+            optional_file_bytes=optional_sizes, result=outcome, runtime=False, native_authority=False,
+            runtime_calls=runtime.call_count, dispatch_calls=dispatch.call_count, launch_calls=launch.call_count), sort_keys=True))
 
 
 class LiveCases(Fixture, R.RecursiveLiveFixture, unittest.TestCase):

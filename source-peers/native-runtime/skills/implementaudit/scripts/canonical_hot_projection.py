@@ -48,14 +48,46 @@ _V2_DESCRIPTOR_KEYS = {"role", "source_role", "source_pointer", "source_sha256",
                         "blob_oid", "record_id", "record_sha256", "owner"}
 _V2_POINTER_KEYS = _V2_DESCRIPTOR_KEYS | {"schema_version", "archive_ref", "archive_manifest_oid",
                                          "archive_manifest_sha256", "authority", "preparation_generation_id"}
+# Compact archive-group profile: one reference per archive per body (canonical-pair.v3).
+_V3_BODY_SCHEMA = "implementaudit.canonical-pair.v3"
+_V3_GROUP_SCHEMA = "implementaudit.typed-archive-group.v1"
+_V3_GROUP_POPULATION = "WHOLE_PAIR_AND_ALL_TYPED_HISTORY"
+_V3_GROUP_KEYS = {"schema_version", "authority", "archive_ref", "archive_manifest_oid",
+                  "archive_manifest_sha256", "preparation_generation_id", "population", "record_count"}
 _V2_PREIMAGE_KEYS = {"schema_version", "authority_ceiling", "state_bytes", "roadmap_bytes", "bodies",
                      "payload", "owner_map", "artifacts", "source_hashes", "current_continuity",
                      "current_receipt_ref_oid", "archive_population", "protected_manifest"}
 _V2_CANDIDATE_KEYS = {"schema_version", "authority_ceiling", "state_bytes", "roadmap_bytes", "payload",
                       "source_hashes", "owner_map", "artifact_refs", "predecessor_continuity", "transition",
                       "archive_pointers", "protected_manifest", "limits"}
-_V2_RECORD_STATES = {"OPEN", "BLOCKED", "DONE", "DEFERRED", "UNVERIFIED", "PRESERVED", "ACTIVE",
-                      "SATISFIED", "EXPIRED", "SUPERSEDED", "REVOKED", "UNRESOLVED"}
+# columns-v1 codec tables: the single ordered definition of eligible row fields and vocabularies.
+_V4_KEY, _V4_ENCODING = "protected_row_encoding", "columns-v1"
+# columns-v2 preserves all v1 rows and packs only these closed scalar envelopes.
+_V5_ENCODING = "columns-v2"
+_V5_ENVELOPES = {
+    "continuity": "boundary continuity_epoch expected_receipt_ref expected_receipt_schema invalidation_oid "
+                  "predecessor_receipt_ref_oid projection_generation_id reconciled".split(),
+    "transition": "boundary continuity_epoch expected_receipt_ref expected_receipt_schema failed_projection_generation_id "
+                  "failed_transition_epoch failed_transition_receipt_ref_oid invalidation_oid predecessor_epoch "
+                  "predecessor_generation_id predecessor_receipt_ref_oid projection_generation_id reconciled "
+                  "schema_version transition_kind".split(),
+}
+_V5_NULLABLE = {"invalidation_oid", "predecessor_receipt_ref_oid", "failed_projection_generation_id",
+                "failed_transition_epoch", "failed_transition_receipt_ref_oid"}
+_V4_ROW = "record_id status description scope evidence_refs "
+_V4_I, _V4_T, _V4_G, _V4_D = [(columns.split(), {name: codes.split() for name, codes in enums.items()}) for columns, enums in (
+    ("record_id issuer subject scope applicability status evidence_refs issued_epoch expires_at supersedes",
+     {"applicability": "APPLIES DOES_NOT_APPLY UNRESOLVED", "status": "ACTIVE SATISFIED SUPERSEDED REVOKED EXPIRED AMBIGUOUS"}),
+    ("record_id kind status scope evidence_refs", {"kind": "ONE_SHOT MARKER HANDOFF EXTERNAL_EFFECT",
+                                                   "status": "PLANNED PENDING ISSUED CONSUMED BLOCKED CANCELLED NOT_GRANTED"}),
+    (_V4_ROW, {"status": "OPEN BLOCKED DONE DEFERRED UNVERIFIED PRESERVED ACTIVE SATISFIED EXPIRED SUPERSEDED REVOKED UNRESOLVED"}),
+    (_V4_ROW + "revisit_trigger", {"status": "DEFERRED READY DONE BLOCKED"}))]
+_V4_KINDS = dict(zip("one_shots markers handoffs external_effects".split(), _V4_T[1]["kind"]))
+_V4_LISTS = ([("STATE", name, None, _V4_I) for name in ("instructions", "authorisations")]
+             + [("STATE", "terminal", name, _V4_T) for name in _V4_KINDS]
+             + [("STATE", name, None, _V4_G) for name in "andons original_reds non_verdicts evidence_ceilings steers".split()]
+             + [("ROADMAP", "obligations", None, _V4_G), ("ROADMAP", "deferrals", None, _V4_D)])
+PROTECTED_EXPANSION_LIMIT = 67108864 // 12   # rotation source-memory admission / reserve
 _V2_BOUNDARIES = {"host-reported-compaction", "new-session", "handoff-resume", "manual-resume",
                    "inferred-context-gap", "canonical-state-rotation"}
 _V2_NATIVE_BOUNDARIES = _V2_BOUNDARIES - {"canonical-state-rotation"}
@@ -206,26 +238,22 @@ def _v2_records(value: object, keys: set[str], label: str) -> Sequence[Mapping[s
 
 
 def _v2_instruction_rows(value: object) -> None:
-    rows = _v2_records(value, {"record_id", "issuer", "subject", "scope", "applicability", "status",
-                               "evidence_refs", "issued_epoch", "expires_at", "supersedes"}, "instruction")
-    for row in rows:
+    columns, codes = _V4_I
+    for row in _v2_records(value, set(columns), "instruction"):
         for key in ("issuer", "subject", "scope"):
             _v2_string(row[key], "instruction " + key)
-        _v2_enum(row["applicability"], {"APPLIES", "DOES_NOT_APPLY", "UNRESOLVED"}, "applicability")
-        _v2_enum(row["status"], {"ACTIVE", "SATISFIED", "SUPERSEDED", "REVOKED", "EXPIRED", "AMBIGUOUS"}, "instruction status")
+        _v2_enum(row["applicability"], codes["applicability"], "applicability")
+        _v2_enum(row["status"], codes["status"], "instruction status")
         _v2_epoch(row["issued_epoch"])
         _v2_string(row["expires_at"], "instruction expires_at", nullable=True)
         _v2_strings(row["supersedes"], "instruction supersedes")
 
 
 def _v2_general_rows(value: object, *, deferred: bool = False) -> None:
-    keys = {"record_id", "status", "description", "scope", "evidence_refs"}
-    if deferred:
-        keys.add("revisit_trigger")
-    for row in _v2_records(value, keys, "protected record"):
-        _v2_enum(row["status"], {"DEFERRED", "READY", "DONE", "BLOCKED"} if deferred else _V2_RECORD_STATES,
-                  "protected status")
-        for key in ("description", "scope") + (("revisit_trigger",) if deferred else ()):
+    columns, codes = _V4_D if deferred else _V4_G
+    for row in _v2_records(value, set(columns), "protected record"):
+        _v2_enum(row["status"], codes["status"], "protected status")
+        for key in columns[2:4] + columns[5:]:    # description, scope[, revisit_trigger]
             _v2_string(row[key], "protected " + key)
 
 
@@ -352,6 +380,10 @@ def _v2_pending_rows(value: object) -> None:
         _v2_enum(retry["state"], {"NONE", "ORIGINAL_OCCURRENCE", "SUPPORTED_RETRY"}, "retry state")
         _v2_string(retry["original_occurrence_id"], "retry original occurrence", nullable=retry["state"] == "NONE")
         _v2_string(retry["supported_evidence_ref"], "retry evidence", nullable=retry["state"] != "SUPPORTED_RETRY")
+        if retry["state"] == "SUPPORTED_RETRY":
+            retained = [row["selected_occurrence_id"], *row["prior_occurrence_ids"]]
+            _v2_require(retry["original_occurrence_id"] in retained,
+                        "supported retry lacks its retained original occurrence")
         _v2_require(type(row["completed"]) is bool and type(row["audit_state_required"]) is bool, "pending booleans must be exact")
         _v2_require(not (row["completed"] and row["boundary_kind"] == "host-reported-compaction") or row["audit_state_required"],
                     "completed host compaction must retain audit-state requirement, even when epoch/currentness unresolved")
@@ -407,12 +439,12 @@ def _v2_payload_schema(payload: object) -> None:
     _v2_enum(continuation["route"], {"ordinary", "recovery", "handoff"}, "continuation route")
     _v2_instruction_rows(state["instructions"])
     _v2_instruction_rows(state["authorisations"])
-    terminal = _v2_object(state["terminal"], {"one_shots", "markers", "handoffs", "external_effects"}, "terminal")
-    kinds = {"one_shots": "ONE_SHOT", "markers": "MARKER", "handoffs": "HANDOFF", "external_effects": "EXTERNAL_EFFECT"}
-    for group, kind in kinds.items():
-        for row in _v2_records(terminal[group], {"record_id", "kind", "status", "scope", "evidence_refs"}, "terminal record"):
+    terminal = _v2_object(state["terminal"], set(_V4_KINDS), "terminal")
+    columns, codes = _V4_T
+    for group, kind in _V4_KINDS.items():
+        for row in _v2_records(terminal[group], set(columns), "terminal record"):
             _v2_require(row["kind"] == kind, "terminal record kind mismatch")
-            _v2_enum(row["status"], {"PLANNED", "PENDING", "ISSUED", "CONSUMED", "BLOCKED", "CANCELLED", "NOT_GRANTED"}, "terminal status")
+            _v2_enum(row["status"], codes["status"], "terminal status")
             _v2_string(row["scope"], "terminal scope")
     for group in ("andons", "original_reds", "non_verdicts", "evidence_ceilings", "steers"):
         _v2_general_rows(state[group])
@@ -573,7 +605,7 @@ def _v2_render(body: Mapping[str, object], action: str, identity: Mapping[str, o
             + "|---|---|---|---|---|---|\n| " + current["continuity_epoch"] + " | " + current["boundary"]
             + " | not measured | `" + identity["candidate"] + "` / `" + identity["tree"]
             + "` | yes | exact source facts |\n\n```json\n")
-    return text.encode("utf-8") + _v2_canonical(body) + b"\n```\n"
+    return text.encode("utf-8") + _v2_canonical(_v5_wire_body(body)) + b"\n```\n"
 
 
 def _v2_load_body(raw: object, role: str) -> Mapping[str, object]:
@@ -598,11 +630,113 @@ def _v2_load_body(raw: object, role: str) -> Mapping[str, object]:
         body = _v2_json_module.loads(lines[16], object_pairs_hook=unique, parse_float=forbidden, parse_constant=forbidden)
     except (ValueError, RecursionError) as exc:
         raise ProjectionV2Error("canonical JSON body is invalid") from exc
-    _v2_object(body, _V2_BODY_KEYS, "canonical body")
-    _v2_require(body["schema_version"] == _V2_BODY_SCHEMA and body["role"] == role, "canonical schema/role mismatch")
+    _v2_object(body, _V2_BODY_KEYS | ({_V4_KEY} & set(body) if isinstance(body, dict) else set()), "canonical body")
+    _v2_require(body.get(_V4_KEY, _V4_ENCODING) in (_V4_ENCODING, _V5_ENCODING), "UNKNOWN_PROTECTED_ROW_ENCODING: " + role)
+    _v2_require(body["schema_version"] in (_V2_BODY_SCHEMA, _V3_BODY_SCHEMA) and body["role"] == role, "canonical schema/role mismatch")
     _v2_string(body["pair_id"], "pair identity")
     _v2_require(_v2_canonical(body).decode("utf-8") == lines[16], "JSON body is not canonical exact bytes")
     return body
+
+
+def _v5_wire_body(body):
+    if body.get(_V4_KEY) != _V5_ENCODING:
+        return body
+    wire = dict(body)
+    for name, columns in _V5_ENVELOPES.items():
+        value = body[name]
+        if name == "transition" and value is None:
+            continue
+        _v2_object(value, set(columns), "compact " + name)
+        wire[name] = [value[column] for column in columns]
+    return wire
+
+
+def _v5_envelope_charge(bodies):
+    charge = 0
+    for role, body in bodies.items():
+        for name, columns in _V5_ENVELOPES.items():
+            value = body[name]
+            if name == "transition" and value is None:
+                continue
+            where = role + " /" + name
+            _v2_require(type(value) is list and len(value) == len(columns), "PROTECTED_ENVELOPE_WIDTH: " + where)
+            for column, item in zip(columns, value):
+                _v2_require(type(item) is bool if column == "reconciled" else
+                            type(item) is str or item is None and column in _V5_NULLABLE,
+                            "PROTECTED_ENVELOPE_TYPE: " + where + "/" + column)
+                charge += len(column) + 3
+    return charge
+
+
+def _v5_semantic_bodies(bodies):
+    # Caller has charged both complete wire files and every expansion first.
+    if bodies["STATE"].get(_V4_KEY) != _V5_ENCODING:
+        return bodies
+    return {role: dict(body, **{name: None if body[name] is None else dict(zip(columns, body[name]))
+                               for name, columns in _V5_ENVELOPES.items()}) for role, body in bodies.items()}
+
+
+def _v4_intake(bodies, wire_bytes, limit):
+    # Absent profile keeps incumbent intake. Compact profiles charge all row and
+    # envelope expansion before allocation; semantic validators remain unchanged.
+    payload = {role: body["payload"] for role, body in bodies.items()}
+    present = {_V4_KEY in body for body in bodies.values()}
+    if present == {False}:
+        return payload
+    _v2_require(present == {True} and len({body[_V4_KEY] for body in bodies.values()}) == 1,
+                "MIXED_PROTECTED_ROW_ENCODING")
+    _v2_require(len({body["schema_version"] for body in bodies.values()}) == 1, "mixed canonical-pair v2/v3 bodies refused")
+    for role, groups in _V2_GROUP_OWNERS.items():
+        owners = dict(groups, native_guards=role + ".md", **{"native_episode": "R0033/continuity"} if role == "STATE" else {})
+        found = payload[role]
+        _v2_require(isinstance(found, Mapping) and set(groups) <= set(found) <= set(owners), "PROTECTED_GROUP_PLACEMENT: " + role)
+        for name, group in found.items():
+            _v2_require(isinstance(group, Mapping) and set(group) == {"owner", "value"} and group["owner"] == owners[name],
+                        "PROTECTED_GROUP_OWNER: %s %s" % (role, name))
+    lists, charge = [], wire_bytes
+    if bodies["STATE"][_V4_KEY] == _V5_ENCODING:
+        charge += _v5_envelope_charge(bodies)
+    for role, group, sub, (columns, codes) in _V4_LISTS:
+        rows, where = payload[role][group]["value"], "%s /payload/%s/value/" % (role, group)
+        if sub:
+            _v2_require(isinstance(rows, Mapping) and set(rows) == set(_V4_KINDS), "PROTECTED_ROW_REPRESENTATION: " + where)
+            rows, where = rows[sub], where + sub + "/"
+        _v2_require(type(rows) is list, "PROTECTED_ROW_REPRESENTATION: " + where)
+        for index, row in enumerate(rows):
+            at = where + str(index)
+            _v2_require(type(row) is list, "PROTECTED_ROW_REPRESENTATION: " + at)
+            _v2_require(len(row) == len(columns), "PROTECTED_ROW_WIDTH: " + at)
+            for column, value in zip(columns, row):
+                charge += len(column) + 3
+                if column in codes:
+                    _v2_require(type(value) is int and 0 <= value < len(codes[column]), "PROTECTED_COLUMN_CODE: " + at)
+                    charge += len(codes[column][value]) + 2 - len(str(value))
+                else:
+                    _v2_require(type(value) is list and all(type(item) is str for item in value)
+                                if column in ("evidence_refs", "supersedes") else
+                                type(value) is str or value is None and column == "expires_at",
+                                "PROTECTED_COLUMN_TYPE: " + at + " " + column)
+            _v2_require(not sub or codes["kind"][row[1]] == _V4_KINDS[sub], "PROTECTED_TERMINAL_KIND: " + at)
+        lists.append(rows)
+    _v2_require(charge <= limit, "PROTECTED_EXPANSION_BOUND: %d > %d" % (charge, limit))
+    expanded, lists = _v2_clone((payload, lists))   # one deep copy keeps the resolved lists inside it
+    for rows, (_role, _group, _sub, (columns, codes)) in zip(lists, _V4_LISTS):
+        rows[:] = [{c: codes[c][v] if c in codes else v for c, v in zip(columns, row)} for row in rows]
+    _v2_require(_v2_canonical(encode_protected_rows_v1(expanded)) == _v2_canonical(payload), "NONCANONICAL_PROTECTED_ROW_ENCODING")
+    return expanded
+
+
+def encode_protected_rows_v1(payload):
+    """Validated keyed payload -> columns-v1 wire; rechecks row keys and enums only."""
+    wire = _v2_clone(payload)
+    for role, group, sub, (columns, codes) in _V4_LISTS:
+        rows = wire[role][group]["value"]
+        rows = rows[sub] if sub else rows
+        _v2_require(all(isinstance(row, Mapping) and set(row) == set(columns) for row in rows),
+                    "PROTECTED_ROW_REPRESENTATION: " + group)
+        _v2_require(all(row[c] in codes[c] for row in rows for c in codes), "PROTECTED_COLUMN_CODE: " + group)
+        rows[:] = [[codes[c].index(row[c]) if c in codes else row[c] for c in columns] for row in rows]
+    return wire
 
 
 def _v2_history(value: object) -> None:
@@ -642,17 +776,73 @@ def _v2_archive_pointer(row: object, controller: str) -> None:
                     and row["record_sha256"] == row["source_sha256"], "whole-pair archive descriptor mismatch")
 
 
+def _v3_is_group(row: object) -> bool:
+    return isinstance(row, Mapping) and row.get("schema_version") == _V3_GROUP_SCHEMA
+
+
+def _v3_archive_group(row: object, controller: str) -> None:
+    """Structure only: parse never establishes a group; Expand over a verified archive does."""
+    _v2_object(row, _V3_GROUP_KEYS, "typed archive group")
+    _v2_require(row["schema_version"] == _V3_GROUP_SCHEMA and row["authority"] == "ARCHIVED_ONLY_HISTORY"
+                and row["population"] == _V3_GROUP_POPULATION, "archive group authority/schema/population mismatch")
+    _v2_epoch(row["preparation_generation_id"])
+    _v2_require(row["archive_ref"] == "refs/implementaudit/state-archives/" + controller + "/" + row["preparation_generation_id"],
+                "archive group ref is not the exact prepared generation scope")
+    _v2_digest(row["archive_manifest_sha256"], "archive_manifest_sha256")
+    _v2_digest(row["archive_manifest_oid"], "archive_manifest_oid", oid=True)
+    _v2_integer(row["record_count"], "archive group record count", 2)
+
+
+def _expand_archive_group_v1(group: Mapping[str, object], archived_preimage: Mapping[str, object]) -> list[dict[str, object]]:
+    """Expand(group, verified archive source) -> the incumbent v2 pointer population.
+
+    Pure: the caller must have verified the archive and supply its parsed source
+    preimage. Direct population only; earlier archives are never reimported.
+    Semantics are frozen for typed-archive-group.v1 by the committed golden
+    fixtures/canonical-state-rotation/v3/expand-golden.json; changing any row
+    requires a new group schema version, never a silent reader change.
+    """
+    controller = archived_preimage["payload"]["STATE"]["identity"]["value"]["controller_id"]
+    _v3_archive_group(group, controller)
+    _v2_require(group["preparation_generation_id"] == _v2_next(archived_preimage["current_continuity"]["projection_generation_id"]),
+                "archive group generation is not the archived source's exact successor")
+    population = archived_preimage["archive_population"]
+    _v2_require(group["record_count"] == len(population), "archive group record count differs from the direct population")
+    rows = [{**_v2_clone(entry), "schema_version": _V2_POINTER_SCHEMA, "archive_ref": group["archive_ref"],
+             "archive_manifest_oid": group["archive_manifest_oid"], "archive_manifest_sha256": group["archive_manifest_sha256"],
+             "preparation_generation_id": group["preparation_generation_id"], "authority": "ARCHIVED_ONLY_HISTORY"}
+            for entry in population]
+    _v2_require(len({(row["source_role"], row["source_pointer"]) for row in rows}) == len(rows), "duplicate direct archive member")
+    for row in rows:
+        _v2_archive_pointer(row, controller)
+    return rows
+
+
 def _v2_existing_archives(bodies: Mapping[str, object], controller: str) -> list[dict[str, object]]:
+    schemas = {bodies[role]["schema_version"] for role in ("STATE", "ROADMAP")}
+    _v2_require(len(schemas) == 1, "mixed canonical-pair v2/v3 bodies refused")
+    grouped = schemas == {_V3_BODY_SCHEMA}
     population = {}
     for role in ("STATE", "ROADMAP"):
         rows = _v2_list(bodies[role]["archive_pointers"], "existing archives")
         seen = set()
         for row in rows:
-            _v2_archive_pointer(row, controller)
+            if grouped and _v3_is_group(row):
+                _v3_archive_group(row, controller)
+            else:
+                _v2_archive_pointer(row, controller)
             identity = _v2_canonical(row)
             _v2_require(identity not in seen, "duplicate existing archive within one source")
             seen.add(identity)
             population[identity] = _v2_clone(row)
+    if grouped:
+        _v2_require(_v2_canonical(bodies["STATE"]["archive_pointers"]) == _v2_canonical(bodies["ROADMAP"]["archive_pointers"]),
+                    "paired archive references disagree")
+        group_refs = [row["archive_ref"] for row in population.values() if _v3_is_group(row)]
+        _v2_require(group_refs, "v3 pair without an archive group refused")
+        _v2_require(len(set(group_refs)) == len(group_refs), "conflicting archive groups for one archive")
+        _v2_require(all(row["archive_ref"] not in group_refs for row in population.values() if not _v3_is_group(row)),
+                    "archive represented both as a group and as expanded pointers")
     return [population[key] for key in sorted(population)]
 
 
@@ -741,7 +931,7 @@ def _v2_population(bodies: Mapping[str, object], raw: Mapping[str, bytes]) -> li
 
 
 # Generated unchanged from the existing R0033 frozen export contract.
-NATIVE_EPISODE_CONTRACT_SHA256 = 'a5ada93e0093d5cb5780d7fcfbe3b372e7defa0f4affedea3cebd3f3582104d2'
+NATIVE_EPISODE_CONTRACT_SHA256 = '17a0b4f6ee7590f010d43fe267d25af52c946111a298653e321767beae2088bb'
 def _v2_validate_native_export(value):
     import hashlib, json, re
     from datetime import datetime
@@ -846,7 +1036,8 @@ def _v2_validate_native_export(value):
             'compaction-audit-pending.py', 'compaction-result-observation.py',
             'compaction-source-owner-codex-app.py', 'codex-recovery-native-reader.py',
             'bounded_file_custody.py', 'bounded_native_reader.py', 'bounded_source_owner.py',
-            'host-session-binding.py', 'route-transaction.py'))
+            'host-session-binding.py', 'route-transaction.py',
+            'compaction-prior-protocol.py', 'compaction-prior-mcp.py'))
         require(type(pins) is dict and len(pins) == len(required) and
             all(type(key) is str and 0 < len(key) <= 256 and type(item) is str and
                 re.fullmatch('[0-9a-f]{64}', item) for key, item in pins.items()),
@@ -948,9 +1139,416 @@ def _v2_validate_native_export(value):
         return value
     return validate_frozen_episode_export_v1(value)
 
+
+# Additive historical mechanical profile. Its source hash is an independently
+# reviewed CAP writer identity, never a manifest or a caller-selected evaluator.
+NATIVE_CHECKPOINT_WRITER_SHA256 = '4337c48a50bb96b7a96394758b75e92bf72ee36aa91eeb9b15071e7f882c2b2e'
+NATIVE_CHECKPOINT_HISTORICAL_WRITERS = ('8179efcd7ee6fbda6d1655918f8944a1b92ffd9563c9d806d6c385bcd54c942e',)
+NATIVE_CHECKPOINT_PROFILE = 'implementaudit.protected-native-checkpoints-reference.v1'
+NATIVE_CHECKPOINT_COMPACT_PROFILE = 'implementaudit.protected-native-checkpoints-reference.v2'
+NATIVE_CHECKPOINT_FILES = {name: ('dg18-native-' + name.lower(), 'native-' + name.lower() + '.json')
+                         for name in ('export', 'capture', 'facts', 'W0', 'K1', 'K2', 'K3')}
+
+
+def read_retained_dg18_discharge_v1(claim, context, denial_oid):
+    """Receive one completed D obligation, without live native/store currentness.
+
+    The canonical denial ref remains present. This pure historical proof only
+    discharges that original operation; ordinary CLAIM admission/CAS guards
+    still govern every new writer and no native sender permission is returned.
+    """
+    import hashlib
+    repo = context['repo']
+    ref = 'refs/implementaudit/dg18-maintenance-denials/' + context['controller']
+    def blob(oid):
+        _v2_require(type(oid) is str and len(oid) == 40 and
+            all(c in '0123456789abcdef' for c in oid) and
+            claim.git(repo, 'cat-file', '-t', oid).strip() == b'blob' and
+            0 < int(claim.git(repo, 'cat-file', '-s', oid)) <= 2 * 1024 * 1024,
+            'discharge retained blob bound')
+        claim.require_anchor(context, oid)
+        return claim.read_blob(repo, oid)
+    _v2_require(claim.read_ref(repo, ref) == denial_oid, 'discharge discovery changed')
+    terminal = claim.decode_json(blob(denial_oid))
+    if terminal.get('schema') == 'implementaudit.dg18-maintenance-denial.v1':
+        return None
+    _v2_object(terminal, {'schema','authority_ceiling','original_denial_oid','operation','release_record'}, 'discharge terminal')
+    _v2_require(terminal['schema'] == 'implementaudit.dg18-maintenance-denial.v2' and
+        terminal['authority_ceiling'] == 'NONE', 'discharge terminal authority')
+    original = claim.decode_json(blob(terminal['original_denial_oid']))
+    _v2_object(original, {'schema','authority_ceiling','operation_id','owner','original_w0','selection_sha256',
+        'writer_sha256','original_R0','controller_oid','w0_digest'}, 'discharge original denial')
+    _v2_require(original['schema'] == 'implementaudit.dg18-maintenance-denial.v1' and
+        original['authority_ceiling'] == 'NONE', 'discharge original denial authority')
+    operation = terminal['operation']
+    _v2_object(operation, {'schema','registry_id','operation_id','owner','writer_sha256','selection_sha256',
+        'original_w0','state','history','governor_context_evidence','delegated_cause','effect_entitlement',
+        'interval_guard','authority_ceiling','record_digest','health_spend','effects'}, 'discharge operation')
+    _v2_require(type(operation) is dict and operation.get('schema') == 'implementaudit.dg18-maintenance-operation.v5' and
+        operation.get('state') == 'D_HELD' and operation.get('authority_ceiling') == operation.get('effect_entitlement') == 'NONE' and
+        operation['registry_id'] == 'DG18-POST-D-MAINTENANCE' and operation['interval_guard'] == 'NOT_IMPLEMENTED' and
+        operation['governor_context_evidence'] == operation['delegated_cause'] == 'UNPROVED' and
+        operation.get('writer_sha256') == NATIVE_CHECKPOINT_WRITER_SHA256 and
+        operation.get('record_digest') == _v2_sha(_v2_canonical({k:v for k,v in operation.items() if k != 'record_digest'})),
+        'discharge operation authority or identity')
+    _v2_require(all(operation[key] == original[key] for key in
+        ('operation_id','original_w0','selection_sha256','writer_sha256')) and
+        operation['owner'] == original['owner']['pending_owner'], 'discharge original operation changed')
+    owner = original['owner']
+    _v2_object(owner, {'repository','controller','claim_id','run_root_identity','explicit_run_root','pending_owner'}, 'discharge canonical owner')
+    _v2_require(operation['operation_id'] == 'sha256:' + _v2_sha(_v2_canonical({key:operation[key] for key in
+        ('registry_id','owner','writer_sha256','selection_sha256','original_w0')})) and
+        type(operation['history']) is list and [row.get('state') for row in operation['history']] ==
+        ['ARMED','C_JOINED','D_HELD'], 'discharge original operation history')
+    _v2_require(owner['repository'] == str(repo) and owner['controller'] == context['controller'] and
+        owner['claim_id'] == context['claim_id'] and owner['explicit_run_root'] == str(context['run_root']),
+        'discharge canonical owner changed')
+    cells = operation.get('effects')
+    _v2_require(type(cells) is list and 1 <= len(cells) <= 7, 'discharge cell bound')
+    order = ('B1_BOUND','HEALTH_PROVED','ROTATION_SPENT','ROTATED','RECEIVED','AUDIT_READY','RELEASED')
+    kinds = [cell.get('kind') for cell in cells]
+    _v2_require(len(set(kinds)) == len(kinds) and all(k in order for k in kinds) and
+        kinds == list(order), 'discharge cell order')
+    for cell in cells:
+        _v2_object(cell, {'schema','kind','operation_id','original_w0_sha256','k3_sha256','selection_sha256',
+            'pending_before_sha256','pending_before_revision','operands','authority_ceiling','record_digest'}, 'discharge cell')
+        _v2_require(cell['schema'] == 'implementaudit.dg18-maintenance-effect.v1' and
+            cell.get('authority_ceiling') == 'NONE' and cell.get('operation_id') == operation['operation_id'] and
+            cell.get('selection_sha256') == operation['selection_sha256'] and cell.get('original_w0_sha256') ==
+            operation['original_w0']['sha256'] and cell.get('record_digest') == _v2_sha(_v2_canonical(
+            {k:v for k,v in cell.items() if k != 'record_digest'})), 'discharge cell changed')
+    by_kind = {cell['kind']:cell for cell in cells}
+    spent = operation['health_spend']
+    _v2_object(spent, {'schema','effect','disposition','delivery','operation_id','original_w0_sha256','k3_sha256',
+        'selection_sha256','lifetime_sha256','pending_before_sha256','pending_before_revision','request',
+        'authority_ceiling','record_digest'}, 'discharge health spend')
+    _v2_require(spent['schema'] == 'implementaudit.dg18-health-spend.v1' and spent['effect'] == 'HEALTH_TURN' and
+        spent['disposition'] == 'SPENT_BEFORE_QUEUE' and spent['delivery'] == 'UNKNOWN' and spent['authority_ceiling'] == 'NONE' and
+        spent['operation_id'] == operation['operation_id'] and spent['original_w0_sha256'] == operation['original_w0']['sha256'] and
+        spent['selection_sha256'] == operation['selection_sha256'] and spent['record_digest'] == _v2_sha(_v2_canonical(
+        {k:v for k,v in spent.items() if k != 'record_digest'})), 'discharge health spend changed')
+    request = spent['request']
+    _v2_object(request, {'wire_bytes','wire_sha256','rpc_id','method','thread_id','model','params_sha256'}, 'discharge spent request')
+    _v2_require(request['method'] == 'turn/start' and type(request['wire_bytes']) is int and
+        0 < request['wire_bytes'] <= 256 * 1024 and type(request['rpc_id']) is int and request['rpc_id'] > 0 and
+        all(type(request[k]) is str and request[k] for k in ('thread_id','model')), 'discharge spent request bound')
+    for key in ('wire_sha256','params_sha256'):
+        _v2_digest(request[key], 'discharge request digest')
+    health,rotation,rotated,received = (by_kind[k] for k in ('HEALTH_PROVED','ROTATION_SPENT','ROTATED','RECEIVED'))
+    _v2_require(health['operands']['health_spend_digest'] == spent['record_digest'] and
+        all(health['operands'][k] == rotation['operands'][k] for k in ('ready_oid','grant_oid','reservation_id')) and
+        rotated['operands']['rotation_spend_digest'] == rotation['record_digest'] and
+        received['operands']['rotated_digest'] == rotated['record_digest'], 'discharge accepted health or receiving lineage changed')
+    release = by_kind['RELEASED']['operands']
+    _v2_object(release, {'claim_sha256','receipt_token','pointer_oid','epoch_oid','audit_ready_digest','opening_digest',
+        'route_record_oid','route_satisfaction','D','child_id','return_digest','acceptance_digest','join_sha256',
+        'episode_closure_sha256','pending_scope_sha256','state_sha256','roadmap_sha256','release_record'}, 'discharge release')
+    pin = terminal['release_record']
+    _v2_object(pin, {'blob_oid','bytes','sha256'}, 'discharge artifact pin')
+    raw = blob(pin['blob_oid'])
+    _v2_require(0 < pin['bytes'] <= 2 * 1024 * 1024 and len(raw) == pin['bytes'] and
+        hashlib.sha256(raw).hexdigest() == pin['sha256'] and release.get('release_record') == pin,
+        'discharge artifact bytes changed')
+    proof = claim.decode_json(raw)
+    _v2_object(proof, {'schema','authority_ceiling','operation_id','original_denial_oid','release_operands',
+        'accepted_export','assignment','D_observation','reentry'}, 'discharge artifact')
+    _v2_require(proof['schema'] == 'implementaudit.dg18-d-discharge.v1' and proof['authority_ceiling'] == 'NONE' and
+        proof['operation_id'] == operation['operation_id'] and proof['original_denial_oid'] == terminal['original_denial_oid'] and
+        proof['release_operands'] == {k:v for k,v in release.items() if k != 'release_record'},
+        'discharge artifact operation changed')
+    exported = proof['accepted_export']
+    _v2_validate_native_export(exported)
+    d, assignment = release['D'], proof['assignment']
+    _v2_object(assignment, {'child_id','scope','return','accepted','join'}, 'discharge assignment')
+    _v2_object(proof['D_observation'], {'id','kind','version','consumed_version','proof'}, 'discharge D observation')
+    _v2_require(exported['status'] == 'AVAILABLE' and exported['owner']['canonical_opening_digest'] == release['opening_digest'] and
+        exported['owner']['host_and_scope']['continuity_receipt'] == release['receipt_token'] and
+        exported['owner']['host_and_scope']['controller_id'] == context['controller'] and
+        exported['owner']['host_and_scope']['claim_id'] == context['claim_id'] and
+        exported['owner']['host_and_scope']['explicit_run_root'] == str(context['run_root']) and
+        exported['episode']['actual_child_identity']['thread_id'] == assignment['child_id'] == release['child_id'] and
+        exported['episode']['covered_boundary_versions'] == assignment['scope'] == [d] and
+        exported['episode']['result_digest'] == assignment['return']['return_digest'] == release['return_digest'] and
+        exported['episode']['acceptance_digest'] == _v2_sha(_v2_canonical(assignment['accepted'])) == release['acceptance_digest'] and
+        _v2_sha(_v2_canonical(assignment['join'])) == release['join_sha256'] and
+        exported['lifecycle']['join']['pending_consumed'] is True and
+        proof['D_observation']['consumed_version'] == d['version'] and
+        all(proof['D_observation'][key] == d[key] for key in ('id','kind','version')),
+        'discharge accepted D closure changed')
+    closure = {k:exported[k] for k in ('episode','occurrences','custody')} | {'lifecycle':{
+        k:exported['lifecycle'][k] for k in ('result','acceptance','join','source_terminal_release')}}
+    _v2_require(_v2_sha(_v2_canonical(closure)) == release['episode_closure_sha256'] and
+        release['audit_ready_digest'] == by_kind['AUDIT_READY']['record_digest'] and
+        by_kind['AUDIT_READY']['operands']['received_digest'] == by_kind['RECEIVED']['record_digest'] and
+        release['D'] == by_kind['AUDIT_READY']['operands']['D'], 'discharge accepted lineage changed')
+    reentry = proof['reentry']
+    _v2_object(reentry, {'scope','opening','binding','current_controller'}, 'discharge reentry')
+    route, opening = reentry['scope']['route'], reentry['opening']
+    _v2_require(route['decision'] == 'REQUIRED' and route['route_state'] == 'SATISFIED' and
+        route['record_oid'] == release['route_record_oid'] and reentry['scope']['satisfaction'] is not None and
+        reentry['scope']['satisfaction'] == release['route_satisfaction'] and opening['selected_child_role'] == 'audit-state' and
+        all(opening[k] == by_kind['AUDIT_READY']['operands'][k] for k in ('opening_digest','open_record_oid','open_record_identity')) and
+        _v2_sha(_v2_canonical(opening['host_and_scope'])) == by_kind['AUDIT_READY']['operands']['host_and_scope_sha256'] and
+        opening['host_and_scope']['continuity_receipt'] == reentry['binding']['applicable_continuity_receipt'] ==
+        reentry['current_controller']['continuity_receipt'] == release['receipt_token'] and
+        all(cell['operands']['claim_sha256'] == release['claim_sha256'] for cell in cells), 'discharge accepted reentry changed')
+    receipt_ref, receipt_oid = claim.split_receipt_token(context, release['receipt_token'])
+    blob(receipt_oid)
+    receipt = claim.read_receipt(context, release['receipt_token'])
+    pointer = claim.validate_pointer(context, claim.decode_json(blob(release['pointer_oid'])))
+    claim.receipt_matches_pointer(context, receipt, pointer, release['pointer_oid'])
+    epoch_ref = claim.epoch_ref(context,pointer['continuity_epoch'])
+    publication_ref = claim.publication_ref(context,pointer['continuity_epoch'])
+    epoch_oid = claim.read_ref(repo,epoch_ref)
+    publication_oid = claim.read_ref(repo,publication_ref)
+    blob(epoch_oid); blob(publication_oid)
+    epoch, actual_epoch = claim.read_epoch(context,pointer['continuity_epoch'])
+    publication, actual_publication = claim.read_publication(context,epoch,actual_epoch)
+    prepared = epoch['prepared']
+    b1 = by_kind['B1_BOUND']['operands']
+    _v2_require(actual_epoch == release['epoch_oid'] and actual_publication == publication_oid and
+        publication['pointer_oid'] == release['pointer_oid'] and pointer['archive_manifest_sha256'] == prepared['archive_manifest_sha256'] and
+        all(release[k] == pointer[k] for k in ('state_sha256','roadmap_sha256')) and
+        all(release[k] == by_kind['RECEIVED']['operands'][k] for k in ('receipt_token','pointer_oid','epoch_oid')),
+        'discharge original R2 changed')
+    _v2_require(all(cell['operands'][key] == pointer[key] for cell in (rotated,received) for key in
+        ('state_sha256','roadmap_sha256','protected_manifest_sha256','archive_manifest_sha256')) and
+        rotated['operands']['archive_manifest_oid'] == prepared['archive_manifest_oid'],
+        'discharge receiving projection hashes changed')
+    _v2_require(b1['original_R0'] == original['original_R0'] and b1['controller'] == context['controller'] and
+        b1['claim_id'] == context['claim_id'] and b1['run_root_identity'] == context['run_root_identity'] and
+        b1['receipt_ref']+'@'+b1['predicted_receipt_oid'] == prepared['predecessor']['receipt_ref']+'@'+
+        prepared['predecessor']['receipt_oid'] == rotated['operands']['predecessor_receipt'], 'discharge original B1 successor changed')
+    guards = claim.archive_retention_guards(context,prepared)
+    pair = claim.verify_generation(context,pointer)
+    native = pair['protected_manifest']['PRESERVED_PAYLOAD']['native_episode']
+    w0,k3 = native['values']['W0'],native['values']['K3']
+    _v2_require(k3['boundaries'][1]['scope'] == d and k3['boundaries'][1]['proof'] == proof['D_observation']['proof'] and
+        w0['owner'] == operation['owner'] and w0['checkpoint_digest'] == original['w0_digest'] and
+        w0['current_controller']['continuity_receipt'] == original['original_R0'] and
+        w0['current_controller']['controller_record_oid'] == original['controller_oid'] and
+        w0['selection_sha256'] == original['selection_sha256'] and w0['current_controller']['claim_id'] == context['claim_id'] and
+        w0['current_controller']['explicit_run_root'] == str(context['run_root']) and
+        any(row['field'].startswith('/native_episode/W0/') and row['source_sha256'] == original['original_w0']['sha256'] for row in native['owner_map']) and
+        any(row['field'].startswith('/native_episode/K3/') and row['source_sha256'] == by_kind['RELEASED']['k3_sha256'] for row in native['owner_map']),
+        'discharge original W0/K3/D changed')
+    _v2_require(spent['lifetime_sha256'] == _v2_sha(_v2_canonical(w0['lifetime'])) and
+        request['thread_id'] == w0['owner']['session_id'] and
+        all(cell['k3_sha256'] == spent['k3_sha256'] for cell in cells), 'discharge health original lifetime changed')
+    for row,stage in zip(operation['history'], ('W0','K2','K3')):
+        _v2_object(row, {'state','checkpoint','checkpoint_sha256','checkpoint_digest','pending_state_sha256',
+            'pending_revision','pending_scope'}, 'discharge operation history row')
+        captured = native['values'][stage]
+        _v2_require(row['checkpoint'] == stage and row['checkpoint_digest'] == captured['checkpoint_digest'] and
+            row['pending_state_sha256'] == captured['source_state_sha256'] and
+            any(item['field'].startswith('/native_episode/'+stage+'/') and item['source_sha256'] == row['checkpoint_sha256']
+                for item in native['owner_map']), 'discharge original history checkpoint changed')
+    expected = {ref:denial_oid, receipt_ref:receipt_oid, epoch_ref:epoch_oid, publication_ref:publication_oid,
+        prepared['archive_ref']:prepared['archive_manifest_oid'], **guards}
+    _v2_require(claim.read_refs(repo,expected) == expected, 'discharge retained references changed')
+    return {'schema':'implementaudit.dg18-maintenance-discharge.v1','status':'DG18_MAINTENANCE_DISCHARGED',
+        'operation_id':operation['operation_id'],'D':d,'denial_oid':denial_oid,'release_digest':by_kind['RELEASED']['record_digest'],
+        'receipt_token':release['receipt_token'],'authority_ceiling':'NONE','canonical_currentness':'NONE','effect_entitlement':'NONE'}
+
+
+def _v2_checkpoint_material(checkpoints, writer=None):
+    """Pure DERIVE from exact write-once CAP receipts; no live owner or I/O.
+
+    This retains mechanical evidence. The record has no entitled governor
+    context/delegated-cause witness, and this projection cannot manufacture one.
+    """
+    import base64
+    writer = NATIVE_CHECKPOINT_WRITER_SHA256 if writer is None else writer
+    _v2_require(writer in (NATIVE_CHECKPOINT_WRITER_SHA256, *NATIVE_CHECKPOINT_HISTORICAL_WRITERS), 'checkpoint writer admission')
+    stages = ('W0', 'K1', 'K2', 'K3')
+    _v2_require(type(checkpoints) is dict and set(checkpoints) == set(stages), 'checkpoint denominator')
+    records, states = [], []
+    expected_keys = {'schema', 'checkpoint', 'owner', 'code_pins', 'selection_sha256', 'lifetime', 'binding',
+        'current_controller', 'episode_binding', 'source_cutoff', 'boundaries', 'pending_state_bytes_b64',
+        'source_state_sha256', 'export', 'custody_documents', 'observed_wall_ns', 'observed_monotonic_ns',
+        'previous_checkpoint_sha256', 'captured_currentness', 'governor_context_evidence', 'delegated_cause',
+        'authority_ceiling', 'checkpoint_digest'}
+    for index, stage in enumerate(stages):
+        raw = checkpoints[stage]
+        _v2_require(type(raw) is bytes and 0 < len(raw) <= 1024 * 1024, 'typed checkpoint file byte bound')
+        record = _v2_native_json(raw)
+        _v2_object(record, expected_keys, 'retained CAP checkpoint')
+        _v2_require(record['schema'] == 'implementaudit.native-checkpoint.v1' and record['checkpoint'] == stage and
+            record['captured_currentness'] == 'VALIDATED_DURING_CAPTURE' and record['authority_ceiling'] == 'NONE' and
+            record['governor_context_evidence'] == record['delegated_cause'] == 'UNPROVED', 'checkpoint authority floor')
+        _v2_require(record['checkpoint_digest'] == _v2_sha(_v2_canonical({k: v for k, v in record.items()
+                    if k != 'checkpoint_digest'})) and record['previous_checkpoint_sha256'] ==
+                    (None if index == 0 else _v2_sha(checkpoints[stages[index - 1]])), 'checkpoint exact byte chain')
+        pins = record['code_pins']
+        _v2_require(type(pins) is dict and {k.replace('\\', '/'): v for k, v in pins.items()}.get(
+            'implementaudit/scripts/compaction-audit-pending.py') == writer,
+            'checkpoint writer was not independently admitted')
+        for key in ('observed_wall_ns', 'observed_monotonic_ns'):
+            _v2_integer(record[key], 'checkpoint clock', 1)
+        try:
+            state_raw = base64.b64decode(record['pending_state_bytes_b64'], validate=True)
+        except (ValueError, TypeError) as error:
+            raise ProjectionV2Error('checkpoint pending wire') from error
+        _v2_require(_v2_sha(state_raw) == record['source_state_sha256'], 'checkpoint pending bytes changed')
+        state = _v2_native_json(state_raw)
+        _v2_require(state.get('schema') == 'implementaudit.compaction-audit-pending.v1' and
+            state.get('session_id') == record['owner']['session_id'] and state.get('source') == record['source_cutoff'] and
+            state.get('source_problem') is None and type(state.get('observations')) is dict and
+            type(state.get('assignments')) is dict, 'checkpoint pending owner binding')
+        complete = sorted((row for row in state['observations'].values() if row.get('kind') == 'COMPLETED_RESUMED_BOUNDARY'),
+                          key=lambda row: row['proof']['resume']['offset'])
+        _v2_require(not any(row.get('kind') == 'AMBIGUOUS_MARKER_GROUP' for row in state['observations'].values()) and
+                    len(complete) == (0, 1, 1, 2)[index] and len(record['boundaries']) == len(complete),
+                    'checkpoint exact C/D census')
+        for captured, row in zip(record['boundaries'], complete):
+            proof = row['proof']
+            _v2_require(row['id'] == 'boundary-' + _v2_sha(_v2_canonical(proof)) and captured['proof'] == proof and
+                captured['scope'] == {key: row[key] for key in ('id', 'kind', 'version')} and
+                captured['source_bytes'] == proof['resume']['offset'] + proof['resume']['bytes'] and
+                captured['compaction_turn'] is None and captured['compaction_turn_evidence'] ==
+                'NOT_EXPOSED_BY_EXISTING_CAP_PROOF', 'checkpoint boundary origin')
+        if index == 0:
+            _v2_require(record['episode_binding'] is None and record['export'] is None and
+                record['custody_documents'] == {} and state['assignments'] == {} and state['active_child'] is None,
+                'original W0 is not pre-C')
+        else:
+            for key in ('owner', 'code_pins', 'selection_sha256', 'lifetime', 'binding', 'current_controller'):
+                _v2_require(record[key] == records[0][key], 'checkpoint original witness replaced')
+            _v2_require(record['observed_monotonic_ns'] > records[-1]['observed_monotonic_ns'] and
+                record['source_cutoff']['prefix_bytes'] >= records[-1]['source_cutoff']['prefix_bytes'] and
+                records[0]['source_cutoff']['prefix_bytes'] <= complete[0]['proof']['markers'][0]['offset'],
+                'checkpoint original interval order')
+            for key in ('path', 'task_id', 'session_id', 'session_meta_sha256', 'physical', 'sessions_root'):
+                _v2_require(record['source_cutoff'][key] == records[0]['source_cutoff'][key], 'checkpoint source replaced')
+            _v2_validate_native_export(record['export'])
+            episode = record['episode_binding']
+            _v2_require(episode['canonical_route_currentness'] == 'VALIDATED_AT_READ' and
+                episode['host_and_scope']['continuity_receipt'] == record['current_controller']['continuity_receipt'] and
+                episode['host_and_scope']['host_binding_generation'] == record['binding']['binding_generation'],
+                'checkpoint original route binding')
+            if index == 1:
+                _v2_require(episode['route_current']['route_state'] == 'OPEN' and record['export']['status'] == 'UNAVAILABLE'
+                    and complete[0]['consumed_version'] == 0, 'checkpoint original OPEN')
+            else:
+                exported = record['export']
+                _v2_require(exported['status'] == 'AVAILABLE' and exported['owner']['code_pins'] == pins and
+                    exported['owner']['canonical_opening_digest'] == episode['opening_digest'] == records[1]['episode_binding']['opening_digest'] and
+                    exported['owner']['host_and_scope'] == episode['host_and_scope'] == records[1]['episode_binding']['host_and_scope'] and
+                    exported['owner']['canonical_route'] == episode['route_current'] and
+                    record['boundaries'][0] == records[1]['boundaries'][0] and
+                    exported['pending']['revision'] == state['revision'] and
+                    exported['pending']['covered_scope'] == [record['boundaries'][0]['scope']] and
+                    {row['id'] for row in exported['pending']['observations']} == set(state['observations']),
+                    'checkpoint accepted closure or pending population')
+                for row in exported['pending']['observations']:
+                    original = state['observations'][row['id']]
+                    _v2_require(all(row[k] == original[k] for k in ('id', 'kind', 'version', 'consumed_version')),
+                                'checkpoint pending meaning changed')
+                if index == 3:
+                    previous_export = records[2]['export']
+                    _v2_require(all(exported[key] == previous_export[key] for key in ('episode', 'occurrences', 'custody')) and
+                        all(exported['lifecycle'][key] == previous_export['lifecycle'][key] for key in
+                            ('result', 'acceptance', 'join', 'source_terminal_release')), 'original C closure replaced')
+                    d = record['boundaries'][1]['scope']
+                    _v2_require(episode['route_current']['route_state'] == 'SATISFIED' and
+                        d in exported['pending']['pending_scope'] and complete[1]['consumed_version'] == 0 and
+                        complete[0]['proof']['resume']['offset'] + complete[0]['proof']['resume']['bytes'] <=
+                        complete[1]['proof']['markers'][0]['offset'], 'checkpoint D not later and pending')
+                _v2_object(record['custody_documents'], {'candidate', 'qualification', 'episode', 'attestation'}, 'checkpoint custody')
+                for name, document in record['custody_documents'].items():
+                    _v2_object(document, {'pin', 'bytes_b64'}, 'checkpoint custody document')
+                    try:
+                        wire = base64.b64decode(document['bytes_b64'], validate=True)
+                    except (ValueError, TypeError) as error:
+                        raise ProjectionV2Error('checkpoint custody wire') from error
+                    _v2_require(document['pin'] == exported['custody'][name] and len(wire) == document['pin']['bytes'] and
+                                _v2_sha(wire) == document['pin']['sha256'], 'checkpoint custody bytes changed')
+        records.append(record)
+        states.append(state)
+    last, state = records[-1], states[-1]
+    assignments = {}
+    for child, assignment in state['assignments'].items():
+        result, joined = assignment.get('return') or {}, assignment.get('join') or {}
+        assignments[child] = {'source_assignment_sha256': _v2_sha(_v2_canonical(assignment)), 'scope': assignment['scope'],
+            'native_lifecycle': assignment.get('native_lifecycle', 'NOT_RECORDED'),
+            'reservation_request': assignment.get('reservation_request', {}), 'observations': assignment.get('observations', {}),
+            'return_state': result.get('status', 'NOT_RECORDED'), 'return_digest': result.get('return_digest'),
+            'join_state': joined.get('status', 'NOT_RECORDED'), 'joined_scope': joined.get('covered', []),
+            'hold_failures': assignment.get('hold_failures', {}), 'hold_refusals': assignment.get('hold_refusals', {})}
+    accepted = assignments.get(last['export']['episode']['actual_child_identity']['thread_id'])
+    _v2_require(type(accepted) is dict and accepted['return_state'] == 'SUCCEEDED' and
+        accepted['return_digest'] == last['export']['episode']['result_digest'] and
+        accepted['join_state'] == 'JOINED_EVIDENCE_ONLY' and
+        accepted['joined_scope'] == last['export']['pending']['covered_scope'], 'checkpoint accepted assignment changed')
+    facts = {'schema': 'implementaudit.native-owner-facts.v1', 'export_digest': last['export']['export_digest'],
+        'pending_revision': state['revision'], 'observation_proofs': state['observations'], 'assignments': assignments,
+        'custody_documents': last['custody_documents'], 'uncertainty': {'source_problem': state['source_problem'],
+            'governor_context_evidence': 'UNPROVED', 'delegated_cause': 'UNPROVED',
+            'compaction_turn': 'NOT_EXPOSED_BY_EXISTING_CAP_PROOF'},
+        'source_state_sha256': last['source_state_sha256'], 'authority_ceiling': 'NONE'}
+    capture = {'schema': 'implementaudit.native-checkpoint-capture.v1', 'C': last['boundaries'][0]['scope'],
+        'D': last['boundaries'][1]['scope'], 'boundaries': last['boundaries'],
+        'checkpoint_digests': {stage: record['checkpoint_digest'] for stage, record in zip(stages, records)},
+        'original_W0_source_cutoff': records[0]['source_cutoff'], 'governor_context_evidence': 'UNPROVED',
+        'delegated_cause': 'UNPROVED', 'original13520_14114_credit': False, 'authority_ceiling': 'NONE'}
+    return {**checkpoints, 'export': _v2_canonical(last['export']), 'capture': _v2_canonical(capture),
+            'facts': _v2_canonical(facts)}
+
+
+def _v2_owned_native_checkpoints(payload, artifacts, refs):
+    reference = payload['STATE']['native_episode']['value']
+    _v2_native_reference(reference)
+    identifiers = (reference['artifacts'] if reference['schema_version'] == NATIVE_CHECKPOINT_PROFILE
+                   else {name: row[0] for name, row in NATIVE_CHECKPOINT_FILES.items()})
+    by_id = {row['artifact_id']: row for row in refs}
+    raw = {}
+    for name, identifier in identifiers.items():
+        _v2_require(identifier in by_id and by_id[identifier]['owner'] == 'R0033/continuity' and
+                    by_id[identifier]['role'] == 'EVIDENCE', 'unentitled native checkpoint artifact')
+        raw[name] = artifacts[identifier]
+    derived = _v2_checkpoint_material({stage: raw[stage] for stage in ('W0', 'K1', 'K2', 'K3')}, reference['contract_sha256'])
+    _v2_require(raw == derived, 'native material differs from CAP-owned checkpoint derivation')
+    values = {name: _v2_native_json(wire) for name, wire in raw.items()}
+    scope = values['export']['owner']['host_and_scope']
+    identity = payload['STATE']['identity']['value']
+    original = values['W0']
+    repository = original['owner']['repository']
+    relative = identity['run_root_identity']
+    _v2_require(type(repository) is str and type(relative) is str and '\\' not in relative and ':' not in relative and
+        all(part not in ('', '.', '..') for part in relative.split('/')) and
+        all(scope[key] == original['current_controller'][key] == original['binding'][key] == identity[key]
+            for key in ('controller_id', 'claim_id')) and original['owner']['controller'] == identity['controller_id'] and
+        repository == original['current_controller']['repository_identity'] == original['binding']['repository_identity'] and
+        original['current_controller']['explicit_run_root'] == original['binding']['explicit_run_root'] == scope['explicit_run_root'] and
+        scope['explicit_run_root'].replace('\\', '/') == repository.replace('\\', '/').rstrip('/') + '/' + relative,
+        'native checkpoints belong to another canonical owner')
+    maps = []
+    for name, value in values.items():
+        for pointer, leaf in _v2_leaves(value, ''):
+            maps.append({'field': '/native_episode/' + name + pointer, 'owner': 'R0033/continuity',
+                'source_kind': 'ARTIFACT', 'source_id': identifiers[name], 'source_pointer': pointer,
+                'source_sha256': _v2_sha(raw[name]), 'value_sha256': _v2_sha(_v2_canonical(leaf))})
+    return {'profile': reference['schema_version'], 'authority_ceiling': 'NONE', 'values': values,
+            'owner_map': sorted(maps, key=lambda row: row['field']), 'protected_leaf_count': len(maps),
+            'governor_context_evidence': 'UNPROVED', 'delegated_cause': 'UNPROVED'}
+
+
 # Inserted into the existing projection owner by build_proposal.py.
 # This reference owns no pending store, selection, currentness, or native call.
 def _v2_native_reference(value):
+    if type(value) is dict and value.get("schema_version") in (NATIVE_CHECKPOINT_PROFILE, NATIVE_CHECKPOINT_COMPACT_PROFILE):
+        legacy = value["schema_version"] == NATIVE_CHECKPOINT_PROFILE
+        _v2_object(value, {"schema_version", "contract_sha256"} | ({"artifacts"} if legacy else set()),
+                   "native checkpoint reference")
+        _v2_require(value["contract_sha256"] in (NATIVE_CHECKPOINT_WRITER_SHA256, *NATIVE_CHECKPOINT_HISTORICAL_WRITERS),
+                    "native checkpoint contract or denominator")
+        if legacy:
+            _v2_require(type(value["artifacts"]) is dict and set(value["artifacts"]) == set(NATIVE_CHECKPOINT_FILES),
+                        "native checkpoint contract or denominator")
+            names = list(value["artifacts"].values())
+            _v2_require(all(type(name) is str and _v2_re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name) for name in names)
+                        and len(set(names)) == len(names), "native checkpoint artifact identities")
+        return
     _v2_object(value, {"schema_version", "export_artifact_id", "capture_artifact_id",
                       "facts_artifact_id", "contract_sha256"}, "native episode reference")
     _v2_require(value["schema_version"] == "implementaudit.protected-native-episode-reference.v1"
@@ -982,6 +1580,8 @@ def _v2_owned_native(payload, artifacts, refs):
     group = payload["STATE"].get("native_episode")
     if group is None:
         return None
+    if group["value"].get("schema_version") in (NATIVE_CHECKPOINT_PROFILE, NATIVE_CHECKPOINT_COMPACT_PROFILE):
+        return _v2_owned_native_checkpoints(payload, artifacts, refs)
     reference = group["value"]
     _v2_native_reference(reference)
     by_id = {row["artifact_id"]: row for row in refs}
@@ -1121,9 +1721,16 @@ def parse_canonical_pair_v2(state_bytes: bytes, roadmap_bytes: bytes, *,
     The WORK_GRAPH dependency is preserved as exact owner-bound bytes. Its
     native schema/frontier interpretation remains a separate owner qualification.
     """
+    return _v2_parse(state_bytes, roadmap_bytes, owner_map, artifacts, PROTECTED_EXPANSION_LIMIT)
+
+
+def _v2_wire_pair(state_bytes, roadmap_bytes, expansion_limit):
+    # Shared wire/semantic intake only; owner-map, artifacts and archive custody
+    # remain mandatory in the surrounding owner before a derivative is served.
     raw = {"STATE": state_bytes, "ROADMAP": roadmap_bytes}
     bodies = {role: _v2_load_body(data, role) for role, data in raw.items()}
-    payload = {role: body["payload"] for role, body in bodies.items()}
+    payload = _v4_intake(bodies, len(state_bytes) + len(roadmap_bytes), expansion_limit)
+    bodies = _v5_semantic_bodies(bodies)
     _v2_payload_schema(payload)
     identity = payload["STATE"]["identity"]["value"]
     controller = identity["controller_id"]
@@ -1137,6 +1744,15 @@ def parse_canonical_pair_v2(state_bytes: bytes, roadmap_bytes: bytes, *,
             _v2_transition(body["transition"], body["continuity"], controller)
         _v2_history(body["history"])
         _v2_require(_v2_render(body, action, identity) == raw[role], "canonical frame or identity-bearing mirror changed")
+    return raw, bodies, payload
+
+
+def _v2_parse(state_bytes, roadmap_bytes, owner_map, artifacts, expansion_limit):
+    # Internal: owner paths pass their remaining aggregate budget.
+    raw, bodies, payload = _v2_wire_pair(state_bytes, roadmap_bytes, expansion_limit)
+    identity = payload["STATE"]["identity"]["value"]
+    controller = identity["controller_id"]
+    action = payload["STATE"]["continuation"]["value"]["next_action"]
     current = _v2_effective(bodies["STATE"])
     refs = _v2_artifact_refs(bodies, controller, current)
     ids = {row["artifact_id"] for row in refs}
@@ -1176,7 +1792,16 @@ def parse_canonical_pair_v2(state_bytes: bytes, roadmap_bytes: bytes, *,
                     "pending physical source bytes/locator mismatch")
         witness = pending["consumption"]["witness"]
         if witness is not None:
-            _v2_require(witness["sha256"] == _v2_sha(artifacts[witness["evidence_ref"]]), "accepted witness artifact bytes mismatch")
+            evidence_id = witness["evidence_ref"]
+            reference = by_id[evidence_id]
+            _v2_require(reference["role"] == "EVIDENCE" and reference["owner"] == pending["owner"],
+                        "accepted witness must bind the pending owner's evidence")
+            _v2_require(witness["sha256"] == _v2_sha(artifacts[evidence_id]), "accepted witness artifact bytes mismatch")
+        retry = pending["retry"]
+        if retry["state"] == "SUPPORTED_RETRY":
+            reference = by_id[retry["supported_evidence_ref"]]
+            _v2_require(reference["role"] == "EVIDENCE" and reference["owner"] == pending["owner"],
+                        "supported retry must bind the pending owner's evidence")
     receipt_ref = next(row for row in refs if row["role"] == "CONTINUITY_RECEIPT")
     receipt_bytes = artifacts[receipt_ref["artifact_id"]]
     _v2_receipt(receipt_bytes, current, identity, hashes, action)
@@ -1192,14 +1817,14 @@ def parse_canonical_pair_v2(state_bytes: bytes, roadmap_bytes: bytes, *,
             "archive_population": _v2_population(bodies, raw), "protected_manifest": manifest}
 
 
-def _v2_revalidate(preimage: object) -> dict[str, object]:
+def _v2_revalidate(preimage: object, expansion_limit=PROTECTED_EXPANSION_LIMIT) -> dict[str, object]:
     _v2_object(preimage, _V2_PREIMAGE_KEYS, "preimage")
-    expected = parse_canonical_pair_v2(preimage["state_bytes"], preimage["roadmap_bytes"], owner_map=preimage["owner_map"], artifacts=preimage["artifacts"])
+    expected = _v2_parse(preimage["state_bytes"], preimage["roadmap_bytes"], preimage["owner_map"], preimage["artifacts"], expansion_limit)
     _v2_require(_v2_same(preimage, expected), "preimage metadata was omitted, changed or not derived from exact source bytes")
     return expected
 
 
-def _v2_derive(preimage, transition, archive_pointers, max_state_bytes, max_roadmap_bytes):
+def _v2_derive(preimage, transition, archive_pointers, max_state_bytes, max_roadmap_bytes, profile="pointer-v2"):
     _v2_integer(max_state_bytes, "STATE output byte limit", 1)
     _v2_integer(max_roadmap_bytes, "ROADMAP output byte limit", 1)
     controller = preimage["payload"]["STATE"]["identity"]["value"]["controller_id"]
@@ -1222,10 +1847,25 @@ def _v2_derive(preimage, transition, archive_pointers, max_state_bytes, max_road
         indexed[identity] = _v2_clone(row)
     _v2_require(set(indexed) == set(expected), "archive pointers omit a whole source or removed typed history item")
     new_pointers = [indexed[(row["source_role"], row["source_pointer"])] for row in preimage["archive_population"]]
-    archives = _v2_existing_archives(preimage["bodies"], controller) + new_pointers
+    existing = _v2_existing_archives(preimage["bodies"], controller)
+    if profile == "group-v1":
+        group = {"schema_version": _V3_GROUP_SCHEMA, "authority": "ARCHIVED_ONLY_HISTORY", "archive_ref": anchor[0],
+                 "archive_manifest_oid": anchor[1], "archive_manifest_sha256": anchor[2],
+                 "preparation_generation_id": anchor[3], "population": _V3_GROUP_POPULATION,
+                 "record_count": len(new_pointers)}
+        _v2_require(_v2_same(_expand_archive_group_v1(group, preimage), new_pointers),
+                    "archive group does not expand to the exact incumbent population")
+        _v2_require(all(row["archive_ref"] != group["archive_ref"] for row in existing), "archive group duplicates a retained archive")
+        archives, body_schema = existing + [group], _V3_BODY_SCHEMA
+    else:
+        _v2_require(profile == "pointer-v2", "unknown archive representation profile")
+        _v2_require(preimage["bodies"]["STATE"]["schema_version"] == _V2_BODY_SCHEMA,
+                    "grouped pair cannot be re-expanded into v2 pointers")
+        archives, body_schema = existing + new_pointers, _V2_BODY_SCHEMA
     bodies = _v2_clone(preimage["bodies"])
     effective = transition if transition is not None else current
     for body in bodies.values():
+        body["schema_version"] = body_schema
         body["history"] = []
         body["archive_pointers"] = _v2_clone(archives)
         body["continuity"] = _v2_clone(current)
@@ -1253,14 +1893,14 @@ def _v2_derive(preimage, transition, archive_pointers, max_state_bytes, max_road
 
 def derive_hot_pair_v2(preimage: Mapping[str, object], *, transition: Mapping[str, object] | None,
                         archive_pointers: Sequence[Mapping[str, object]], max_state_bytes: int,
-                        max_roadmap_bytes: int) -> dict[str, object]:
+                        max_roadmap_bytes: int, profile: str = "pointer-v2") -> dict[str, object]:
     """Deterministically preserve all protected fields; compact only typed history.
 
     None is an F2 draft with no successor envelope. Non-None transitions must be
     supplied after owner admission and archive anchoring; this pure function
     verifies their algebra, never their native authority or ref currentness.
     """
-    return _v2_derive(_v2_revalidate(preimage), transition, archive_pointers, max_state_bytes, max_roadmap_bytes)
+    return _v2_derive(_v2_revalidate(preimage), transition, archive_pointers, max_state_bytes, max_roadmap_bytes, profile)
 
 
 def verify_projection_equivalence_v2(preimage: Mapping[str, object], candidate: Mapping[str, object]) -> dict[str, object]:
@@ -1269,14 +1909,58 @@ def verify_projection_equivalence_v2(preimage: Mapping[str, object], candidate: 
     Immutable-preimage custody is the caller's responsibility. This checks no
     caller PASS bit, performs no model summary, and creates no authority.
     """
-    checked = _v2_revalidate(preimage)
+    return _v2_verify(preimage, candidate, PROTECTED_EXPANSION_LIMIT)
+
+
+def _v2_verify(preimage, candidate, expansion_limit):
+    checked = _v2_revalidate(preimage, expansion_limit)
     _v2_object(candidate, _V2_CANDIDATE_KEYS, "candidate")
     limits = _v2_object(candidate["limits"], {"max_state_bytes", "max_roadmap_bytes"}, "candidate limits")
     pointers = _v2_list(candidate["archive_pointers"], "candidate archives")
     count = len(checked["archive_population"])
-    _v2_require(len(pointers) >= count, "candidate omits exact retrieval pointers")
-    expected = _v2_derive(checked, candidate["transition"], pointers[-count:], limits["max_state_bytes"], limits["max_roadmap_bytes"])
+    if pointers and _v3_is_group(pointers[-1]):
+        selected, profile = _expand_archive_group_v1(pointers[-1], checked), "group-v1"
+    else:
+        _v2_require(len(pointers) >= count, "candidate omits exact retrieval pointers")
+        selected, profile = pointers[-count:], "pointer-v2"
+    expected = _v2_derive(checked, candidate["transition"], selected, limits["max_state_bytes"], limits["max_roadmap_bytes"], profile)
     _v2_require(_v2_same(candidate, expected), "whole-field projection omission, semantic change or derived binding mismatch")
     return {"schema_version": "implementaudit.projection-equivalence.v2", "authority_ceiling": _V2_AUTHORITY,
             "equivalent": True, "protected_leaf_count": len([row for row in checked["owner_map"] if row["source_kind"] == "PAIR"]),
             "source_hashes": _v2_clone(checked["source_hashes"])}
+
+
+def render_canonical_model_view_v1(preimage, role):
+    """Render one fully verified role with local columns and spelled-out enums.
+
+    This derivative binds exact wire bytes and grants no currentness. The
+    caller retains its existing pointer/receipt and closing-currentness gates.
+    """
+    return _v2_model_view(preimage, role, PROTECTED_EXPANSION_LIMIT)
+
+
+def _v2_model_view(preimage, role, expansion_limit):
+    checked = _v2_revalidate(preimage, expansion_limit)
+    return _v2_render_model_view(checked["bodies"], checked["payload"], checked["source_hashes"], role)
+
+
+def _v2_model_view_pair(state_bytes, roadmap_bytes, role, expansion_limit):
+    # Internal display route after the owner has verified the exact pair. This
+    # does not validate artifact/owner-map custody or create a currentness token.
+    raw, bodies, payload = _v2_wire_pair(state_bytes, roadmap_bytes, expansion_limit)
+    return _v2_render_model_view(bodies, payload, {name: _v2_sha(data) for name, data in raw.items()}, role)
+
+
+def _v2_render_model_view(bodies, payload, hashes, role):
+    _v2_enum(role, {"STATE", "ROADMAP"}, "model-view role")
+    body = dict(bodies[role], payload=_v2_clone(payload[role]))
+    for owner_role, group, sub, (columns, _codes) in _V4_LISTS:
+        if owner_role != role:
+            continue
+        rows = body["payload"][group]["value"]
+        rows = rows[sub] if sub else rows
+        if rows:
+            rows[:] = [list(columns)] + [[row[column] for column in columns] for row in rows]
+    return _v2_canonical({"schema": "implementaudit.canonical-model-view.v1",
+                          "authority_ceiling": _V2_AUTHORITY,
+                          "source_sha256": hashes[role], "body": body}) + b"\n"

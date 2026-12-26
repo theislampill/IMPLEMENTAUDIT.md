@@ -1,0 +1,20 @@
+{
+  "schema": "dg18.task-qualification-terminal.v1",
+  "run": "registry-r4",
+  "scope": "CONSTRUCTED_POSIX_NAMESPACE",
+  "started_utc": "2026-12-03T19:37:40.932528+00:00",
+  "finished_utc": "2026-12-03T19:48:11.875712+00:00",
+  "candidate_commit": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+  "product_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "initial_git_status": "",
+  "command": "bash scripts/verify-package.sh in task POSIX namespace",
+  "exit": 128,
+  "elapsed_seconds": 630.923,
+  "log_bytes": 41766,
+  "log_sha256": "2abf784b35efa0ec3e5b72361d1c2c9974d7b3c5e5694cdd82f787dc57aaca60",
+  "terminal_cause": "No space left on device while creating a Git fixture checkout.",
+  "outcome": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
+  "full_registry_pass": false,
+  "product_guard_changed": false,
+  "recovery": "Pending task-only capacity repair; retain original terminal record and rerun affected gate before required full qualification."
+}

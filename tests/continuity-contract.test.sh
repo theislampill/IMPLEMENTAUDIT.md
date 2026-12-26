@@ -225,14 +225,67 @@ erow, irow = sys.argv[2], sys.argv[3]
 s = p.read_text(encoding="utf-8")
 anchor = "| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|"
 if erow:
-    s = s.replace(anchor, anchor + "\n" + erow)
+    if s.count(anchor + "\n") != 1:
+        raise SystemExit("expected one epoch header and separator")
+    s = s.replace(anchor, anchor + "\n" + erow, 1)
 ianchor = "| Instr | Reference | Kind | Authority | Subject | Issued epoch | Status | Status evidence | Supersedes/by | Scope end |\n|---|---|---|---|---|---|---|---|---|---|"
 if irow:
-    s = s.replace(ianchor, ianchor + "\n" + irow)
+    if s.count(ianchor + "\n") != 1:
+        raise SystemExit("expected one instruction header and separator")
+    s = s.replace(ianchor, ianchor + "\n" + irow, 1)
 p.write_text(s, encoding="utf-8")
 PY
-  if bash "$helper" "$tmp/$name" >/dev/null 2>&1; then got=pass; else got=fail; fi
-  [ "$got" = "$want" ] || fail "case $name: wanted $want, got $got"
+  local rc=0 reason='' out="$tmp/$name.out" err="$tmp/$name.err"
+  case "$name" in
+    ok_rows|ok_standing)
+      # Keep the original bytes separately. Only the two admissible controls
+      # select the epoch already present in the table.
+      cp -R "$tmp/$name" "$tmp/$name-stale"
+      "${py_cmd[@]}" -I -B - "$tmp/$name/STATE.md" "$epoch_row" <<'PY'
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+# Match whole physical lines and replace only the selector value.
+lines = p.read_bytes().splitlines(keepends=True)
+cursor = b"Current epoch: G0001"
+row = sys.argv[2].encode("utf-8")
+values = [line.rstrip(b"\r\n") for line in lines]
+if values.count(cursor) != 1 or not row.startswith(b"| e2 |") or values.count(row) != 1:
+    raise SystemExit("expected one initial cursor and one e2 boundary")
+index = values.index(cursor)
+lines[index] = b"Current epoch: e2" + lines[index][len(cursor):]
+p.write_bytes(b"".join(lines))
+PY
+      ;;
+    bad_prov) reason='epoch row(s) with invalid boundary provenance: e2' ;;
+    bad_generation) reason='malformed durable generation identities: g0002' ;;
+    zero_generation) reason='malformed durable generation identities: G0000' ;;
+    bad_kind|bad_status) reason='instruction row(s) with invalid kind/status token: i1' ;;
+    bare_satisfied|bare_revoked) reason='instruction row(s) with terminal status but no status evidence: i1' ;;
+    *) fail "unexpected epoch case: $name" ;;
+  esac
+  bash "$helper" "$tmp/$name" >"$out" 2>"$err" || rc=$?
+  if [[ $want == fail ]]; then
+    if [[ $rc != 1 || -s $out || -z $reason ]] ||
+       ! grep -Fxq "validate-run-root: STATE.md $reason" "$err"; then
+      cat "$out" "$err" >&2
+      fail "case $name: expected original refusal '$reason', got exit $rc"
+    fi
+    return 0
+  fi
+  if [[ $want != pass || $rc != 0 ]] || ! grep -Fxq 'validate-run-root: ok' "$out"; then
+    cat "$out" "$err" >&2
+    fail "case $name: expected matching e2 to pass, got exit $rc"
+  fi
+
+  # Neither row may silently serve a different selected epoch.
+  rc=0
+  bash "$helper" "$tmp/$name-stale" >"$out.stale" 2>"$err.stale" || rc=$?
+  if [[ $rc != 1 || -s $out.stale ]] ||
+     ! grep -Fq 'strict-reader.py: READ, not complete: the current epoch "G0001" has no row in its table,' "$err.stale"; then
+    cat "$out.stale" "$err.stale" >&2
+    fail "case $name-stale: expected missing G0001, got exit $rc"
+  fi
 }
 
 # 3. Valid epoch + applicability rows pass: honest compaction provenance,
@@ -285,6 +338,234 @@ initialize_controller_fixture() {
     --purpose 'Qualify explicit controller continuity, transfer and refusal semantics on this disposable subject' \
     --next-action "$action" "$@" >/dev/null
 }
+# Missing Git for Windows is modeled at the physical file check. Never
+# modify a host install or execute a substitute from PATH.
+"${py_cmd[@]}" -I -B - "$repo_root" <<'PY'
+import os, runpy, sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+base = Path(sys.argv[1])
+reader = runpy.run_path(str(base / "skills/implementaudit/scripts/read-canonical-pair.py"))
+call = reader["call"]
+with patch.dict(call.__globals__, os=SimpleNamespace(name="nt", environ=os.environ)), \
+     patch("subprocess.run") as run, patch.object(Path, "is_symlink", return_value=False):
+    for name in ("git", "bash"):
+        with patch.object(Path, "is_file", return_value=False):
+            try:
+                call(base, [name, "--version"])
+            except reader["ReaderError"] as exc:
+                assert r"C:\Program Files\Git" in str(exc) and "default folder" in str(exc)
+            else:
+                raise AssertionError("absent Git installation accepted")
+        run.assert_not_called()
+        with patch.object(Path, "is_file", return_value=True):
+            call(base, [name, "--version"])
+        assert run.call_count == 1 and run.call_args.args[0][0].endswith(name + ".exe")
+        run.reset_mock()
+PY
+
+# A receipt issued from an ordinary table must survive its own verification.
+# Keep this repository separate from the successor/migration fixtures.
+(
+  project="$tmp/Projet 新"
+  git init -q "$project"
+  git -C "$project" -c user.name=fixture -c user.email=test@example.invalid commit -qm seed --allow-empty
+  cd "$project"
+  ctl() { bash "$claim_helper" "$@"; }
+  rel="$(ctl --controller letters 'Review the new table')"
+  initialize_controller_fixture "$project" "$rel" 'Review the committed table changes' --activate
+  bash "$repo_root/$helper" "$rel/"
+  ctl --invalidate-continuity letters --boundary manual-resume --event table-recheck >/dev/null
+  head="$(git rev-parse HEAD)"
+  tree="$(git rev-parse 'HEAD^{tree}')"
+  state="$rel/STATE.md"
+  cp "$state" "$tmp/initial-table"
+  for variant in incomplete placeholder crlf accepted; do
+    "${py_cmd[@]}" - "$tmp/initial-table" "$state" "$tree" "$head" "$variant" <<'PY'
+from pathlib import Path
+import sys
+src, dst, tree, head, variant = sys.argv[1:]
+rows = Path(src).read_text(encoding="utf-8").splitlines()
+for n, row in enumerate(rows):
+    if row.startswith("| Next action |"):
+        action = "Check [target]" if variant == "placeholder" else r"检查文件内容 [file](context.md) \| 核对结果"
+        rows[n] = "| Next action | " + action
+    elif row.startswith("| G0001 |"):
+        answer = "no" if variant == "incomplete" else "yes"
+        rows[n] = f"| G0001 | manual-resume | 2026-12-01T00:00:00Z | tree {tree} HEAD {head} | {answer} |"
+newline = "\r\n" if variant == "crlf" else "\n"
+Path(dst).write_bytes((newline.join(rows) + newline).encode())
+PY
+    reason=
+    case "$variant" in
+      incomplete) reason="legacy resume epoch/next-action evidence is incomplete" ;;
+      placeholder) reason="legacy receipt requires a concrete live Next action" ;;
+      crlf) case "$OSTYPE" in msys*|cygwin*) ;; *) reason="legacy resume epoch/next-action evidence is incomplete" ;; esac ;;
+    esac
+    before=$(git show-ref)
+    rc=0
+    answer=$(ctl --resume-controller letters --boundary manual-resume --epoch G0001 2>"$tmp/letters.err") || rc=$?
+    if [[ -n $reason ]]; then
+      [[ $rc == 1 && $(git show-ref) == "$before" ]] && grep -Fq "$reason" "$tmp/letters.err" ||
+        { cat "$tmp/letters.err" >&2; fail "unexpected $variant resume outcome ($rc)"; }
+    else
+      [[ $rc == 0 ]] || { cat "$tmp/letters.err" >&2; fail "valid table refused"; }
+      ctl --verify-resume-receipt "$answer" >/dev/null
+      ctl --require-current-continuity letters >/dev/null
+      break
+    fi
+  done
+  # Materialize a fresh checkout with conversion enabled. The selected
+  # companion bytes still have to match the loader, including every LF.
+  (
+    delivery="$tmp/delivery"
+    git init -q "$delivery"
+    cp "$repo_root/.gitattributes" "$delivery/"
+    mkdir "$delivery/skills"
+    cp -R "$repo_root/skills/implementaudit" "$delivery/skills/"
+    git -C "$delivery" -c core.autocrlf=false add .gitattributes skills
+    git -C "$delivery" -c core.autocrlf=true checkout-index --prefix=converted/ --all
+    shipped="$delivery/converted/skills/implementaudit/scripts"
+    cmp "$shipped/claim-run-rotation.py" "$(dirname "$claim_helper")/claim-run-rotation.py"
+    bash "$shipped/claim-run.sh" --verify-resume-receipt "$answer" >/dev/null
+    sed -i 's/$/\r/' "$shipped/claim-run-rotation.py"
+    if output=$(bash "$shipped/claim-run.sh" --verify-resume-receipt "$answer" 2>&1) ||
+       [[ $output != *"companion source is not the selected bounded single-link regular file"* ]]; then fail "altered companion: $output"; fi
+  )
+  cp -R "$repo_root/fixtures/run-root-example" control
+  bash "$repo_root/$helper" control/
+  mv "$rel" "$tmp/missing-controller"
+  if output=$(bash "$repo_root/$helper" control/ 2>&1) ||
+     [[ $output != *"refs/implementaudit/controllers/letters"* || $output != *"which is gone"* || $output != *"$rel"* ]]; then
+    fail "missing controller folder was not identified: $output"
+  fi
+  mv "$tmp/missing-controller" "$rel"
+  bash "$repo_root/$helper" control/
+  # Independently exercise the documented recovery when restoration
+  # is impossible. Preserve the object under its retirement name.
+  ref=refs/implementaudit/controllers/letters
+  oid=$(git rev-parse --verify "$ref")
+  git cat-file blob "$oid" | grep -Fq "$rel"
+  printf 'create %s %s\ndelete %s %s\n' refs/implementaudit-retired/controllers/letters "$oid" "$ref" "$oid" | git update-ref --stdin
+  [[ $(git rev-parse --verify refs/implementaudit-retired/controllers/letters) == "$oid" ]]
+  bash "$repo_root/$helper" control/
+)
+
+# Exercise actual activation on fresh disposable claims. A held claim is
+# never repaired and retried. Record the full reference set on each side.
+for variant in table notes tab-notes indent-notes conflicting example blank-action quoted-action \
+    decorated-first decorated-last decorated-fenced only-decoration unresolved \
+    road-indent punctuated-action bracketed-action own-capture sibling-capture absolute-capture trailing-issue extra-2 extra-02 extra-0 extra-01 id-padded id-wrong id-both id-fence id-file id-table; do
+  init_repo="$tmp/selection-$variant"
+  git init -q "$init_repo"
+  git -C "$init_repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm seed --allow-empty
+  rel="$(cd "$init_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$claim_helper" --controller selection 'initial selection')"
+  initialize_controller_fixture "$init_repo" "$rel" 'inspect the constructed selection evidence'
+  if [[ $variant == id-* ]]; then
+    member="$init_repo/$rel/phases/phase-1.md"
+    reason='unsupported phase identity'
+    case "$variant" in
+      id-padded) sed -i 's/^# Phase 1 /# Phase 01 /' "$member" ;;
+      id-wrong) sed -i 's/^# Phase 1 /# Phase 2 /' "$member"; reason='phase identity differs' ;;
+      id-both) printf '\nPhase: 02\n' >> "$member" ;;
+      id-fence) printf '\n~~~\nPhase: 02\n~~~\n' >> "$member" ;;
+      id-file) cp "$member" "$init_repo/$rel/phases/phase-02.md" ;;
+      id-table) sed -i '/^| 1 | Receive/a | 02 | Additional open phase | none | open |' "$init_repo/$rel/ROADMAP.md" ;;
+    esac
+  elif [[ $variant == extra-* ]]; then
+    n=${variant#extra-}
+    sed -i "/^| 1 | Receive/a | $n | Additional open phase | none | open |" "$init_repo/$rel/ROADMAP.md"
+    grep -Fq "| $n | Additional open phase" "$init_repo/$rel/ROADMAP.md" || fail "phase fixture"
+    if [[ $n == 2 ]]; then
+      sed 's/Phase 1/Phase 2/g' "$init_repo/$rel/phases/phase-1.md" > "$init_repo/$rel/phases/phase-2.md"
+    else
+      printf 'invalid phase\n' > "$init_repo/$rel/phases/phase-$n.md"
+      reason='unsupported phase identity'
+    fi
+  elif [[ $variant == *-capture ]]; then
+    "${py_cmd[@]}" - "$init_repo" "$rel" "$variant" <<'PY'
+from pathlib import Path
+import sys
+repo,rel,case=sys.argv[1:]
+path=Path(repo)/rel/'phases/phase-1.md'
+name={'own-capture':rel+'/evidence/x.log',
+      'absolute-capture':(Path(repo).absolute()/rel/'evidence/x.log').as_posix(),
+      'sibling-capture':'.IMPLEMENTAUDIT/runs/other-Ab3Kx9/evidence/x.log'}[case]
+old='<run-root>/evidence/require-currentness.txt'
+body=path.read_text(encoding='utf-8')
+assert body.count(old)==2
+path.write_text(body.replace(old,'"'+name+'"'),encoding='utf-8')
+PY
+    reason='foreign run capture'
+  elif [[ $variant == trailing-issue ]]; then
+    sed -i 's/^| # | Phase | Depends on | Status |$/| Phase | Objective | Depends on | Status | # |/;s/^|---|---|---|---|$/|---|---|---|---|---|/;s/| none | open |$/| none | open | 2 |/' "$init_repo/$rel/ROADMAP.md"
+    grep -Fq '| none | open | 2 |' "$init_repo/$rel/ROADMAP.md" || fail "missing issue control"
+  elif [[ $variant == road-indent ]]; then
+    sed -i 's/^| 1 | Receive/  | 1 | Receive/' "$init_repo/$rel/ROADMAP.md"
+    grep -Fq '  | 1 | Receive' "$init_repo/$rel/ROADMAP.md" || fail "missing initial phase"
+  elif [[ $variant == decorated-* ]]; then
+    state_path="$init_repo/$rel/STATE.md"
+    row='  | `Next action` | conflicting action |'
+    case "$variant" in
+      decorated-first) sed -i "/^| Next action |/i\\$row" "$state_path";;
+      decorated-last) sed -i "/^| Next action |/a\\$row" "$state_path";;
+      decorated-fenced) printf '\n~~~\n%s\n~~~\n' "$row" >> "$state_path";;
+    esac
+    grep -Fxq "$row" "$state_path" || fail "decorated fixture differs"
+    reason='initialized STATE requires one exact Next action row'
+  elif [[ $variant == only-decoration || $variant == unresolved || $variant == punctuated-action || $variant == bracketed-action ]]; then
+    action='` `        ` `'
+    if [[ $variant == unresolved ]]; then action='Run <command>'; fi
+    if [[ $variant == punctuated-action ]]; then action='not applicable.'; fi
+    if [[ $variant == bracketed-action ]]; then action='[not applicable]'; fi
+    sed -i "s/^| Next action |.*/| Next action | $action |/" "$init_repo/$rel/STATE.md"
+    reason='initialization requires the actual bounded next action'
+  elif [ "$variant" = blank-action ] || [ "$variant" = quoted-action ]; then
+    action='        '
+    if [ "$variant" = quoted-action ]; then action='inspect the constructed selection evidence'; fi
+    sed -i "s/^| Next action |.*/| Next action | \x60$action\x60 |/" "$init_repo/$rel/STATE.md"
+    grep -Fxq "| Next action | \`$action\` |" "$init_repo/$rel/STATE.md" || fail "action fixture differs"
+    reason='initialization requires the actual bounded next action'
+  elif [ "$variant" = indent-notes ]; then
+    sed -i '/^| Next action |/i\  ## Notes' "$init_repo/$rel/STATE.md"
+    grep -Fxq '  ## Notes' "$init_repo/$rel/STATE.md" || fail "indented heading fixture differs"
+    reason='initialized STATE requires one exact Next action row'
+  elif [ "$variant" = tab-notes ]; then
+    sed -i '/^| Next action |/i ##\tNotes' "$init_repo/$rel/STATE.md"
+    reason='initialized STATE requires one exact Next action row'
+  elif [ "$variant" = conflicting ]; then
+    printf '\n| # | phase | Status |\n|---|---|---|\n| 1 | Receive | done |\n' >> "$init_repo/$rel/ROADMAP.md"
+    reason='initialized roadmap lacks a real nonterminal initial phase'
+  elif [ "$variant" = notes ]; then
+    state_path="$init_repo/$rel/STATE.md"
+    row="$(grep '^| Next action |' "$state_path")"
+    sed -i '/^| Next action |/d' "$state_path"
+    printf '\n## Notes\n%s\n' "$row" >> "$state_path"
+    reason='initialized STATE requires one exact Next action row'
+  else
+    roadmap_path="$init_repo/$rel/ROADMAP.md"
+    table="$(sed -n '/^| # | Phase/,/^| 1 |/p' "$roadmap_path")"
+    if [ "$variant" = table ]; then
+      sed -i '/^| # | Phase/,/^| 1 |/d' "$roadmap_path"
+    fi
+    printf '\n~~~~example\n%s\n~~~~\n' "$table" >> "$roadmap_path"
+    reason='initialized roadmap must identify exactly one declared initial phase'
+  fi
+  token="$(cd "$init_repo" && bash "$claim_helper" --inspect-controller-initialization selection --run-root "$rel" |
+    "${py_cmd[@]}" -c 'import json,sys; print(json.load(sys.stdin)["initialization_token"])')"
+  before="$(git -C "$init_repo" show-ref)"
+  rc=0
+  result="$(cd "$init_repo" && bash "$claim_helper" --activate-controller selection --run-root "$rel" --expected-initialization "$token" 2>&1)" || rc=$?
+  after="$(git -C "$init_repo" show-ref)"
+  if [[ $variant == example || $variant == quoted-action || $variant == decorated-fenced || $variant == road-indent || $variant == trailing-issue || $variant == own-capture || $variant == absolute-capture || $variant == extra-2 || $variant == id-fence ]]; then
+    [[ $rc == 0 && $before != "$after" ]] || fail "live initial table alongside example refused: $result"
+  else
+    [[ $rc == 1 && $before == "$after" && $result == *"$reason"* ]] || fail "initial selection $variant: $result"
+  fi
+done
+
 resume_repo="$tmp/resume-repo"; successor_repo="$tmp/resume-successor"
 mkdir -p "$resume_repo"
 git -C "$resume_repo" init -q
@@ -295,9 +576,14 @@ git -C "$resume_repo" add product.txt
 git -C "$resume_repo" commit -qm 'pre-merge state'
 git -C "$resume_repo" worktree add -q -b successor "$successor_repo"
 
+initial_claim_status=0
 initial_rel="$(cd "$resume_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs \
-  bash "$claim_helper" --controller release-v0333 'long evolving run' 2>/dev/null)" \
-  || fail "initial controller claim failed"
+  bash "$claim_helper" --controller release-v0333 'long evolving run' 2>"$tmp/initial-claim.err")" \
+  || initial_claim_status=$?
+if [ "$initial_claim_status" -ne 0 ]; then
+  cat "$tmp/initial-claim.err" >&2
+  fail "initial controller claim failed (exit $initial_claim_status)"
+fi
 initial_root="$resume_repo/$initial_rel"
 initial_claim="$(sed -n 's/^claim_id=//p' "$initial_root/.claimed")"
 initialize_controller_fixture "$resume_repo" "$initial_rel" 'continue implementation in the controller worktree' --activate || fail 'initial activation failed'
@@ -355,6 +641,46 @@ if (cd "$resume_repo" && bash "$claim_helper" --resume-controller release-v0333 
 fi
 
 legacy_epoch_e2=e2
+(
+  state="$successor_root/STATE.md"
+  cp "$state" "$tmp/epoch-before"
+  row=$(grep '^| G0002 | host-reported-compaction |' "$state")
+  for case_name in illustrative duplicate conflicting earlier identical; do
+    cp "$tmp/epoch-before" "$state"
+    reason="legacy resume requires one live reconciled epoch for this source"
+    case "$case_name" in
+      illustrative)
+        sed -i '/^| G0002 |/s/| yes |/| no |/' "$state"
+        printf '\n~~~~\n%s\n~~~~\n' "$row" >> "$state" ;;
+      duplicate) sed -i '/^| G0002 |/p' "$state" ;;
+      conflicting) sed -i '/^Current epoch:/i Current epoch: G0001' "$state"
+        reason="legacy resume requires one discoverable physical epoch" ;;
+      earlier) sed -i '1i~~~\nCurrent epoch: G0001\n~~~' "$state"
+        reason="legacy resume requires one discoverable physical epoch" ;;
+      identical) printf '\n~~~\nCurrent epoch: G0002\n~~~\n' >> "$state"
+        reason="legacy resume requires one discoverable physical epoch" ;;
+    esac
+    before=$(git -C "$successor_repo" show-ref)
+    rc=0
+    out=$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
+      --boundary host-reported-compaction --epoch G0002 2>&1) || rc=$?
+    [[ $rc == 1 && $out == *"$reason"* &&
+       $before == "$(git -C "$successor_repo" show-ref)" ]] || fail "wrong $case_name epoch outcome: $rc $out"
+  done
+  cp "$tmp/epoch-before" "$state"
+)
+(
+  cp "$successor_root/STATE.md" "$tmp/original-state"
+  sed -i 's/^Current epoch: G0002$/Current epoch: G0003/;s/^| G0002 |/| G0003 |/' "$successor_root/STATE.md"
+  printf '\n~~~~\n| Next action | superseded example only |\n~~~~\n' >> "$successor_root/STATE.md"
+  before=$(git -C "$successor_repo" show-ref)
+  rc=0
+  out=$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
+    --boundary host-reported-compaction --epoch G0003 2>&1) || rc=$?
+  [[ $rc == 1 && $out == *"legacy receipt differs from live Next action"* &&
+     $before == "$(git -C "$successor_repo" show-ref)" ]] || fail "wrong legacy action outcome: $rc $out"
+  cp "$tmp/original-state" "$successor_root/STATE.md"
+)
 receipt="$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
   --boundary host-reported-compaction --epoch "$legacy_epoch_e2")" \
   || fail "current successor controller did not produce a continuity receipt"

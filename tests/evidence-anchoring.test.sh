@@ -18,8 +18,8 @@ fail() { printf 'evidence-anchoring: %s\n' "$*" >&2; exit 1; }
 
 # Package-version attribution must survive all generated layouts. The helper
 # resolves generated package identity, not an archive-local host manifest.
-[ "$(bash "$de" --package-version)" = "0.4.0" ] \
-  || fail "source package version did not resolve to 0.4.0"
+[ "$(bash "$de" --package-version)" = "0.4.1" ] \
+  || fail "source package version did not resolve to 0.4.1"
 
 mkdir -p "$tmp/standalone" "$tmp/plugin/skills/implementaudit" \
   "$tmp/plugin/package" "$tmp/missing"
@@ -27,9 +27,9 @@ cp "$repo_root/package/implementaudit-package.json" \
   "$tmp/standalone/IMPLEMENTAUDIT_PACKAGE.json"
 cp "$repo_root/package/implementaudit-package.json" \
   "$tmp/plugin/IMPLEMENTAUDIT_PACKAGE.json"
-[ "$(bash "$de" --package-version "$tmp/standalone")" = "0.4.0" ] \
+[ "$(bash "$de" --package-version "$tmp/standalone")" = "0.4.1" ] \
   || fail "standalone package version did not resolve"
-[ "$(bash "$de" --package-version "$tmp/plugin/skills/implementaudit")" = "0.4.0" ] \
+[ "$(bash "$de" --package-version "$tmp/plugin/skills/implementaudit")" = "0.4.1" ] \
   || fail "canonical plugin package version did not resolve"
 [ "$(bash "$de" --package-version "$tmp/missing")" = "unknown" ] \
   || fail "missing package identity must resolve to unknown"
@@ -52,6 +52,46 @@ if bash "$de" --package-version "$tmp/plugin/skills/implementaudit" \
 fi
 grep -F "package version contradiction" "$tmp/package-version-conflict.out" >/dev/null \
   || fail "package version contradiction diagnostic is missing"
+
+# Both public detector routes preserve the package resolver's failure status.
+# A nonzero resolver inside printf command substitution must not become success.
+mkdir -p "$tmp/malformed-package" "$tmp/invalid-version-package"
+printf '{invalid\n' > "$tmp/malformed-package/IMPLEMENTAUDIT_PACKAGE.json"
+printf '{"runtime_version": false}\n' > "$tmp/invalid-version-package/IMPLEMENTAUDIT_PACKAGE.json"
+for package_case in malformed-package invalid-version-package plugin; do
+  case "$package_case" in
+    plugin) package_skill_dir="$tmp/plugin/skills/implementaudit" ;;
+    *) package_skill_dir="$tmp/$package_case" ;;
+  esac
+  for detector_route in direct full; do
+    if [ "$detector_route" = direct ]; then
+      detector_args=(--package-version "$package_skill_dir")
+    else
+      detector_args=()
+    fi
+    if IMPLEMENTAUDIT_SKILL_DIR="$package_skill_dir" bash "$de" "${detector_args[@]}" \
+        >"$tmp/package-$package_case-$detector_route.out" \
+        2>"$tmp/package-$package_case-$detector_route.err"; then
+      fail "$package_case identity succeeded through $detector_route detector route"
+    fi
+    grep -E 'invalid package|package version contradiction' \
+      "$tmp/package-$package_case-$detector_route.err" >/dev/null \
+      || fail "$package_case/$detector_route lost its package identity diagnostic"
+    if grep -q '^implementaudit_package_version=' \
+        "$tmp/package-$package_case-$detector_route.out"; then
+      fail "$package_case/$detector_route emitted a version after identity failure"
+    fi
+  done
+done
+for package_case in standalone missing; do
+  case "$package_case" in standalone) expected_version=0.4.1 ;; missing) expected_version=unknown ;; esac
+  IMPLEMENTAUDIT_SKILL_DIR="$tmp/$package_case" bash "$de" \
+    >"$tmp/package-$package_case-full.out" \
+    || fail "$package_case identity was rejected through the full detector route"
+  grep -Fx "implementaudit_package_version=$expected_version" \
+    "$tmp/package-$package_case-full.out" >/dev/null \
+    || fail "$package_case identity lost its declared full-route version"
+done
 
 # --- detect-env fixture pair: WITHOUT upstream ------------------------------
 mkdir "$tmp/no-upstream" && cd "$tmp/no-upstream"
@@ -200,6 +240,13 @@ mkdir "$tmp/rename-repo"
   git config user.name 'ImplementAudit Test'
   git config diff.renames true
   mkdir -p relevant unrelated stable
+  mkdir -p 'app/[slug]'
+  mkdir '#docs'
+  mkdir '#manual notes'
+  printf 'unrelated guide\n' > '#manual notes/index.md'
+  printf 'guide\n' > '#docs/start here.md'
+  printf 'draft\n' > '#docs/start.md'
+  printf 'route\n' > 'app/[slug]/page.ts'
   for line in {1..80}; do printf 'source warrant line %03d\n' "$line"; done > 'relevant/warrant source.txt'
   printf 'unrelated\n' > unrelated/other.txt
   printf 'stable\n' > stable/control.txt
@@ -225,11 +272,36 @@ mkdir "$tmp/rename-repo"
   printf 'disjoint edit\n' >> unrelated/other.txt
   git add unrelated/other.txt && git commit -qm disjoint-edit
   check_scoped_reuse retain disjoint-edit 'relevant/**'
+  check_scoped_reuse retain disjoint-directory $'\xef\xbb\xbfrelevant'
+  check_scoped_reuse retain disjoint-route 'app/[slug]'
+  check_scoped_reuse retain hash-disjoint '#docs'
+  check_scoped_reuse retain hash-with-space '#manual notes'
+  check_scoped_reuse retain hash-nested-file '#docs/start here.md'
+  check_scoped_reuse retain hash-beside-comment $'#TODO\n#docs'
+  # A commented reminder alone cannot authorize reuse of an old verdict.
+  for comment in '# TODO: list the paths of this verdict' '#TODO: list the paths of this verdict' '#TODO list the paths of this verdict' '#TODO/FIXME: list the paths of this verdict' '#TODO' '#TODO/FIXME' $'#none\n#TODO'; do
+    printf '%s\n' "$comment" > surfaces.txt
+    surfaces_sha=$(sha256sum surfaces.txt | awk '{print $1}')
+    printf 'Anchor: %s\nBound-Surfaces-SHA256: %s\n' "$anchor" "$surfaces_sha" > verdict.md
+    if out=$(bash "$cea" --artifact verdict.md --tree "$(git rev-parse HEAD)" --bound-surfaces surfaces.txt 2>&1) ||
+       [[ $out != *"contains no path or glob"* ]]; then fail "empty surface declaration: $out"; fi
+  done
+  printf 'final\n' > '#docs/start.md'
+  git add -- '#docs/start.md' && git commit -qm manual-edit
+  for surface in '#docs' './#docs' '#docs/'; do
+    check_scoped_reuse refuse hash-folder "$surface"
+    check_scoped_reuse refuse hash-with-another-entry "$surface"$'\nREADME.md'
+  done
+  printf 'updated route\n' >> 'app/[slug]/page.ts'
+  git add -- 'app/' && git commit -qm route-edit
+  check_scoped_reuse refuse changed-route 'app/[slug]'
+  check_scoped_reuse refuse changed-route-file $'\xef\xbb\xbfapp/[slug]/page.ts'
   git mv unrelated/other.txt unrelated/elsewhere.txt
   git commit -qm disjoint-rename
   check_scoped_reuse retain disjoint-rename 'relevant/**'
   git mv 'relevant/warrant source.txt' 'unrelated/renamed warrant.txt'
   git commit -qm bound-rename
+  check_scoped_reuse refuse changed-directory $'\xef\xbb\xbfrelevant'
   git diff --find-renames --name-status "$anchor" HEAD > rename-status.txt
   awk -F '\t' '$1 == "R100" && $2 == "relevant/warrant source.txt" && $3 == "unrelated/renamed warrant.txt" { found=1 } END { exit !found }' rename-status.txt \
     || fail "rename control did not actually coalesce the bound source"
@@ -271,6 +343,40 @@ printf '| 2 | f | 1 | a | open | grep @0123456f | - | - |\n' >> "$seed/STATE.md"
 out4="$(bash "$vrr" "$seed" 2>&1 || true)"
 printf '%s' "$out4" | grep -q 'anchor' \
   || fail "short-sha anchor NOT flagged by validator"
+
+# The appended rows above are outside the Ledger. Check the same rows in
+# their table, where a structural refusal cannot mask the full anchor.
+(
+  ledger="$tmp/anchor-ledger"
+  cp -R "$seed" "$ledger"
+  python - "$repo_root/skills/implementaudit/templates/STATE.md" "$ledger/STATE.md" "$tmp/short-state.md" "$full" <<'PY'
+import sys
+from pathlib import Path
+
+template, state, short = map(Path, sys.argv[1:4])
+raw = template.read_bytes()
+header = (b"## Ledger\n\n| # | Finding | Priority | Action | Status | Evidence | Depends on | Follow-up |\n"
+          b"|---|---|---:|---|---|---|---|---|\n")
+full = b"| 1 | f | 1 | a | open | grep @" + sys.argv[4].encode("ascii") + b" | - | - |\n"
+abbreviated = b"| 2 | f | 1 | a | open | grep @0123456f | - | - |\n"
+if raw.count(header) != 1 or state.read_bytes() != raw + full + abbreviated:
+    raise SystemExit("expected one Ledger heading and the original two appended rows")
+state.write_bytes(raw.replace(header, header + full, 1))
+short.write_bytes(raw.replace(header, header + full + abbreviated, 1))
+PY
+  bash "$vrr" "$ledger" >"$tmp/full.out" 2>"$tmp/full.err" ||
+    fail "full-sha Ledger row was refused: $(cat "$tmp/full.err")"
+  [[ ! -s "$tmp/full.err" && $(cat "$tmp/full.out") == 'validate-run-root: ok' ]] ||
+    fail "full-sha Ledger row did not pass cleanly"
+
+  cp "$tmp/short-state.md" "$ledger/STATE.md"
+  rc=0
+  bash "$vrr" "$ledger" >"$tmp/short.out" 2>"$tmp/short.err" || rc=$?
+  [[ $rc == 1 && ! -s "$tmp/short.out" ]] || fail "short-sha Ledger row returned unexpected status or stdout"
+  printf '%s\n' 'validate-run-root: STATE.md evidence anchor(s) not full 40-hex SHAs: @0123456f' \
+    'validate-run-root: ERROR: state evidence validation failed' 'validate-run-root: 1 error(s)' |
+    cmp -s - "$tmp/short.err" || fail "unexpected short-sha refusal: $(cat "$tmp/short.err")"
+)
 
 # #76 R3-F1/F2: capture, intended command, and landed verification share one
 # process, so no stale, forged, substituted, or reusable receipt exists.
@@ -427,6 +533,26 @@ fi
 printf 'changed\n' > "$tmp/pins/src/source.txt"
 if (cd "$tmp/pins" && bash tests/check.sh >/dev/null 2>&1); then
   fail "unreplayed pin chain harness stayed green"
+fi
+
+# Signals on another line do not form an edge. Within a matching line
+# preserve signal priority and the first matching line, then breadth-first order.
+mkdir "$tmp/ordered"
+printf 'seed\n' > "$tmp/ordered/input"
+printf 'input\nSHA256\n' > "$tmp/ordered/cross"
+printf 'manifest input --CHECK\nsha256 input\n' > "$tmp/ordered/alpha"
+printf 'input regenerate\n' > "$tmp/ordered/beta"
+printf 'alpha byte-identical\n' > "$tmp/ordered/gamma"
+(cd "$tmp/ordered" && bash "$mapper" input --expect-hops 3) > "$tmp/observed"
+cat > "$tmp/expected" <<'EOF'
+hop: 1 | source: input | consumer: alpha | signal: --check
+hop: 2 | source: input | consumer: beta | signal: regenerat
+hop: 3 | source: alpha | consumer: gamma | signal: byte-identical
+map-pin-chain: advisory-only; hops=3
+EOF
+cmp "$tmp/expected" "$tmp/observed"
+if (cd "$tmp/ordered" && bash "$mapper" input --expect-hops 4) >/dev/null 2>&1; then
+  fail "pin mapper accepted wrong hop count"
 fi
 
 printf 'evidence-anchoring: ok\n'

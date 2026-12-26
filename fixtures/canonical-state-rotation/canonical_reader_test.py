@@ -328,8 +328,17 @@ class CanonicalReaderTests(unittest.TestCase):
         self.native_failure(lambda s: self.andon_rows(s, "| 1 | o1 | 1 | regression, transport-infrastructure | bad | fix | evidence | open |\n"), b"non-single-token Class")
 
     def test_native_recurrence_decision_guard_is_not_skipped(self):
-        rows = "".join(f"| {i} | o{i} | 1 | regression | bad | owner/source=app.txt | evidence | open |\n" for i in range(1, 4))
+        # Only documented outcomes establish repair history. A bare
+        # occurrence count cannot exercise the same-owner repair guard.
+        rows = "".join(f"| {i} | o{i} | 1 | regression | bad | owner/source=app.txt | evidence | open (rerun pending) |\n" for i in range(1, 4))
         self.native_failure(lambda s: self.andon_rows(s, rows), b"Mechanism-replacement decision")
+
+    def test_native_recurrence_records_following_decision(self):
+        rows = "".join(f"| {i} | o{i} | 1 | regression | bad | owner/source=app.txt | evidence | open (rerun pending) |\n" for i in range(1, 4))
+        rows += "\nMechanism-replacement decision: continue (fixture isolates canonical selection)\n"
+        self.make_real_generation(native=True, state_edit=lambda s: self.andon_rows(s, rows))
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
 
     def test_native_residual_owner_guard_is_not_skipped(self):
         def change(text):
@@ -974,7 +983,9 @@ class SharedContractTests(unittest.TestCase):
         for helper, caller in (("rotate-canonical-state.py", "claim-run-rotation.py"),
                                ("canonical_hot_projection.py", "rotate-canonical-state.py")):
             source = (SCRIPTS / caller).read_text()
-            self.assertFalse(library(helper, source.replace("exec(compile(", "print(compile(")))
+            # Neutralise every exec route, direct or through an exec wrapper.
+            self.assertFalse(library(helper, source.replace("exec(", "print(")))
+            self.assertTrue(library(helper, source))
             self.assertFalse(library(helper, '# "' + helper + '"\n'))
         primary = (SCRIPTS / "rotate-canonical-state.py").read_text()
         primary = re.sub(r"(_HOT_PROJECTION_MODULE_SHA256 = ')[0-9a-f]{64}(')", r"\g<1>" + "0" * 64 + r"\2", primary)
@@ -1010,6 +1021,22 @@ class SharedContractTests(unittest.TestCase):
                       "MIGRATED_RESUME_REQUIRES_CANONICAL_SUCCESSOR", "CANONICAL_NATIVE_GUARD_PROFILE_UNSUPPORTED"):
             self.assertIn(token, continuity)
 
+    def test_maintenance_denial_namespace_is_exact_disjoint_and_never_an_archive_or_grant(self):
+        registry = json.loads((ROOT / "skills/implementaudit/references/canonical-state-ref-namespaces.json").read_text())
+        rows = registry["role_patterns"]
+        prefix = "refs/implementaudit/dg18-maintenance-denials/"
+        for controller in ("a", "reader-controller", "0", "a" * 48):
+            with self.subTest(controller=controller):
+                matched = [row for row in rows if re.fullmatch(row["fullmatch"], prefix + controller)]
+                self.assertEqual([row["role"] for row in matched], ["dg18-maintenance-denial"])
+                self.assertEqual(matched[0]["authority"], "DENIAL_ONLY_NO_CURRENTNESS_OR_EFFECT_GRANT")
+                self.assertEqual(matched[0]["owner"], "claim-run-rotation.py / compaction-audit-pending.py")
+                self.assertFalse(matched[0]["archive_anchor"])
+        for suffix in ("", "A", "-controller", "has_underscore", "a" * 49,
+                       "reader-controller/extra", "reader-controller/G0001", "reader-controller\n"):
+            with self.subTest(suffix=suffix):
+                self.assertFalse(any(re.fullmatch(row["fullmatch"], prefix + suffix) for row in rows))
+
     def test_public_native_modes_are_complete_and_resume_tokens_are_explicit(self):
         source = (SCRIPTS / "claim-run.sh").read_text()
         actual = self.scope["claim_public_modes"](source)
@@ -1025,7 +1052,7 @@ class SharedContractTests(unittest.TestCase):
         changed = source.replace('case "${1:-}" in\n', 'case "${1:-}" in\n  --unmapped-native-reader) exit 1 ;;\n', 1)
         self.assertNotEqual(sorted(declared), self.scope["claim_public_modes"](changed), "new public mode disappeared from the census")
         with self.assertRaises(SystemExit):
-            self.scope["claim_public_modes"](source.replace('case "${1:-}" in\n', 'case "$unbound" in\n', 1))
+            self.scope["claim_public_modes"](source.replace('case "${1:-}" in\n', 'case "$unbound" in\n'))
 
 
 if __name__ == "__main__":

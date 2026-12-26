@@ -17,7 +17,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONNOUSERSITE: "1"
       LAW_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
-      LAW_REGISTRY_SHA256: ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978
+      LAW_REGISTRY_SHA256: 6b21a7a45e058eb4122b203d7b394a313aa9d50177d3333f2e16ef6457d97add
       LAW_ORDINALS: "20,40,41,69,72,73,83,85,89,90"
     steps:
       - name: Admit ambient names before checkout

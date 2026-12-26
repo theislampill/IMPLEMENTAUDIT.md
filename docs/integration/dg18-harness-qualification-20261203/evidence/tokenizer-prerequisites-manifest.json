@@ -1,0 +1,94 @@
+{
+  "schema": "dg18.tokenizer-prerequisite-manifest.v1",
+  "at_utc": "2026-12-04T03:44:25.533142+00:00",
+  "state": "READY_FOR_OWNER_CANDIDATE_CONTROLS",
+  "source_commit": "671e4ca9dbad938994cceb9bbd55c097b191158b",
+  "source_inputs": [
+    {
+      "path": "fixtures/canonical-state-rotation/token_admission_test.py",
+      "sha256": "fe5d9fcae1a25940c0879b59dd2f6116655d99e256dd18d589e87dfd29ffdd3f",
+      "bytes": 7217,
+      "working_copy_equal": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_or_rotation_test.py",
+      "sha256": "31b1b66602fbb44198b3f9e71f05dd9729070f684d441aed2ed69c04844aa81b",
+      "bytes": 11338,
+      "working_copy_equal": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_claim_test.py",
+      "sha256": "8e4fc98abb4da841349710fb96a2710e41ecd1af4851a211a778c016a931ddd9",
+      "bytes": 15340,
+      "working_copy_equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/rotate-canonical-state.py",
+      "sha256": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08",
+      "bytes": 127141,
+      "working_copy_equal": true
+    }
+  ],
+  "encoding": {
+    "path": "encoding/cl100k_base.tiktoken",
+    "bytes": 1681126,
+    "sha256": "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7",
+    "git_blob_oid": "f1f50811175d9446bcd26399db7108ef2969ad94",
+    "official_url": "https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken"
+  },
+  "interpreter": {
+    "path": "tokenizer-venv/bin/python",
+    "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+  },
+  "pip_lock": "tokenizer-requirements.lock",
+  "dependencies": [
+    {
+      "distribution": "tiktoken",
+      "version": "0.13.0",
+      "wheel_filename": "tiktoken-0.13.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "sha256": "a116178fa7e1b4065bff05214360373a65cac22f965be7b3f73d00a0dbfe7649"
+    },
+    {
+      "distribution": "regex",
+      "version": "2026.12.2",
+      "wheel_filename": "regex-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "0f936d294db51e03444eebf1f59b7293ee37d8293d876ed82032a4214667701c"
+    },
+    {
+      "distribution": "requests",
+      "version": "2.34.2",
+      "wheel_filename": "requests-2.34.2-py3-none-any.whl",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+    },
+    {
+      "distribution": "charset-normalizer",
+      "version": "3.5.3",
+      "wheel_filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6"
+    },
+    {
+      "distribution": "idna",
+      "version": "3.21",
+      "wheel_filename": "idna-3.21-py3-none-any.whl",
+      "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+    },
+    {
+      "distribution": "urllib3",
+      "version": "2.8.0",
+      "wheel_filename": "urllib3-2.8.0-py3-none-any.whl",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+    },
+    {
+      "distribution": "certifi",
+      "version": "2026.11.20",
+      "wheel_filename": "certifi-2026.11.20-py3-none-any.whl",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    }
+  ],
+  "fixtures_executed": false,
+  "native_authority": "NONE",
+  "remote_inference": false,
+  "processes_remaining": false,
+  "listeners_launched": false
+}

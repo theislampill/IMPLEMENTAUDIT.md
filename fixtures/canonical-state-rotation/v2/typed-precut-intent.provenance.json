@@ -1,0 +1,18 @@
+{
+  "compiler_bytes": 262037,
+  "compiler_recovered_from_archive": "experiment/typed-gi00d458/skills/implementaudit/scripts/compile-work-graph.py",
+  "compiler_sha256": "0c236b6238df7c98edf3ec6a3f16522dbf3c63e8a041677a999949cb8cd44567",
+  "intent": {
+    "blob_oid": "3fb563c684bc6dfb9e21c3c3e28f18559c43766b",
+    "bytes": 3741,
+    "sha256": "1acd6e39cba35e726791dc91ba1d0ed5cf93d297f817f68f9d272dcf1ff40264"
+  },
+  "original_git_directory": "experiment/typed-gi00d458/.git",
+  "original_ref": "refs/implementaudit/typed-pair-publications/exp-adjudication-succession/G0001",
+  "schema": "dg18.historical-intent-fixture-provenance.v1",
+  "scope": "Exact retained intent from the preceding actual constructed publication experiment, outside genuine DG18. Readback compatibility only. No native or current admission authority.",
+  "source": "DG18-Succession-Adjudication-Results-20261207.zip",
+  "source_archive_bytes": 11250897,
+  "source_archive_sha256": "87a6b1ac42caba46f15483796dea92a6c5a0c6880769df8f5746d81d5b1afec1",
+  "source_library_file_id": "libfile_fde3_f-53dd300b217c819188fd588c46256b40_aa02c0ef91608191aad90d28bb8597de"
+}

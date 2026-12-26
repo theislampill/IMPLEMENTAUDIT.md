@@ -88,6 +88,40 @@ def history(root, *, residual='none'):
 
 def main():
     results = []
+    pending = 'closure evidence retains a pending or in-progress marker'
+    digest = 'receiving dependency digest differs'
+    unresolved = 'unresolved consequential residual'
+    assignment = "nonterminal disposition 'pending' blocks closure"
+    reasons = {
+        'outside-residual-': 'differs from the unique selected STATE residual',
+        'pair-with-stale-history': digest,
+        'unpadded-predating-append': 'predates the decision',
+        'illustrative-': 'expected one selected STATE residual section',
+        'assignment-fenced-': assignment,
+        'history-fenced-': pending,
+        'neighbor-': unresolved,
+        'params': 'run(bound-without-value-or-range)',
+        'only': 'run(unbound)',
+        'unpaired': assignment,
+        'wrong-row-hash': 'deferral exact row identity differs',
+        'wrong-selected-state': unresolved,
+        'blank-separated-conflict': 'differs from the unique selected STATE residual',
+        'wrong-authority-hash': digest,
+        'wrong-bound-scope': 'phase(=1 vs bound 2)',
+        'compact-grant-date': 'invalid authority date',
+        'duplicate-pair': 'duplicate deferral-resolution identity',
+        'indented-pair': 'deferral-resolution must use its exact unindented key',
+        'pair-pending-proof-': pending,
+        'history-pending-proof-': pending,
+        'current-unresolved-quote': 'differs from the unique terminal selected STATE residual',
+        'non-quote-span': 'distinct Markdown quotation lines only',
+        'stale-history-hash': digest,
+        'mixed-current-and-history': pending,
+        'unmarked-current-quote': pending,
+        'pending-then-complete': pending,
+        'complete-then-pending': pending,
+        'omitted-inventory-evidence': 'applicable closure evidence inventory differs',
+    }
     with tempfile.TemporaryDirectory(prefix='deferral-resolution-') as temporary:
         parent = Path(temporary).resolve()
         def case(name, want, setup=None, change=None, terminal=False):
@@ -104,7 +138,14 @@ def main():
             before = yield_cases.inventory(root)
             result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=30)
             assert before == yield_cases.inventory(root), name + ': input mutation'
-            assert (result.returncode == 0) == want, name + '\n' + result.stdout + result.stderr
+            detail = name + '\n' + result.stdout + result.stderr
+            assert result.returncode == (0 if want else 1), detail
+            if not want:
+                if name == 'neighbor-illustrative':
+                    reason = 'strict-reader.py: REFUSE STATE.md: line 31: code block in part "Occurrence resolution and residuals", which holds facts'
+                else:
+                    reason, = [v for prefix, v in reasons.items() if name.startswith(prefix)]
+                assert reason in result.stderr, detail
             if terminal and want:
                 observed = json.loads(result.stdout.splitlines()[-1])
                 assert observed['authority'] == 'NONE' and observed['effect_authority'] is False
@@ -112,6 +153,13 @@ def main():
 
         case('absent', True)
         case('empty', True, lambda r: (r / 'deferrals.jsonl').write_bytes(b''))
+        def combined(root):
+            append_pair(root)
+            return history(root)
+        case('pair-with-history', True, combined)
+        case('pair-with-history-terminal', True, combined, terminal=True)
+        case('pair-with-stale-history', False, combined,
+             lambda r: replace(r / 'history.txt', 'COMPLETE', 'IN PROGRESS'))
         case('exact-pair', True, append_pair)
         case('exact-cr-payload', True, lambda r: append_pair(r, cr=True))
         case('unpadded-predating-append', False, lambda r: append_pair(r,
@@ -126,6 +174,55 @@ def main():
         case('crlf-pair-carrier', True, append_pair, carrier_crlf)
         case('legitimate-deferred', True, lambda r: append_pair(r, disposition='deferred'))
         case('actual-terminal-pair', True, append_pair, terminal=True)
+        for composed in (False, True):
+            for label, heading in [('tab', '##\tNotes'), ('indent', '  ## Notes'),
+                                   ('fenced', '~~~~\n##\tNotes\n~~~~')]:
+                def separate(root):
+                    replace(root/'STATE.md', '| item-a | yes |', heading + '\n| item-a | yes |')
+                case(f'outside-residual-{label}-{composed}', label == 'fenced',
+                     append_pair, separate, terminal=composed)
+        def illustrative(root):
+            path=root/'STATE.md'
+            replace(path,'## Occurrence resolution and residuals','~~~\n## Occurrence resolution and residuals')
+            replace(path,'Occurrence resolution: resolved\n','')
+            replace(path,'\n## Final closure checker inputs','\n~~~\n## Final closure checker inputs')
+        for composed in (False,True):
+            case('illustrative-'+str(composed),False,append_pair,illustrative,terminal=composed)
+        def fenced_binding(root):
+            path=root/'closure.md'
+            lines=path.read_text().splitlines(True)
+            path.write_text(''.join('~~~\n'+line+'~~~\n' if line.startswith(
+                ('deferral-resolution:','resolved-history:')) else line for line in lines))
+        for label,setup in [('assignment',append_pair),('history',history)]:
+            for mode in (False,True):
+                case(label+'-fenced-'+str(mode),False,setup,fenced_binding,terminal=mode)
+        for name,sep in [('adjacent',''),('blank','\n'),('prose','\nExplanation\n'),
+                         ('resolved','\n'),('illustrative','~~~\n'),('indented','  '),('indented-live','  ')]:
+            def extra(root, name=name, sep=sep):
+                line='| item-b | yes | unresolved | other-source | other.txt |\n'
+                if name in ('resolved','indented-live'):line=line.replace('unresolved','validated-resolved')
+                if name=='illustrative':line+='~~~\n'
+                replace(root/'STATE.md','proof.txt |\n\n## Final','proof.txt |\n'+sep+line+'\n## Final')
+            if name == 'illustrative':
+                unlabelled_neighbor = extra
+            case('neighbor-'+name,name in ('resolved','indented-live'),append_pair,extra,terminal=True)
+        def grant_example(root):
+            target=root/'authority.txt'
+            digest=sha(target.read_bytes())
+            pre,sep,tail=target.read_text().partition('binds: ')
+            assert sep and tail
+            data=sep+tail
+            if root.name.startswith('params'):
+                data=data.replace('run: ','~~~\nrun: ',1)+'~~~\n'
+            elif root.name.startswith('dup'):
+                data=data+'~~~\n'+data+'~~~\n'
+            else:
+                data='~~~\n'+data+'~~~\n'
+            target.write_text(pre+data)
+            replace(root/'closure.md',digest,sha(target.read_bytes()))
+        for mode in (True,False):
+            for label in ('params','dup','only'):
+                case(label+str(mode),label=='dup',append_pair,grant_example,terminal=mode)
         case('unpaired', False, append_pair, lambda r: replace(r / 'closure.md', 'deferral-resolution:', 'undeclared-resolution:'))
         case('wrong-row-hash', False, append_pair, lambda r: replace(r / 'closure.md', 'decision-sha256: ', 'decision-sha256: 0'))
         case('wrong-selected-state', False, append_pair, lambda r: replace(r / 'STATE.md', '| validated-resolved |', '| unresolved |'), terminal=True)
@@ -182,6 +279,25 @@ def main():
         case('complete-then-pending', False, lambda r: two_files(r, True), terminal=True)
         case('omitted-inventory-evidence', False, history,
              lambda r: replace(r / 'STATE.md', '| Closure evidence | history.txt |', '| Closure evidence | none |'), terminal=True)
+
+        # Keep the original unlabelled record above. Only the opening fence
+        # changes in the positive control. A live conflict must still count.
+        def labelled_neighbor(root):
+            unlabelled_neighbor(root)
+            state = root / 'STATE.md'
+            opening = '~~~\n| item-b |'
+            assert state.read_text().count(opening) == 1
+            replace(state, opening, '~~~example\n| item-b |')
+
+        def outside_conflict(root):
+            labelled_neighbor(root)
+            state = root / 'STATE.md'
+            live = '| item-a | yes | validated-resolved |'
+            assert state.read_text().count(live) == 1
+            replace(state, live, '| item-a | yes | unresolved |')
+
+        case('neighbor-example', True, append_pair, labelled_neighbor, terminal=True)
+        case('neighbor-outside-conflict', False, append_pair, outside_conflict, terminal=True)
     print('closure-deferral-resolution-cases: ok (' + str(len(results)) + ' inert direct/composed controls)')
 
 

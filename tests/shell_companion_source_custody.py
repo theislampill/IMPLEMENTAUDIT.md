@@ -26,7 +26,8 @@ EVIDENCE = os.environ.get("SHELL_CUSTODY_EVIDENCE")
 MEMBERS = ("claim-run.sh", "claim-run-rotation.py", "canonical_custody.py",
            "canonical_hot_projection.py", "canonical_rotation_inputs.py",
            "rotate-canonical-state.py", "validate-run-root.sh", "read-canonical-pair.py",
-           "validate-phase.sh", "check-respec-impact-set.sh")
+           "validate-phase.sh", "check-respec-impact-set.sh",
+           "record_syntax.py", "strict-reader.py")
 MARKER = "EXECUTED_UNSELECTED_COMPANION"
 
 OBSERVER = r'''
@@ -149,13 +150,18 @@ class CompanionIdentityPredicate(unittest.TestCase):
                     guard(*rows)
 
     def test_unqualified_runtime_retains_strict_chain(self):
-        contexts = [dict(os_name='posix', platform='linux'), dict(version=(3, 12, 9)),
-                    dict(version=(3, 13, 0)), dict(platform='cygwin'), dict(implementation='pypy')]
+        contexts = [dict(os_name='posix', platform='linux'), dict(version=(3, 11, 9)),
+                    dict(platform='cygwin'), dict(implementation='pypy')]
         for context in contexts:
             guard = self.guard(**context)
             self.assertTrue(guard(*self.rows(False)))
             with self.subTest(context=context), self.assertRaisesRegex(ValueError, 'identity changed'):
                 guard(*self.rows())
+
+    def test_every_windows_runtime_from_312_compares_one_kind_only(self):
+        for version in ((3, 12, 0), (3, 12, 9), (3, 13, 0)):
+            with self.subTest(version=version):
+                self.assertTrue(self.guard(version=version)(*self.rows()))
 
     def test_required_windows_metadata_refuses_missing_and_wrong_types(self):
         guard = self.guard()
@@ -563,13 +569,17 @@ class ShellCompanionSourceCustody(unittest.TestCase):
     def instrument_activation(self, before='', after=''):
         import re
         original = self.companion.read_text()
-        anchor = '            result = git_process(repo, "update-ref", "--stdin", "-z", input_bytes=b"".join(chunks))\n'
+        # Bind the exact CAS line, including its actual indentation.
+        found = re.findall(r'(?m)^( *)result = git_process\(repo, "update-ref", "--stdin", "-z", input_bytes=b""\.join\(chunks\)\)\n', original)
+        self.assertEqual(len(found), 1)
+        pad = found[0]
+        anchor = pad + 'result = git_process(repo, "update-ref", "--stdin", "-z", input_bytes=b"".join(chunks))\n'
         self.assertEqual(original.count(anchor), 1)
         active = "any(ref.startswith('refs/implementaudit/controllers/') for ref in updates)"
         if before:
-            replacement = '            if ' + active + ':\n' + ''.join('                ' + line + '\n' for line in before.splitlines()) + '            else:\n    ' + anchor
+            replacement = pad + 'if ' + active + ':\n' + ''.join(pad + '    ' + line + '\n' for line in before.splitlines()) + pad + 'else:\n    ' + anchor
         else:
-            replacement = anchor + '            if ' + active + ':\n' + ''.join('                ' + line + '\n' for line in after.splitlines())
+            replacement = anchor + pad + 'if ' + active + ':\n' + ''.join(pad + '    ' + line + '\n' for line in after.splitlines())
         changed = original.replace(anchor, replacement)
         self.assertEqual(changed.replace(replacement, anchor), original)
         self.companion.write_text(changed)
@@ -794,8 +804,7 @@ class CompanionLoadIdentityPredicate(unittest.TestCase):
                         terminal(*rows)
 
     def test_other_runtimes_keep_the_strict_chain(self):
-        contexts = [dict(os_name='posix', platform='linux'), dict(version=(3, 12, 9)),
-                    dict(version=(3, 12, 11)), dict(version=(3, 13, 0)),
+        contexts = [dict(os_name='posix', platform='linux'), dict(version=(3, 11, 9)),
                     dict(platform='cygwin'), dict(implementation='pypy')]
         for binder in self.BINDERS:
             for context in contexts:
@@ -804,6 +813,14 @@ class CompanionLoadIdentityPredicate(unittest.TestCase):
                     self.assertTrue(terminal(*self.rows(False)))
                     with self.assertRaises(ImportError): before_read(*self.rows()[:2])
                     with self.assertRaises(ImportError): terminal(*self.rows())
+
+    def test_every_windows_runtime_from_312_accepts_the_split(self):
+        for binder in self.BINDERS:
+            for version in ((3, 12, 0), (3, 12, 11), (3, 13, 0)):
+                before_read, terminal = self.guard(binder, version=version)
+                with self.subTest(binder=binder, version=version):
+                    self.assertTrue(before_read(*self.rows()[:2]))
+                    self.assertTrue(terminal(*self.rows()))
 
     def test_missing_or_wrong_type_common_metadata_fails_closed(self):
         for binder in self.BINDERS:

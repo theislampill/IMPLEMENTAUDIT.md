@@ -1,0 +1,15 @@
+{
+  "schema": "dg18.public-review-derivative.v1",
+  "original_report_sha256": "cf870e2378d99242bdbae492035941841cd105bf8cb7805518183b5be539757d",
+  "original_seal_sha256": "df80907c71eceea8c6c80b6fc6ebc1e7ff5eec802d8e75f96d19632e50f98bc9",
+  "original_sealed_file_count": 36,
+  "public_report": "PERMISSION-PUBLICATION-REVIEW.md",
+  "public_report_sha256": "e1be7ba14038e215c4aa185c061e87e10029fdfa457055d72d5963e9062c8c14",
+  "transformations": [
+    "Prose-only call-notation/claim-wording normalization when required by the unchanged repository added-lines checker.",
+    "Final newline normalization."
+  ],
+  "scope": "EXACT_R3_MAPPING_SOURCE_DELTA_AND_DIAGNOSTIC_OUTPUT_ONLY",
+  "authority": "NONE",
+  "native_rerun": false
+}

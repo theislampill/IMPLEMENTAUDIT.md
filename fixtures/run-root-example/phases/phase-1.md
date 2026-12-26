@@ -37,7 +37,7 @@ Out of scope: every other file — single-owner casing repair; deeper structure 
 
 ## Mandatory commands
 
-- grep -q '^Hello' app.txt — property: behavioral; scope: the greeting file's first line after the work; expected: exit 0 and first line matches `Hello`
+- grep -q '^Hello' app.txt — property: behavioral; acceptance: free-text; scope: the greeting file's first line after the work; expected: exit 0 and first line matches `Hello`; paraphrase_control: Hello, Ada; inversion_control: Goodbye, Ada; forbidden_instruction_phrases: exact expected greeting
 
 ## Evidence required
 

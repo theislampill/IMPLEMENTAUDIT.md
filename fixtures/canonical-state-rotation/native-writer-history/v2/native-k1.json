@@ -1,0 +1,192 @@
+{
+  "authority_ceiling": "NONE",
+  "binding": {
+    "activation_event_id": "constructed-B0",
+    "activation_receipt": "constructed-activation",
+    "applicable_continuity_generation": "G0001",
+    "applicable_continuity_receipt": "refs/implementaudit/continuity-receipts/typed-run/G0001@3e4e3326266703d809bac5e026e88f75a172146c",
+    "binding_generation": "G0001",
+    "claim_id": "5753fe62970697088404a7b1a35ebca1",
+    "controller_id": "typed-run",
+    "explicit_run_root": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-0pufxb0_/.IMPLEMENTAUDIT/runs/typed-publication-VNfKpq",
+    "git_common_directory_identity": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-0pufxb0_/.git",
+    "host_id": "codex",
+    "host_session_id": "11111111-1111-1111-1111-111111111111",
+    "predecessor_generation": null,
+    "repository_identity": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-0pufxb0_",
+    "schema": "implementaudit.host-session-binding.v1",
+    "status": "ACTIVE",
+    "supersession_or_tombstone_reason": null,
+    "worktree_identity": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-0pufxb0_"
+  },
+  "boundaries": [
+    {
+      "compaction_turn": null,
+      "compaction_turn_evidence": "NOT_EXPOSED_BY_EXISTING_CAP_PROOF",
+      "proof": {
+        "markers": [
+          {
+            "bytes": 117,
+            "canonical": true,
+            "kind": "compacted",
+            "offset": 203,
+            "ordinal": 1,
+            "sha256": "7b03fc0ca7e6d721c22459efa54b00e491e5b8124781ab2ad022e1c0dd2489c6"
+          }
+        ],
+        "native_producer_runtime_equivalence": "UNVERIFIED",
+        "resume": {
+          "bytes": 116,
+          "offset": 320,
+          "ordinal": 2,
+          "sha256": "3bef221d22e95f5817c5d53f0f2165df56a63cd420cd7ce75c2661666b48131e"
+        },
+        "resume_turn": "constructed-resume-C",
+        "source": {
+          "path": "/tmp/constructed-checkpoints-fk4hp35j/owned-profile/sessions/rollout-11111111-1111-1111-1111-111111111111.jsonl",
+          "physical": {
+            "device": 39,
+            "inode": 110809
+          },
+          "session_id": "11111111-1111-1111-1111-111111111111",
+          "session_meta_sha256": "4cc4a7afdb43a4b078334162e227b04ee011cceb495c790b79b4e98cbc98f90b",
+          "sessions_root": "/tmp/constructed-checkpoints-fk4hp35j/owned-profile/sessions",
+          "task_id": "11111111-1111-1111-1111-111111111111"
+        }
+      },
+      "scope": {
+        "id": "boundary-577252f70b6d72ffb744bc8fa1ff8891b00d47670bc021e9e1151e5f847e8d0b",
+        "kind": "COMPLETED_RESUMED_BOUNDARY",
+        "version": 1
+      },
+      "source_bytes": 436,
+      "source_sha256": "1cab15544b67d7edbad01d6f5c8b825f67a306468020f2c4f48b241c45fe5e0f"
+    }
+  ],
+  "captured_currentness": "VALIDATED_DURING_CAPTURE",
+  "checkpoint": "K1",
+  "checkpoint_digest": "6f88b2b682b44fa2a0ca0e060b09aea47e27051d40b7e0cd465aaa2f5a72f00d",
+  "code_pins": {
+    "audit-state/SKILL.md": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+    "implementaudit/SKILL.md": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+    "implementaudit/references/child-agents.md": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+    "implementaudit/references/continuity.md": "e5da6ecd29055acae424b5168a558a400d2d202b836d28a5c03a8de003acbabd",
+    "implementaudit/scripts/bounded_file_custody.py": "0b3d1f461be76f67e9eab96b102879074971530a1dcfb69410cd47522b05ebde",
+    "implementaudit/scripts/bounded_native_reader.py": "1f72979eb39138d999843c127893c8dbeba97cc8c5546b19c3725758011df5a6",
+    "implementaudit/scripts/bounded_source_owner.py": "0015ce3bdc09151dd2a0596d36db737699ca8723969fc74cc785d9910bc3713b",
+    "implementaudit/scripts/codex-recovery-native-reader.py": "a6cb50e4926b106400864755599c096ab0b7236e7d5368184dbde9117fb35d06",
+    "implementaudit/scripts/compaction-audit-pending.py": "8179efcd7ee6fbda6d1655918f8944a1b92ffd9563c9d806d6c385bcd54c942e",
+    "implementaudit/scripts/compaction-prior-mcp.py": "f4790b4aad0f634a0d86fcd936fed83ce799f8c4253490e07b89abfb6cc34b04",
+    "implementaudit/scripts/compaction-prior-protocol.py": "4c7100bc6e80a84801dbef38132782462440f7d7229ae084ae6f948e98a6057d",
+    "implementaudit/scripts/compaction-result-observation.py": "67e8fbc27e4816ba0b353ede076bb8f7cafcceca2623ff72570b09befe438b3c",
+    "implementaudit/scripts/compaction-source-owner-codex-app.py": "1f29853eb8796982d64f600eefde677f24277da726007c90b05aa01f55efe5b3",
+    "implementaudit/scripts/host-session-binding.py": "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7",
+    "implementaudit/scripts/route-transaction.py": "1a3849c63bef757c0b89ccd42dbc5c146857647b49165756791fa3d481302445"
+  },
+  "current_controller": {
+    "boundary_event_id": "constructed-B0",
+    "boundary_kind": "host-reported-compaction",
+    "claim_id": "5753fe62970697088404a7b1a35ebca1",
+    "continuity_generation": "G0001",
+    "continuity_receipt": "refs/implementaudit/continuity-receipts/typed-run/G0001@3e4e3326266703d809bac5e026e88f75a172146c",
+    "controller_id": "typed-run",
+    "controller_record_oid": "cb61c4cf5d17ba990efb10d974b3efbdb0ec22b0",
+    "explicit_run_root": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-0pufxb0_/.IMPLEMENTAUDIT/runs/typed-publication-VNfKpq",
+    "next_action": "retain-constructed-operands",
+    "repository_identity": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-0pufxb0_"
+  },
+  "custody_documents": {},
+  "delegated_cause": "UNPROVED",
+  "episode_binding": {
+    "authority_ceiling": "NONE",
+    "canonical_route_currentness": "VALIDATED_AT_READ",
+    "host_and_scope": {
+      "claim_id": "5753fe62970697088404a7b1a35ebca1",
+      "continuity_generation": "G0001",
+      "continuity_receipt": "refs/implementaudit/continuity-receipts/typed-run/G0001@3e4e3326266703d809bac5e026e88f75a172146c",
+      "controller_id": "typed-run",
+      "explicit_run_root": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-0pufxb0_/.IMPLEMENTAUDIT/runs/typed-publication-VNfKpq",
+      "host_binding_generation": "G0001",
+      "host_correlation_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "host_id": "codex",
+      "host_session_id": "11111111-1111-1111-1111-111111111111",
+      "obligation_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "route_transaction_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "opening_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "route_current": {
+      "classification": "MECHANICALLY_REQUIRED",
+      "controller_id": "typed-run",
+      "controller_record_oid": "cb61c4cf5d17ba990efb10d974b3efbdb0ec22b0",
+      "decision": "REQUIRED",
+      "obligation_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "record_identity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "record_oid": "cccccccccccccccccccccccccccccccccccccccc",
+      "ref": "refs/implementaudit/route-decisions/typed-run",
+      "route_state": "OPEN",
+      "route_transaction_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "schema": "implementaudit.r0033-current-episode-binding.v1"
+  },
+  "export": {
+    "authority_ceiling": "NONE",
+    "custody": null,
+    "episode": null,
+    "export_digest": "d492989345c5663b835bcbd2e831ee365bf290fa5a227c6a7e9277b8474ecc20",
+    "lifecycle": null,
+    "occurrences": null,
+    "owner": null,
+    "pending": null,
+    "reason_code": "SELECTED_ASSIGNMENT_ABSENT",
+    "schema": "implementaudit.native-episode-export.v1",
+    "status": "UNAVAILABLE"
+  },
+  "governor_context_evidence": "UNPROVED",
+  "lifetime": {
+    "connection_id": "constructed-live-connection",
+    "host_process": {
+      "creation_filetime": 2,
+      "image": "constructed-native-host",
+      "pid": 101
+    },
+    "producer_capture_pin": {
+      "bytes": 69,
+      "path": "/tmp/constructed-checkpoints-fk4hp35j/constructed-live-capture.json",
+      "sha256": "433c3015713633ee1776c867090dfd0984e93aedf909d0a933a52cd0cb535596"
+    },
+    "producer_process": {
+      "creation_filetime": 1,
+      "image": "constructed-producer",
+      "pid": 100
+    }
+  },
+  "observed_monotonic_ns": 11874536437938,
+  "observed_wall_ns": 1796681560428248787,
+  "owner": {
+    "controller": "typed-run",
+    "owner_id": "constructed-independent-host-store-owner",
+    "repository": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-0pufxb0_",
+    "session_id": "11111111-1111-1111-1111-111111111111",
+    "store": "/tmp/constructed-checkpoints-fk4hp35j/publication-host-store"
+  },
+  "pending_state_bytes_b64": "ewogICJhY3RpdmVfY2hpbGQiOiBudWxsLAogICJhc3NpZ25tZW50cyI6IHt9LAogICJkZzE4X21haW50ZW5hbmNlIjogewogICAgImF1dGhvcml0eV9jZWlsaW5nIjogIk5PTkUiLAogICAgImRlbGVnYXRlZF9jYXVzZSI6ICJVTlBST1ZFRCIsCiAgICAiZWZmZWN0X2VudGl0bGVtZW50IjogIk5PTkUiLAogICAgImdvdmVybm9yX2NvbnRleHRfZXZpZGVuY2UiOiAiVU5QUk9WRUQiLAogICAgImhpc3RvcnkiOiBbCiAgICAgIHsKICAgICAgICAiY2hlY2twb2ludCI6ICJXMCIsCiAgICAgICAgImNoZWNrcG9pbnRfZGlnZXN0IjogImFiNGM3MDE3MzY4ZTE2YzEwNmZmMTc3ZmI3NjBmOWZjMWNkZDgxMTZlNWFlZGVkNGM5YjBlYTdlY2VjNWM4OWQiLAogICAgICAgICJjaGVja3BvaW50X3NoYTI1NiI6ICJkMDE0MjAyMGJhZDJlZWE5NGFkY2U0ZWNiMTk1Y2ViYTJkMDUwOTk1OGI1MmE5N2U5N2NkYWExOTM0N2VmZDljIiwKICAgICAgICAicGVuZGluZ19yZXZpc2lvbiI6IDIsCiAgICAgICAgInBlbmRpbmdfc2NvcGUiOiBbXSwKICAgICAgICAicGVuZGluZ19zdGF0ZV9zaGEyNTYiOiAiODExMTU3OGFlODY3NGJmMjA0MmFmNGEyNmY2NDMxMGE4YmQ2NmI5MTFmNmYyNGY5MTdkYTcxM2U0ODEzYzA3MSIsCiAgICAgICAgInN0YXRlIjogIkFSTUVEIgogICAgICB9CiAgICBdLAogICAgImludGVydmFsX2d1YXJkIjogIk5PVF9JTVBMRU1FTlRFRCIsCiAgICAib3BlcmF0aW9uX2lkIjogInNoYTI1Njo0YTFhZWZhNzg4OGMxMmQ2NzIzOWYyMTYyMGU2MzBjZTc2MWZlOWZjZDMyYTMwY2UwZWQyZmEyZmNiYjk3YTYxIiwKICAgICJvcmlnaW5hbF93MCI6IHsKICAgICAgImJ5dGVzIjogNzg0NSwKICAgICAgInBhdGgiOiAiL3RtcC9jb25zdHJ1Y3RlZC1jaGVja3BvaW50cy1mazRocDM1ai9wdWJsaWNhdGlvbi1ob3N0LXN0b3JlL2NvbXBhY3Rpb24tYXVkaXRzLXYxL2JhZmRlODljMDQxZTE3NTYwODJiOTMzYWFmMTZjYWQ4ZTY1ZGVjNDhkZTc0ODQ3OTM1MmY2NTdlODlkZDZkYTUvbmF0aXZlLWNoZWNrcG9pbnRzLXYxL1cwLmpzb24iLAogICAgICAic2hhMjU2IjogImQwMTQyMDIwYmFkMmVlYTk0YWRjZTRlY2IxOTVjZWJhMmQwNTA5OTU4YjUyYTk3ZTk3Y2RhYTE5MzQ3ZWZkOWMiCiAgICB9LAogICAgIm93bmVyIjogewogICAgICAiY29udHJvbGxlciI6ICJ0eXBlZC1ydW4iLAogICAgICAib3duZXJfaWQiOiAiY29uc3RydWN0ZWQtaW5kZXBlbmRlbnQtaG9zdC1zdG9yZS1vd25lciIsCiAgICAgICJyZXBvc2l0b3J5IjogIi93b3Jrc3BhY2Uvc2NyYXRjaC81MjZmYTExNDI3NmMvc2Vjb25kYXJ5LWNsaS9zZWNvbmRhcnktY29tcG9zZWQvZml4dHVyZXMvY2Fub25pY2FsLXN0YXRlLXJvdGF0aW9uL3R5cGVkLTBwdWZ4YjBfIiwKICAgICAgInNlc3Npb25faWQiOiAiMTExMTExMTEtMTExMS0xMTExLTExMTEtMTExMTExMTExMTExIiwKICAgICAgInN0b3JlIjogIi90bXAvY29uc3RydWN0ZWQtY2hlY2twb2ludHMtZms0aHAzNWovcHVibGljYXRpb24taG9zdC1zdG9yZSIKICAgIH0sCiAgICAicmVjb3JkX2RpZ2VzdCI6ICJlM2RjNDFkYmFhZjhhOTM4YzIwNzUwZWM0OWNmM2MyOGNiN2NmYzE4YzhjOWFkOGNkYWUxN2UyZjk5MTc2MjQ4IiwKICAgICJyZWdpc3RyeV9pZCI6ICJERzE4LVBPU1QtRC1NQUlOVEVOQU5DRSIsCiAgICAic2NoZW1hIjogImltcGxlbWVudGF1ZGl0LmRnMTgtbWFpbnRlbmFuY2Utb3BlcmF0aW9uLnYxIiwKICAgICJzZWxlY3Rpb25fc2hhMjU2IjogIjg3YTNhZjdmOGJmMDE1ZjAxMmU1MmE3NGFhYzUxMWZiYTQ4MDkyNTQyM2M0MDRlZGNkYjk0MDcxYTcyMGJjMWIiLAogICAgInN0YXRlIjogIkFSTUVEIiwKICAgICJ3cml0ZXJfc2hhMjU2IjogIjgxNzllZmNkN2VlNmZiZGE2ZDE2NTU5MThmODk0NGExYjkyZmZkOTU2M2M5ZDgwNmQ2YzM4NWJjZDU0Yzk0MmUiCiAgfSwKICAibmF0aXZlX3Byb2R1Y2VyX3J1bnRpbWVfZXF1aXZhbGVuY2UiOiAiVU5WRVJJRklFRCIsCiAgIm9ic2VydmF0aW9ucyI6IHsKICAgICJib3VuZGFyeS01NzcyNTJmNzBiNmQ3MmZmYjc0NGJjOGZhMWZmODg5MWIwMGQ0NzY3MGJjMDIxZTllMTE1MWU1Zjg0N2U4ZDBiIjogewogICAgICAiY29uc3VtZWRfdmVyc2lvbiI6IDAsCiAgICAgICJpZCI6ICJib3VuZGFyeS01NzcyNTJmNzBiNmQ3MmZmYjc0NGJjOGZhMWZmODg5MWIwMGQ0NzY3MGJjMDIxZTllMTE1MWU1Zjg0N2U4ZDBiIiwKICAgICAgImtpbmQiOiAiQ09NUExFVEVEX1JFU1VNRURfQk9VTkRBUlkiLAogICAgICAicHJvb2YiOiB7CiAgICAgICAgIm1hcmtlcnMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJieXRlcyI6IDExNywKICAgICAgICAgICAgImNhbm9uaWNhbCI6IHRydWUsCiAgICAgICAgICAgICJraW5kIjogImNvbXBhY3RlZCIsCiAgICAgICAgICAgICJvZmZzZXQiOiAyMDMsCiAgICAgICAgICAgICJvcmRpbmFsIjogMSwKICAgICAgICAgICAgInNoYTI1NiI6ICI3YjAzZmMwY2E3ZTZkNzIxYzIyNDU5ZWZhNTRiMDBlNDkxZTViODEyNDc4MWFiMmFkMDIyZTFjMGRkMjQ4OWM2IgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgIm5hdGl2ZV9wcm9kdWNlcl9ydW50aW1lX2VxdWl2YWxlbmNlIjogIlVOVkVSSUZJRUQiLAogICAgICAgICJyZXN1bWUiOiB7CiAgICAgICAgICAiYnl0ZXMiOiAxMTYsCiAgICAgICAgICAib2Zmc2V0IjogMzIwLAogICAgICAgICAgIm9yZGluYWwiOiAyLAogICAgICAgICAgInNoYTI1NiI6ICIzYmVmMjIxZDIyZTk1ZjU4MTdjNWQ1M2YwZjIxNjVkZjU2YTYzY2Q0MjBjZDdjZTc1YzI2NjE2NjZiNDgxMzFlIgogICAgICAgIH0sCiAgICAgICAgInJlc3VtZV90dXJuIjogImNvbnN0cnVjdGVkLXJlc3VtZS1DIiwKICAgICAgICAic291cmNlIjogewogICAgICAgICAgInBhdGgiOiAiL3RtcC9jb25zdHJ1Y3RlZC1jaGVja3BvaW50cy1mazRocDM1ai9vd25lZC1wcm9maWxlL3Nlc3Npb25zL3JvbGxvdXQtMTExMTExMTEtMTExMS0xMTExLTExMTEtMTExMTExMTExMTExLmpzb25sIiwKICAgICAgICAgICJwaHlzaWNhbCI6IHsKICAgICAgICAgICAgImRldmljZSI6IDM5LAogICAgICAgICAgICAiaW5vZGUiOiAxMTA4MDkKICAgICAgICAgIH0sCiAgICAgICAgICAic2Vzc2lvbl9pZCI6ICIxMTExMTExMS0xMTExLTExMTEtMTExMS0xMTExMTExMTExMTEiLAogICAgICAgICAgInNlc3Npb25fbWV0YV9zaGEyNTYiOiAiNGNjNGE3YWZkYjQzYTRiMDc4MzM0MTYyZTIyN2IwNGVlMDExY2NlYjQ5NWM3OTBiNzliNGU5OGNiYzk4ZjkwYiIsCiAgICAgICAgICAic2Vzc2lvbnNfcm9vdCI6ICIvdG1wL2NvbnN0cnVjdGVkLWNoZWNrcG9pbnRzLWZrNGhwMzVqL293bmVkLXByb2ZpbGUvc2Vzc2lvbnMiLAogICAgICAgICAgInRhc2tfaWQiOiAiMTExMTExMTEtMTExMS0xMTExLTExMTEtMTExMTExMTExMTExIgogICAgICAgIH0KICAgICAgfSwKICAgICAgInZlcnNpb24iOiAxCiAgICB9CiAgfSwKICAicmV2aXNpb24iOiA0LAogICJzY2hlbWEiOiAiaW1wbGVtZW50YXVkaXQuY29tcGFjdGlvbi1hdWRpdC1wZW5kaW5nLnYxIiwKICAic2Vzc2lvbl9pZCI6ICIxMTExMTExMS0xMTExLTExMTEtMTExMS0xMTExMTExMTExMTEiLAogICJzaWduYWxzIjogMCwKICAic291cmNlIjogewogICAgIm5hdGl2ZV9wcm9kdWNlcl9ydW50aW1lX2VxdWl2YWxlbmNlIjogIlVOVkVSSUZJRUQiLAogICAgInBhdGgiOiAiL3RtcC9jb25zdHJ1Y3RlZC1jaGVja3BvaW50cy1mazRocDM1ai9vd25lZC1wcm9maWxlL3Nlc3Npb25zL3JvbGxvdXQtMTExMTExMTEtMTExMS0xMTExLTExMTEtMTExMTExMTExMTExLmpzb25sIiwKICAgICJwaHlzaWNhbCI6IHsKICAgICAgImRldmljZSI6IDM5LAogICAgICAiaW5vZGUiOiAxMTA4MDkKICAgIH0sCiAgICAicHJlZml4X2J5dGVzIjogNDM2LAogICAgInByZWZpeF9zaGEyNTYiOiAiMWNhYjE1NTQ0YjY3ZDdlZGJhZDAxZDZmNWM4YjgyNWY2N2EzMDY0NjgwMjBmMmM0ZjQ4YjI0MWM0NWZlNWUwZiIsCiAgICAicHJvdmVuYW5jZSI6ICJIT1NUX1NUT1JFX09XTkVSX1JFR0lTVEVSRURfUEhZU0lDQUxfTkFUSVZFX1NFU1NJT05fUFJFRklYIiwKICAgICJzZXNzaW9uX2lkIjogIjExMTExMTExLTExMTEtMTExMS0xMTExLTExMTExMTExMTExMSIsCiAgICAic2Vzc2lvbl9tZXRhX3NoYTI1NiI6ICI0Y2M0YTdhZmRiNDNhNGIwNzgzMzQxNjJlMjI3YjA0ZWUwMTFjY2ViNDk1Yzc5MGI3OWI0ZTk4Y2JjOThmOTBiIiwKICAgICJzZXNzaW9uc19yb290IjogIi90bXAvY29uc3RydWN0ZWQtY2hlY2twb2ludHMtZms0aHAzNWovb3duZWQtcHJvZmlsZS9zZXNzaW9ucyIsCiAgICAidGFza19pZCI6ICIxMTExMTExMS0xMTExLTExMTEtMTExMS0xMTExMTExMTExMTEiCiAgfSwKICAic291cmNlX3Byb2JsZW0iOiBudWxsLAogICJ1bnJlc29sdmVkX3NpZ25hbF92ZXJzaW9uIjogMAp9Cg==",
+  "previous_checkpoint_sha256": "d0142020bad2eea94adce4ecb195ceba2d0509958b52a97e97cdaa19347efd9c",
+  "schema": "implementaudit.native-checkpoint.v1",
+  "selection_sha256": "87a3af7f8bf015f012e52a74aac511fba480925423c404edcdb94071a720bc1b",
+  "source_cutoff": {
+    "native_producer_runtime_equivalence": "UNVERIFIED",
+    "path": "/tmp/constructed-checkpoints-fk4hp35j/owned-profile/sessions/rollout-11111111-1111-1111-1111-111111111111.jsonl",
+    "physical": {
+      "device": 39,
+      "inode": 110809
+    },
+    "prefix_bytes": 436,
+    "prefix_sha256": "1cab15544b67d7edbad01d6f5c8b825f67a306468020f2c4f48b241c45fe5e0f",
+    "provenance": "HOST_STORE_OWNER_REGISTERED_PHYSICAL_NATIVE_SESSION_PREFIX",
+    "session_id": "11111111-1111-1111-1111-111111111111",
+    "session_meta_sha256": "4cc4a7afdb43a4b078334162e227b04ee011cceb495c790b79b4e98cbc98f90b",
+    "sessions_root": "/tmp/constructed-checkpoints-fk4hp35j/owned-profile/sessions",
+    "task_id": "11111111-1111-1111-1111-111111111111"
+  },
+  "source_state_sha256": "e0a743c2608d0c87df1eea7abba526312f543b5e22a039c1a476b73cd08930bf"
+}

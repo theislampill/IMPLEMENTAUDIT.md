@@ -32,7 +32,8 @@ def require(condition, message):
 
 
 class Fixture:
-    def __init__(self, base):
+    def __init__(self, base, *, operation="replace", defer_to_native=False):
+        require(operation in {"replace", "patch"}, "unknown fixture operation")
         self.base = base
         self.repo = base / "repo"
         self.repo.mkdir(parents=True)
@@ -60,6 +61,12 @@ class Fixture:
         self.candidate.write_bytes(CANDIDATE)
         (self.run / "phases").mkdir(exist_ok=True)
         phase = (ROOT / "fixtures/phase-validation/valid-full-spec.md").read_text()
+        # The exemplar is a completed phase. Keep its planning sections and
+        # required markers without borrowing its passing results or decisions.
+        phase, completed = phase.split("\nIMPLEMENTAUDIT_PHASE_VERIFY\n")
+        require("\nStatus: done\n" in completed, "unexpected completed exemplar")
+        phase += ("\nIMPLEMENTAUDIT_PHASE_VERIFY\n\nAGENTS_UPDATE_DECISION\n\n"
+                  "CONTINUITY_DECISION\n\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: open\n")
         phase = phase.replace("Phase: 1 of 3", "Phase: 1 of 1")
         phase = phase.replace("Run root: .IMPLEMENTAUDIT/runs/add-settings-Xy9Zq1",
                               "Run root: " + self.run_rel)
@@ -68,7 +75,9 @@ class Fixture:
                               "Owner/source: issue:#200 D48-C02")
         needle = "- Step 1: Create the settings route — target: src/routes/settings.ts (registerSettingsRoutes); change: add GET /api/settings handler behind requireAuth from src/middleware/auth.ts; verify: npm run build; expected: exit 0 with no errors"
         require(phase.count(needle) == 1, "phase authority anchor is not unique")
-        phase = phase.replace(needle, needle + '\n  mutation-authority: {"operation":"replace","source":"target","destination":null}')
+        binding = {"operation": operation, "source": "target", "destination": None}
+        phase = phase.replace(needle, needle + "\n  mutation-authority: " +
+                              json.dumps(binding, separators=(",", ":")))
         phase = phase.replace(
             "In scope: src/routes/settings.ts, tests/settings.test.ts, src/app.ts",
             'In scope: D48-C02 protected mutation fixture\nMutation scope: {"in":["target"],"out":["README.md"]}',
@@ -83,11 +92,20 @@ class Fixture:
         anchor = "| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|"
         require(state.count(anchor) == 1, "state epoch anchor is not unique")
         state = state.replace(anchor, anchor + f"\n| G0002 | new-session | 2026-08-20T00:00:00Z | repo at `{head}` / `{tree}` | yes | D48-C02 fixture reconciliation complete |")
+        require(state.count("| Phase | 1 |") == state.count("| Status | open |") == 1,
+                "activation requires the initial open phase 1")
         state_path.write_text(state)
         self.run_command([sys.executable, str(ROOT / 'fixtures/controller-initialization/author_checkpoint.py'),
             '--repo', str(self.repo), '--run-root', self.run_rel, '--source', str(ROOT),
             '--purpose', 'Qualify the D48 cooperating protected mutation fence on this disposable source.',
             '--next-action', 'exercise protected mutation fence', '--activate-only'])
+        # Activation observes the open plan. The receipt must cover the
+        # resulting cursor. The native case starts in its typed continuation.
+        require(state_path.read_text() == state, "activation changed the initial STATE")
+        if not defer_to_native:
+            active = state.replace("| Status | open |", "| Status | IN_PHASE |")
+            state_path.write_text(active)
+            require(state_path.read_text() == active, "active phase was not recorded")
         self.receipt = self.run_command([
             "bash", str(CLAIM), "--resume-controller", CONTROLLER,
             "--boundary", "new-session", "--epoch", "G0002",
@@ -837,7 +855,9 @@ def native_current_generation(fixture):
                 item["locator"] = receipt_ref
     continuation = bodies["STATE"]["payload"]["continuation"]["value"]
     continuation.update(status="IN_PHASE", phase="1", next_action="exercise protected mutation fence")
-    native_state = (fixture.run / "STATE.md").read_text().replace("| Status | open |", "| Status | IN_PHASE |")
+    native_state = (fixture.run / "STATE.md").read_text()
+    require(native_state.count("| Status | open |") == 1, "native continuation already started")
+    native_state = native_state.replace("| Status | open |", "| Status | IN_PHASE |")
     native_state = re.sub(r"(?m)^Current epoch:.*\n", "", native_state)
     native_pair = {"STATE": native_state, "ROADMAP": (fixture.run / "ROADMAP.md").read_text()}
     for role, content in native_pair.items():
@@ -1132,7 +1152,7 @@ def main():
         base = Path(temporary.name)
     try:
         for name in selected:
-            CASES[name](Fixture(base / name))
+            CASES[name](Fixture(base / name, defer_to_native=name == "native-current-generation"))
             print(f"D48-C02 boundary {name}: PASS", flush=True)
         print(f"D48-C02 boundary controls: {len(selected)}/{len(selected)}", flush=True)
     finally:
