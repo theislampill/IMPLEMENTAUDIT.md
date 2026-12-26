@@ -1849,11 +1849,20 @@ def read_dg18_health_completion_v1(runtime, producer, executing_owner):
 
 
 def load_live_claim_v1(pin, read_pin):
-    import types
+    import sys, types
     require(Path(pin['path']).name == 'claim-run-rotation.py', 'LIVE_CLAIM_COMPANION_NAME')
     raw=read_pin(pin,512*1024)
     module=types.ModuleType('_live_claim_'+digest(raw));module.__file__=pin['path']
-    exec(compile(raw,pin['path'],'exec',dont_inherit=True),module.__dict__)
+    # Exec recompiles this source for identity. Return unused compiler heap before each compile.
+    trim=None
+    if sys.platform=='linux':
+        import ctypes
+        trim=getattr(ctypes.CDLL(None),'malloc_trim',None)
+    if trim:trim(ctypes.c_size_t(0))
+    code=compile(raw,pin['path'],'exec',dont_inherit=True)
+    del raw
+    if trim:trim(ctypes.c_size_t(0))
+    exec(code,module.__dict__)
     require(all(callable(getattr(module,name,None)) for name in
         ('PinnedFile','NativeCancellationSignalV1','NativeCancellationWaitV1','native_process_identity_v1')),
         'LIVE_CLAIM_CUSTODY_INTERFACE_REQUIRED')

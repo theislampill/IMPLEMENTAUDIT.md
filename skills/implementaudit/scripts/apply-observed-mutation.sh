@@ -2226,7 +2226,7 @@ if initial_controller[0]:
     emit_no_effect("UNSUPPORTED_OWNER_DECISION", initial_controller[0])
 
 
-def revalidation_failure(after_init=False, effect=False):
+def revalidation_failure(after_init=False):
     """Refuse drift before creating a transaction, journalling, or touching the target."""
     try:
         failure = batch_restriction_failure() or batch_target_failure()
@@ -2234,15 +2234,9 @@ def revalidation_failure(after_init=False, effect=False):
             return failure
         if current_controller_binding(retain_receipt=True) != initial_controller:
             return "CONFLICT_REBASE", "POINTER_RECEIPT_DRIFT"
-        if (effect and "resolution.json" not in authority_inputs
-                and not any(n.startswith("@record/") for n in authority_inputs)):
-            # Under the same writer locks the exact decision remains reusable
-            # only for unchanged inputs, membership, custody and receipt.
-            check_inputs(authority_inputs)
-        else:
-            if (observe_claim() != claim_capture or
-                    observe_authority(args.step, claim_capture) != (authority_projection, authority_inputs)):
-                return "CONFLICT_REBASE", "PHASE_AUTHORITY_DRIFT"
+        if (observe_claim() != claim_capture or
+                observe_authority(args.step, claim_capture) != (authority_projection, authority_inputs)):
+            return "CONFLICT_REBASE", "PHASE_AUTHORITY_DRIFT"
         if after_init:
             data, physical = read_input_capture(AUTHORITY)
             if data != authority_data or physical[:2] != authority_object or physical[5] != 1:
@@ -2770,7 +2764,7 @@ try:
     persist_journal("PLANNED")
     require_first_protected_effect_generation_fence()
     phase_hook("first-protected-effect-boundary")
-    failure = revalidation_failure(after_init=True, effect=True)
+    failure = revalidation_failure(after_init=True)
     if failure is not None:
         final_result(*failure)
     if operation == "move":

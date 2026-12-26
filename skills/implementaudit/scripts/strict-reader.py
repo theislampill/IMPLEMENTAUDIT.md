@@ -347,9 +347,10 @@ def read_part(kind, p, seg, std, F):
             if k in f['fields']: refuse(n, 'field "%s" stands twice in part "%s"' % (k, p.name), 'keep one')
             if p.fields[k]: p.fields[k](v, n, k); last = n
             f['fields'][k] = [value(p.fields[k], v)]; f['at'][k] = n; i += 1; continue
-        if p.item and p.item(l, n, f):
+        if p.item and (p.item(l, n, f, seg, i) if p.item is command else p.item(l, n, f)):
             last = n; i += 1
             while p.item.folds and i < len(seg) and seg[i][1][:1] in (' ', '\t') and not LIST.match(seg[i][1]) and not fence(seg[i][1]):
+                if seg[i][1].strip() == '---' and not p.item.whole(f['items'][-1][-1], n): break      # the row ends here for its owner: what stands below completes nothing
                 nm = on('LOOK.name') and begins(seg[i][1], kind['known'], True)
                 if nm or MARK.match(seg[i][1]): refuse(seg[i][0], 'indented line would be read as a part of the item above: ' + seg[i][1].strip()[:40], 'write it at the start of the line where it belongs')
                 p.item.fold(seg[i][1].strip(), seg[i][0], f); last = seg[i][0]; i += 1
@@ -361,14 +362,16 @@ def read_part(kind, p, seg, std, F):
         if norm(l) in std['lines'] or any(rx.fullmatch(norm(l)) for rx in std['filled']): i += 1; said = n; continue
         if l in PROTOCOL and n in kind.get('inside', ()): NOTES.append('%s, line %d: the marker %s stands in a code block, so it was not counted' % (kind['name'], n, l))
         stray(kind, p, n, l, beside)
-        if on('BELONG.below') and last == n - 1 and (sentence(l) or l[0] in ' \t') and not (l in PROTOCOL and n in kind.get('inside', ())): refuse(n, 'text directly below a record', 'write the record on one line, or put a blank line before a note')
+        if kind['name'] == 'phase' and p.name.startswith('own section') and STATUS.match(clean(l)): F.setdefault('#status', n)      # parse judges it, because the true Status may stand further down
+        if on('BELONG.below') and last == n - 1 and (sentence(l) or l[0] in ' \t') and not (l in PROTOCOL and n in kind.get('inside', ())) and not (F.get('#loose') == last and sentence(l)): refuse(n, 'text directly below a record', 'write the record on one line, or put a blank line before a note')
         if m and p.notes and m.group(1) in kind.get('head', ()): F.setdefault('#strayed', {}).setdefault(m.group(1), n)
         if p.notes or (p.quotes and l[0] == '>') or (p.heads and HEAD.match(l)) or re.fullmatch(r'<!--.*-->', l): f['notes'] += 1; i += 1; continue
         if own_field(l) and p.own: f['own'] += 1; i += 1; said = n; continue
         if sentence(l): f['notes'] += 1; i += 1; said = n; continue
         why = 'indented line' if l[0] in ' \t' else 'quoted line' if l[0] == '>' else 'list item' if LIST.match(l) else 'heading' if HEAD.match(l) else 'line'
-        refuse(n, '%s that is no record in part "%s": %s' % (why, p.name, l[:50]), names(kind) if kind['level'] == 0 else 'write a plain sentence, or move it to a section of its own')
+        refuse(n, '%s that is no record in part "%s": %s' % (why, p.name, l[:50]), names(kind) if kind['level'] == 0 else 'write the values on the Evidence line' if p.name == 'IMPLEMENTAUDIT_PHASE_DONE' and LIST.match(l) and max(f['at'], key=f['at'].get, default='') == 'Evidence' else 'write a plain sentence, or move it to a section of its own')
 
+STATUS = re.compile('(?:' + LIST.pattern + r')?[ \t]*[*_]{0,3}status[*_]{0,3}[ \t]*:[*_]{0,3}(?=[ \t]|$)', re.I)      # a field with this name, also as a list item or in bold type, whatever its value says
 def counts(kind, seg, i, F):
     """a row in a block without the label example: it counts if it begins a table, or if it has the columns or the length of a known one. Any other line with a bar is text there"""
     cs = cells(seg[i][1]); T = [t for q in [kind['pre']] + kind['parts'] for t in q.tables]
@@ -418,6 +421,7 @@ def read_table(kind, p, seg, i, f, F):
         if own: indent(F, own, rn, rl); add_row(kind, p, own, hd, rc, rn, f['tables'][own.name])
         elif record(kind, rl): take(kind, rl, rn, F)
         else: stray(kind, p, rn, rl, p.strict)
+    if own is None and kind['name'] == 'phase' and p.notes and not p.strict and not any(t.fits(hd) or t.like(hd) for k in KINDS.values() for q in [k['pre']] + k['parts'] for t in q.tables): F['#loose'] = seg[i - 1][0]      # a table among notes that is like no table of any kind of file holds no record, so a sentence may follow its last row
     return i
 def add_row(kind, p, t, hd, rc, n, rows):
     if rc is None: refuse(n, 'table row is not closed', 'end the row with "|"')
@@ -428,7 +432,17 @@ def add_row(kind, p, t, hd, rc, n, rows):
     row = dict(zip(hd, map(bare, rc))); old = kind.get('legacy_open'); seen = row
     if old and (kind['name'], t.name) == ('state', 'andon') and rc[hd.index('outcome')] in tuple(old['allowed']): seen = dict(row, outcome='open (rerun pending)'); old['lines'].append(n)      # only a caller in the same process can hand this over: the rules of the row see its old word as open, the row itself is kept as it is written
     if t.row: t.row(seen, n, rows)
-    rows.append(row)
+    rows.append(as_written(t, hd, rc, row))
+class Row(dict):
+    """a table row by its columns. written: a cell of it as it stands in the file"""
+    written = {}
+WRITTEN = {'andon': 'rerun evidence', 'epochs': 'notes', 'instructions': 'status evidence'}      # the cells of STATE.md that as_written looks at
+FILENAME = re.compile(r'(?:\.?\w(?:[\w.@+-]*[\w@+-])?/)*\.?\w(?:[\w.@+-]*[\w@+-])?\.[A-Za-z]\w*', re.A)      # beyond doubt one relative path: no blank, no empty part, no "." or ".." as a part, and an ending
+def as_written(t, hd, rc, row):
+    """the row; if this cell holds nothing but one such path in a single pair of code marks without padding, it is kept with its marks too, because the caller compares it as it is written. An instruction does so only as a satisfied one-shot-action"""
+    k = WRITTEN.get(t.name)
+    if k in hd and FILENAME.fullmatch(row[k]) and rc[hd.index(k)] == '`%s`' % row[k] and (t.name != 'instructions' or (row['kind'], row['status']) == ('one-shot-action', 'satisfied')): row = Row(row); row.written = {k: rc[hd.index(k)]}
+    return row
 
 COUNTED = ('implementaudit-work-graph',)      # a documented block that another checker reads
 SHIPPED = re.compile(r'Runtime copy target: `[^`|]+`$')      # the first line of every template
@@ -497,6 +511,7 @@ def parse(kind, lines, tdirs):
     for p, n, seg in split(kind, lines):
         if p.begin == 'm' and n: F['#markers'].append((p.name, n))      # 0: the part goes on behind a block
         read_part(kind, p, seg, std, F)
+    if on('LOOK.name') and F.get('#status') and 'Status' in F.get('IMPLEMENTAUDIT_PHASE_DONE', empty())['fields']: refuse(F['#status'], 'a further "Status" stands in a section of its own', 'keep one true Status in IMPLEMENTAUDIT_PHASE_DONE, and write "Note:" for a remark only')
     return F
 def known(kind):
     """the lists that the look rule uses, computed from the description"""
@@ -679,10 +694,18 @@ def expects(x, n):
     two = next((a for a in low if low.count(a) > 1), None) if low != [a for a, _ in have] else None
     if two: refuse(n, 'command holds "%s" twice; small and capital letters count as the same name' % two, 'keep one')
     return True
-def command(l, n, f):
-    # behind "- [ ]", "*", "+", ">" or a number it is a command if it has one of the fields, in small or in capital letters
+ROW_FIELD = re.compile(r'(?<![\w:-])(?:property|scope|expected|claim|coverage|capture|range|omission|acceptance)\s*:(?=\s|$)', re.I)      # a field anywhere in a command row, as the owner of these rows looks for it
+ROW_END = re.compile(r'##\s|---$')      # a line that ends a command row for that owner, also when it is indented
+def fields_below(x, n, seg, i):
+    """x is a command without a field on its own line: does one stand in the indented lines below it? They are the lines that read_part folds, up to one that ends the row; here they are only looked at. If such a line ends the row, it must be complete before it"""
+    t = x; j = i + 1
+    while j < len(seg) and seg[j][1][:1] in (' ', '\t') and not (LIST.match(seg[j][1]) or fence(seg[j][1]) or ROW_END.match(seg[j][1].strip())): t += ' ' + seg[j][1].strip(); j += 1
+    return j > i + 1 and not ROW_FIELD.match(x) and bool(ROW_FIELD.search(t) or COMMAND_TAIL.search(t)) and (j == len(seg) or not ROW_END.match(seg[j][1].strip()) or expects(t, n))
+def command(l, n, f, seg=(), i=0):
+    # behind "- [ ]", "*", "+", ">" or a number it is a command if it has one of the fields, in small or in capital letters. They may also begin in the indented lines below it; then a box holds a blank, x, X or nothing
     m = re.match(r'(?:-[ \t]+\[[ \txX]?\]|[*+>]|\d+\.)[ \t]+(\S.*)$', l); x = m.group(1) if m else ''
-    return COMMAND('- ' + x if any(re.match(r'\S.*(?<![\w-])(?:property|scope|expected|claim|coverage|capture|range|omission|acceptance):', t) for t in (x, small(x)[0])) else l, n, f)
+    own = any(re.match(r'\S.*(?<![\w-])(?:property|scope|expected|claim|coverage|capture|range|omission|acceptance):', t) for t in (x, small(x)[0])) or (x and not re.match(r'-[ \t]+\[\t', l) and fields_below(x, n, seg, i))
+    return COMMAND('- ' + x if own else l, n, f)
 command.say = '"- command \u2014 property: \u2026; \u2026; expected: \u2026"; these names in small letters; a long one may go on in indented lines. Instead of "-" also "- [ ]", "*", "+", ">" or "1.", if the line has one of these fields'
 command.look = re.compile(r'.*(?<![\w-])property: ?\S.*;[ \t]*(?:scope|expected|acceptance|coverage|capture): ?\S')
 command.folds, command.fold, command.whole = True, COMMAND.fold, expects
@@ -1028,7 +1051,7 @@ def closing_faults(f, final=True, alone=False, own={}):
     if any(m in HANDOFF_MARKERS for m, _ in f['#markers']): return 'a handoff marker stands in a closing report'
     if final and not v.get('claim'): return 'no claim row'
     x = f.get('Verdict', {}).get('first', '')
-    if on('SAME.done') and re.match(r'(?i)\W*(?:(?:the )?verdict\b\W*(?:is\b\W*)?)?(?:not\b|un(?:verified|proven)|blocked|failed)', x): return '%s, but its verdict is "%s"' % ('the report closes the run' if final else 'the report is read as a positive result' if alone else 'this call is made to close a run', x[:60])
+    if on('SAME.done') and re.match(r'(?i)\W*(?:(?:the )?verdict\b\W*(?:is\b\W*)?)?(?:not\b|un(?:verified|proven)|blocked|failed|fail(?!\w|-\w))', x): return '%s, but its verdict is "%s"' % ('the report closes the run' if final else 'the report is read as a positive result' if alone else 'this call is made to close a run', x[:60])
     for x in open_lines(f, alone and v.get('terminal_qualification') != ['QUALIFIED'], own): return x
 DECIDE ={'impact': imp_decide, 'phase': phase_decide, 'state': state_decide, 'closing': closing_decide}
 def grant_decide(f):
@@ -1295,7 +1318,8 @@ def go(root, tdirs, phase='', chosen='', plan='', *, halt=False):
     if x: LEFT.append('not everything fits; before the run goes on: ' + x)
     LEFT.extend('before any file is changed: ' + y for y in first)
     LEFT.extend(unreviewed(r) + '. The closing check will refuse that' for r in rows.values() if unreviewed(r))
-    LEFT.extend('phase %s is finished, but %s. The closing check will refuse that' % (k, x) for k, p in phases.items() if s != 'DONE' and group(st[k]) == 'finished' for x in waived(p))
+    for k, x in [(k, x) for k, f in phases.items() if s != 'DONE' and group(st[k]) == 'finished' for x in waived(f)]:      # while the run goes on, an empty box in a finished phase other than the current one is only a note; every other reason stays, and closing still refuses the box
+        (NOTES if not halt and k != p and x.startswith('the box of its criterion "') else LEFT).append('phase %s is finished, but %s. The closing check will refuse that' % (k, x))
     if s == 'BLOCKED': LEFT.append('STATE.md says BLOCKED: nothing goes on before the blocker is settled')
     if s != 'DONE' and state['#markers'] and not ends: NOTES.append('STATE.md says %s, but also has the line %s' % (s, state['#markers'][-1][0]))
     NOTES.extend('still open in STATE.md: ' + x for x in still_open(state)); NOTES.extend(remarks(state, rows)); unread(root)
@@ -1624,8 +1648,11 @@ def check_observation(args, inputs, facts, source):
     # keeps custody, including negative observations and mutation witnesses.
     from pathlib import Path
     base = Path(host.path.abspath(args[1]))
-    repo = (base.parents[2] if len(base.parents) >= 3 and base.parent.name == "runs"
-            and base.parent.parent.name == ".IMPLEMENTAUDIT" else base)
+    # The project holds the nearest .IMPLEMENTAUDIT in the run's own path, the
+    # run folder included, as in grant_path. Names alone decide, no lookup.
+    home = next((p for p in (base, *base.parents)
+                 if host.path.normcase(p.name) == host.path.normcase(".IMPLEMENTAUDIT")), None)
+    repo = base if home is None else home.parent
     catalogue = facts.pop("inventory", None)
     paths = {}
     extra = facts.pop("reference_stamps", None)
@@ -1653,6 +1680,71 @@ def check_observation(args, inputs, facts, source):
             raise ValueError("unsafe or oversized referenced record")
         return stamp(st)
 
+    def bounded(top, path):
+        # The one custody of a file read here: real folders from top on, no
+        # link, one identity until verify_references. None if it is absent.
+        folder = top
+        for part in path.relative_to(top).parts:
+            identity = witness(folder)
+            if identity is None:
+                paths[folder] = None
+                return None
+            if len(identity) != 3 or paths.setdefault(folder, identity) != identity:
+                raise ValueError("reference directory changed or absent")
+            folder = folder / part
+        identity = witness(path)
+        paths[path] = identity
+        if identity is None:
+            return None
+        if len(identity) != 7:
+            raise ValueError("referenced record is not a regular file")
+        flags = host.O_RDONLY | getattr(host, "O_BINARY", 0) | getattr(host, "O_NONBLOCK", 0)
+        with host.fdopen(host.open(path, flags | getattr(host, "O_NOFOLLOW", 0)), "rb") as fh:
+            opened = stamp(host.fstat(fh.fileno()))
+            if opened[:6] != identity[:6]:
+                raise ValueError("referenced record changed before reading")
+            data = fh.read(opened[3] + 1)
+            if len(data) != opened[3] or stamp(host.fstat(fh.fileno())) != opened or witness(path) != identity:
+                raise ValueError("referenced record changed while reading")
+        return data, opened
+
+    # A close may name the same STATE by its place among the mapped records.
+    # Beside a pair resolution it must be that view of this very run. Without
+    # one the name is arbitrary and selects no native view.
+    if mode == "close" and native is None and len(args) > 4:
+        mapped_state = Path(host.path.abspath(args[4]))
+        pair = mapped_state.parent.parent
+        if (key(mapped_state) == key(pair / "native-records" / "STATE.md") and key(mapped_state.parent) != run
+                and (resolution := bounded(pair, pair / "resolution.json")) is not None):
+            twin = bounded(pair, pair / "native-STATE.md")
+            try:
+                value = json.loads(resolution[0])
+                value = value.get("predecessor", value)      # the form before the first pointer
+                ours = run.endswith(host.path.normcase("/" + value["run_root_identity"]))
+            except (ValueError, KeyError, TypeError, AttributeError):
+                ours = False
+            if not ours or twin is None or twin[0] != held.get(key(mapped_state)):
+                raise ValueError("selected native view does not match this run")
+            native = mapped_state.parent
+
+    matched = set()
+    def mirrored(path, grant):
+        # Why the selected native view does not hold this record, or "". It
+        # decides also for a file that the caller already holds or lists. Only
+        # a reference is held to it. The phase bank stays with the physical
+        # run, and so does a superseded plan in it, but never a grant.
+        name = key(path)
+        if (native is None or name in matched or not path.is_relative_to(base)
+                or not grant and path.is_relative_to(base / "phases")):
+            return ""
+        copy = bounded(native, native / path.relative_to(base))
+        if copy is None:
+            return "record absent from selected native view"
+        if copy[0] != held[name]:
+            return "record differs from selected native view"
+        matched.add(name)
+        return ""
+
     def capture(path):
         name = key(path)
         if name in held:
@@ -1674,48 +1766,20 @@ def check_observation(args, inputs, facts, source):
             return True
         if len(readings) >= 4096:
             raise ValueError("too many referenced records")
-        parts = path.relative_to(repo).parts
-        folder = repo
-        for part in parts:
-            identity = witness(folder)
-            if identity is None:
-                paths[folder] = None
-                readings[name] = None
-                return False
-            if len(identity) != 3 or paths.setdefault(folder, identity) != identity:
-                raise ValueError("reference directory changed or absent")
-            folder = folder / part
-        identity = witness(path)
-        paths[path] = identity
-        if identity is None:
+        record = bounded(repo, path)
+        if record is None:
             readings[name] = None
             return False
-        if len(identity) != 7:
-            raise ValueError("referenced record is not a regular file")
-        flags = host.O_RDONLY | getattr(host, "O_BINARY", 0) | getattr(host, "O_NONBLOCK", 0)
-        with host.fdopen(host.open(path, flags | getattr(host, "O_NOFOLLOW", 0)), "rb") as fh:
-            opened = stamp(host.fstat(fh.fileno()))
-            if opened[:6] != identity[:6]:
-                raise ValueError("referenced record changed before reading")
-            data = fh.read(opened[3] + 1)
-            if len(data) != opened[3] or stamp(host.fstat(fh.fileno())) != opened or witness(path) != identity:
-                raise ValueError("referenced record changed while reading")
+        data, opened = record
         if sum(len(v) for v in readings.values() if v is not None) + len(data) > 16000000:
             raise ValueError("referenced records exceed read budget")
-        if native is not None and path.is_relative_to(base) and not path.is_relative_to(base/"phases"):
-            view_path = native / path.relative_to(base)
-            copy = witness(view_path)
-            if not copy or len(copy)!=7:
-                raise ValueError("record absent from selected native view")
-            with io.open(view_path, "rb") as stream:
-                if stream.read(len(data)+1) != data or witness(view_path) != copy:
-                    raise ValueError("record differs from selected native view")
         if extra is not None:
             extra["@record/"+path.relative_to(repo).as_posix()] = [hashlib.sha256(data).hexdigest(), opened]
         readings[name] = held[name] = data
         return True
 
     def referenced(text, grant):
+        nonlocal grant_fault
         if not isinstance(text, str) or not text or any(ord(c) < 32 for c in text):
             raise ValueError("invalid referenced record")
         p = Path(text)
@@ -1725,13 +1789,23 @@ def check_observation(args, inputs, facts, source):
         if grant and base != repo and not p.is_absolute():
             options.append(repo / p)
         found = {}
+        fault = ""
         for path in options:
             if not path.is_relative_to(repo if grant else base):
                 raise ValueError("reference outside observation scope")
             if capture(path):
+                fault = mirrored(path, grant) or fault
                 found[key(path)] = path
         if len(found) > 1:
-            raise ValueError("ambiguous referenced record")
+            fault = "ambiguous referenced record"
+        if fault:
+            # Ambiguous, unmapped or different: no such record proves a grant.
+            # A pause may still go on, as if there were none. grant_fault then
+            # keeps its answer at the separate, limited one below.
+            if not grant or mode != "stop" or facts.get("yield_fields") is None:
+                raise ValueError(fault)
+            grant_fault = True
+            return ""
         if not found:
             return ""
         return str(next(iter(found.values())))
@@ -1856,7 +1930,7 @@ def check_observation(args, inputs, facts, source):
     def observe_grants(*args):
         nonlocal grant_fault
         issue = original_check(*args)
-        grant_fault = bool(issue)
+        grant_fault = bool(issue) or grant_fault
         return issue
     globals().update(unsettled=observe_grants, grant_path=bound_grant, os=view, open=supplied, read=observe, take=record_event, replaced=remember_plans)
     OFF.clear()
@@ -1880,7 +1954,7 @@ def check_observation(args, inputs, facts, source):
     if pause_fields is not None:
         if mode != "stop" or facts.get("route") not in ("resume", "stop"):
             raise ValueError("invalid yield request")
-        if type(status) is int and first and (status == 1 or (status == 0 and grant_fault and first.startswith("READ ("))):
+        if type(status) is int and first and (status == 1 or (status == 0 and grant_fault and first.startswith(("READ (", "READ and complete (")))):
             # This is a separate positive check, never an interpretation of
             # the diagnostic. In particular, status 2 (cannot check) is fatal.
             chosen = args[3]
@@ -1965,7 +2039,9 @@ def compare_resume(parsed, facts, marked=(), *, going=False):
         require(all(len(row) in widths for row in rows), name + " row width")
         # add_row preserves the validated header order, including legacy
         # Andon rows without Occ. open_ends has already filled missing Notes.
-        return [tuple(row.values()) for row in rows]
+        # as_written kept the one cell that may hold a path between backticks.
+        # Put it back as written; the comparison of every cell stays exact.
+        return [tuple({**row, **getattr(row, "written", {})}.values()) for row in rows]
 
     required = {"route", "root", "selected", "current", "epoch", "epochs", "instructions",
                 "cold", "andon", "markers", "roadmap", "phases", "superseded", "bank"}
@@ -2191,14 +2267,15 @@ def compare_observation(parsed, facts):
     for value in values["claim"]:
         claim = {"claim": value.split("|", 1)[0].strip()}
         claim.update((k, v) for k, v in named(value).items() if k in shared)
-        # The owner projects a capture cell as written, and takes the locator
-        # out of one pair of backticks only to open it. named() has already
-        # done so. Compare the written cell where both name exactly the same
-        # locator; every other field keeps its direct comparison.
+        # The owner projects a capture or evidence cell as written, and takes
+        # the locator out of one pair of backticks only to open it. named() has
+        # already done so. Compare the written cell where both name exactly the
+        # same locator; every other field keeps its direct comparison.
         cell = {a.strip(): b.strip() for a, colon, b in
-                (x.partition(":") for x in value.split("|")) if colon}.get("capture")
-        if claim.get("capture") and cell == "`" + claim["capture"] + "`":
-            claim["capture"] = cell
+                (x.partition(":") for x in value.split("|")) if colon}
+        for k in ("capture", "evidence"):
+            if claim.get(k) and cell.get(k) == "`" + claim[k] + "`":
+                claim[k] = cell[k]
         claims.append(claim)
     require(facts["claims"] == claims, "claim fields")
     labels = ("AUDIT_START_ANCHOR", "AUDIT_VERIFY_ANCHOR", "REANCHOR_DISPOSITION",

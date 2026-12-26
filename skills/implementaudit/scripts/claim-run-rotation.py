@@ -5675,12 +5675,12 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 225039
-_INITIALIZATION_VALIDATOR_SHA256 = '7cc210da0c2e1e368ca7881544e79b89e5917c99bf61c4aaa840c9f7ddb49177'
+_INITIALIZATION_VALIDATOR_BYTES = 225122
+_INITIALIZATION_VALIDATOR_SHA256 = 'c3a6389255a38a3027c47283298855d309e46dc68be296ac1228c38a89293573'
 _INITIALIZATION_SOURCE_PINS = {
-    'validate-phase.sh': (142039, '71758a7f76ebd9a72bc169ffe4ed722d385d3bbfbc4ccc92f8ccb1ddf95a70d7'),
+    'validate-phase.sh': (142039, 'e14af0f88a5396cffb1fd8894921b88d959784e82cf38165b3e8b494f002b31b'),
     'record_syntax.py': (63108, '66ec34db75018f457892c6e5108950d914302e279c701a25bab274ec6783d40c'),
-    'strict-reader.py': (215351, 'd334b4d28389d81ae68e0157de93acd44c3de48e0f930b7e54c4fb9a95992452'),
+    'strict-reader.py': (222104, '36a97592cc2f9cb5087aea617444056faa0f89116f32bd12e2a72e32c55c6114'),
     'phase-goal.txt': (13099, 'a3bbd43bfac8acef43d1468837256aaea196c1c33b41aab6b0e391a0a576d5c7'),
 }
 
@@ -5719,7 +5719,10 @@ def _initialization_sources():
         paths.append(optional)
     rows = []
     for path in paths:
-        raw = read_regular(path, max_bytes=1024 * 1024)
+        try:
+            raw = read_regular(path, max_bytes=1024 * 1024)
+        except CustodyError as exc:
+            raise CustodyError(f'{path.name}: {exc}') from exc
         rows.append({'path': str(path), 'bytes': len(raw), 'mode': stat.S_IMODE(os.lstat(path).st_mode),
                      'sha256': _sha256(raw)})
     captured = {path.name: (row['bytes'], row['sha256']) for path, row in zip(paths, rows)}

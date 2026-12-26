@@ -3571,7 +3571,7 @@ def strict_read(script_dir, args, inputs, facts=None):
     import hashlib, os, stat
     from pathlib import Path
     path = Path(script_dir).absolute() / "strict-reader.py"
-    size = 215351
+    size = 222104
     try:
         initial = path.lstat()
         if (not stat.S_ISREG(initial.st_mode) or initial.st_size != size
@@ -3582,7 +3582,7 @@ def strict_read(script_dir, args, inputs, facts=None):
             if not os.path.samestat(initial, os.fstat(handle.fileno())):
                 raise ValueError("source changed")
             source = handle.read(size + 1)
-        if hashlib.sha256(source).hexdigest() != "d334b4d28389d81ae68e0157de93acd44c3de48e0f930b7e54c4fb9a95992452":
+        if hashlib.sha256(source).hexdigest() != "36a97592cc2f9cb5087aea617444056faa0f89116f32bd12e2a72e32c55c6114":
             raise ValueError("unexpected reader bytes")
         unit = {"__name__": "strict_records", "__file__": str(path)}
         exec(compile(source, str(path), "exec"), unit)
@@ -3670,6 +3670,9 @@ def micro_payload(root):
             if result.returncode:refuse("cannot verify micro repository")
             return Path(os.fsdecode(result.stdout).rstrip("\r\n"))
         repo=git_path("--show-toplevel")
+        if os.name=="nt":
+            for key in ("run_base","run_root"):
+                meta[key]=re.sub(r"^/([A-Za-z])(?=/)",r"\1:",meta[key])
         base=Path(meta["run_base"])
         if (meta["schema"]!="implementaudit.run-claim.v2" or
                 not re.fullmatch("[0-9a-f]{32}",meta["claim_id"]) or
@@ -3691,7 +3694,7 @@ def check(pair):
     # An explicit direct selection judges that exact view. A native view
     # needs its verified pair. A typed source can never stand in for it.
     if projection:
-        native = state.parent
+        native = state.parent.parent if records_view else state.parent
         if supervised:
             # The supervisor verifies this pair right before and after us.
             read(native/"resolution.json",limit=1_000_000)
@@ -3708,14 +3711,16 @@ def check(pair):
             else:
                 native = pair
     if native:
-        if state and state!=native/"native-STATE.md":
+        names = native/"native-records" if records_view else native
+        prefix = "" if records_view else "native-"
+        if state and state!=names/(prefix+"STATE.md"):
             refuse("selected state differs from native guard projection")
-        state, expected = native/"native-STATE.md", native/"native-ROADMAP.md"
+        state, expected = names/(prefix+"STATE.md"), names/(prefix+"ROADMAP.md")
     else:
         state, expected = state or root/"STATE.md", root/"ROADMAP.md"
     if roadmap and (not chosen or roadmap!=expected):
         refuse("selected roadmap differs from closing pair")
-    micro = (not (steer or plans or native or shadow or plan) and
+    micro = (not (plans or native or shadow or plan) and
              report==state==root/"STATE.md" and ".claimed" in before and
              any(row=="mode=micro" for row in read(root/".claimed",limit=1000000).decode("utf-8").splitlines()))
     if micro:
@@ -3791,7 +3796,11 @@ def check(pair):
             add(path,read(path,limit=limit))
         if native:
             for path in (report,*bank,*plans):
-                mapped = native/"native-records"/path.relative_to(root)
+                # A report in this verified view must also match its live sibling.
+                if path==report and path.parent==native/"native-records":
+                    mapped = root/path.name
+                else:
+                    mapped = native/"native-records"/path.relative_to(root)
                 if read(mapped,limit=limit)!=inputs[str(path)]:
                     refuse("closing input differs from selected native record")
         args = ["close",str(root),str(report),templates,str(state),str(roadmap)]
@@ -3865,7 +3874,12 @@ try:
     owner,report,steer,chosen,plan = (Path(os.path.abspath(p)) if p else None for p in sys.argv[1:6])
     count,obligations,supervised = sys.argv[6:9]
     plans = [Path(os.path.abspath(p)) for p in sys.argv[9:]]
-    projection = chosen and chosen.name=="native-STATE.md" and os.path.lexists(chosen.parent/"resolution.json")
+    # The documented direct call selects the STATE and ROADMAP twins
+    # under native-records, retaining the actual run as the steering root.
+    records_view = (not supervised and steer and chosen and chosen.parent!=steer
+                    and chosen.name=="STATE.md" and chosen.parent.name=="native-records"
+                    and os.path.lexists(chosen.parent.parent/"resolution.json"))
+    projection = records_view or (chosen and chosen.name=="native-STATE.md" and os.path.lexists(chosen.parent/"resolution.json"))
     root = steer or (chosen.parent if chosen and not projection else report.parent)
     if chosen and not projection and chosen.parent!=root:
         refuse("selected state does not belong to closing root")

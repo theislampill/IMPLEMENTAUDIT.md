@@ -498,7 +498,7 @@ def strict_read(script_dir, args, inputs, facts=None):
     import hashlib, os, stat
     from pathlib import Path
     path = Path(script_dir).absolute() / "strict-reader.py"
-    size = 215351
+    size = 222104
     try:
         initial = path.lstat()
         if (not stat.S_ISREG(initial.st_mode) or initial.st_size != size
@@ -509,7 +509,7 @@ def strict_read(script_dir, args, inputs, facts=None):
             if not os.path.samestat(initial, os.fstat(handle.fileno())):
                 raise ValueError("source changed")
             source = handle.read(size + 1)
-        if hashlib.sha256(source).hexdigest() != "d334b4d28389d81ae68e0157de93acd44c3de48e0f930b7e54c4fb9a95992452":
+        if hashlib.sha256(source).hexdigest() != "36a97592cc2f9cb5087aea617444056faa0f89116f32bd12e2a72e32c55c6114":
             raise ValueError("unexpected reader bytes")
         unit = {"__name__": "strict_records", "__file__": str(path)}
         exec(compile(source, str(path), "exec"), unit)
