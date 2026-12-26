@@ -231,7 +231,7 @@ def main():
     assert previous in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((previous,)) == 1153585
     assert selected==expected
     assert successor in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1
-    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1268294
+    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1270559
     for name, size, digest, mode in successor:
         data=(ROOT/CORE/name).read_bytes()
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest

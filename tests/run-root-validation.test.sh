@@ -131,6 +131,24 @@ slot = "Criteria results, mandatory command outputs, cleanliness readback record
 if start.count(slot) != 1 or start.count(verify + slot + "\n") != 1:
     raise SystemExit("expected one verification placeholder")
 with_result = start.replace(slot, f"- [pass] {criterion}: constructed greeting fixture first-line check")
+
+# Vary only the completion record of a finished phase while phase two is open.
+two = work / "two-phases"
+shutil.copytree(full, two)
+first = two / "phases/phase-1.md"
+(two / "phases/phase-2.md").write_bytes(first.read_bytes().replace(b"# Phase 1", b"# Phase 2"))
+(two / "STATE.md").write_bytes(original_state.replace("| Phase | 1 |", "| Phase | 2 |").encode())
+(two / "ROADMAP.md").write_bytes(original.replace("| none | pending |",
+    "| none | done |\n| 2 | Fix greeting casing | none | pending |").encode())
+complete = with_result.replace("- [ ]", "- [x]").replace("Decision recorded here.", "Decision: no update needed", 1)
+complete = complete.replace("Decision recorded here.", "Decision: continue")
+for status, reason in (("PASS", None),
+                       ("PASS - focused gates", 'If the whole phase passed, move the remark to Evidence. Otherwise reopen the phase'),
+                       ("PASS\nEvidence: focused gates", None)):
+    first.write_bytes(complete.replace("Status: done", "Status: " + status).encode())
+    expect("validate-phase", [first], reason)
+    expect("validate-run-root", [two], reason)
+
 missing = "declared capture is missing"
 evidence = full / "evidence"
 evidence.mkdir(exist_ok=True)

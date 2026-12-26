@@ -7,7 +7,7 @@ export PYTHONUTF8=1
 # the exit status. Do not pass an inherited request to any other owner.
 unset closure_challenge
 closure_challenge="${IMPLEMENTAUDIT_CLOSURE_PREREQUISITE-}"
-unset IMPLEMENTAUDIT_CLOSURE_PREREQUISITE
+unset IMPLEMENTAUDIT_CLOSURE_PREREQUISITE IMPLEMENTAUDIT_CLOSING_PAIR
 export -n closure_challenge
 
 display_path() {
@@ -605,7 +605,7 @@ def strict_read(script_dir, args, inputs, facts=None):
     import hashlib, os, stat
     from pathlib import Path
     path = Path(script_dir).absolute() / "strict-reader.py"
-    size = 214807
+    size = 215351
     try:
         initial = path.lstat()
         if (not stat.S_ISREG(initial.st_mode) or initial.st_size != size
@@ -616,7 +616,7 @@ def strict_read(script_dir, args, inputs, facts=None):
             if not os.path.samestat(initial, os.fstat(handle.fileno())):
                 raise ValueError("source changed")
             source = handle.read(size + 1)
-        if hashlib.sha256(source).hexdigest() != "dc3f38cf2be4902d16e78819d230bba6e4dd33716fd4594c203014cca1ff49c0":
+        if hashlib.sha256(source).hexdigest() != "d334b4d28389d81ae68e0157de93acd44c3de48e0f930b7e54c4fb9a95992452":
             raise ValueError("unexpected reader bytes")
         unit = {"__name__": "strict_records", "__file__": str(path)}
         exec(compile(source, str(path), "exec"), unit)
@@ -724,7 +724,7 @@ class ChildRefusal(ValueError):
         super().__init__(message)
         self.detail=detail
 
-def run(command,allowed=(0,),compare=(),*,closing_root=False):
+def run(command,allowed=(0,),compare=(),*,closing_root=False,closing_pair=None):
     # This bounds a read-only helper, never the governor's audit/retry lifecycle.
     if os.name=='nt' and command[0]=='bash':
         # Windows SearchPath can choose System32/bash.exe (WSL) before PATH.
@@ -739,6 +739,8 @@ def run(command,allowed=(0,),compare=(),*,closing_root=False):
     try:
         made=os.lstat(home);env=dict(os.environ,TMPDIR=home,TMP=home,TEMP=home)
         env.pop("IMPLEMENTAUDIT_CLOSURE_PREREQUISITE",None)
+        env.pop("IMPLEMENTAUDIT_CLOSING_PAIR",None)
+        if closing_pair:env["IMPLEMENTAUDIT_CLOSING_PAIR"]=closing_pair
         if closing_root:
             challenge=os.urandom(16).hex()
             env["IMPLEMENTAUDIT_CLOSURE_PREREQUISITE"]=challenge
@@ -1041,6 +1043,9 @@ try:
         denied=None
         if structural.returncode and (closure or packet):
             denied=ChildRefusal("packaged owner refused: validate-run-root.sh\n",structural.stderr)
+        bound_pair=None
+        def same_pair():
+            if bound_pair is not None and inventory(pair)!=bound_pair:refuse('canonical closing pair unavailable or changed')
         child_scope=None
         if ahead and not structural.returncode and structural.stdout.startswith(b"PAUSE ONLY: "):
             if structural.stderr or len(structural.stdout.splitlines())!=1:
@@ -1248,9 +1253,37 @@ try:
             command=['bash',str(owner/'check-closure-surface.sh'),str(closure),'--steer-dir',str(root),'--state-file',str(state_path),'--roadmap-file',str(roadmap_path)]
             for flag,paths in (('--superseded-plan',plans),('--plan-cycle-record',cycles),('--closure-evidence',evidence)):
                 for path in paths:command.extend([flag,str(path)])
-            result=run(command,compare=(closure,state_path,roadmap_path))
-            if not re.fullmatch(rb'check-closure-surface: ok \([0-9]+ claim row\(s\)\)',result.stdout.splitlines()[-1:][0] if result.stdout.splitlines() else b''):
-                refuse('closure validator supplied no positive observation')
+            if selected.returncode:
+                result=run(command,compare=(closure,state_path,roadmap_path))
+                if not re.fullmatch(rb'check-closure-surface: ok \([0-9]+ claim row\(s\)\)',result.stdout.splitlines()[-1:][0] if result.stdout.splitlines() else b''):
+                    refuse('closure validator supplied no positive observation')
+            else:
+                # The closing owner verifies the complete native pair before and
+                # after its decision. Make both reads here, around that owner,
+                # each with its own containment and deadline. That owner then
+                # answers only this one request, and only as pending.
+                bound_pair=inventory(pair)
+                def closing_read():
+                    # Only the exact drift refusal of snapshot_pair can be held.
+                    # Every other failure stops here. Do not repeat its bytes.
+                    result=run([reader[0],'-I',*reader[1:],'--verify-current'],range(-2**31,2**32))
+                    drift=(result.returncode==1 and not result.stdout and result.stderr==(
+                        'read-canonical-pair: validation snapshot or current native authority changed during consumption'
+                        +os.linesep).encode())
+                    if result.returncode and not drift:refuse('canonical closing pair unavailable or changed')
+                    same_pair()
+                    return drift
+                # Hold drift only while the closing owner still gets its bound
+                # operands. A refusal of that owner itself then comes first.
+                drift=closing_read()
+                if drift:
+                    for path in (*plans,*cycles,*evidence):safe_read(path)
+                request=os.urandom(16).hex()
+                result=run(command,(42,),(closure,state_path,roadmap_path),closing_pair=request)
+                if not re.fullmatch(rb'IA-closing-pending '+request.encode()+rb' [0-9]+\n',result.stdout):
+                    refuse('closure validator supplied no positive observation')
+                same_pair()
+                if drift or closing_read():refuse('canonical closing pair unavailable or changed')
         if packet:
             packet_raw=safe_read(packet)[0];text=live_text(packet_raw,True)
             if current.get('Status')!='BLOCKED' or current.get('Audit object state')!='open':refuse('handoff requires BLOCKED/open state')
@@ -1366,6 +1399,7 @@ try:
         elif child_scope is not None:
             refuse("different pause observations")
         if selected.returncode==0:run(reader+['--verify-current'])
+        same_pair()
         if review_owner is not None:
             try:review_owner_after=safe_read(review_owner)[1] if os.path.lexists(review_owner) else None
             except (OSError,ValueError) as exc:refuse('unsupported repository review owner: '+str(exc))

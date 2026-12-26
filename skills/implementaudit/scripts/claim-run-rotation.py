@@ -5675,12 +5675,12 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 222774
-_INITIALIZATION_VALIDATOR_SHA256 = 'cc4fadfd438ce589c32e236b9e640862ab37270017cb5f50588cc557ce311399'
+_INITIALIZATION_VALIDATOR_BYTES = 225039
+_INITIALIZATION_VALIDATOR_SHA256 = '7cc210da0c2e1e368ca7881544e79b89e5917c99bf61c4aaa840c9f7ddb49177'
 _INITIALIZATION_SOURCE_PINS = {
-    'validate-phase.sh': (142039, '2a938248b5519c0c9475c68733129cd81c4789f41d36a7b117af4ecb0d9ae999'),
+    'validate-phase.sh': (142039, '71758a7f76ebd9a72bc169ffe4ed722d385d3bbfbc4ccc92f8ccb1ddf95a70d7'),
     'record_syntax.py': (63108, '66ec34db75018f457892c6e5108950d914302e279c701a25bab274ec6783d40c'),
-    'strict-reader.py': (214807, 'dc3f38cf2be4902d16e78819d230bba6e4dd33716fd4594c203014cca1ff49c0'),
+    'strict-reader.py': (215351, 'd334b4d28389d81ae68e0157de93acd44c3de48e0f930b7e54c4fb9a95992452'),
     'phase-goal.txt': (13099, 'a3bbd43bfac8acef43d1468837256aaea196c1c33b41aab6b0e391a0a576d5c7'),
 }
 

@@ -475,9 +475,9 @@ for role in ("canonical_plugin", "standalone_compatibility"):
     cases = [(849969, "required reserve"), (851968, "required reserve"),
              (851969, "exceeds reviewed cap")]
     if role == "canonical_plugin":
-        cases.append((909306, "exceeds reviewed cap"))
+        cases.append((911177, "exceeds reviewed cap"))
     if role == "standalone_compatibility":
-        cases.append((904565, "exceeds reviewed cap"))
+        cases.append((906438, "exceeds reviewed cap"))
     for size, reason in cases:
         try:
             owner.enforce_budget_size(historical_v10, role, size)

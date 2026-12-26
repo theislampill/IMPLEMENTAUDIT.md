@@ -1737,7 +1737,7 @@ with zipfile.ZipFile(asset) as zf:
     if (tenth["cap_bytes"], tenth["reserve_bytes"], tenth["owner"]) != (851_968, 2_000, "DG18"):
         raise SystemExit("historical DG18 revision 10 budget changed")
     expect_policy_rejection(
-        "minimum headroom", (tenth["cap_bytes"], 904_565, "owner"),
+        "minimum headroom", (tenth["cap_bytes"], 906_438, "owner"),
         owner_outer_bound_bytes=tenth["cap_bytes"],
     )
     ninth = package_budget["budget_history"]["9"]["standalone_compatibility"]

@@ -163,7 +163,7 @@ def stray(kind, p, n, l, beside):
             if rx.match(l): refuse(n, what)
     names = kind['known'] if beside else kind['deciding']; cs = cells(l)
     nm = on('LOOK.name') and begins(l, names, beside, cs is not None)
-    if nm: refuse(n, '"%s" in a layout that is not read' % nm, where % nm if nm in kind['lines'] else 'write "%s" where the form has it; for a remark choose other words' % nm)
+    if nm: refuse(n, '"%s" in a layout that is not read' % nm, where % nm if nm in kind['lines'] else 'write "Note:" for a remark only; keep one true Status in IMPLEMENTAUDIT_PHASE_DONE and resolve conflicts instead of hiding them' if (kind['name'], nm) == ('phase', 'Status') and p.name.startswith('own section') else 'write "%s" where the form has it; for a remark choose other words' % nm)
     for i in range(1, len(cs or ())):
         nm = on('LOOK.cell') and begins(' | '.join(cs[i:]), kind['lines'], False, True)
         if nm: refuse(n, 'record "%s" inside a table row' % nm, where % nm)
@@ -529,10 +529,15 @@ def one_of(*vals, fold=False, code=True):
     v.code = code; v.say = ' / '.join('"%s" (not filled in)' % x if ' / ' in x else x for x in vals) + ', without code marks' * (not code); return v
 REMARK = r'(?:: \S.*| \(.*\)| [-\u2013\u2014] \S.*)'
 def word(x): return bare(re.sub(REMARK + '$', '', bare(x)))      # the word in front of its remark, with or without code marks
-def status(*vals):
-    """the state of a phase; a remark may follow behind a colon, in brackets or behind a dash, but not behind a word that finishes the phase"""
+def status(*vals, advice=''):
+    """the state of a phase; a remark may follow behind a colon, in brackets or behind a dash, but not behind a word that finishes the phase. advice: what the refusal of such a remark says besides"""
     f = one_of(*vals, fold=True)
-    def v(x, n, k): w = word(x); f(w if w.casefold() not in FIN + ('deferred',) else x, n, k)
+    def v(x, n, k):
+        w = word(x)
+        try: f(w if w.casefold() not in FIN + ('deferred',) else x, n, k)
+        except Refuse as e:
+            if not advice or w.casefold() not in FIN: raise
+            raise Refuse('%s. %s' % (e, advice)) from None
     v.code = True; v.say = f.say + '; behind a word that leaves the phase open a remark may follow, as in `blocked: waits for \u2026` or `blocked (\u2026)`'; return v
 def rx(pattern, what, code=True):
     """code: the value may stand between code marks. Not where today's check would then take it for something else"""
@@ -696,7 +701,7 @@ PHASE = dict(name='phase', head=PH, alias=bold_phase, level=2, folds=True, cut=T
  Part('Mandatory commands', req=True, tail=r' \(.*\)', item=command),
  Part('Evidence required', req=True, notes=True, tail=r' in transcript| \(.*\)', item=claim_row), Part('Rollback / defer path', req=True, notes=True), Part('Maintenance notes', notes=True),
  Part('IMPLEMENTAUDIT_PHASE_VERIFY', 'm', item=result, notes=True, watch=loose_result, lines=[re.compile('Reconciliation:.*')]), *[Part(x, 'm', notes=True, fields={'Decision': None}) for x in ('AGENTS_UPDATE_DECISION', 'CONTINUITY_DECISION')],
- *ANDON, Part('IMPLEMENTAUDIT_PHASE_DONE', 'm', fields={'Status': status(*FIN, *UNF, 'done / changed / blocked / deferred / unverified'), 'Evidence': None, 'Follow-up': None, 'Owner decision': nonempty}, own=True)], decides=('status', 'outcome', 'result', 'verdict'), marks='results belong below IMPLEMENTAUDIT_PHASE_VERIFY as "- [pass] <criterion>: <evidence>"; elsewhere write a sentence without the mark')
+ *ANDON, Part('IMPLEMENTAUDIT_PHASE_DONE', 'm', fields={'Status': status(*FIN, *UNF, 'done / changed / blocked / deferred / unverified', advice='If the whole phase passed, move the remark to Evidence. Otherwise reopen the phase'), 'Evidence': None, 'Follow-up': None, 'Owner decision': nonempty}, own=True)], decides=('status', 'outcome', 'result', 'verdict'), marks='results belong below IMPLEMENTAUDIT_PHASE_VERIFY as "- [pass] <criterion>: <evidence>"; elsewhere write a sentence without the mark')
 
 # ---------- STATE.md
 CUR = ('Run root', 'Phase', 'Status', 'Audit object state', 'Route', 'Owner/source', 'Baseline ref', 'Last check', 'Next action', 'Continuity decision', 'Authorization state', 'Blocker', 'Containment', 'Next probe', 'Re-entry condition', 'Handoff basis', 'Handoff evidence',

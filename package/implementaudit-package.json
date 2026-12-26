@@ -85,7 +85,7 @@
     "supersedes_revision": 10,
     "owner_approval": {
       "path": "package/budgets/dg18-v11-owner-approval.md",
-      "sha256": "fe18401fd6794266d260c0895899e62edc37de08d88d90d76624b3e632e67d1d"
+      "sha256": "525c37dc37177514fc577b162a3d9b6bbac93147849161960e296f8a50136318"
     }
   },
   "budget_history": {

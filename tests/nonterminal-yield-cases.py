@@ -1515,6 +1515,33 @@ def main():
                     assert "yield read-set capture failed" in stderr, stderr
                 fifo_count += 1
                 print("PASS " + stage + "-fifo-replacement-refused")
+            # At the same predicate boundary, replace the live file instead.
+            # The retained predicate can finish, but the live recheck must refuse.
+            race = write_case(parent / "live-predicate-fifo-race")
+            live = race / "STATE.md"
+            trigger = parent / "live-predicate-fifo-trigger"
+            wrapper = parent / "live-predicate-fifo-bin"
+            wrapper.mkdir()
+            python = wrapper / "python"
+            python.write_text("\n".join([
+                "#!" + sys.executable, "from pathlib import Path", "import os,sys",
+                YIELD_WRAPPER_INPUTS,
+                "if boundary == 'predicate' and run == Path(" + repr(str(race)) + "):",
+                "    live=run/'STATE.md'",
+                "    assert state != live and state.is_file()",
+                "    live.rename(live.with_suffix('.regular-preimage'))",
+                "    os.mkfifo(live)",
+                "    Path(" + repr(str(trigger)) + ").write_text(str(live))",
+                "os.execv(sys.executable,[sys.executable]+sys.argv[1:])", ""
+            ]))
+            python.chmod(0o700)
+            result = _bounded(["bash", str(HELPER), "--nonterminal-yield", str(race)],
+                              environment={"PATH": str(wrapper) + os.pathsep + os.environ["PATH"]}, seconds=5)
+            assert trigger.read_text() == str(live) and live.is_fifo() and live.with_suffix(".regular-preimage").is_file()
+            assert result.returncode == 1 and "yield read-set unavailable: unsafe yield read-set member" in result.stderr \
+                and "yield read-set recheck failed" in result.stderr, result.stdout + result.stderr
+            fifo_count += 1
+            print("PASS live-predicate-fifo-replacement-refused")
         else:
             print("SKIP FIFO race controls: host has no mkfifo")
     print(f"nonterminal-yield-cases: ok ({len(cases) + 5 + fifo_count + dependency_count} record controls; native Stop UNVERIFIED)")

@@ -6,6 +6,18 @@ export PYTHONUTF8=1
 
 fail() { printf 'check-closure-surface: %s\n' "$*" >&2; exit 1; }
 
+# The disposition supervisor can make both closing reads of the native pair
+# itself, around this process. It asks for that with a private request. A set
+# value counts, also an empty one. Take it before any other owner starts. It
+# has no role in another mode and never gets an ordinary result.
+unset closing_request
+closing_request="${IMPLEMENTAUDIT_CLOSING_PAIR+set:$IMPLEMENTAUDIT_CLOSING_PAIR}"
+unset IMPLEMENTAUDIT_CLOSING_PAIR
+export -n closing_request
+if [ -n "$closing_request" ]; then
+  [[ "$closing_request" =~ ^set:[0123456789abcdef]{32}$ && "${1:-}" != -* ]] || fail "unsupported closing request"
+fi
+
 py_cmd=()
 ensure_python() {
   [ "${#py_cmd[@]}" -eq 0 ] || return 0
@@ -3553,13 +3565,13 @@ fi
 ensure_python
 reader_owner="$(cd "$(dirname "$BASH_SOURCE")" && pwd)" || fail "cannot locate closing reader"
 reader_result="$(residual_python "$reader_owner" "$file" "$steer_dir" "$selected_state" "$selected_roadmap" \
-    "$rows" "$obligations" "${superseded_plans[@]}" <<'PYCLOSE'
+    "$rows" "$obligations" "${closing_request:+supervised}" "${superseded_plans[@]}" <<'PYCLOSE'
 def strict_read(script_dir, args, inputs, facts=None):
     """Load the verified reader once. A missing result cannot authorize a caller."""
     import hashlib, os, stat
     from pathlib import Path
     path = Path(script_dir).absolute() / "strict-reader.py"
-    size = 214807
+    size = 215351
     try:
         initial = path.lstat()
         if (not stat.S_ISREG(initial.st_mode) or initial.st_size != size
@@ -3570,7 +3582,7 @@ def strict_read(script_dir, args, inputs, facts=None):
             if not os.path.samestat(initial, os.fstat(handle.fileno())):
                 raise ValueError("source changed")
             source = handle.read(size + 1)
-        if hashlib.sha256(source).hexdigest() != "dc3f38cf2be4902d16e78819d230bba6e4dd33716fd4594c203014cca1ff49c0":
+        if hashlib.sha256(source).hexdigest() != "d334b4d28389d81ae68e0157de93acd44c3de48e0f930b7e54c4fb9a95992452":
             raise ValueError("unexpected reader bytes")
         unit = {"__name__": "strict_records", "__file__": str(path)}
         exec(compile(source, str(path), "exec"), unit)
@@ -3673,11 +3685,18 @@ def check(pair):
     before = selection()
     state, roadmap = chosen, plan
     native = shadow = None
+    if supervised and not (projection and steer==report.parent and plan==chosen.parent/"native-ROADMAP.md"
+                           and before.keys()=={".controller",".claimed"}):
+        refuse("unsupported supervised closing selection")
     # An explicit direct selection judges that exact view. A native view
     # needs its verified pair. A typed source can never stand in for it.
     if projection:
         native = state.parent
-        select_pair(native,True)
+        if supervised:
+            # The supervisor verifies this pair right before and after us.
+            read(native/"resolution.json",limit=1_000_000)
+        else:
+            select_pair(native,True)
     elif ".controller" in before or ".claimed" in before:
         if select_pair(pair,False):
             if state:
@@ -3764,6 +3783,9 @@ def check(pair):
         facts.update(state_facts)
         roadmap = roadmap or expected
         add(roadmap,read(roadmap,limit=limit))
+        if supervised and os.environ.get("IMPLEMENTAUDIT_OBSERVED_INPUTS")!=" ".join(
+                digest(inputs[str(path)]) for path in (report,state,roadmap)):
+            refuse("closing inputs differ from their supervisor")
         bank = phase_bank(root)
         for path in sorted(bank):
             add(path,read(path,limit=limit))
@@ -3822,7 +3844,7 @@ def check(pair):
         if not strict_read(str(owner),["form","state",str(state),templates],
                            {str(state):state_bytes},facts=state_facts):
             refuse("missing selected state inspection")
-    if native or shadow:
+    if (native or shadow) and not supervised:
         select_pair(native or pair,True)
     if selection()!=before:
         refuse("closing input selection changed")
@@ -3836,13 +3858,13 @@ def check(pair):
         return b"SELECTED"
     if not bound:
         return b"SURFACE " + json.dumps(limited,ensure_ascii=True).encode("ascii")
-    return b"OPEN" if open_report else b"CHECKED"
+    return b"OPEN" if open_report else b"PENDING" if supervised else b"CHECKED"
 
 
 try:
     owner,report,steer,chosen,plan = (Path(os.path.abspath(p)) if p else None for p in sys.argv[1:6])
-    count,obligations = sys.argv[6:8]
-    plans = [Path(os.path.abspath(p)) for p in sys.argv[8:]]
+    count,obligations,supervised = sys.argv[6:9]
+    plans = [Path(os.path.abspath(p)) for p in sys.argv[9:]]
     projection = chosen and chosen.name=="native-STATE.md" and os.path.lexists(chosen.parent/"resolution.json")
     root = steer or (chosen.parent if chosen and not projection else report.parent)
     if chosen and not projection and chosen.parent!=root:
@@ -3859,6 +3881,12 @@ except (OSError,ValueError,subprocess.TimeoutExpired) as exc:
     raise SystemExit("check-closure-surface: "+str(exc))
 PYCLOSE
 )" || fail "strict closing inspection failed"
+if [ -n "$closing_request" ]; then
+  # The supervisor still owes its last pair read. This is no closing result.
+  [ "$reader_result" = PENDING ] || fail "incomplete closing inspection"
+  printf 'IA-closing-pending %s %d\n' "${closing_request#set:}" "$rows"
+  exit 42
+fi
 case "$reader_result" in
   SELECTED) printf 'check-closure-surface: explicit report and state inspection only, no run binding\n';;
   SURFACE\ *) printf 'check-closure-surface: inspection only, no closure; unverified claims: %s\n' "${reader_result#SURFACE }"; exit 0;;

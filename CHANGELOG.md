@@ -20,6 +20,10 @@ entry. This section describes source changes.
 
 ### Corrections before the release
 
+- A successful HEAD guard on a checked-out branch can add one same-commit
+  entry to the worktree's HEAD reflog. Older numbered entries shift by
+  one. The branch stays put. Use commit IDs for durable references.
+
 - Check selected run records with a second reader before resuming work.
   The observed mutation helper requires the matching current phase in
   `IN_PHASE` for a live write. A pause or inspection grants no permission.
