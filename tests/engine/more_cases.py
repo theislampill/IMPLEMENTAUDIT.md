@@ -400,6 +400,15 @@ def c138_ground_moved(b):
     p.no('reject it, then a new attempt', 'accept', 'T3', '--by', 'k4', '--reason', 'it passed'); assert any('reject it' in x for x in p.ok('status')['ready'])
 
 
+def c139_shown(b):
+    """The Stop hook shows each block that the agent did not, once, also on the last stop; a checker that is recorded while it works still counts as working"""
+    p = P(b, 'c139'); p.open(); p.task('T1'); p.agent('a1', 'Do task T1'); r = p.ok('start', 'T1', '--worker', 'a1'); p.rec(type='assistant', message=dict(role='assistant', content=[dict(type='text', text='Started.\n\n' + r['show_in_chat_now'])]))
+    o = p.hook('Stop')['systemMessage']; assert 'STATUS=OPEN' in o and 'STATUS=RUNNING' not in o and 'goes on later' in o, o; assert '```ini' not in p.hook('Stop')['systemMessage']
+    p.end('a1'); p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('T1.txt')); p.agent('k1', 'check T1'); p.ok('helper', 'k1', '--purpose', 'CHECK', '--reason', 'checks T1'); p.free('is checking attempt 1'); v = p.ok('status'); assert not v['ready'] and v['running'], v
+    p.end('k1', 'FAIL, empty'); p.no('does not begin with PASS', 'accept', 'T1', '--by', 'k1', '--reason', 'it passed'); p.ok('reject', 'T1', '--by', 'k1', '--reason', 'empty'); o = p.hook('Stop'); assert o['decision'] == 'block' and 'ACCEPTED=NO' in o['systemMessage'], o
+    p.finish('T1', 'a2'); p.agent('r1', re.search(r'"(audit round 1 of R1 version \w+)"', p.no('last independent review', 'close'))[1], done=True); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('close'); o = p.hook('Stop'); assert not o.get('decision') and 'STATUS=CLOSED' in o['systemMessage'], o; assert not p.hook('Stop')
+
+
 def c136_old_runs(b):
     """unfinished runs of 0.4.0: start, status and open name them and leave every byte alone; finished ones, links and our own runs are not named; with a record of this version the start is silent"""
     p = P(b, 'c136'); d = p.cwd / '.IMPLEMENTAUDIT/runs'; page = lambda st: f'# IMPLEMENTAUDIT State\n\n| Field | Value |\n|---|---|\n| Status | {st} |\n'

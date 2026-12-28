@@ -70,7 +70,8 @@ def appeal(r, against):
     if not against: return ''
     no = f'reviewer {against[-1]} said FAIL about exactly this version. Repair first, asking another reviewer does not remove it. '
     if len(against) > 1: return no + 'It is the second FAIL about it, there is no appeal'
-    order = f'audit-andon on the FAIL of {against[0].replace("_", " ") if r.log["codex"] else against[0]}'
+    order = f'audit-andon on the FAIL of {against[0]}'
+    if r.log['codex']: n = r.s.one('select no,pin from rounds where run=? and helper=?', r.id, against[0]); order = f'fail {n["no"]} {n["pin"]}'  # the name of a helper has to stay short there
     answer = hostlog.plain(r.log['finished'].get(against[0], {}).get('answer', '')).casefold()
     if not answer: return no + 'Its answer is not in the log of this session, so its objection cannot be judged here: repair, or ask the owner'
     judged = {k: m[1].upper() for k, x in r.log['agents'].items() if order.casefold() in x['text'].casefold() for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''), re.I)] if m}

@@ -52,12 +52,12 @@ def meta(path):
 def codex_log(session):
     """The log of a Codex session by its number, or None."""
     top = pathlib.Path(os.environ.get('CODEX_HOME') or pathlib.Path.home() / '.codex') / 'sessions'
-    return next(iter(sorted(top.rglob(f'*-{session}.jsonl'))), None) if re.fullmatch(r'[0-9a-f-]{36}', session or '') else None
+    return next(iter(sorted(f for f in top.rglob(f'*-{(session or "").lower()}.jsonl') if not f.is_symlink())), None) if re.fullmatch(r'[0-9a-f-]{36}', (session or '').lower()) else None
 
 
 def name_for(order):
     """Codex stores the order of a helper unreadably. Its name is readable, so there the name carries the order."""
-    return re.sub('[^a-z0-9]+', '_', order.casefold()).strip('_')
+    return re.sub('[^a-z0-9<>]+', '_', order.casefold()).strip('_')
 
 
 def codex_words(x):
@@ -84,7 +84,7 @@ def ending(path):
 
 def codex(path, me):
     """The same facts from a Codex log. What a person typed is marked by the app; a message without any mark makes the log unverified."""
-    out = dict(known=False, codex=True, lines=0, compactions={}, agents={}, calls={}, finished={}, files={}, human='', said=[], pauses=[], problems=0); own, unmarked, seen = [], 0, 0
+    out = dict(known=False, codex=True, lines=0, chat='', compactions={}, agents={}, calls={}, finished={}, files={}, human='', said=[], pauses=[], problems=0); own, unmarked, seen = [], 0, 0
     with open(path, encoding='utf-8', errors='replace') as h:
         for n, line in enumerate(h, 1):
             out['lines'] = n
@@ -100,22 +100,39 @@ def codex(path, me):
                 a = parsed(p.get('arguments') or ''); out['calls'][p.get('call_id')] = dict(line=n, name=str(a.get('task_name') or ''))
             if k == 'function_call_output' and p.get('call_id') in out['calls']:
                 c = out['calls'].pop(p['call_id']); full = parsed(p.get('output') if isinstance(p.get('output'), str) else '').get('task_name')  # a launch the app refused has none
-                if isinstance(full, str): out['agents'][full.split('/')[-1]] = dict(line=c['line'], text=re.sub(r'\baudit (state|andon|assess|implement)\b', r'audit-\1', full.split('/')[-1].replace('_', ' ')), told='', full=full)
+                if isinstance(full, str):
+                    name = leaf = full.split('/')[-1]; k = 1
+                    while name in out['agents']: k += 1; name = f'{leaf}.{k}'  # the same name again is another helper. It never takes the place of the first
+                    out['agents'][name] = dict(line=c['line'], text=re.sub(r'\baudit (state|andon|assess|implement)\b', r'audit-\1', full.split('/')[-1].replace('_', ' ')), told='', full=full)
             if k == 'message' and p.get('role') == 'user':
                 m = (p.get('internal_chat_message_metadata_passthrough') or {}).get('content_item_metadata'); c = p.get('content') if isinstance(p.get('content'), list) else []
                 if not isinstance(m, list) or len(m) != len(c): unmarked += 1; continue
                 t = '\n'.join(b.get('text', '') for b, x in zip(c, m) if isinstance(b, dict) and isinstance(x, dict) and (x.get('provenance') or {}).get('type') == 'user')
                 if plain(t): own.append((n, t))
     if out['agents']:
-        for f in sorted(pathlib.Path(path).parents[3].rglob('*.jsonl') if len(pathlib.Path(path).parents) > 3 and re.fullmatch(r'\d{4}', pathlib.Path(path).parents[2].name) else pathlib.Path(path).parent.glob('*.jsonl')):
-            m = meta(f); name = str(m.get('agent_path') or '').split('/')[-1]
-            if name in out['agents'] and m.get('parent_thread_id') == me['id'] and out['agents'][name]['full'] == m['agent_path']: out['files'][name] = str(f)  # the same name twice: the newest one, as in the list above
-        for name, f in out['files'].items():
-            e = ending(f)
-            if e: out['finished'][name] = e; out['agents'][name]['told'] = e['answer']  # the order cannot be read, so what it had to hold must stand in the answer
+        path = pathlib.Path(path); top = path.parents[3] if len(path.parents) > 3 and re.fullmatch(r'\d{4}', path.parents[2].name) else path.parent; kids = {}
+        for f in sorted((f for f in top.rglob('*.jsonl') if not f.is_symlink()), key=lambda f: f.name):  # the name begins with the time
+            m = meta(f)
+            if m.get('parent_thread_id') == me['id']: kids.setdefault(m.get('agent_path'), []).append((m['id'], str(f)))
+        for full, fs in kids.items():
+            names = [k for k, a in out['agents'].items() if a['full'] == full]; ends = [ending(f) for _, f in fs]
+            if len(fs) > len(names) or len({i for i, _ in fs}) < len(fs):  # more logs than helpers, or one helper twice: nobody can say which is the right one. A FAIL in any of them stands
+                no = next((e for e in ends if e and re.match(r'\W*FAIL\b', e['answer'], re.I)), dict(status='unclear, there are too many logs of it', answer=''))
+                for k in names: out['finished'][k] = no; out['agents'][k]['told'] = no['answer']
+                continue
+            for k, (_, f), e in zip(names, fs, ends):
+                out['files'][k] = f
+                if e: out['finished'][k] = e; out['agents'][k]['told'] = e['answer']  # the order cannot be read, so what it had to hold must stand in the answer
     out['said'] = [(n, plain(t)) for n, t in own]; out['pauses'] = [n for n, t in own if is_pause(t)]; out['human'] = own[-1][1] if own else ''
     out['known'] = seen > 0 and not unmarked and out['problems'] * 20 <= out['lines']
     return out
+
+
+def broke(t):
+    """Whether a Codex tool answer says that the command failed. Only its own head counts, never what the command printed."""
+    r = parsed(t); m = r.get('metadata') if isinstance(r.get('metadata'), dict) else {}; code = r.get('exit_code', m.get('exit_code'))
+    if r: return code not in (None, 0)
+    return bool(re.search(r'(?mi)^(script failed|(process exited with code|exit code:?)\s*-?[1-9])', t.split('Output:')[0][:400]))
 
 
 def steps(path):
@@ -135,14 +152,14 @@ def steps(path):
             if r.get('type') == 'response_item' and p.get('type') in ('custom_tool_call', 'function_call'): asked.append((p.get('call_id'), '', str(p.get('input') or p.get('arguments') or '')))
             if r.get('type') == 'response_item' and p.get('type') in ('custom_tool_call_output', 'function_call_output'):
                 t = flat(p.get('output'))
-                if not re.search(r'\\?"exit_code\\?":\s*-?[1-9]', t): got.append((p.get('call_id'), t.replace('\\"', '"')))
+                if not any(broke(x) for x in ([y.get('text', '') for y in p['output'] if isinstance(y, dict)] if isinstance(p.get('output'), list) else [t])): got.append((p.get('call_id'), t.replace('\\"', '"')))
     return dict(models=models, asked=asked, got=got)
 
 
 def read(path):
     me = meta(path)
     if me: return codex(path, me)
-    out = dict(known=False, codex=False, lines=0, compactions={}, agents={}, calls={}, finished={}, human='', own=[], said=[], pauses=[], problems=0)
+    out = dict(known=False, codex=False, lines=0, chat='', compactions={}, agents={}, calls={}, finished={}, human='', own=[], said=[], pauses=[], problems=0)
     kinds = 0
     try: handle = open(path, encoding='utf-8', errors='replace')
     except (OSError, TypeError): return out
@@ -159,6 +176,7 @@ def read(path):
             if r['type'] == 'system' and r.get('subtype') == 'compact_boundary' and r.get('uuid'): out['compactions'][r['uuid']] = n
             if r['type'] == 'assistant' and isinstance(c, list):
                 for b in c:
+                    if isinstance(b, dict) and b.get('type') == 'text' and '```ini' in str(b.get('text')): out['chat'] += ' ' + ' '.join(b['text'].split())
                     if isinstance(b, dict) and b.get('type') == 'tool_use' and b.get('name') in ('Agent', 'Task'):
                         i = b.get('input') if isinstance(b.get('input'), dict) else {}
                         out['calls'][b.get('id')] = dict(line=n, text=f"{i.get('description', '')}\n{i.get('prompt', '')}")

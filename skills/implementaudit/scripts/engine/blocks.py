@@ -1,5 +1,7 @@
 """The visible events of the work tree, made from what was just recorded. Nobody writes them by hand, so none can claim more than the record."""
-import json, pathlib, re
+import pathlib, re
+
+import store
 
 HERE = pathlib.Path(__file__).resolve()
 CHILD = dict(AUDIT_STATE='audit-state', AUDIT_ASSESS='audit-assess', AUDIT_IMPLEMENT='audit-implement', AUDIT_ANDON='audit-andon')
@@ -23,6 +25,20 @@ def loaded(r, name, child):
 def block(say, *steps, **k):
     """One block for each step, so that a reader sees every one, and one sentence."""
     return '\n\n'.join('```ini\n' + '\n'.join(f'{a}={" ".join(str(b).split())}' for a, b in x.items()) + '\n```' for x in steps or [k]) + f'\n\n{say}'
+
+
+def keep(r, seen):
+    """What was printed and may not have reached the user yet. The Stop hook shows what is missing."""
+    try: store.note('blocks', r.bound['session'], [*(store.note('blocks', r.bound['session']) or []), seen][-60:])
+    except OSError: pass
+
+
+def unseen(sid, log):
+    """The kept blocks that no message of the agent held. They are shown once."""
+    flat = lambda t: ' '.join(t.split()); out = [b for t in store.note('blocks', sid) or [] for b in re.findall(r'```ini\n.*?\n```', t, re.S) if flat(b) not in log['chat']]
+    try: store.note('blocks', sid, False)
+    except OSError: pass
+    return '\n\n'.join(dict.fromkeys(out))
 
 
 def opened(parent, name, child, why):

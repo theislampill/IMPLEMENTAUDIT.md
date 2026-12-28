@@ -58,7 +58,7 @@ def start(i):
         RUN = f'{TOOL} --session {i["session_id"]}'
         if not owed and i.get('source') != 'compact': return say(' '.join(filter(None, (f'Run {r.id} is open. State: {RUN} status', store.board(s.root)))))
         return say(f'Run {r.id} is open and the conversation was compacted. Nothing is on hold: running helpers go on, do not stop or restart them. '
-                   f'Do this first: {audit(r, RUN)}')
+                   f'Do this first: {audit(r, RUN)}', r.bound['host'] == 'codex')
     except Broken as e: return say(f'IMPLEMENTAUDIT CANNOT CHECK its run: {e}')
     finally: s.close()
 
@@ -76,7 +76,7 @@ def audit(r, RUN):
             f'When it has returned: {RUN} resume --helper <agent id>. Show this before you start it:\n{show}')
 
 
-def say(t): return dict(hookSpecificOutput=dict(hookEventName='SessionStart', additionalContext=t))
+def say(t, codex=False): t = hostlog.codex_words(t) if codex else t; return dict(hookSpecificOutput=dict(hookEventName='SessionStart', additionalContext=t))
 
 
 def stop(i):
@@ -84,7 +84,10 @@ def stop(i):
     try:
         r = linked(i)
         if not r: return None
-        try: out = decide(r, i.get('last_assistant_message'))
+        try:
+            out = decide(r, i.get('last_assistant_message')); seen = blocks.unseen(sid, r.log)
+            if r.bound['host'] == 'codex' and out: out = hostlog.codex_words(out)
+            if seen: out = dict(out or {}, systemMessage='\n\n'.join(filter(None, ((out or {}).get('systemMessage'), seen))))
         finally: r.s.close()
         store.note('refused', sid, False); return out
     except Exception as e:  # nothing here may turn into a silent pass

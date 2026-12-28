@@ -165,17 +165,19 @@ class Run:
 
     def busy(self, order, after=0):
         """Helpers started with this order that have not returned."""
-        return [k for k in self.sent(order, after) if k not in self.log['finished']]
+        x = self.asks(order); return [k for k, a in self.log['agents'].items() if k not in self.log['finished'] and a['line'] > max(after, self.bound['since']) and not self.used(k) and x.search(a['text'])]  # also one that is recorded already: it is still at work
+
+    def asks(self, order): return re.compile(rf'\b{re.escape(order)}(?![\w-]|\.\w)', re.I)
 
     def sent(self, order, after=0):
         """Helpers started with this order that nothing in the record names yet."""
-        x = re.compile(rf'\b{re.escape(order)}(?![\w-]|\.\w)', re.I)
+        x = self.asks(order)
         return [k for k, a in self.log['agents'].items() if a['line'] > max(after, self.bound['since']) and not self.used(k) and not self.s.one('select 1 from helpers where run=? and id=?', self.id, k) and x.search(a['text'])]
 
     def said_no(self, order, after, names=()):
         """Helpers whose answer to this check began with FAIL. A no stands: another helper or another question does not remove it."""
-        x = [re.compile(rf'(?<![\w.-]){re.escape(w)}(?![\w-]|\.\w)', re.I) for w in (order, *names)]
-        return [k for k, a in self.log['agents'].items() if a['line'] > after and re.match(r'\W*FAIL\b', self.log['finished'].get(k, {}).get('answer', ''), re.I) and all(p.search(a['text']) for p in x)]
+        o, *x = [re.compile(rf'(?<![\w.-]){re.escape(w)}(?![\w-]|\.\w)', re.I) for w in (order, *names)]
+        return [k for k, a in self.log['agents'].items() if a['line'] > after and re.match(r'\W*FAIL\b', self.log['finished'].get(k, {}).get('answer', ''), re.I) and o.search(a['text']) and all(p.search(a['text'] + '\n' + a['told']) for p in x)]
 
     def owed_line(self):
         """Log line of the newest owed compaction. Only a helper started after it can answer for it."""
@@ -450,7 +452,7 @@ def do(a):
             if not path: raise Refused(f'session {a.session} is not known to the app. Leave --session out, in Claude Code the command knows it by itself. Elsewhere name the log of the session with --log')
             if pathlib.Path(path).stem != a.session and hostlog.meta(path).get('id') != a.session: raise Refused(f'{path} is not the log of session {a.session}')
             log = hostlog.read(path); a.codex = log['codex']
-            if a.codex and not re.fullmatch('[A-Za-z0-9]+', a.run): raise Refused(f'{a.run}: on Codex an id has letters and digits only, because the name of a helper carries it')
+            if a.codex and not all(re.fullmatch('[A-Za-z0-9]{1,20}', x) for x in (a.run, *(t['id'] for t in s.all("select id from tasks where run=? and status<>'REPLACED'", a.run)))): raise Refused(f'{a.run} and its tasks: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
             with s.write():
                 if s.one('select 1 from sessions where session=?', a.session) and s.one("select 1 from sessions x join runs r on r.id=x.run where x.session=? and r.session=x.session and r.status='OPEN'", a.session): raise Refused('this session already has an open run. Work in it, or close it')
                 ident(a.run)
@@ -484,7 +486,7 @@ def do(a):
             others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
             return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks', **({'older_runs': o} if not old and (o := store.older(a.cwd or os.getcwd())) else {}))
         r = Run(s, a.session); a.codex = r.bound['host'] == 'codex'
-        if a.codex and a.cmd in ('task', 'andon', 'grant', 'effect') and not re.fullmatch('[A-Za-z0-9]+', a.id): raise Refused(f'{a.id}: on Codex an id has letters and digits only, because the name of a helper carries it')
+        if a.codex and a.cmd in ('task', 'andon', 'grant', 'effect') and not re.fullmatch('[A-Za-z0-9]{1,20}', a.id): raise Refused(f'{a.id}: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
         if a.cmd == 'status': v = r.answer(); del v['tasks']; n = len(v['done']) - 20; v['done'] = [*([f'{n} earlier ones, see state.json'] if n > 0 else []), *v['done'][-20:]]; b = store.board(s.root); return dict(v, board=b) if b else v  # what is read at every step stays small, however long the history
         if a.cmd == 'export':
             with s.write(): return export.write(s, r.id, r)
@@ -492,7 +494,7 @@ def do(a):
         if a.cmd == 'return': a.found = check_files(r.root, a.check)  # may read many files, so not while others wait for the lock
         with s.write():
             r.live(a.cmd); drift = export.drift(s, r.id); out = CMD[a.cmd](r, a) or {}; seen = blocks.show(r, a.cmd, a, out)
-            if seen: out['show_in_chat_now'] = seen
+            if seen: out['show_in_chat_now'] = seen; blocks.keep(r, seen)
             try: export.write(s, r.id, r)  # under the same lock: of two commands the later one also writes last
             except (Refused, OSError) as e: out['export'] = f'NOT WRITTEN: {e}. The change itself is recorded, do not repeat it'
         if a.cmd == 'close': s.backup()
@@ -667,7 +669,7 @@ def c_replace(r, a):
     if a.by == 'governor': raise Refused('a different helper has to check the replacement: its order says "check ' + a.id + '" and names ' + ', '.join(a.into))
     if r.who(a.by, 'check ' + a.id, r.bound['since'], 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, a replacement cannot be checked now')
     lost = [n for n in a.into if not re.search(rf'(?<![\w.-]){re.escape(n)}(?![\w-]|\.\w)', r.log['agents'][a.by]['told'])]
-    if lost: raise Refused(f'the order of helper {a.by} does not name {", ".join(lost)}, so nobody checked that they cover {a.id}')
+    if lost: raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not name {", ".join(lost)}, so nobody checked that they cover {a.id}')
     no = r.said_no('check ' + a.id, r.bound['since'], a.into)
     if no: raise Refused(f'helper {no[0]} said FAIL about replacing {a.id} by {", ".join(a.into)}. That stands: add what is missing as a further task and have the new set checked, or ask the owner (wait --kind QUESTION)')
     for n in a.into:
