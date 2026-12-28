@@ -48,7 +48,7 @@ def c145_by_hook(b):
     """The agent shows no block, the Stop hook does: Obeya reads them from the app's own record of the hook"""
     p = make(b, 'hook'); p.open(); p.ok('task', 'T1', '--title', 'make T1', '--target', 'the file T1.txt', '--checker', 'read it', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes', 'T1.txt'); p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1')
     assert not o.Thread(p.log, 'claude').tasks; out = p.hook('Stop'); assert '```ini' in out['systemMessage']
-    with open(p.log, 'a', encoding='utf-8', newline='') as h: h.write(json.dumps(dict(parentUuid=None, isSidechain=False, attachment=dict(type='hook_success', hookName='Stop', toolUseID='t', hookEvent='Stop', content='', stdout=json.dumps(out) + '\r\n', stderr='', exitCode=0), type='attachment', uuid='h1', timestamp=time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())), separators=(',', ':')) + '\n')
+    with open(p.log, 'a', encoding='utf-8', newline='') as h: h.write(json.dumps(dict(parentUuid=None, isSidechain=False, attachment=dict(type='hook_system_message', content=out['systemMessage'], hookName='Stop', toolUseID='t', hookEvent='Stop'), type='attachment', uuid='h1', timestamp=time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())), separators=(',', ':')) + '\n')
     th = look(p)[0]; assert [k.name for k in th.tasks] == ['T1'], [k.name for k in th.tasks]
 
 

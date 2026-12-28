@@ -124,7 +124,9 @@ def data_dir():
 def place(cwd):
     """The one function that decides where the file lives."""
     root = root_of(cwd); key = hashlib.sha256(os.path.normcase(str(root)).encode()).hexdigest()[:20]
-    copy = data_dir() / 'copies' / key / 'run.db'
+    far = data_dir() / 'copies' / key / 'run.db'; near = root / '.IMPLEMENTAUDIT' / 'copy' / 'run.db'  # near: only for a host that locks the home folder
+    age = lambda p: p.stat().st_mtime_ns if p.is_file() else -1
+    copy = near if not is_link(near.parent) and age(near) > age(far) else far  # the newest one, else a restore would lose steps
     return root, root / '.IMPLEMENTAUDIT' / 'run.db', copy
 
 
@@ -237,21 +239,43 @@ class Store:
         return prev
 
     def backup(self):
-        self.copy.parent.mkdir(parents=True, exist_ok=True); tmp = self.copy.with_name(f'run.{os.getpid()}.tmp')
+        """Returns a warning when the copy could not go where it is safe."""
+        home = data_dir() / 'copies' / hashlib.sha256(os.path.normcase(str(self.root)).encode()).hexdigest()[:20] / 'run.db'
+        try: self._copy_to(home); return ''
+        except (OSError, sqlite3.Error) as e: why = e
+        near = self.path.parent / 'copy' / 'run.db'
+        if is_link(near.parent): raise Broken(f'{near.parent} is a link. No copy was made')
+        unseen(self.path.parent, 'copy/'); self._copy_to(near)
+        return f'the second copy of the database lies inside the project ({near}), because {home.parent} cannot be written ({why}). Whoever deletes .IMPLEMENTAUDIT deletes both'
+
+    def _copy_to(self, copy):
+        copy.parent.mkdir(parents=True, exist_ok=True); tmp = copy.with_name(f'run.{os.getpid()}.tmp')
         try:
-            to = sqlite3.connect(tmp); self.con.backup(to); to.close(); os.replace(tmp, self.copy)
-        finally:
-            if tmp.exists(): tmp.unlink()
+            to = sqlite3.connect(tmp)
+            try: self.con.backup(to)
+            finally: to.close()
+            os.replace(tmp, copy)
+        finally: tmp.unlink(missing_ok=True)
+        self.copy = copy
 
 
 def note(kind, session, value=None):
-    """Small notes outside the database: which log and which project belong to a session, and whether an unreadable database was already refused once."""
-    p = data_dir() / kind / (hashlib.sha256(session.encode()).hexdigest()[:24] + '.json')
+    """Small notes outside the database: which log and which project belong to a session, and whether an unreadable database was already refused once. In a sandbox that locks the home folder they lie beside the database. False: written nowhere."""
+    name = pathlib.Path(kind, hashlib.sha256(session.encode()).hexdigest()[:24] + '.json'); near = root_of(os.getcwd()) / '.IMPLEMENTAUDIT'
+    at = [data_dir() / name, *([near / 'copy' / name] if near.is_dir() and not is_link(near) and not is_link(near / 'copy') else [])]
     if value is None:
-        try: return json.loads(p.read_text(encoding='utf-8'))
-        except (OSError, ValueError): return None
-    if value is False: p.unlink(missing_ok=True); return None
-    p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(value), encoding='utf-8')
+        for p in sorted((p for p in at if p.is_file()), key=lambda p: -p.stat().st_mtime_ns):
+            try: return json.loads(p.read_text(encoding='utf-8'))
+            except (OSError, ValueError): pass
+        return None
+    for p in at:
+        try:
+            if value is False: p.unlink(missing_ok=True); continue
+            p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(value), encoding='utf-8')
+            if p != at[0]: unseen(near, 'copy/')
+            return True
+        except OSError: pass
+    return False
 
 
 def owner_of(path):

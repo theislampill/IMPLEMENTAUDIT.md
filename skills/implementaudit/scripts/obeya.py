@@ -378,10 +378,10 @@ class Thread:
                     s.fault[w, s.runs[w]] = m[1]
             return 0
         # the steps that the Stop hook of implementaudit showed, because the agent had not
-        if b'"hookEvent":"Stop"' in l and b'```ini' in l:
+        if b'"type":"hook_system_message"' in l and b'"hookEvent":"Stop"' in l and b'```ini' in l:
             try:
                 o = json.loads(l)
-                x = json.loads(o['attachment']['stdout'])['systemMessage']
+                x = o['attachment']['content']
                 l = json.dumps(dict(type='assistant', timestamp=o['timestamp'], message=dict(role='assistant', stop_reason='end_turn', content=[dict(type='text', text=x)])), separators=(',', ':')).encode()
             except (KeyError, TypeError, ValueError):
                 return 0

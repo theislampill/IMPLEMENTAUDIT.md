@@ -54,6 +54,7 @@ The same commands, records and rules. Different is only what the app's log lets 
 - **The name of a helper carries its order**, because Codex stores the order itself unreadably. Each answer of the engine says which `task_name` a helper needs, such as `do_task_t1` or `check_t1`; a further one for the same thing gets `_2`, `_3`. The id of a helper in all commands is that name. Ids of tasks, runs, Andons and permissions have letters and digits only.
 - What an order had to hold word for word, such as the owner's message for a permission, the helper repeats in its answer. That is weaker than on Claude Code: nobody can see from the log how a question was put to a helper.
 - Give `--session <thread id>` if the command does not know it by itself.
+- A sandbox may lock your home folder. Then the second copy of the database lies inside the project and the answer to `open` and `close` warns of it: whoever deletes `.IMPLEMENTAUDIT` deletes both. The work goes on as usual.
 - If the app starts no hooks of this plugin, nothing holds you at the end of a turn: ask `status` yourself before you stop and after every compaction.
 
 ## Before, during, after

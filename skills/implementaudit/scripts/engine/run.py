@@ -481,10 +481,10 @@ def do(a):
                     if not s.one('select 1 from compactions where session=? and mark=?', a.session, m):  # before this run: nothing owed
                         s.event('compaction_owed', run=a.run, session=a.session, mark=m, found_by='SessionStart', status='JOINED', helper='', summary='before this run was opened', bytes_read=0, bytes_returned=0)
                 if old and s.one("select 1 from tasks where run=? and status in('OPEN','OUTDATED')", a.run): s.event('compaction_owed', run=a.run, session=a.session, mark=f"handover-{a.session}-{log['lines']}", found_by='open', status='OWED', helper='', summary='', bytes_read=0, bytes_returned=0)
-            store.note('linked', a.session, dict(root=str(s.root))); s.backup()
+            store.note('linked', a.session, dict(root=str(s.root))); far = s.backup()
             with s.write(): export.write(s, a.run, Run(s, a.session))
             others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
-            return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks', **({'older_runs': o} if not old and (o := store.older(a.cwd or os.getcwd())) else {}))
+            return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', **(dict(warning=far) if far else {}), next='a taken over run needs its audit-state first, see status' if old else 'add tasks', **({'older_runs': o} if not old and (o := store.older(a.cwd or os.getcwd())) else {}))
         r = Run(s, a.session); a.codex = r.bound['host'] == 'codex'
         if a.codex and a.cmd in ('task', 'andon', 'grant', 'effect') and not re.fullmatch('[A-Za-z0-9]{1,20}', a.id): raise Refused(f'{a.id}: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
         if a.cmd == 'status': v = r.answer(); del v['tasks']; n = len(v['done']) - 20; v['done'] = [*([f'{n} earlier ones, see state.json'] if n > 0 else []), *v['done'][-20:]]; b = store.board(s.root); return dict(v, board=b) if b else v  # what is read at every step stays small, however long the history
@@ -497,9 +497,9 @@ def do(a):
             if seen: out['show_in_chat_now'] = seen; blocks.keep(r, seen)
             try: export.write(s, r.id, r)  # under the same lock: of two commands the later one also writes last
             except (Refused, OSError) as e: out['export'] = f'NOT WRITTEN: {e}. The change itself is recorded, do not repeat it'
-        if a.cmd == 'close': s.backup()
+        far = s.backup() if a.cmd == 'close' else ''
         if r.notes: out['read'] = r.notes
-        if drift: out['warning'] = f'{drift} did not match the database. Editing the export changes nothing, it was written again'
+        if drift or far: out['warning'] = '. '.join(filter(None, (drift and f'{drift} did not match the database. Editing the export changes nothing, it was written again', far)))
         return dict(done=a.cmd, **out)
     finally: s.close()
 

@@ -94,8 +94,7 @@ def stop(i):
         log = hostlog.read(i.get('transcript_path'))
         seen = (store.note('pause-seen', sid) or {}).get('line', 0)
         if any(n > seen for n in log['pauses']) or hostlog.is_pause(log['human']): store.note('pause-seen', sid, dict(line=log['lines'])); return dict(systemMessage=f'Paused by the owner. IMPLEMENTAUDIT could not check its run: {e}')
-        if store.note('refused', sid): return dict(systemMessage=f'IMPLEMENTAUDIT: UNPROTECTED, NOTHING CLOSED. The run could not be checked: {e}')
-        store.note('refused', sid, dict(why=str(e)))
+        if store.note('refused', sid) or not store.note('refused', sid, dict(why=str(e))): return dict(systemMessage=f'IMPLEMENTAUDIT: UNPROTECTED, NOTHING CLOSED. The run could not be checked: {e}')
         return dict(decision='block', reason=f'IMPLEMENTAUDIT cannot check its run: {e}. Try the repair (`{TOOL} --session {sid} restore`), then stop again. Do not claim that the run is finished.')
 
 
@@ -139,5 +138,7 @@ if __name__ == '__main__':
     for f in (sys.stdin, sys.stdout): f.reconfigure(encoding='utf-8')
     try: data = given(sys.stdin.buffer.read(LIMIT + 1))
     except Exception as e: out = dict(systemMessage=f'IMPLEMENTAUDIT: UNPROTECTED, NOTHING CHECKED. The input of the app could not be read: {e}')
-    else: out = (stop if data.get('hook_event_name') == 'Stop' else start)(data)
+    else:
+        if os.path.isdir(data.get('cwd') or ''): os.chdir(data['cwd'])  # a note beside the database belongs to this project
+        out = (stop if data.get('hook_event_name') == 'Stop' else start)(data)
     if out: print(json.dumps(out, ensure_ascii=False))

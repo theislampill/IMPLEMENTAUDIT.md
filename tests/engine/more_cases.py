@@ -409,6 +409,17 @@ def c139_shown(b):
     p.finish('T1', 'a2'); p.agent('r1', re.search(r'"(audit round 1 of R1 version \w+)"', p.no('last independent review', 'close'))[1], done=True); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('close'); o = p.hook('Stop'); assert not o.get('decision') and 'STATUS=CLOSED' in o['systemMessage'], o; assert not p.hook('Stop')
 
 
+def c146_locked_home(b):
+    """A sandbox that locks the home folder: the run opens, says where its second copy lies, can be restored from it, takes the newest of two copies, and a broken database never traps the session"""
+    p = P(b, 'c146'); lock = p.base / 'data'; lock.write_text('a file where the folder should be'); near = p.db.parent / 'copy' / 'run.db'
+    assert 'inside the project' in p.open()['warning'] and near.is_file() and 'copy/' in (p.db.parent / '.gitignore').read_text(); p.task('T1'); p.finish('T1', 'a1'); p.hook('Stop')
+    good = p.db.read_bytes(); p.db.write_bytes(b'nonsense' * 500); p.blocked('cannot check'); o = p.hook('Stop'); assert not o.get('decision') and 'UNPROTECTED' in o['systemMessage'], o
+    p.ok('restore'); assert 'T1' in p.ok('status')['done'][0]
+    lock.unlink(); p.hook('Stop'); far = next((lock / 'copies').rglob('run.db')); old = near.stat().st_mtime_ns; assert far.stat().st_mtime_ns >= old
+    p.task('T2'); p.hook('Stop'); p.db.write_bytes(b'nonsense' * 500); p.ok('restore'); assert any('T2' in x for x in p.ok('status')['ready'])
+    shutil.rmtree(lock); lock.write_text('locked again'); p.task('T3'); p.hook('Stop'); p.db.unlink(); r = p.run('status'); assert r.returncode == 2 and 'a copy exists' in r.stderr, r; p.ok('restore'); assert any('T3' in x for x in p.ok('status')['ready'])
+
+
 def c136_old_runs(b):
     """unfinished runs of 0.4.0: start, status and open name them and leave every byte alone; finished ones, links and our own runs are not named; with a record of this version the start is silent"""
     p = P(b, 'c136'); d = p.cwd / '.IMPLEMENTAUDIT/runs'; page = lambda st: f'# IMPLEMENTAUDIT State\n\n| Field | Value |\n|---|---|\n| Status | {st} |\n'
