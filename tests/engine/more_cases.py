@@ -137,6 +137,13 @@ def c115_no_lasts(b):
     q = P(b, 'c115b'); q.open(); q.task('T1'); q.finish('T1', 'a1'); q.review('p1', 'FAIL: no test', 'PLAN'); q.ok('round', 'PLAN', '--by', 'p1'); q.task('O1', '--optional', 'nice to have'); q.no('PLAN round 1', 'close'); q.review('p2', kind='PLAN'); q.ok('round', 'PLAN', '--by', 'p2'); q.ok('close')
 
 
+def c116_hooks(b):
+    """the hooks of the plugin start with the shell line as shipped: silent in an ordinary project, blocking where work is ready, a clear word where no Python is found"""
+    import os, shutil, subprocess; root = flow.HERE.parents[3]; h = json.loads((root / 'hooks/hooks.json').read_text(encoding='utf-8'))['hooks']; assert set(h) == {'SessionStart', 'Stop'}; line = h['Stop'][0]['hooks'][0]['command']; sh = shutil.which('bash') if os.name != 'nt' else str(next(x for q in pathlib.Path(shutil.which('git')).resolve().parents for x in [q / 'bin/bash.exe'] if x.is_file()))
+    def fire(cwd, ev, **env): r = subprocess.run([sh, '-c', line], input=json.dumps(dict(session_id='S1', cwd=str(cwd), transcript_path=str(p.log), hook_event_name=ev)), capture_output=True, text=True, encoding='utf-8', env={**os.environ, 'CLAUDE_PLUGIN_ROOT': root.as_posix(), 'IA_DATA': str(p.base / 'data'), **env}); assert not r.returncode, r.stderr; return r.stdout
+    p = P(b, 'c116'); (b / 'plain').mkdir(); assert fire(b / 'plain', 'Stop') == '' and fire(b / 'plain', 'SessionStart') == ''; p.open(); p.task('T1'); assert json.loads(fire(p.cwd, 'Stop'))['decision'] == 'block'; assert 'NOTHING CHECKED' in fire(p.cwd, 'Stop', PATH='/nowhere')
+
+
 def c114_text(b):
     """engine.md names every command of the program, no other one, and only options that exist"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run

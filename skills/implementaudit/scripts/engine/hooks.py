@@ -4,7 +4,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import export, hostlog, run, store
 from store import Broken, Refused
 
-TOOL = f'python -I -B -X utf8 "{pathlib.Path(__file__).resolve().parent / "run.py"}"'
+TOOL = f'{pathlib.Path(sys.executable).stem} -I -B -X utf8 "{pathlib.Path(__file__).resolve().parent / "run.py"}"'
 
 
 LIMIT = 50_000_000

@@ -1,0 +1,27 @@
+{
+  "description": "Says at the start which governed run is open, and refuses to stop while its work is not finished. Silent where no run exists.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for p in python python3; do \"$p\" -c \"\" >/dev/null 2>&1 && exec \"$p\" -I -B -X utf8 \"${CLAUDE_PLUGIN_ROOT}/skills/implementaudit/scripts/engine/hooks.py\"; done; echo '{\"systemMessage\":\"IMPLEMENTAUDIT: UNPROTECTED, NOTHING CHECKED. No Python was found for its hooks\"}'",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for p in python python3; do \"$p\" -c \"\" >/dev/null 2>&1 && exec \"$p\" -I -B -X utf8 \"${CLAUDE_PLUGIN_ROOT}/skills/implementaudit/scripts/engine/hooks.py\"; done; echo '{\"systemMessage\":\"IMPLEMENTAUDIT: UNPROTECTED, NOTHING CHECKED. No Python was found for its hooks\"}'",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
