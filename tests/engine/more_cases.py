@@ -243,6 +243,15 @@ def c125_real3(b):
     p.agent('k1', 'check T2 version 000000000000', done=True, says='FAIL: it is empty'); p.agent('k2', 'check T2', done=True); p.no('k1 said FAIL', 'accept', 'T2', '--by', 'k2', '--reason', 'fine')
 
 
+def c126_nonverdict(b):
+    """three outcomes stay three: NONVERDICT accepts nothing, holds nothing against the work, stays in the record and uses a round; after a FAIL it does not free the plan, and it does not take the FAIL away"""
+    p = P(b, 'c126'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'audit round \d+ of R1 version ([0-9a-f]+)', json.dumps(p.ok('status')))[1]; ask = lambda h, n, w: p.agent(h, f'audit round {n} of R1 version {v}', done=True, says=w)
+    ask('r1', 1, 'NONVERDICT: the file was not in the packet'); o = p.ok('round', 'AUDIT', '--by', 'r1'); assert o['verdict'] == 'NONVERDICT' and o['left'] == 2; p.blocked('audit round'); p.no('', 'close'); ask('r2', 2, 'PASS all right'); p.ok('round', 'AUDIT', '--by', 'r2'); p.ok('close')
+    p = P(b, 'c126f'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'audit round \d+ of R1 version ([0-9a-f]+)', json.dumps(p.ok('status')))[1]; ask('r1', 1, 'FAIL: a name is missing'); p.ok('round', 'AUDIT', '--by', 'r1'); ask('r2', 2, 'NONVERDICT: cannot say'); p.no('does not remove it', 'round', 'AUDIT', '--by', 'r2'); p.no('', 'close')
+    p = P(b, 'c126t'); p.open(); p.task('T1'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True, says='NONVERDICT: I cannot open it'); p.no('neither yes nor no', 'accept', 'T1', '--by', 'k1', '--reason', 'could not judge it'); p.no('neither yes nor no', 'reject', 'T1', '--by', 'k1', '--reason', 'could not judge it'); p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'could not judge'); p.agent('k2', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'fine')
+    p = P(b, 'c126p'); p.open(); p.task('T1'); order = lambda: re.search(r'plan round \d+ of R1 version [0-9a-f]+', p.no('', 'round', 'PLAN', '--by', 'governor'))[0]; p.agent('p1', order(), done=True, says='FAIL: no checker'); p.ok('round', 'PLAN', '--by', 'p1'); p.task('T2'); p.agent('p2', order(), done=True, says='NONVERDICT: too little'); p.ok('round', 'PLAN', '--by', 'p2'); p.agent('w1', 'Do task T1', done=True); p.no('', 'start', 'T1', '--worker', 'w1')
+
+
 def c114_text(b):
     """engine.md names every command of the program, no other one, and only options that exist"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run

@@ -7,7 +7,6 @@ import argparse
 import hashlib
 import json
 import os
-import posixpath
 import re
 import shutil
 import stat
@@ -65,10 +64,6 @@ EXPECTED_PROJECTIONS = {
     "canonical_plugin": {
         "artifact": "IMPLEMENTAUDIT.plugin.zip",
         "layout": "plugin-root",
-    },
-    "standalone_compatibility": {
-        "artifact": "IMPLEMENTAUDIT.skill",
-        "layout": "flattened-skill",
     },
 }
 # Set by the owner on 28 December 2026: 500 KB, measured on the whole packaged plugin.
@@ -498,27 +493,6 @@ def internal_skill_entries(root: Path) -> list[tuple[str, bytes, int]]:
     return entries
 
 
-def standalone_internal_procedure_entries(
-    plugin_child_entries: list[tuple[str, bytes, int]],
-) -> list[tuple[str, bytes, int]]:
-    """Project child cognition without exposing standalone child SKILL.md files."""
-    projections: list[tuple[str, bytes, int]] = []
-    for source_name, source_data, _mode in plugin_child_entries:
-        skill_name = PurePosixPath(source_name).parts[1]
-        text = source_data.decode("utf-8")
-        projected, count = re.subn(r"\A---\n.*?\n---\n+", "", text, count=1, flags=re.S)
-        if count != 1:
-            raise ContractError(f"internal skill frontmatter cannot be projected: {source_name}")
-        projected = re.sub(
-            r"\.\.[\\/]+implementaudit[\\/]+"
-            r"((?:references|scripts|templates)[\\/]+[^`\r\n]+)",
-            lambda match: "../" + match.group(1).replace("\\", "/"),
-            projected,
-        )
-        projections.append((f"internal-procedures/{skill_name}.md", projected.encode("utf-8"), 0o644))
-    return projections
-
-
 def artifact_payload_entries(
     root: Path,
     role: str,
@@ -551,13 +525,6 @@ def artifact_payload_entries(
         )
         entries.extend(child_entries)
         return entries
-    if role == "standalone_compatibility":
-        entries = [(PACKAGE_NAME, package_data, 0o644)]
-        entries.extend(
-            (relative.as_posix(), data, mode) for relative, data, mode in skill_entries
-        )
-        entries.extend(standalone_internal_procedure_entries(child_entries))
-        return entries
     raise ContractError(f"unknown artifact role: {role}")
 
 
@@ -567,23 +534,14 @@ def build_artifacts(root: Path, output_dir: Path, contract: dict[str, Any]) -> l
     plugin_inventory = inventory_bytes("canonical_plugin", contract, identity, plugin_entries)
     plugin_entries.append((INVENTORY_NAME, plugin_inventory, 0o644))
 
-    standalone_entries = artifact_payload_entries(root, "standalone_compatibility", contract)
-    standalone_inventory = inventory_bytes(
-        "standalone_compatibility", contract, identity, standalone_entries
-    )
-    standalone_entries.append((INVENTORY_NAME, standalone_inventory, 0o644))
-
     zopfli_module = _BuildLocalZopfli(require_zopfli())
     plugin_path = output_dir / contract["generated_projections"]["canonical_plugin"]["artifact"]
-    standalone_path = output_dir / contract["generated_projections"]["standalone_compatibility"]["artifact"]
     try:
         write_archive(plugin_path, plugin_entries, zopfli_module)
-        write_archive(standalone_path, standalone_entries, zopfli_module)
     finally:
         zopfli_module.clear()
     verify_artifact(root, "canonical_plugin", plugin_path, contract)
-    verify_artifact(root, "standalone_compatibility", standalone_path, contract)
-    return [plugin_path, standalone_path]
+    return [plugin_path]
 
 
 def plugin_commit(root: Path, contract: dict[str, Any]) -> str:
@@ -675,10 +633,7 @@ def verify_artifact(
             observed_type = stat.S_IFMT(info.external_attr >> 16)
             if observed_type != stat.S_IFREG:
                 raise ContractError(f"archive member is not a regular file: {info.filename}")
-            expected_mode = 0o755 if (
-                info.filename.startswith("scripts/")
-                or info.filename.startswith("skills/implementaudit/scripts/")
-            ) else 0o644
+            expected_mode = 0o755 if info.filename.startswith("skills/implementaudit/scripts/") else 0o644
             if observed_mode != expected_mode:
                 raise ContractError(f"mode mismatch for {info.filename}")
             if info.filename.endswith(".sh") and b"\r\n" in zf.read(info.filename):
@@ -784,56 +739,6 @@ def verify_artifact(
             for name, expected_data in expected_children.items():
                 require_equal(
                     f"canonical plugin source parity for {name}",
-                    zf.read(name),
-                    expected_data,
-                )
-        else:
-            if "SKILL.md" not in names or any(name.startswith("skills/") for name in names):
-                raise ContractError("standalone projection must flatten the governor to archive root")
-            if any(name.startswith((".codex-plugin/", ".claude-plugin/", "hooks/")) for name in names):
-                raise ContractError("standalone projection must exclude host plugin manifests")
-            expected_procedures = sorted(
-                f"internal-procedures/{name}.md" for name in EXPECTED_REQUIRED_SKILLS[1:]
-            )
-            observed_procedures = sorted(
-                name for name in names if name.startswith("internal-procedures/")
-            )
-            require_equal(
-                "standalone internal procedure population",
-                observed_procedures,
-                expected_procedures,
-            )
-            for name in observed_procedures:
-                procedure = zf.read(name)
-                if procedure.startswith(b"---\n"):
-                    raise ContractError(
-                        f"standalone internal procedure retains discoverable frontmatter: {name}"
-                    )
-                if re.search(rb"\.\.[\\/]+implementaudit[\\/]+", procedure):
-                    raise ContractError(
-                        f"standalone internal procedure retains plugin-relative owner path: {name}"
-                    )
-                for relative in re.findall(
-                    r"`(\.\./(?:references|scripts|templates)/[^`]+)`",
-                    procedure.decode("utf-8"),
-                ):
-                    resolved = posixpath.normpath(
-                        posixpath.join(PurePosixPath(name).parent.as_posix(), relative)
-                    )
-                    if resolved not in names:
-                        raise ContractError(
-                            "standalone internal procedure reference is unreachable: "
-                            f"{name} -> {relative}"
-                        )
-            expected_projection_entries = standalone_internal_procedure_entries(
-                internal_skill_entries(root)
-            )
-            expected_projection_data = {
-                name: data for name, data, _mode in expected_projection_entries
-            }
-            for name, expected_data in expected_projection_data.items():
-                require_equal(
-                    f"standalone internal procedure source parity for {name}",
                     zf.read(name),
                     expected_data,
                 )

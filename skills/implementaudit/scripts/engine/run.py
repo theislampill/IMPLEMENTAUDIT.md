@@ -120,13 +120,13 @@ class Run:
         f = self.log['finished'].get(name)
         if not f: raise Refused(f'helper {name} has not returned yet, wait for its answer')
         if f['status'] != 'completed' or not f['answer']: raise Refused(f'helper {name} ended without an answer ({f["status"] or "no status"}), start a fresh one')
-        if verdict and not re.match(rf'\W*{verdict}\b', f['answer'], re.I): raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}')
+        if verdict and not re.match(rf'\W*{verdict}\b', f['answer'], re.I): raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if re.match(r'\W*NONVERDICT\b', f['answer'], re.I) else ''))
         if verdict == 'PASS' and records.doubt(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
 
     def plan_no(self):
         """The newest PLAN round, if it said FAIL. It stands until a newer round says PASS, whatever was changed in between."""
-        p = self.s.one("select no,verdict from rounds where run=? and kind='PLAN' order by no desc limit 1", self.id)
+        p = self.s.one("select no,verdict from rounds where run=? and kind='PLAN' and verdict<>'NONVERDICT' order by no desc limit 1", self.id)
         return p['no'] if p and p['verdict'] == 'FAIL' else 0
 
     def denied(self, kinds=('plan', 'review', 'audit')):
@@ -242,11 +242,11 @@ class Run:
         own = self.s.one("select 1 from attempts where run=? and status='JOINED' and checker='governor'", self.id); many = self.s.one("select count(*) n from tasks where run=? and status='DONE'", self.id)['n'] > 1
         if not own and not many or self.s.one("select 1 from rounds where run=? and kind='AUDIT' and verdict='PASS' and pin=?", self.id, records.pin(self)): return ''
         if (why := records.standing(self, 'AUDIT', records.pin(self))) and 'afresh' not in why[:60]: return why
-        return f'the finished work needs a last independent review. Start a fresh helper whose order contains "{records.round_order(self, "AUDIT")[1]}" and asks for PASS or FAIL as the first word, then: round AUDIT --by <agent id>'
+        return f'the finished work needs a last independent review. Start a fresh helper whose order contains "{records.round_order(self, "AUDIT")[1]}" and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word, then: round AUDIT --by <agent id>'
 
     def order(self, t):
         c = [x['id'] for x in self.s.all('select id from criteria where run=? and task=?', self.id, t)]
-        return f'a fresh helper whose order contains "check {t}" and asks for PASS or FAIL as the first word' + (' and a line "' + '", "'.join(f'{k}: PASS what was seen' for k in c) + '"' if c else '')
+        return f'a fresh helper whose order contains "check {t}" and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word' + (' and a line "' + '", "'.join(f'{k}: PASS what was seen' for k in c) + '"' if c else '')
 
     def view(self):
         """The one answer: ready, running, waiting, lost, unrecorded, owed, done."""

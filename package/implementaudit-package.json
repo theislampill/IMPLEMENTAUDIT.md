@@ -58,10 +58,6 @@
     "canonical_plugin": {
       "artifact": "IMPLEMENTAUDIT.plugin.zip",
       "layout": "plugin-root"
-    },
-    "standalone_compatibility": {
-      "artifact": "IMPLEMENTAUDIT.skill",
-      "layout": "flattened-skill"
     }
   },
   "inventory_contract": {
@@ -80,10 +76,6 @@
   },
   "budgets": {
     "canonical_plugin": {
-      "measurement": "final_deterministic_compressed_bytes",
-      "cap_bytes": 512000
-    },
-    "standalone_compatibility": {
       "measurement": "final_deterministic_compressed_bytes",
       "cap_bytes": 512000
     }

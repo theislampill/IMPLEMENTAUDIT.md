@@ -104,10 +104,11 @@ def c_round(r, a):
     if who != 'HOST': raise Refused('the app log cannot be read, a review cannot be recorded')
     m = r.model(a.by)
     if a.model and not all(a.model.casefold() in x.casefold() for x in m.split(', ')): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
-    v = re.match(r'\W*(PASS|FAIL)\b', said, re.I)
-    if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS or FAIL')
+    v = re.match(r'\W*(PASS|FAIL|NONVERDICT)\b', said, re.I)
+    if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT')
     if v[1].upper() == 'PASS' and doubt(said): r.notes.append(f'the reviewer said PASS, but also: "{doubt(said)}". Read the whole answer before you build on it')
     r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
+    if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail, but it used a round: give the next one what was missing')
     return dict(verdict=v[1].upper(), left=limit - no, model=m)
 
 
@@ -189,7 +190,7 @@ def c_grant(r, a):
     if not a.forbid:  # what the words mean is no question for a program: somebody who did not ask for the permission reads them
         ident(a.id); head = f'check grant: {a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
         if len(whole) > 3000: whole = whole[max(0, at - 1000):at + 2000]
-        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place, and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. PASS or FAIL as the first word.')
+        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place, and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
         if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
         reader, _ = r.who(a.by, head, r.after(line, r.bound['session']), 'PASS')
         if reader != 'HOST': raise Refused('the app log cannot be read, a permission cannot be recorded')
@@ -246,7 +247,7 @@ def c_effect_end(r, a):
         p = member(r.root, a.witness); a.witness = f'{a.witness} sha256:{hashlib.sha256(p.read_bytes()).hexdigest()}'
     if e['undoes'] and a.status == 'DONE':  # an undo procedure is no undo: somebody else compares what is there now with what was there before
         u = r.s.one('select * from effects where run=? and id=?', r.id, e['undoes']); order = f'check undo of {u["id"]}'; since = r.after(e['line'], e['session'])
-        if not a.by: raise Refused(f'a fresh helper looks first whether the old state is really back, then the same command with --by <agent id>. Its order:\n{order}\nBefore it was: "{u["before"]}"\nLook for yourself what is there now. Is that state back? PASS or FAIL as the first word, and what you saw.')
+        if not a.by: raise Refused(f'a fresh helper looks first whether the old state is really back, then the same command with --by <agent id>. Its order:\n{order}\nBefore it was: "{u["before"]}"\nLook for yourself what is there now. Is that state back? PASS, FAIL or NONVERDICT (cannot judge) as the first word, and what you saw.')
         if a.by == 'governor': raise Refused('a fresh helper looks, not the main agent')
         if r.who(a.by, order, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, an undo cannot be confirmed')
         if hostlog.plain(u['before']).casefold() not in hostlog.plain(r.log['agents'][a.by]['text']).casefold(): raise Refused(f'the order of helper {a.by} did not say what was there before. Start a fresh one with the order as it was given')

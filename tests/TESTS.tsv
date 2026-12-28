@@ -1,0 +1,200 @@
+# file	how it runs, see scripts/run-tests.py
+R000B-R001E-review-heldouts.test.sh	run
+acceptance-instrument-discipline.test.sh	run
+action-selection-contract.test.sh	run
+added-lines-clean.test.sh	run
+agents-bootstrap-budget.test.sh	run
+andon-class-contract.test.sh	run
+andon-escalation-judgment.test.sh	run
+audit-andon-return-cases.py	off nobody started it before; step 5a of the route decides
+audit-object-plan-lifecycle.test.sh	run
+audit-object-routing-contract.test.sh	run
+audit-object-routing.test.sh	run
+audit-retention.test.sh	run
+audit-spec.test.sh	run
+authorization-binding-contract.test.sh	run
+background-chain-contract.test.sh	run
+c5-current-source-receiving.py	by composite-source.test.sh
+c5-selected-source-fixture.py	part of c5-current-source-receiving.py
+canonical-state-rotation.test.sh	run
+canonical_source_custody.py	by canonical-state-rotation.test.sh
+capability-ledger.test.sh	run
+census-discipline.test.sh	run
+claim-boundary-proof-levels.test.sh	run
+claim-boundary-source-license-cases.py	by docs-portal.test.sh
+claim-run.test.sh	run
+claude-compaction-source-cases.py	off nobody started it before; step 5a of the route decides
+closure-deferral-canonical-cases.py	by closure-surface-contract.test.sh
+closure-deferral-resolution-cases.py	by closure-surface-contract.test.sh
+closure-external-identity-cases.py	by closure-surface-contract.test.sh
+closure-mutation-canonical-cases.py	by closure-surface-contract.test.sh
+closure-mutation-residue-cases.py	by closure-surface-contract.test.sh
+closure-surface-contract.test.sh	run
+cognition-delivery-capture.py	by internal-skill-routing.test.sh
+cognition-lifecycle-composition.py	by internal-skill-routing.test.sh
+cognition-obligation-cases.py	by internal-skill-routing.test.sh
+cognition-original14-history.py	by composite-source.test.sh
+cognition-pending-durability.py	by internal-skill-routing.test.sh
+cognition-pending-loader.py	by internal-skill-routing.test.sh
+cognition-pending-write-cases.py	by internal-skill-routing.test.sh
+cold-review-contract.test.sh	run
+commit-message-contract.test.sh	run
+composite-source-cases.py	by composite-source.test.sh
+composite-source.test.sh	run
+continuity-contract.test.sh	run
+continuity.test.sh	run
+convergence-mode-contract.test.sh	run
+custody-append.test.sh	run
+distributed-runtime-contract.test.sh	run
+distributed_generation_fence.py	by distributed-runtime-contract.test.sh
+docs-portal.test.sh	run
+dogfood-bootstrap-contract.test.sh	run
+durable-identity-contract.test.sh	run
+e2e-mini-audit-loop.test.sh	run
+engine/attacks.py	cases
+engine/flow.py	cases
+engine/groups.py	cases
+engine/more_cases.py	cases
+engine/old_cases.py	cases
+eval-harness.test.sh	run
+evidence-anchoring.test.sh	run
+evidential-support-cases.py	by internal-skill-routing.test.sh
+fanout-coverage-contract.test.sh	run
+genealogy-corpus.test.sh	run
+handoff-packet-contract.test.sh	run
+handoff_file_reference.py	by handoff-packet-contract.test.sh
+helper-reachability-custody.py	by helper-reachability.test.sh
+helper-reachability-successor.py	part of helper-reachability.test.sh
+helper-reachability.test.sh	run
+host-session-binding-hardening.test.sh	run
+host-session-binding.test.sh	run
+host-session-terminal.test.sh	run
+host_session_binding_hardening.py	by host-session-binding-hardening.test.sh
+host_session_terminal.py	by host-session-terminal.test.sh
+install-copy-smoke.test.sh	run
+installed-payload-self-contained.test.sh	run
+internal-skill-resolver-custody.py	by internal-skill-routing.test.sh
+internal-skill-routing.test.sh	run
+internal-skill-topology.test.sh	run
+interruption-durability.test.sh	run
+issue-ready-work-orders-q14.py	by issue-ready-work-orders.test.sh
+issue-ready-work-orders.test.sh	run
+issues-deferred-gate.test.sh	run
+jidoka-andon-cases.py	off nobody started it before; step 5a of the route decides
+lean-discipline.test.sh	run
+lesson-lift-contract.test.sh	run
+live/claude-pretool/make-run.py	by work-graph-pretool-claude-cases.py
+lossless-evidence-capture.test.sh	run
+marker-order.test.sh	run
+mutation_input_custody.py	by observation-bound-mutation-integrity.test.sh
+native-integration.test.sh	run
+native-join-completion-cases.py	by native-work-graph.test.sh
+native-work-graph-cases.py	by native-work-graph.test.sh
+native-work-graph.test.sh	run
+no-terminal-cap.test.sh	run
+nonterminal-yield-cases.py	by run-root-validation.test.sh
+obeya/test_obeya.py	run
+obeya/test_store.py	cases
+obeya/test_terminal.py	run
+observation-bound-mutation-integrity.test.sh	run
+operational-evidence-contract.test.sh	run
+operational-evidence-portable.test.sh	run
+package-contract.test.sh	run
+package-shape-claims.test.sh	run
+payload-path-hygiene.test.sh	run
+phase-validation.test.sh	run
+plan-quality-contract.test.sh	run
+planner-stages.test.sh	run
+plugin-install.test.sh	run
+plugin-release-asset.test.sh	run
+r0043-reconstruction.test.sh	run
+r0043_reconstruction_tests.py	by r0043-reconstruction.test.sh
+r0044-reconstruction.py	by r0044-reconstruction.test.sh
+r0044-reconstruction.test.sh	run
+r53-amendment-discriminators.py	by native-work-graph.test.sh
+r53-dag-cases.py	by native-work-graph.test.sh
+read-only-plans-lane.test.sh	run
+release-asset-install-claude.test.sh	run
+release-asset-install.test.sh	run
+release-asset.test.sh	run
+repo-state.test.sh	run
+reproducible-release-asset.test.sh	run
+respec-impact-set-contract.test.sh	run
+retained_history_fixture.py	part of c5-current-source-receiving.py
+routing.test.sh	run
+run-root-validation.test.sh	run
+runner/test_runner.py	run
+safeguard-restoration.test.sh	run
+scarce-resource-rehearsal-contract.test.sh	run
+shell_companion_source_custody.py	by canonical-state-rotation.test.sh
+shipped-scripts-smoke.test.sh	run
+sidecars.test.sh	run
+skill-bootstrap-budget.test.sh	run
+skill-layout-contract.test.sh	run
+source-evidence-pack-runnable.test.sh	run
+source-evidence-pack.test.sh	run
+summarize-repo.test.sh	run
+terminology-integration.test.sh	run
+turn-disposition-cases.py	by run-root-validation.test.sh
+validation-registry.test.sh	run
+verification-window-contract.test.sh	run
+work-graph-action-selection-cases.py	by work-graph-verifier.test.sh
+work-graph-andon-cases.py	by work-graph-verifier.test.sh
+work-graph-audit-object-contract-cases.py	by work-graph-verifier.test.sh
+work-graph-audit-retention-cases.py	by work-graph-verifier.test.sh
+work-graph-audit-routing-cases.py	by work-graph-verifier.test.sh
+work-graph-audit-spec-cases.py	by work-graph-verifier.test.sh
+work-graph-bootstrap-budget-cases.py	by work-graph-verifier.test.sh
+work-graph-c5-input-cases.py	off nobody started it before; step 5a of the route decides
+work-graph-c5-provider-input-cases.py	off nobody started it before; step 5a of the route decides
+work-graph-claim-boundary-cases.py	by work-graph-verifier.test.sh
+work-graph-compiler.test.sh	run
+work-graph-completion-cases.py	by native-work-graph.test.sh
+work-graph-completion-transition-cases.py	by native-work-graph.test.sh
+work-graph-composition-cases.py	by native-work-graph.test.sh
+work-graph-continuity-cases.py	by native-work-graph.test.sh
+work-graph-correspondence-preflight-cases.py	by work-graph-verifier.test.sh
+work-graph-custody-append-cases.py	by work-graph-verifier.test.sh
+work-graph-elf-interpreter-cases.py	by work-graph-file-materialization-cases.py
+work-graph-fanout-cases.py	by work-graph-verifier.test.sh
+work-graph-file-materialization-cases.py	off nobody started it before; step 5a of the route decides
+work-graph-finite-batch-cases.py	by work-graph-verifier.test.sh
+work-graph-finite-entry-cases.py	by work-graph-verifier.test.sh
+work-graph-finite-next-cases.py	by work-graph-verifier.test.sh
+work-graph-historical-fixture-cases.py	by work-graph-verifier.test.sh
+work-graph-historical-fixture.py	part of work-graph-action-selection-cases.py
+work-graph-image-limit-cases.py	off nobody started it before; step 5a of the route decides
+work-graph-installed-cases.py	by work-graph-verifier.test.sh
+work-graph-internal-routing-cases.py	by work-graph-verifier.test.sh
+work-graph-lean-discipline-cases.py	by work-graph-verifier.test.sh
+work-graph-literal-cases.py	by work-graph-verifier.test.sh
+work-graph-mini-audit-loop-cases.py	by work-graph-verifier.test.sh
+work-graph-native-integration-cases.py	by work-graph-verifier.test.sh
+work-graph-operation-cases.py	by native-work-graph.test.sh
+work-graph-original14-receiving-cases.py	by native-work-graph.test.sh
+work-graph-original14-source-receiving-cases.py	off nobody started it before; step 5a of the route decides
+work-graph-package-shape-claims-cases.py	by work-graph-verifier.test.sh
+work-graph-pending-settlement-cases.py	by native-work-graph.test.sh
+work-graph-planner-copy-cases.py	by work-graph-verifier.test.sh
+work-graph-planning-cases.py	by work-graph-verifier.test.sh
+work-graph-prefix-cases.py	by work-graph-verifier.test.sh
+work-graph-pretool-cases.py	by native-work-graph.test.sh
+work-graph-pretool-claude-cases.py	by native-work-graph.test.sh
+work-graph-process-delivery-cases.py	by native-work-graph.test.sh
+work-graph-readme-effect-cases.py	by work-graph-verifier.test.sh
+work-graph-recursive-cases.py	by work-graph-verifier.test.sh
+work-graph-registry-cases.py	by work-graph-verifier.test.sh
+work-graph-repro-events-cases.py	by work-graph-verifier.test.sh
+work-graph-respec-impact-set-cases.py	by work-graph-verifier.test.sh
+work-graph-reuse-cases.py	off nobody started it before; step 5a of the route decides
+work-graph-routing-cases.py	by work-graph-verifier.test.sh
+work-graph-safeguard-cases.py	by work-graph-verifier.test.sh
+work-graph-skill-layout-cases.py	by work-graph-verifier.test.sh
+work-graph-source-observation-cases.py	by native-work-graph.test.sh
+work-graph-stream-cases.py	by work-graph-verifier.test.sh
+work-graph-terminology-cases.py	by work-graph-verifier.test.sh
+work-graph-topology-cases.py	by work-graph-verifier.test.sh
+work-graph-verifier-cases.py	by work-graph-verifier.test.sh
+work-graph-verifier-properties-cases.py	off nobody started it before; step 5a of the route decides
+work-graph-verifier-transport-cases.py	by work-graph-verifier.test.sh
+work-graph-verifier.test.sh	run
