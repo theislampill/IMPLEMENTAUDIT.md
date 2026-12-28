@@ -56,7 +56,7 @@ def start(i):
             r.owe('SessionStart'); export.write(s, r.id, r)
         s.verify(); s.backup(); owed = r.view()['owed']
         RUN = f'{TOOL} --session {i["session_id"]}'
-        if not owed and i.get('source') != 'compact': return say(f'Run {r.id} is open. State: {RUN} status')
+        if not owed and i.get('source') != 'compact': return say(' '.join(filter(None, (f'Run {r.id} is open. State: {RUN} status', store.board(s.root)))))
         return say(f'Run {r.id} is open and the conversation was compacted. Nothing is on hold: running helpers go on, do not stop or restart them. '
                    f'Do this first: {audit(r, RUN)}')
     except Broken as e: return say(f'IMPLEMENTAUDIT CANNOT CHECK its run: {e}')

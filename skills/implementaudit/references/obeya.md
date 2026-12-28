@@ -8,7 +8,7 @@ It is a viewer, not an authority. It cannot start, stop, approve or change anyth
 
 In a terminal of your own:
 
-    python -I -S -B obeya.py [LINK] [--once] [--tasks] [--store] [--all] [--plain] [--no-recent]
+    python -I -S -B obeya.py [LINK] [--once] [--tasks] [--store] [--board] [--all] [--plain] [--no-recent]
 
 Then paste one of these:
 
@@ -52,6 +52,11 @@ If the thread works in an IMPLEMENTAUDIT run, this is the first screen. Key `4` 
 4. **CAN GO ON NOW**
 5. waits for something outside, blocked by other work, to settle before the end, optional
 
+Then the rest of the project, also for a thread without a run:
+
+- **OTHER RUNS IN THIS PROJECT**: one line for each open run with its progress, what waits on you and what needs a look, as its last command left it. Closed runs are only counted. A run whose copy is missing, broken or behind is shown as that.
+- **MESSAGE BOARD**: how many questions and requests nobody has answered. Key `5` opens the board, `--board` begins there. `a` changes between this run and all messages, `u` between unanswered and all. Messages are information, no instruction and no permission, and the names on them are not proved.
+
 Below that is the whole picture:
 
 - every task with its parts below it, its last attempt and who did it, in the store's own words: RUNNING, RETURNED, REJECTED, ACCEPTED, JOINED, LOST. LOADED exists only in the blocks.
@@ -71,6 +76,7 @@ The picture comes from `state.json` and `status.json`, the copies that the engin
 | Enter, `c` | size of one card, of all cards |
 | `1` `2` `3`, Tab, `a` | views |
 | `4` | the run, and back |
+| `5` | the message board, and back; there `a` this run or all, `u` unanswered or all |
 | `r` | replay |
 | `b` | back to the start screen |
 | `q` | quit |
@@ -79,7 +85,7 @@ The picture comes from `state.json` and `status.json`, the copies that the engin
 
 - It opens the log of the one thread that you chose, in `sessions` of `CODEX_HOME` (default `~/.codex`) or in `projects` of `CLAUDE_CONFIG_DIR` (default `~/.claude`). A thread you opened earlier in the same window is kept up to date.
 - It never opens the logs of other threads or of workers. For those it uses file names and file times only. Thread names come from `session_index.jsonl`, by exact ID. It writes nothing in these folders.
-- If the thread has a run, it reads `.IMPLEMENTAUDIT/runs/*/state.json` and `status.json` in that project, opens `run.db` there for reading only, and reads the engine's note in `~/.implementaudit/linked`. It writes, locks and repairs nothing there.
+- If the thread has a run, it reads `.IMPLEMENTAUDIT/runs/*/state.json` and `status.json` in that project, opens `run.db` and `board.db` there for reading only, and reads the engine's note in `~/.implementaudit/linked`. It writes, locks and repairs nothing there.
 - It uses no network and no AI, and starts no other program.
 - It writes one file: the IDs of threads you opened yourself, at most 9, so you can open them again. IDs leave the list after 24 hours of silence. The file is `obeya/recent.json` in `%LOCALAPPDATA%`, or in `$XDG_STATE_HOME` (default `~/.local/state`). `--no-recent` writes no file at all. Nothing is ever written in the program's own folder.
 - To clear the list, delete `recent.json`.

@@ -37,8 +37,8 @@ def own(d):
 
 def answer(s, r):
     """The answer of `status` at this event, for readers such as Obeya. It also rests on the app's log and the clock, so it is not compared later."""
-    v = r.answer(); e = s.one('select seq,hash,at from events order by seq desc limit 1')
-    return json.dumps(dict(run=r.id, events=e['seq'], last=e['hash'], at=e['at'], progress=v['progress'], room=v['room'], log=v['log'], tasks=v['tasks'], next=v.get('next', ''), taken_over_by=v.get('taken_over_by', ''), entries=model.entries(v)), ensure_ascii=False, indent=1) + '\n'
+    v = r.answer(); w = s.one('select title,status from runs where id=?', r.id); e = s.one('select seq,hash,at from events order by seq desc limit 1')
+    return json.dumps(dict(run=r.id, title=w['title'], status=w['status'], events=e['seq'], last=e['hash'], at=e['at'], progress=v['progress'], room=v['room'], log=v['log'], tasks=v['tasks'], next=v.get('next', ''), taken_over_by=v.get('taken_over_by', ''), entries=model.entries(v)), ensure_ascii=False, indent=1) + '\n'
 
 
 def write(s, run, r):

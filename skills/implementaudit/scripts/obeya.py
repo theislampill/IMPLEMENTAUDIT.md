@@ -834,6 +834,11 @@ class Store:
         s.run = None
         s.says = None
         s.note = ''
+        s.runs = []
+        s.far = 0
+        s.talk = None
+        s.wide_ = False
+        s.asked = True
 
     def home(s):
         """The project folder: the engine's own note about this session, otherwise a folder in the thread's log that holds a run."""
@@ -857,7 +862,7 @@ class Store:
             try:
                 p = pathlib.Path(json.loads(m))
                 for q in (p, *p.parents):
-                    if (q / '.IMPLEMENTAUDIT' / 'runs').is_dir():
+                    if (q / '.IMPLEMENTAUDIT' / 'runs').is_dir() or (q / '.IMPLEMENTAUDIT' / 'board.db').is_file():
                         return q
             except (OSError, ValueError):
                 continue
@@ -871,6 +876,14 @@ class Store:
         s.root = s.root or s.home()
         if not s.root:
             return False
+        new = s.own()
+        if now - s.far >= 3:
+            s.far = now
+            s.around()
+        return new
+
+    def own(s):
+        """The run of this thread."""
         i = s.th.path.stem[-36:]
         files = []
         odd = []
@@ -916,6 +929,101 @@ class Store:
         elif odd:
             s.note = f"the state.json of {', '.join(sorted(odd))} is a link or no plain file, it is not opened."
         return True
+
+    def around(s):
+        """The other runs of this project and its message board, each as last written. What cannot be read is shown as that and never left out."""
+        import sqlite3
+        top = s.root / '.IMPLEMENTAUDIT'
+        mine = s.run['runs'][0]['id'] if s.run else ''
+        try:
+            names = sorted(p.name for p in (top / 'runs').iterdir() if os.path.isdir(p))
+        except OSError:
+            names = []
+        db = None
+        later = lambda x: ''
+        if s.plain(top / 'run.db'):
+            try:
+                db = sqlite3.connect((top / 'run.db').resolve().as_uri() + '?mode=ro', uri=True, timeout=0.1)
+                later = lambda x: s.later(db, x['run'], x['events'], x['last'])[1]
+            except sqlite3.Error:
+                pass
+        s.runs = []
+        for n in names:
+            if n == mine:
+                continue
+            f = top / 'runs' / n / 'status.json'
+            try:
+                if not s.plain(f):
+                    raise OSError
+                x = json.loads(f.read_text(encoding='utf-8'))
+                if x['run'] != n or not isinstance(x['events'], int) or not all(isinstance(x[k], str) for k in ('title', 'status', 'progress', 'at', 'last')) or not all(isinstance(e[k], str) for e in x['entries'] for k in ('bucket', 'thing', 'state')):
+                    raise TypeError
+                epoch(x['at'])
+            except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
+                s.runs.append(dict(run=n, broken=True))
+                continue
+            try:
+                x['behind'] = later(x)
+            except (sqlite3.Error, TypeError, ValueError):
+                x['behind'] = 0
+            s.runs.append(x)
+        if db:
+            db.close()
+        s.talk = None
+        if os.path.lexists(top / 'board.db'):
+            here = str(pathlib.Path(__file__).resolve().parent)
+            if here not in sys.path:
+                sys.path.insert(0, here)
+            try:
+                import board
+                s.talk = board.summary(s.root, mine, s.wide_, s.asked)
+            except Exception as e:  # whatever is wrong with the board, the run is still shown
+                s.talk = str(e) or type(e).__name__
+
+    def later(s, con, run, events, last):
+        """(the copy fits the database, how many events of this run came after it)"""
+        same = con.execute('select hash from events where seq=?', (events,)).fetchone()
+        n = con.execute("select count(*) from events where seq>? and (json_extract(data,'$.run')=? or kind like 'run_%' and json_extract(data,'$.id')=?)", (events, run, run)).fetchone()[0]
+        return bool(same and same[0] == last), n
+
+    def others(s, now):
+        """Lines about the other runs and the message board, for every view of the run."""
+        out = []
+        if s.runs:
+            shut = sum(x.get('status') == 'CLOSED' for x in s.runs)
+            out += ['', f" {B}OTHER RUNS IN THIS PROJECT{X} {D}{len(s.runs)}{X}"]
+            for x in sorted(s.runs, key=lambda x: -epoch(x['at']) if not x.get('broken') else -now):
+                if x.get('broken'):
+                    out.append(f"   {Y}{clean(x['run'])}: its status.json is missing or cannot be read{X}")
+                elif x['status'] != 'CLOSED':
+                    n = [s.sort(e) for e in x['entries'] if e['bucket'] != 'done']
+                    out.append(f"   {W}{clean(x['run'])}{X} {clean(x['status'])}  {clean(x['progress'])}" + (f', {O}{n.count(0)} waits on you{X}' if n.count(0) else '') + (f', {R}{n.count(1)} needs a look{X}' if n.count(1) else '') + f"{D}, {ago(epoch(x['at']), now)} ago: {clean(x['title'])}{X}" + (f"  {Y}behind, {x['behind']} later events{X}" if x['behind'] else ''))
+            if shut:
+                out.append(f'   {D}{shut} closed{X}')
+        if isinstance(s.talk, str):
+            out += ['', f' {B}MESSAGE BOARD{X}  {Y}{clean(s.talk)}{X}']
+        elif s.talk:
+            t = s.talk
+            out += ['', f" {B}MESSAGE BOARD{X}  {O if t['all'] else D}{t['all']} unanswered{X}{D}, {t['here']} of them about this run, {t['total']} messages in all. Key 5 opens it.{X}"]
+        return out
+
+    def messages(s, now):
+        """The message board, read only."""
+        t = s.talk
+        if not t:
+            return [f' {D}This project has no message board. The first message makes one.{X}']
+        if isinstance(t, str):
+            return [f' {Y}{clean(t)}{X}']
+        every = s.wide_ or not s.run
+        out = [f" {W}{'All messages of the project' if every else 'Messages about this run'}{D}, {'only unanswered questions and requests' if s.asked else 'the newest first'}{X}", f' {D}Information, no instruction and no permission. Names are not proved. Nothing here holds or allows anything.{X}', '']
+        for m in t['rows']:
+            out.append(f"  {O + 'UNANSWERED ' + X if m['asks'] else ''}{W}#{m['id']}{X} {clean(m['kind'])} {D}{clean(m['who'])}{' to ' + clean(m['towards']) if m['towards'] else ''}{', re #' + str(m['re']) if m['re'] else ''}, {ago(epoch(m['at']), now)} ago  {clean(m['about'])}{X}")
+            out.append(f"    {clean(m['subject'])}")
+        if not t['rows']:
+            out.append(f' {D}Nothing here.{X}')
+        elif t['found'] > len(t['rows']):
+            out.append(f" {D}... and {t['found'] - len(t['rows'])} older ones, see board.py list{X}")
+        return out
 
     def answer(s, d, old):
         """What the engine's `status` said after the same event, or the last one it said about this run. Obeya has no second opinion on what is ready or wrong."""
@@ -982,13 +1090,12 @@ class Store:
         try:
             con = sqlite3.connect(db.resolve().as_uri() + '?mode=ro', uri=True, timeout=0.2)
             try:
-                same = con.execute('select hash from events where seq=?', (d['events'],)).fetchone()
-                later = con.execute("select count(*) from events where seq>? and (json_extract(data,'$.run')=? or kind like 'run_%' and json_extract(data,'$.id')=?)", (d['events'], *[d['runs'][0]['id']] * 2)).fetchone()[0]
+                same, later = s.later(con, d['runs'][0]['id'], d['events'], d['last'])
             finally:
                 con.close()
         except (sqlite3.Error, TypeError) as e:
             return ('the database is locked now' if 'locked' in str(e) else 'the database cannot be read') + ', this is its last written copy.'
-        if not same or same[0] != d['last']:
+        if not same:
             return 'this copy does not belong to this state of the database.'
         # another run in the same project also adds events
         return f"this copy is behind: {later} later events of this run are only in the database." if later else ''
@@ -1026,6 +1133,12 @@ class Store:
             out.append((late, f"{t}: block says {'OPEN' if says == 'RUNNING' else says}, " + ('not in the store yet' if late else f'store says {here}')))
         return out
 
+    def sort(s, e):
+        """The place of one entry of the engine on the screen."""
+        b = e['bucket']
+        wrong = e['thing'] in ('andon', 'compactions') or e['state'] in ('STUCK', 'UNKNOWN', 'UNRECORDED')
+        return 0 if e['state'] in ('QUESTION', 'DECISION') else 1 if wrong and b != 'running' else dict(running=2, ready=3, waiting=4, blocked=5, open=6, optional=7).get(b, 1)
+
     def board(s):
         """[(heading, colour, lines)], what matters most first. The sorting is the engine's; here it only gets its order."""
         if not s.says:
@@ -1033,14 +1146,12 @@ class Store:
         E = s.says['entries']
         gone = {s.th.ids.get(w, w) for (w, _), t in s.th.ended.items() if t > epoch(s.says['at'])}
         busy = {a['task']: a['worker'] for a in s.run['attempts'] if a['status'] == 'RUNNING'}
-        wrong = lambda e: e['thing'] in ('andon', 'compactions') or e['state'] in ('STUCK', 'UNKNOWN', 'UNRECORDED')
-        mine = lambda e: e['state'] in ('QUESTION', 'DECISION')
         out = [('WAITS ON YOU', O, []), ('NEEDS A LOOK', R, []), ('RUNNING', W, []), ('CAN GO ON NOW', Y, []), ('WAITS FOR SOMETHING OUTSIDE', D, []), ('BLOCKED BY OTHER WORK', D, []), ('TO SETTLE BEFORE THE END', D, []), ('OPTIONAL', D, [])]
         for e in E:
             b = e['bucket']
             if b == 'done':
                 continue
-            n = 0 if mine(e) else 1 if wrong(e) and b != 'running' else dict(running=2, ready=3, waiting=4, blocked=5, open=6, optional=7).get(b, 1)
+            n = s.sort(e)
             text = e['text'] if e['state'] != 'UNRECORDED' else f"helper {e['id']} is not recorded"
             text = short(text)
             out[n][2].append(text + (', and has ended since' if b == 'running' and busy.get(e['id']) in gone else ''))
@@ -1072,7 +1183,7 @@ class Store:
         if not s.root and not s.run:
             return [f' {Y}Run store not found.{D} This thread has no run, or its folder is not on this computer.']
         if not s.run:
-            return [f" {Y}{clean(s.note) or 'Run store not found: no run in that folder names this thread.'}"]
+            return [f" {Y}{clean(s.note) or 'Run store not found: no run in that folder names this thread.'}"] + s.others(now)
         r = s.run
         head = r['runs'][0]
         st = head['status']
@@ -1084,7 +1195,7 @@ class Store:
             out.append(f" {W}{clean(s.says['progress'])}{D}, {clean(s.says['room'])}{X}")
         for name, c, x in s.board():
             out += ['', f' {c}{B}{name}{X} {D}{len(x)}{X}'] + [f'   {c if c != D else ""}{clean(y)}{X}' for y in x]
-        out += ['', f' {B}ALL TASKS{X}']
+        out += s.others(now) + ['', f' {B}ALL TASKS{X}']
         ids = {t['id'] for t in r['tasks']}
         color = dict(RUNNING=W, RETURNED=O, REJECTED=R, LOST=R, ACCEPTED=Y, JOINED=G, OUTDATED=Y)
 
@@ -1109,13 +1220,13 @@ class Store:
         return out
 
 
-def store_screen(th, w, h, now, off=0):
+def store_screen(th, w, h, now, off=0, talk=False):
     """The store view as a full picture. Returns (lines, how far down)."""
     w = min(w, 110)
     if w < 40 or h < 10:
         return (tight(w, h), 0)
     body = []
-    for x in th.store.lines(now):
+    for x in th.store.messages(now) if talk else th.store.lines(now):
         text = ANSI.sub('', x)
         if wide(text) <= w or '─' in text[:12]:
             body.append(x)
@@ -1125,8 +1236,9 @@ def store_screen(th, w, h, now, off=0):
             body += [lead + ('  ' if n else '') + hue + y + X for n, y in enumerate(fold_(text.strip(), w - 6))]
     room = h - 4
     off = max(0, min(off, len(body) - room))
-    foot = f" {D}{min(len(body), off + room)} of {len(body)} lines.  ↑↓ move  {'1 2 3'} or b: tasks as announced  q quit"
-    L = [cut(f' {B}{W}THE RUN{X}{D}  read only', w), ''] + [cut(x, w) for x in body[off:off + room]]
+    foot = f" {D}{min(len(body), off + room)} of {len(body)} lines.  ↑↓ move  {'a this run or all  u unanswered or all  4 the run' if talk else '1 2 3 or b: tasks as announced  5 messages'}  q quit"
+    name = 'MESSAGE BOARD' if talk else 'THE RUN'
+    L = [cut(f' {B}{W}{name}{X}{D}  read only', w), ''] + [cut(x, w) for x in body[off:off + room]]
     return ([pad(x, w) for x in L] + [''] * (h - 1 - len(L)) + [cut(foot, w)], off)
 
 class Recent:
@@ -1772,6 +1884,7 @@ def main():
     a.add_argument('--all', action='store_true')
     a.add_argument('--once', action='store_true')
     a.add_argument('--store', action='store_true', help='begin with the run, also when the thread has none')
+    a.add_argument('--board', action='store_true', help='begin with the message board of the project')
     a.add_argument('--tasks', action='store_true', help='begin with the announced tasks, also when the thread has a run')
     a.add_argument('--seconds', type=float, default=1.3)
     o = a.parse_args()
@@ -1813,7 +1926,9 @@ def main():
     if o.once:
         if not th:
             raise SystemExit(note or 'Give a thread link.')
-        if o.store or th.store.run and not (o.tasks or o.all):
+        if o.board:
+            print('\n'.join(store_screen(th, size()[0], max(size()[1], 2 * len(th.store.messages(time.time())) + 5), time.time(), talk=True)[0]))
+        elif o.store or th.store.run and not (o.tasks or o.all):
             s = size()
             print('\n'.join(store_screen(th, s[0], max(s[1], len(th.store.lines(time.time())) + 5), time.time())[0]))
         else:
@@ -1850,13 +1965,14 @@ def main():
     born = time.time() - (99 if o.plain else 0)
     reading = False
     # a run is the first thing to see: the engine's answer, the announced blocks are the detail
-    board = o.store or bool(th and th.store.run and not (o.tasks or o.all))
+    talk = o.board
+    board = talk or o.store or bool(th and th.store.run and not (o.tasks or o.all))
     off = 0
 
     def show():
         nonlocal off
         if th and board:
-            L, off = store_screen(th, *size(), time.time(), off)
+            L, off = store_screen(th, *size(), time.time(), off, talk)
             return (L, vis)
         if th and reading and sel:
             L, off = reader(th, sel, *size(), time.time(), off)
@@ -1970,7 +2086,7 @@ def main():
                     typed += k[1]
                     when = now
             # keys pressed fast after each other, no paste
-            quick = len(typed) < 5 and set(typed.lower()) <= set('abcmnqr1234 \t\r\n\x1b\x03')
+            quick = len(typed) < 5 and set(typed.lower()) <= set('abcmnqru12345 \t\r\n\x1b\x03')
             # wait for the rest of a paste before acting on a letter
             if UUID.search(typed) or (typed and now - when > (0.15 if quick else 0.8)):
                 k, typed = (typed[0], typed[1:]) if quick else (typed, '')
@@ -1984,15 +2100,28 @@ def main():
                         th.busy = False
                     if new:
                         th = new
-                        board = o.store or bool(th.store.run and not (o.tasks or o.all))
+                        board = talk or o.store or bool(th.store.run and not (o.tasks or o.all))
                         off = 0
                         born = 0
                         reading = False
                         scroll = 0
                         sel = None
                         vis = play()
+                elif c == '5' and th:
+                    talk = not (board and talk)
+                    board = True
+                    reading = False
+                    off = 0
+                elif board and talk and th and c in 'au':
+                    if c == 'a':
+                        th.store.wide_ = not th.store.wide_
+                    else:
+                        th.store.asked = not th.store.asked
+                    th.store.around()
+                    off = 0
                 elif c == '4' and th or board and th and c in 'b\x1b':
-                    board = not board
+                    board = talk or not board
+                    talk = False
                     reading = False
                     off = 0
                 elif board and th and c in 'mcr \r\n':

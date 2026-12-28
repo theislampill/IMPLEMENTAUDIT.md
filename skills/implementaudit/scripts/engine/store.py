@@ -86,6 +86,19 @@ def root_of(cwd):
     return here  # never a parent: an old .IMPLEMENTAUDIT higher up would swallow foreign projects
 
 
+def unseen(folder, *lines):
+    """Git does not take the databases along. Lines of others stay."""
+    p = folder / '.gitignore'
+    if is_link(p): return
+    had = p.read_text(encoding='utf-8') if p.exists() else ''; more = [x for x in lines if x not in had.split()]
+    if more: p.write_text(had + ('\n' if had and not had.endswith('\n') else '') + '\n'.join(more) + '\n', encoding='utf-8', newline='\n')
+
+
+def board(root):
+    """One line if this project has a message board. It is never opened here: what stands on it decides nothing."""
+    return 'This project has a message board: scripts/board.py --help. Look there before you choose the next goal and before you close, never as a checker or reviewer.' if (root / '.IMPLEMENTAUDIT' / 'board.db').is_file() else ''
+
+
 def data_dir():
     v = os.environ.get('IA_DATA')  # not the plugin folder of the app: only hooks are told about it, the agent's commands and Obeya are not
     return pathlib.Path(v) if v else pathlib.Path.home() / '.implementaudit'
@@ -121,8 +134,7 @@ class Store:
             if not create: raise FileNotFoundError(self.path)
             self.path.parent.mkdir(parents=True, exist_ok=True)
             if self.path.parent.name == '.IMPLEMENTAUDIT':
-                ig = self.path.parent / '.gitignore'
-                if not ig.exists(): ig.write_text('run.db*\n', encoding='utf-8', newline='\n')
+                unseen(self.path.parent, 'run.db*')
         try:
             if self.path.exists():
                 who = owner_of(self.path)  # before SQLite touches it: another system must not even repair it
