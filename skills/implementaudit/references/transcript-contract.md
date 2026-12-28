@@ -197,9 +197,9 @@ row and cite prior same-class rows on escalation.
   rerun evidence. On success, the phase resumes from
   IMPLEMENTAUDIT_PHASE_VERIFY. Escalation may repeat with new evidence;
   repeating it without new evidence or progress routes to the ANDON_HANDOFF
-  conditions. After two failed
-  attempts, reviews or Andons of one cause the engine lets no next one start
-  until a fresh `audit-andon` helper has looked for it. The third Andon of one
+  conditions. Every open
+  Andon needs a fresh `audit-andon` helper from the first one on, and after two
+  failed attempts or reviews the engine lets no next one start without an Andon. The third Andon of one
   class is closed only with a decision about the mechanism (`--mechanism`):
   replace it, go on and say why, or use convergence mode for the shared cause.
   None of the three stops another bounded repair.
@@ -270,8 +270,9 @@ decisions. What a rule or a check settles uniquely needs no child: do the check.
    envelope. Drift, a refusal or an uncertain transport leaves the claim
    unanswered, however plausible the answer looks. Only the child corrects its
    own answer, and no other role stands in for it.
-4. Record the helper: `helper <id> --purpose AUDIT_IMPLEMENT --reason ..`. The
-   engine prints the route lines and says whether the skill was really read.
+4. Record the helper: `helper <id> --purpose AUDIT_IMPLEMENT --reason ..`. Do
+   this also when it refused the request. The engine prints the route lines and
+   says whether the skill was really read.
 5. Read whether the reasons address the decision. A valid form is no good reason.
 
 When competing causes would change the next check or remedy, that is an Andon
