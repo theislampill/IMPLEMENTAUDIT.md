@@ -306,6 +306,14 @@ def c130_spent(b):
     p.ok('andon-close', 'N1', '--outcome', 'judged'); p.agent('r2', f'audit round 2 of R1 version {v}', done=True); p.no('found it right', 'round', 'AUDIT', '--by', 'r2')
 
 
+def c131_abroad(b):
+    """two open runs of one project: the second does not write what the first has in hand, says which run and lets Stop go; other files go on; a join frees it"""
+    p = P(b, 'c131'); p.open(); p.task('T1', '--writes', 'src'); p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1')
+    q = P(b, 'c131', sid='S2'); q.ok('open', 'R2', '--title', 'the other', '--log', str(q.log)); q.task('U1', '--writes', 'src/a.py'); v = q.ok('status'); assert any('T1 of the other open run R1' in x for x in v['waiting']) and not v['ready'], v
+    q.free('other open run R1'); q.agent('b1', 'Do task U1'); q.no('other open run R1', 'start', 'U1', '--worker', 'b1'); q.task('U2', '--writes', 'docs/b.md'); q.agent('b2', 'Do task U2'); q.ok('start', 'U2', '--worker', 'b2')
+    p.end('a1'); p.ok('lost', 'T1', '--reason', 'no useful answer'); q.ok('start', 'U1', '--worker', 'b1')
+
+
 def c114_text(b):
     """engine.md names every command of the program, no other one, and only options that exist"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run

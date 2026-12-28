@@ -292,6 +292,7 @@ class Run:
             elif self.tries(t['id']) >= t['budget']: item = ('ready', f"{t['id']}: all {t['budget']} attempts are used. Open an Andon and replace the task")
             elif self.stopped(t['id']): item = ('blocked', f"{t['id']}: {self.stopped(t['id'])}")
             elif self.tired(t['id']): item = ('ready', f"{t['id']}: two attempts failed. Open an Andon for it and have the cause found before the next one")
+            elif self.abroad(t['id']): item = ('waiting', f"{t['id']}: {self.abroad(t['id'])}")
             elif self.held(t['id'], busy, room): item = ('blocked', f"{t['id']}: {self.held(t['id'], busy, room)}")
             else: item = ('ready', f"{t['id']}: {'try again after ' + st if st in ('REJECTED', 'LOST') else 'start'}: {t['title']}")
             order = 0 if st == 'ACCEPTED' else 1 if st == 'RETURNED' else 2 if st == 'RUNNING' else 3 if t['goal'] in begun else 4
@@ -299,7 +300,7 @@ class Run:
         wait_ = {w['task']: w['kind'] for w in s.all("select task,kind from waits where run=? and status='OPEN' order by kind='QUESTION'", i)}
         must = {t['id'] for n, t, *_ in late if t['required'] or n < 3}  # what was begun has to be finished, optional or not, and so does all that it rests on
         while more := {x for t in must for x in self.unmet(t, 'needs') + self.unmet(t, 'effect') + self.parts(t)} - must: must |= more
-        for n, t, k, w in sorted(late, key=lambda x: x[0]): v[k if t['id'] in must else 'optional'].append(Line('tasks', t['id'], wait_[t['id']] if k == 'waiting' else 'STUCK' if k == 'ready' and 'Open an Andon' in w else self.stands(t), w))
+        for n, t, k, w in sorted(late, key=lambda x: x[0]): v[k if t['id'] in must else 'optional'].append(Line('tasks', t['id'], wait_.get(t['id'], 'OUTSIDE') if k == 'waiting' else 'STUCK' if k == 'ready' and 'Open an Andon' in w else self.stands(t), w))
         for n in s.all("select * from andon where run=? and status='OPEN'", i):
             if not s.one("select 1 from waits where run=? and task=? and status='OPEN'", i, n['task']): 
                 h = self.busy('audit-andon for ' + n['id']); checking += h; seen = self.s.one("select 1 from helpers where run=? and andon=? and purpose='AUDIT_ANDON'", i, n['id'])
@@ -373,6 +374,13 @@ class Run:
             if x['status'] in ('RETURNED', 'ACCEPTED') and self.rests_on(x['task'], t): continue  # its own last step waits for t
             out.append((x['task'], x['path'], f" (helper {x['worker']} still runs)" if alive else ''))
         return out
+
+    def abroad(self, t):
+        """The same file in the hands of another unfinished run of this project. Only that run can let it go."""
+        mine = [x['path'] for x in self.s.all('select path from writes where run=? and task=?', self.id, t)]
+        for x in self.s.all("select w.run,w.task,w.path from writes w join attempts a on a.run=w.run and a.task=w.task join runs r on r.id=w.run where w.run<>? and r.status<>'CLOSED' and a.status in('RUNNING','RETURNED','ACCEPTED')", self.id):
+            if any(same(m, x['path']) for m in mine): return f'waits for {x["task"]} of the other open run {x["run"]}, which also writes {x["path"]}. It is let go there, by a join or a loss'
+        return ''
 
     def rests_on(self, a, b):
         return bool(self.s.one("with recursive e(a,b) as (select task,needs from edges where run=?1 and kind in('needs','effect') union select parent,id from tasks where run=?1 and parent is not null), w(b) as (select b from e where a=?2 union select e.b from w join e on e.a=w.b) select 1 from w where b=?3", self.id, a, b))
@@ -521,7 +529,7 @@ def c_start(r, a):
     if r.tries(a.id) >= t['budget']: raise Refused(f'{a.id}: all {t["budget"]} attempts are used. Open an Andon and replace the task')
     if r.stopped(a.id): raise Refused(f'{a.id} {r.stopped(a.id)}')
     if r.tired(a.id): raise Refused(f'{a.id}: two attempts failed and nobody looked for the cause since. First: andon <id> --task {a.id}, and an answer of its audit-andon helper')
-    why = r.held(a.id, r.occupied(a.worker), r.s.one('select room from runs where id=?', r.id)['room'])
+    why = r.abroad(a.id) or r.held(a.id, r.occupied(a.worker), r.s.one('select room from runs where id=?', r.id)['room'])
     if why: raise Refused(f'{a.id} {why}')
     who = r.who(a.worker, 'task ' + a.id)[0]
     rest = [x['id'] for x in r.s.all("select t.id from tasks t join attempts x on x.run=t.run and x.task=t.id where t.run=? and t.goal<>? and x.status in('RETURNED','ACCEPTED')", r.id, t['goal'])]
