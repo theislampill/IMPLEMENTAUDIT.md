@@ -381,10 +381,14 @@ class Run:
             out.append((x['task'], x['path'], f" (helper {x['worker']} still runs)" if alive else ''))
         return out
 
+    def foreign(self):
+        """What other unfinished runs of this project have in hand: run, task, path."""
+        return self.s.all("select w.run,w.task,w.path from writes w join attempts a on a.run=w.run and a.task=w.task join runs r on r.id=w.run where w.run<>? and r.status<>'CLOSED' and a.status in('RUNNING','RETURNED','ACCEPTED')", self.id)
+
     def abroad(self, t):
         """The same file in the hands of another unfinished run of this project. Only that run can let it go."""
         mine = [x['path'] for x in self.s.all('select path from writes where run=? and task=?', self.id, t)]
-        for x in self.s.all("select w.run,w.task,w.path from writes w join attempts a on a.run=w.run and a.task=w.task join runs r on r.id=w.run where w.run<>? and r.status<>'CLOSED' and a.status in('RUNNING','RETURNED','ACCEPTED')", self.id):
+        for x in self.foreign():
             if any(same(m, x['path']) for m in mine): return f'waits for {x["task"]} of the other open run {x["run"]}, which also writes {x["path"]}. It is let go there, by a join or a loss'
         return ''
 
@@ -553,7 +557,7 @@ def c_return(r, a):
     if not files: raise Refused('a return needs at least one --file that exists')
     mine = [x['path'] for x in r.s.all('select path from writes where run=? and task=?', r.id, a.id)]
     for k in files:
-        for task, path, who in r.writers(a.id):
+        for task, path, who in [*r.writers(a.id), *((x['task'], x['path'], f' of the other open run {x["run"]}') for x in r.foreign())]:
             if same(k, path) and not any(same(k, m) for m in mine): raise Refused(f'{k} is in the hands of {task}{who}, {a.id} never said that it writes there')
     found, dark = a.found
     for x in a.expect or []:

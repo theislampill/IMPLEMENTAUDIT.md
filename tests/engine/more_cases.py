@@ -310,7 +310,7 @@ def c131_abroad(b):
     """two open runs of one project: the second does not write what the first has in hand, says which run and lets Stop go; other files go on; a join frees it"""
     p = P(b, 'c131'); p.open(); p.task('T1', '--writes', 'src'); p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1')
     q = P(b, 'c131', sid='S2'); q.ok('open', 'R2', '--title', 'the other', '--log', str(q.log)); q.task('U1', '--writes', 'src/a.py'); v = q.ok('status'); assert any('T1 of the other open run R1' in x for x in v['waiting']) and not v['ready'], v
-    q.free('other open run R1'); q.agent('b1', 'Do task U1'); q.no('other open run R1', 'start', 'U1', '--worker', 'b1'); q.task('U2', '--writes', 'docs/b.md'); q.agent('b2', 'Do task U2'); q.ok('start', 'U2', '--worker', 'b2')
+    q.free('other open run R1'); q.agent('b1', 'Do task U1'); q.no('other open run R1', 'start', 'U1', '--worker', 'b1'); q.task('U2', '--writes', 'docs/b.md'); q.agent('b2', 'Do task U2'); q.ok('start', 'U2', '--worker', 'b2'); q.end('b2'); q.file('src/a.py', 'x'); q.no('in the hands of T1 of the other open run R1', 'return', 'U2', '--result', 'wrote more than said', '--check', 'looked', '--file', 'src/a.py')
     p.end('a1'); p.ok('lost', 'T1', '--reason', 'no useful answer'); q.ok('start', 'U1', '--worker', 'b1')
 
 
@@ -366,10 +366,11 @@ def c134_no_power(b):
 
 
 def c114_text(b):
-    """engine.md names every command of the program, no other one, and only options that exist"""
+    """engine.md names every command of the program, no other one, and only options that exist; the same for the options of the message board"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run
     t = (flow.HERE.parents[1] / 'references/engine.md').read_text(encoding='utf-8'); q = next(x for x in run.parser()._actions if isinstance(x, argparse._SubParsersAction)).choices
     code = re.findall(r'`([^`]+)`', t); assert not [c for c in q if not any(re.match(re.escape(c) + r'( |$)', x) for x in code)], 'not in the text'
+    talks = [x for x in code if 'board.py' in x]; code = [x for x in code if x not in talks]; sys.path.insert(0, str(HERE.parent)); import board; assert talks and not set(re.findall(r'--[a-z][a-z-]*', ' '.join(talks))) - set(re.findall(r'--[a-z][a-z-]*', board.__doc__)) - {'--help'}, talks
     known = {o for p in q.values() for o in p._option_string_actions}; assert not (set(re.findall(r'--[a-z][a-z-]*', ' '.join(code))) - known), 'no such option'
     for x in code:
         w = x.split()[0]
