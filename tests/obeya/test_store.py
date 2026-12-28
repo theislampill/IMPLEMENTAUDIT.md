@@ -28,6 +28,22 @@ def look(p, w=110, h=60):
 def digest(p): return {str(f.relative_to(p.cwd)): (hashlib.sha256(f.read_bytes()).hexdigest(), f.stat().st_mtime_ns) for f in sorted(p.cwd.rglob('*')) if f.is_file()}
 
 
+def c57_printed(b):
+    """What the engine prints, Obeya understands: every printed block goes into the chat as it is; joined work, a second try, an Andon helper and a replaced task are read without a skipped or odd step"""
+    p = make(b, 7)
+    def do(*a):
+        out = p.ok(*a); show = out['show']; assert show, a
+        with open(p.log, 'a', encoding='utf-8', newline='') as h: h.write(json.dumps(dict(type='assistant', uuid=f'b{time.time_ns()}', isSidechain=False, timestamp=time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime()), message=dict(role='assistant', content=[dict(type='text', text=show)])), separators=(',', ':')) + '\n')
+    def task(t): do('task', t, '--title', 'make ' + t, '--target', f'the file {t}.txt', '--checker', 'read it', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes', t + '.txt')
+    def work(t, w): p.agent(w, 'Do task ' + t, done=True); do('start', t, '--worker', w); p.file(t + '.txt', w); do('return', t, '--result', 'made it', '--check', 'looked', '--file', t + '.txt')
+    p.open(); [task(t) for t in ('T1', 'T2', 'T3')]; work('T1', 'a1'); p.agent('k1', 'check T1', done=True, says='FAIL: too short'); do('reject', 'T1', '--by', 'k1', '--reason', 'too short'); work('T1', 'a2'); p.agent('k2', 'check T1', done=True); do('accept', 'T1', '--by', 'k2', '--reason', 'fine'); do('join', 'T1')
+    p.agent('b1', 'Do task T2', done=True); do('start', 'T2', '--worker', 'b1'); do('lost', 'T2', '--reason', 'no answer'); do('andon', 'N1', '--task', 'T2', '--class', 'plan', '--detail', 'cut badly'); p.agent('j1', 'audit-andon for N1', done=True, says='The cut is wrong')
+    sub = pathlib.Path(p.log).with_suffix('') / 'subagents'; sub.mkdir(parents=True, exist_ok=True); (sub / 'agent-j1.jsonl').write_text('\n'.join(json.dumps(x) for x in (dict(message=dict(content=[dict(type='tool_use', id='u', name='Read', input=dict(file_path='/x/audit-andon/SKILL.md'))])), dict(message=dict(content=[dict(type='tool_result', tool_use_id='u', content='x')])))) + '\n', encoding='utf-8')
+    do('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'find the cause'); p.agent('k3', 'check T2 replaced by T3', done=True); do('replace', 'T2', '--into', 'T3', '--reason', 'better cut', '--by', 'k3'); do('andon-close', 'N1', '--outcome', 'cut anew')
+    th, _ = look(p); got = {f'{k.name}/{k.attempt}': (k.verdict, k.bad, bool(k.closed), k.clash) for k in th.tasks}
+    assert got['T1/2'][:2] == ('joined', ''), got; assert got['N1/1'][0] == 'joined', got; assert [v for k, v in got.items() if k.startswith('T2')][-1][2], got; assert not any(v[3] or v[0] in ('wrong', 'gap') for v in got.values()), got
+
+
 def c50_states(b):
     """every word of the store, tree, helpers, waits, Andon, owed audit-state, pause; the run folder stays byte-identical"""
     p = make(b, 1); p.open(); p.task('T1'); p.task('T2', '--parent', 'T1'); p.task('T3', '--parent', 'T2'); [p.task(t) for t in ('T4', 'T5', 'T6', 'T7')]

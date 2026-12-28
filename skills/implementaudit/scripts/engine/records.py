@@ -71,9 +71,11 @@ def appeal(r, against):
     no = f'reviewer {against[-1]} said FAIL about exactly this version. Repair first, asking another reviewer does not remove it. '
     if len(against) > 1: return no + 'It is the second FAIL about it, there is no appeal'
     order = f'audit-andon on the FAIL of {against[0]}'
-    said = [m[1] for k, x in r.log['agents'].items() if order in x['text'] for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''))] if m]
-    if 'FOUNDED' in said: return no + 'A helper judged the objection and found it right. That stands'
-    if said and r.s.one("select 1 from andon where run=? and status='CLOSED' and id in(select andon from helpers where run=? and purpose='AUDIT_ANDON' and id in(select value from json_each(?)))", r.id, r.id, json.dumps([k for k, x in r.log['agents'].items() if order in x['text']])): return ''
+    answer = hostlog.plain(r.log['finished'].get(against[0], {}).get('answer', '')).casefold()
+    if not answer: return no + 'Its answer is not in the log of this session, so its objection cannot be judged here: repair, or ask the owner'
+    judged = {k: m[1] for k, x in r.log['agents'].items() if order in x['text'] for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''))] if m}
+    if 'FOUNDED' in judged.values(): return no + 'A helper judged the objection and found it right. That stands'
+    if any(answer in hostlog.plain(r.log['agents'][k]['text']).casefold() and r.s.one("select 1 from helpers h join andon n on n.run=h.run and n.id=h.andon where h.run=? and h.id=? and h.purpose='AUDIT_ANDON' and n.status='CLOSED'", r.id, k) for k in judged): return ''  # one and the same helper saw the whole answer, judged it, and stands in the record
     return no + f'If the reviewer was plainly wrong: open an Andon, and a fresh helper judges the objection, not the work. Its order contains "audit-andon for <Andon>", "{order}" and the whole answer of the reviewer; UNFOUNDED or FOUNDED is its first word. After UNFOUNDED close the Andon and have the version reviewed afresh. This is possible once'
 
 

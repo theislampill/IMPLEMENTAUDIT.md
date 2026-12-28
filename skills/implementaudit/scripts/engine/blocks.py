@@ -28,7 +28,9 @@ def loaded(r, name, child):
     return False
 
 
-def block(say, **k): return '```ini\n' + '\n'.join(f'{a}={" ".join(str(b).split())}' for a, b in k.items()) + f'\n```\n\n{say}'
+def block(say, *steps, **k):
+    """One block for each step, so that a reader sees every one, and one sentence."""
+    return '\n\n'.join('```ini\n' + '\n'.join(f'{a}={" ".join(str(b).split())}' for a, b in x.items()) + '\n```' for x in steps or [k]) + f'\n\n{say}'
 
 
 def opened(parent, name, child, why):
@@ -36,9 +38,9 @@ def opened(parent, name, child, why):
 
 
 def route(r, parent, name, child, helper, why):
-    yes = loaded(r, helper, child)
+    yes = loaded(r, helper, child); head = dict(PARENT_HOLON=parent, CHILD_TASK=name, CHILD_SKILL_ROUTE=child, WORKER_TASK=helper)
     return block(f"I used the `{name}` holon with the `{child}` skill to {why}." if yes else f'Helper {helper} answered for `{name}`, but the log does not show that it read the `{child}` skill.',
-                 CHILD_TASK=name, CHILD_SKILL_ROUTE=child, LOAD='VERIFIED' if yes else 'UNVERIFIED', WORKER_TASK=helper, STATUS='RETURNED', ACCEPTED='YES', JOINED='YES', CONSUMING_PARENT=parent)
+                 dict(head, LOAD='VERIFIED' if yes else 'UNVERIFIED'), dict(head, STATUS='RETURNED', RESULT=helper), dict(head, RESULT=helper, ACCEPTED='YES'), dict(head, EVENT='JOIN', RESULT=helper, JOINED='YES', CONSUMING_PARENT=parent))
 
 
 def show(r, cmd, a, out):
@@ -48,11 +50,12 @@ def show(r, cmd, a, out):
         head = dict(PARENT_HOLON=up, CHILD_TASK=a.id, CHILD_TASK_KIND='ORDINARY_HOLARCHIC_CHILD_TASK')
         if cmd == 'task': return block(f"I'm opening the `{a.id}` holon for `{up}`: {t['title']}.", **head, STATUS='OPEN', PURPOSE=t['title'])
         result = f'{a.id}-{at["no"]}'
-        if cmd == 'start': return block(f'Helper {at["worker"]} works on `{a.id}` for `{up}`, attempt {at["no"]}.', **head, STATUS='RUNNING', ATTEMPT=at['no'], WORKER_TASK=at['worker'])
+        if cmd == 'start': return block(f'Helper {at["worker"]} works on `{a.id}` for `{up}`, attempt {at["no"]}.', *([dict(head, STATUS='OPEN', ATTEMPT=at['no'])] if at['no'] > 1 else []), dict(head, STATUS='RUNNING', ATTEMPT=at['no'], WORKER_TASK=at['worker']))
         if cmd == 'lost': return block(f'The `{a.id}` holon ended without a return for `{up}`: {a.reason}', **head, STATUS='BLOCKED', ATTEMPT=at['no'], ACCEPTED='NO', JOINED='NO', CONSUMING_PARENT=up, CONSUMING_FRONTIER=run, PARENT_COMPLETE='NO')
         no = cmd == 'reject' or out.get('refused'); ok = cmd in ('accept', 'join') and not no
         say = f'I rejected `{result}` from `{a.id}` for `{up}` and kept the parent open.' if no else dict([('return', f'The `{a.id}` holon returned `{result}` to `{up}` for review.'), ('accept', f'I accepted `{result}` from `{a.id}` for `{up}`, checked by {at["checker"]}.'), ('join', f'I joined `{result}` from `{a.id}` into `{up}`.')])[cmd]
         return block(say, **head, **(dict(EVENT='JOIN') if cmd == 'join' and ok else {}), STATUS='RETURNED', RESULT=result, **(dict(DISPOSITION='REJECTED') if no else {}), ACCEPTED='YES' if ok else 'NO', JOINED='YES' if ok and cmd == 'join' else 'NO', CONSUMING_PARENT=up, CONSUMING_FRONTIER=run, PARENT_COMPLETE='NO')
+    if cmd == 'replace': return block(f'`{a.id}` is replaced by {", ".join(a.into)}: {a.reason}', PARENT_HOLON=r.task(a.id)['parent'] or run, CHILD_TASK=a.id, STATUS='CLOSED', DISPOSITION='SUPERSEDED', SUCCESSORS=' '.join(a.into), ACCEPTED='NO', JOINED='NO')
     if cmd == 'andon': return opened(a.task, a.id, 'audit-andon', 'find the cause of: ' + a.cls)
     if cmd == 'andon-close': return block(f'Andon `{a.id}` is settled: {a.outcome}', CHILD_TASK=a.id, EVENT='ANDON_CLOSED', STATUS='CLOSED')
     if cmd == 'resume': return route(r, run, 'audit-state', 'audit-state', a.helper, 'compare the record with what is there')
