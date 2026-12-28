@@ -185,9 +185,10 @@ def c_grant(r, a):
         if (g['line'], g['session']) == (line, r.bound['session']) or g['revoked'] and line <= r.after(g['revoked_line'], g['revoked_in']): raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
     reader = ''
     if not a.forbid:  # what the words mean is no question for a program: somebody who did not ask for the permission reads them
-        head = f'check grant {ident(a.id)}: {a.action} {a.target} at {a.place} until {a.until}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
+        ident(a.id); head = f'check grant: {a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
         if len(whole) > 3000: whole = whole[max(0, at - 1000):at + 2000]
-        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow exactly this, and nothing in them forbids it? PASS or FAIL as the first word.')
+        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place, and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. PASS or FAIL as the first word.')
+        if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
         reader, _ = r.who(a.by, head, r.after(line, r.bound['session']), 'PASS')
         if reader != 'HOST': raise Refused('the app log cannot be read, a permission cannot be recorded')
         if whole.casefold() not in hostlog.plain(r.log['agents'][a.by]['text']).casefold(): raise Refused(f'the order of helper {a.by} did not hold the whole message of the owner. Start a fresh one with the order as it was given')
@@ -244,6 +245,7 @@ def c_effect_end(r, a):
     if e['undoes'] and a.status == 'DONE':  # an undo procedure is no undo: somebody else compares what is there now with what was there before
         u = r.s.one('select * from effects where run=? and id=?', r.id, e['undoes']); order = f'check undo of {u["id"]}'; since = r.after(e['line'], e['session'])
         if not a.by: raise Refused(f'a fresh helper looks first whether the old state is really back, then the same command with --by <agent id>. Its order:\n{order}\nBefore it was: "{u["before"]}"\nLook for yourself what is there now. Is that state back? PASS or FAIL as the first word, and what you saw.')
+        if a.by == 'governor': raise Refused('a fresh helper looks, not the main agent')
         if r.who(a.by, order, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, an undo cannot be confirmed')
         if hostlog.plain(u['before']).casefold() not in hostlog.plain(r.log['agents'][a.by]['text']).casefold(): raise Refused(f'the order of helper {a.by} did not say what was there before. Start a fresh one with the order as it was given')
         no = [x for x in r.said_no(order, since) if x != a.by]

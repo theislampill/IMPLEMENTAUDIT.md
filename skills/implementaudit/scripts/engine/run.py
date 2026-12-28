@@ -138,7 +138,7 @@ class Run:
     def noes(self, t):
         """A FAIL about the present attempt stands, whoever asks another helper afterwards."""
         a = self.s.one("select * from attempts where run=? and task=? order by no desc limit 1", self.id, t); now_ = self.again(t)[2]
-        def other(x): m = re.search(rf'\bcheck {re.escape(t)} version [0-9a-f]{{12}}', self.log['agents'][x]['text'], re.I); return m and m[0].casefold() != now_.casefold()  # said about contents that are no longer there
+        def other(x): m = a['status'] == 'JOINED' and re.search(rf'\bcheck {re.escape(t)} version [0-9a-f]{{12}}', self.log['agents'][x]['text'], re.I); return m and m[0].casefold() != now_.casefold()  # said about contents that are no longer there
         return [f'helper {x} said FAIL about attempt {a["no"]} of {t}. That stands: ' + (f'reject {t} --by {x}, then a new attempt' if a['status'] == 'RETURNED' else f'reopen {t}') for x in self.said_no('check ' + t, self.after(a['line'], a['session'])) if not other(x)]
 
     def against(self, t):
@@ -293,12 +293,16 @@ class Run:
         for n in s.all("select * from andon where run=? and status='OPEN'", i):
             if not s.one("select 1 from waits where run=? and task=? and status='OPEN'", i, n['task']): 
                 h = self.busy('audit-andon for ' + n['id']); checking += h; seen = self.s.one("select 1 from helpers where run=? and andon=? and purpose='AUDIT_ANDON'", i, n['id'])
+                if seen and any(x.startswith(n['task'] + ': ') for x in v['running']): continue  # the repair is under way
                 v['running' if h else 'ready'].append(f"{n['task']}: {h[-1]} looks for the cause of Andon {n['id']}" if h else f"{n['task']}: Andon {n['id']} ({n['class']}) is open, " + ('repair or replace the task, then andon-close' if seen else 'find the cause: ' + self.andon_order(n['id'])))
         for j in s.all("select * from jobs where run=? and status='RUNNING'", i):
             w = records.overdue(j); v['ready' if w else 'running'].append(f"job {j['id']}: {w + ', job-look or job-end' if w else 'runs until ' + j['until']}")
         for x in s.all("select * from items where run=? and status='OPEN'", i): v['waiting' if x['kind'] == 'DECISION' else 'open'].append(f"{x['kind']} {x['id']}: {x['detail']}")
         v['open'] += [f"claim {x['id']}: {x['detail']}" for x in s.all("select * from claims where run=? and status='OPEN'", i)]
-        v['ready'] += [f"effect {x['id']} is {x['status']}: look whether it happened, then effect-end" for x in s.all("select * from effects where run=? and status in('INTENT','UNKNOWN')", i)]
+        for x in s.all("select * from effects where run=? and status in('INTENT','UNKNOWN')", i):
+            h = self.busy('check undo of ' + x['undoes']) if x['undoes'] else []; checking += h
+            v['running' if h else 'ready'].append(f"{h[-1]} looks whether {x['undoes']} is undone, then effect-end {x['id']}" if h else f"effect {x['id']} is {x['status']}: look whether it happened, then effect-end")
+        for h in self.busy('check grant'): checking.append(h); v['running'].append(f'{h} reads the words of the owner for a grant')
         known = {r[0] for r in s.all('select worker from attempts where run=? union select id from helpers where run=? union select helper from compactions where run=? union select checker from attempts where run=? union select helper from rounds where run=?', i, i, i, i, i)}
         for k in ('plan', 'review', 'audit'):
             for h in self.busy(k + ' round'): checking.append(h); v['running'].append(f'{h} holds the {k} round')
