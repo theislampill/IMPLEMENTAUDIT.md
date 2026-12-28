@@ -1,0 +1,268 @@
+"""The store: one SQLite file is the only home of control state. The only module that opens it.
+Detects careless edits (hash chain, replay). It does not stop somebody who rewrites the whole chain."""
+import contextlib, datetime, hashlib, json, os, pathlib, sqlite3, stat, sys
+
+SYSTEM = 'windows' if os.name == 'nt' else 'macos' if sys.platform == 'darwin' else 'linux'
+MARK = dict(windows=0x49410001, linux=0x49410002, macos=0x49410003)  # application_id: readable without SQLite
+
+
+class Refused(Exception):
+    """A rule says no. The message says what to do instead."""
+
+
+class Broken(Exception):
+    """The store cannot be checked. Never the same as "all is well"."""
+
+
+SCHEMA = """
+create table meta(key text primary key, value text not null) strict;
+create table events(seq integer primary key, at text not null, kind text not null, data text not null, prev text not null, hash text not null unique) strict;
+create table runs(id text primary key, title text not null, status text not null check(status in('OPEN','PAUSED','CLOSED')), room integer not null check(room>0)) strict;
+create table sessions(session text primary key, host text not null check(host in('claude-code','codex')), run text not null references runs(id), log text not null, since integer not null, handled integer not null) strict;
+create table helpers(run text not null references runs(id), id text not null, purpose text not null check(purpose in('CHECK','AUDIT_STATE','AUDIT_ASSESS','AUDIT_IMPLEMENT','AUDIT_ANDON','SIDE')), reason text not null, task text not null, andon text not null, primary key(run,id)) strict;
+create table tasks(run text not null references runs(id), id text not null, title text not null, required integer not null check(required in(0,1)),
+  target text not null, checker text not null, consumer text not null, capacity text not null,
+  status text not null check(status in('OPEN','DONE','OUTDATED','REPLACED')), reason text not null, parent text, goal text not null, minutes integer not null, budget integer not null check(budget>0),
+  primary key(run,id), foreign key(run,parent) references tasks(run,id)) strict;
+create table writes(run text not null, task text not null, path text not null, primary key(run,task,path), foreign key(run,task) references tasks(run,id)) strict;
+create table criteria(run text not null, task text not null, id text not null, detail text not null, primary key(run,task,id), foreign key(run,task) references tasks(run,id)) strict;
+create table edges(run text not null, task text not null, needs text not null, kind text not null check(kind in('needs','effect','replaces')), primary key(run,task,needs,kind),
+  foreign key(run,task) references tasks(run,id), foreign key(run,needs) references tasks(run,id)) strict;
+create table attempts(run text not null, task text not null, no integer not null, worker text not null, identity text not null check(identity in('HOST','UNVERIFIED')),
+  status text not null check(status in('RUNNING','RETURNED','REJECTED','ACCEPTED','JOINED','LOST')), result text not null, check_text text not null, line integer not null, answer text not null, checker text not null,
+  checker_identity text not null check(checker_identity in('','HOST','UNVERIFIED')), reason text not null, model text not null, asked_model text not null, despite text not null, primary key(run,task,no), foreign key(run,task) references tasks(run,id)) strict;
+create table evidence(run text not null, task text not null, no integer not null, path text not null, sha256 text not null, role text not null check(role in('result','check')), superseded text not null,
+  primary key(run,task,no,path), foreign key(run,task,no) references attempts(run,task,no)) strict;
+create table verdicts(run text not null, task text not null, no integer not null, criterion text not null, verdict text not null check(verdict in('PASS','FAIL')), evidence text not null,
+  primary key(run,task,no,criterion), foreign key(run,task,no) references attempts(run,task,no), foreign key(run,task,criterion) references criteria(run,task,id)) strict;
+create table items(run text not null references runs(id), id text not null, kind text not null check(kind in('INSTRUCTION','DECISION','FINDING','RESIDUAL')), detail text not null, source text not null,
+  status text not null check(status in('OPEN','DONE','DEFERRED','DECLINED')), outcome text not null, owner text not null, tracker text not null, primary key(run,id), check(status<>'DEFERRED' or (owner<>'' and tracker<>''))) strict;
+create table claims(run text not null references runs(id), id text not null, detail text not null, status text not null check(status in('OPEN','VERIFIED','PARTIAL','NOT_APPLICABLE')), task text not null,
+  seen integer not null, total integer not null, truncated integer not null check(truncated in(0,1)), reason text not null, primary key(run,id), check(status<>'VERIFIED' or (seen=total and total>0 and truncated=0 and task<>'')), check(status not in('PARTIAL','NOT_APPLICABLE') or reason<>'')) strict;
+create table rounds(run text not null references runs(id), kind text not null check(kind in('PLAN','REVIEW','AUDIT')), no integer not null, max integer not null, pin text not null, helper text not null, verdict text not null check(verdict in('PASS','FAIL')), answer text not null,
+  primary key(run,kind,no), check(no<=max)) strict;
+create table jobs(run text not null references runs(id), id text not null, task text not null, intent text not null, stop text not null, look integer not null, until text not null, rehearsal text not null,
+  status text not null check(status in('RUNNING','ENDED','STOPPED')), looked text not null, outcome text not null, primary key(run,id), foreign key(run,task) references tasks(run,id)) strict;
+create table handoffs(run text not null references runs(id), no integer not null, session text not null, state text not null, reason text not null, primary key(run,no)) strict;
+create table waits(run text not null references runs(id), id text not null, kind text not null check(kind in('QUESTION','OUTSIDE','BLOCKER')), detail text not null, task text not null, probe text not null,
+  status text not null check(status in('OPEN','CLOSED')), primary key(run,id), foreign key(run,task) references tasks(run,id), check(kind='QUESTION' or probe<>'')) strict;
+create table andon(run text not null, id text not null, task text not null, class text not null, detail text not null, status text not null check(status in('OPEN','CLOSED')), outcome text not null,
+  primary key(run,id), foreign key(run,task) references tasks(run,id)) strict;
+create table compactions(run text not null references runs(id), session text not null, mark text not null, found_by text not null check(found_by in('SessionStart','Stop','open')),
+  status text not null check(status in('OWED','JOINED')), helper text not null, summary text not null, bytes_read integer not null, bytes_returned integer not null, primary key(session,mark)) strict;
+create table grants(run text not null references runs(id), id text not null, action text not null check(action in('commit','push','merge','tag','publish','delete')),
+  target text not null, allowed integer not null check(allowed in(0,1)), until text not null, place text not null, quote text not null, line integer not null, primary key(run,id)) strict;
+create table effects(run text not null, id text not null, grant_id text not null, action text not null, target text not null, before text not null, after text not null, status text not null check(status in('INTENT','DONE','FAILED','UNKNOWN')), witness text not null,
+  primary key(run,id), foreign key(run,grant_id) references grants(run,id), check(status not in('DONE','FAILED') or (after<>'' and witness<>''))) strict;
+create trigger events_no_change before update on events begin select raise(abort,'events are append-only'); end;
+create trigger events_no_delete before delete on events begin select raise(abort,'events are append-only'); end;
+"""
+TABLES = ('runs', 'sessions', 'tasks', 'edges', 'attempts', 'evidence', 'waits', 'andon', 'compactions', 'grants', 'helpers', 'writes', 'criteria', 'verdicts', 'items', 'claims', 'rounds', 'jobs', 'handoffs', 'effects')
+
+
+def is_link(p):
+    """A symbolic link, or a junction on Windows."""
+    try: i = os.lstat(p)
+    except OSError: return False
+    return stat.S_ISLNK(i.st_mode) or bool(getattr(i, 'st_file_attributes', 0) & 0x400)
+
+
+def root_of(cwd):
+    """Main worktree of the repository around cwd, read from .git by hand. Without Git: cwd itself."""
+    here = pathlib.Path(cwd).resolve()
+    for d in (here, *here.parents):
+        g = d / '.git'
+        if g.is_dir(): return d
+        if g.is_file():
+            text = g.read_text(encoding='utf-8').strip()
+            if text.startswith('gitdir:'):
+                gd = (d / text[7:].strip()).resolve(); c = gd / 'commondir'
+                if c.is_file():
+                    common = (gd / c.read_text(encoding='utf-8').strip()).resolve()
+                    if common.name == '.git': return common.parent
+            return d
+    return here  # never a parent: an old .IMPLEMENTAUDIT higher up would swallow foreign projects
+
+
+def data_dir():
+    v = os.environ.get('IA_DATA') or os.environ.get('CLAUDE_PLUGIN_DATA') or os.environ.get('PLUGIN_DATA')
+    return pathlib.Path(v) if v else pathlib.Path.home() / '.implementaudit'
+
+
+def place(cwd):
+    """The one function that decides where the file lives."""
+    root = root_of(cwd); key = hashlib.sha256(os.path.normcase(str(root)).encode()).hexdigest()[:20]
+    copy = data_dir() / 'copies' / key / 'run.db'
+    return root, root / '.IMPLEMENTAUDIT' / 'run.db', copy
+
+
+def _raw(path):
+    con = sqlite3.connect(path, timeout=float(os.environ.get('IA_WAIT', '5')), isolation_level=None)
+    con.row_factory = sqlite3.Row
+    try:
+        for p in ('foreign_keys=on', 'recursive_triggers=on', 'synchronous=full'): con.execute('pragma ' + p)
+    except sqlite3.Error: con.close(); raise
+    return con
+
+
+def _hash(prev, seq, at, kind, data):
+    return hashlib.sha256('\n'.join((prev, str(seq), at, kind, data)).encode()).hexdigest()
+
+
+class Store:
+    def __init__(self, cwd, create=False):
+        self.root, self.path, self.copy = place(cwd); self.con = None
+        for p in (self.path.parent, self.path):
+            if is_link(p): raise Broken(f'{p} is a link. The database must be a real file inside the project')
+        if not self.path.exists():
+            if self.copy.exists(): raise Broken(f'the database {self.path} is gone, a copy exists. Repair: run.py restore')
+            if not create: raise FileNotFoundError(self.path)
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            if self.path.parent.name == '.IMPLEMENTAUDIT':
+                ig = self.path.parent / '.gitignore'
+                if not ig.exists(): ig.write_text('run.db*\n', encoding='utf-8', newline='\n')
+        try:
+            if self.path.exists():
+                who = owner_of(self.path)  # before SQLite touches it: another system must not even repair it
+                if who not in (None, SYSTEM): raise Broken(f'this database belongs to {who}, this is {SYSTEM}. Use the export, or work from {who}')
+            self.con = _raw(self.path)
+            if self.con.execute('pragma journal_mode=delete').fetchone()[0] != 'delete': raise Broken('the database is not in rollback mode')
+            if create:
+                with self.write():
+                    if not self.con.execute("select 1 from sqlite_master where name='meta'").fetchone():
+                        for s in _statements(SCHEMA): self.con.execute(s)
+                        self.con.execute(f'pragma application_id={MARK[SYSTEM]}')
+                        self.con.execute("insert into meta values('owner_os',?),('schema','1')", (SYSTEM,))
+            own = self.con.execute("select value from meta where key='owner_os'").fetchone()
+            if not own or own[0] != SYSTEM: raise Broken('the database has no valid owner entry')
+        except (sqlite3.Error, OSError) as e:
+            self.close(); raise Broken(f'the database cannot be read: {e}. Repair: run.py restore') from e
+        except Broken:
+            self.close(); raise
+
+    def close(self):
+        if self.con: self.con.close(); self.con = None
+
+    @contextlib.contextmanager
+    def write(self):
+        try: self.con.execute('begin immediate')
+        except sqlite3.Error as e: raise Broken(f'the database cannot be written: {e}') from e
+        try:
+            yield; self.con.execute('commit')
+        except BaseException as e:
+            if self.con.in_transaction: self.con.execute('rollback')
+            if isinstance(e, sqlite3.IntegrityError): raise Refused(f'the record does not fit: {e}') from e
+            if isinstance(e, sqlite3.Error): raise Broken(f'the database failed: {e}') from e
+            raise
+
+    def all(self, q, *a):
+        try: return self.con.execute(q, a).fetchall()
+        except sqlite3.Error as e: raise Broken(f'the database cannot be read: {e}') from e
+
+    def one(self, q, *a):
+        r = self.all(q, *a); return r[0] if r else None
+
+    def event(self, kind, /, **data):
+        """Only inside write(). Appends the event and applies it."""
+        last = self.con.execute('select seq,hash from events order by seq desc limit 1').fetchone()
+        seq, prev = (last['seq'] + 1, last['hash']) if last else (1, '')
+        at = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        text = json.dumps(data, sort_keys=True, ensure_ascii=False)
+        self.con.execute('insert into events values(?,?,?,?,?,?)', (seq, at, kind, text, prev, _hash(prev, seq, at, kind, text)))
+        apply(self.con, kind, data)
+
+    def verify(self):
+        """Chain, then a replay of all events compared with every table."""
+        prev, mem = '', sqlite3.connect(':memory:', isolation_level=None); mem.row_factory = sqlite3.Row; mem.execute('pragma foreign_keys=on')
+        for s in _statements(SCHEMA): mem.execute(s)
+        try:
+            if self.con.execute('pragma integrity_check').fetchone()[0] != 'ok': raise Broken('the database file is damaged. Repair: run.py restore')
+            shape = [sorted(tuple(r) for r in c.execute("select type,name,sql from sqlite_master where name not like 'sqlite_%'")) for c in (self.con, mem)]
+            if shape[0] != shape[1]: raise Broken('the tables or their protection were changed')
+            for n, e in enumerate(self.all('select * from events order by seq'), 1):
+                if e['seq'] != n or e['prev'] != prev or e['hash'] != _hash(prev, n, e['at'], e['kind'], e['data']): raise Broken(f'event {e["seq"]} was changed or is missing')
+                apply(mem, e['kind'], json.loads(e['data'])); prev = e['hash']
+            for t in TABLES:
+                a, b = (sorted(tuple(r) for r in c.execute('select * from ' + t)) for c in (self.con, mem))
+                if a != b: raise Broken(f'table {t} was changed without an event')
+        except sqlite3.Error as e: raise Broken(f'the database cannot be checked: {e}') from e
+        finally: mem.close()
+        return prev
+
+    def backup(self):
+        self.copy.parent.mkdir(parents=True, exist_ok=True); tmp = self.copy.with_name(f'run.{os.getpid()}.tmp')
+        try:
+            to = sqlite3.connect(tmp); self.con.backup(to); to.close(); os.replace(tmp, self.copy)
+        finally:
+            if tmp.exists(): tmp.unlink()
+
+
+def note(kind, session, value=None):
+    """Small notes outside the database: which log and which project belong to a session, and whether an unreadable database was already refused once."""
+    p = data_dir() / kind / (hashlib.sha256(session.encode()).hexdigest()[:24] + '.json')
+    if value is None:
+        try: return json.loads(p.read_text(encoding='utf-8'))
+        except (OSError, ValueError): return None
+    if value is False: p.unlink(missing_ok=True); return None
+    p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(value), encoding='utf-8')
+
+
+def owner_of(path):
+    with open(path, 'rb') as h: head = h.read(72)
+    return next((k for k, v in MARK.items() if head[68:72] == v.to_bytes(4, 'big')), None)
+
+
+def restore(cwd):
+    """Checks everything first and only then moves the damaged file aside."""
+    root, path, copy = place(cwd)
+    if not copy.exists(): raise Refused('there is no copy to restore')
+    for f in (path, copy):
+        if f.exists() and owner_of(f) not in (None, SYSTEM): raise Broken(f'{f} belongs to {owner_of(f)}, this is {SYSTEM}. Nothing was changed')
+    if path.exists():
+        try:
+            s = Store(cwd)
+            try: s.verify()
+            finally: s.close()
+        except Broken as e:
+            if 'locked' in str(e): raise Refused('the database is only locked by another command. Wait and try again') from e
+        else: raise Refused('the database is in order, there is nothing to restore')
+    path.parent.mkdir(parents=True, exist_ok=True); tmp = path.with_name(f'run.db.new-{os.getpid()}')
+    try:
+        try:
+            src, dst = sqlite3.connect(copy.as_uri() + '?mode=ro', uri=True), sqlite3.connect(tmp)
+            try: src.backup(dst)
+            finally: src.close(); dst.close()
+            s = Store.__new__(Store); s.con = _raw(tmp)
+            try: s.verify(); n = s.one('select count(*) n from events')['n']
+            finally: s.close()
+        except (Broken, sqlite3.Error) as e: raise Broken(f'the copy is damaged too ({e}). Nothing was changed') from e
+        stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'); kept = []
+        for old in (path, path.with_name('run.db-journal')):
+            if old.exists(): new = old.with_name(f'{old.name}.damaged-{stamp}'); os.replace(old, new); kept.append(str(new))
+        os.replace(tmp, path)
+    finally: tmp.unlink(missing_ok=True)
+    return dict(restored=str(path), events=n, kept=kept)
+
+
+def _statements(text):
+    part = ''
+    for line in text.strip().splitlines():
+        part += line + '\n'
+        if sqlite3.complete_statement(part): yield part; part = ''
+
+
+INSERT = dict(run_opened='runs', session_bound='sessions', task_added='tasks', edge_added='edges', attempt_started='attempts', evidence_added='evidence',
+              wait_opened='waits', andon_opened='andon', compaction_owed='compactions', grant_recorded='grants', helper_noted='helpers', write_named='writes', criterion_added='criteria', verdict_given='verdicts',
+              item_added='items', claim_added='claims', round_held='rounds', job_started='jobs', handed_over='handoffs', effect_intended='effects')
+CHANGE = dict(run_status=('runs', ('id',)), session_handled=('sessions', ('session',)), session_moved=('sessions', ('session',)), task_status=('tasks', ('run', 'id')), attempt_changed=('attempts', ('run', 'task', 'no')),
+              wait_closed=('waits', ('run', 'id')), andon_closed=('andon', ('run', 'id')), compaction_joined=('compactions', ('session', 'mark')), item_settled=('items', ('run', 'id')), claim_settled=('claims', ('run', 'id')),
+              job_changed=('jobs', ('run', 'id')), effect_settled=('effects', ('run', 'id')), evidence_superseded=('evidence', ('run', 'task', 'no', 'path')), wait_probed=('waits', ('run', 'id')))
+
+
+def apply(con, kind, d):
+    """The only code that fills the tables."""
+    if kind in INSERT: con.execute(f'insert into {INSERT[kind]}({",".join(d)}) values({",".join("?" * len(d))})', tuple(d.values())); return
+    if kind not in CHANGE: raise Refused('unknown event ' + kind)
+    table, keys = CHANGE[kind]; new = [k for k in d if k not in keys]
+    n = con.execute(f'update {table} set {",".join(k + "=?" for k in new)} where {" and ".join(k + "=?" for k in keys)}', [d[k] for k in new] + [d[k] for k in keys]).rowcount
+    if n != 1: raise Refused(f'{kind}: no such record')

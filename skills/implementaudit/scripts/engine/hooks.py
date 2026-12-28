@@ -1,0 +1,99 @@
+"""SessionStart and Stop. Input: the app's JSON on stdin. Never blocks a tool, never stops a helper."""
+import json, os, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import export, hostlog, run, store
+from store import Broken, Refused
+
+TOOL = f'python "{pathlib.Path(__file__).resolve().parent / "run.py"}"'
+
+
+def linked(i):
+    """The run of this session, or None for an ordinary chat."""
+    n = store.note('linked', i['session_id']); cwd = n['root'] if n else i.get('cwd') or os.getcwd()
+    try: s = store.Store(cwd)
+    except FileNotFoundError:
+        if n: raise Broken('the database is gone and there is no copy') from None
+        return None
+    except Broken:
+        if n: raise
+        return None
+    try: r = run.Run(s, i['session_id'])
+    except Refused: s.close(); return None
+    except BaseException: s.close(); raise
+    if i.get('transcript_path'): r.bound = dict(r.bound, log=i['transcript_path'])
+    if not n: store.note('linked', i['session_id'], dict(root=str(s.root)))
+    return r
+
+
+def start(i):
+    if i.get('transcript_path'): store.note('sessions', i['session_id'], dict(log=i['transcript_path']))
+    try: r = linked(i)
+    except Broken as e: return say(f'IMPLEMENTAUDIT CANNOT CHECK its run: {e}')
+    if not r: return None
+    s = r.s
+    try:
+        if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN': return None
+        with s.write():
+            r.owe('SessionStart'); export.write(s, r.id)
+        s.verify(); s.backup(); owed = r.view()['owed']
+        RUN = f'{TOOL} --session {i["session_id"]}'
+        if not owed and i.get('source') != 'compact': return say(f'Run {r.id} is open. State: {RUN} status')
+        return say(f'Run {r.id} is open and the conversation was compacted. Nothing is on hold: running helpers go on, do not stop or restart them. '
+                   f'Do this first: {audit(r, RUN)}')
+    except Broken as e: return say(f'IMPLEMENTAUDIT CANNOT CHECK its run: {e}')
+    finally: s.close()
+
+
+def audit(r, RUN):
+    return (f'start one fresh helper whose order begins "audit-state for {r.id}": it runs exactly `{RUN} status` and answers, in at most 150 words, each open task by its id and the next step. '
+            f'When it has returned: {RUN} resume --helper <agent id>')
+
+
+def say(t): return dict(hookSpecificOutput=dict(hookEventName='SessionStart', additionalContext=t))
+
+
+def stop(i):
+    sid = i['session_id']
+    try:
+        r = linked(i)
+        if not r: return None
+        try: out = decide(r)
+        finally: r.s.close()
+        store.note('refused', sid, False); return out
+    except Exception as e:  # nothing here may turn into a silent pass
+        log = hostlog.read(i.get('transcript_path'))
+        seen = (store.note('pause-seen', sid) or {}).get('line', 0)
+        if any(n > seen for n in log['pauses']) or hostlog.is_pause(log['human']): store.note('pause-seen', sid, dict(line=log['lines'])); return dict(systemMessage=f'Paused by the owner. IMPLEMENTAUDIT could not check its run: {e}')
+        if store.note('refused', sid): return dict(systemMessage=f'IMPLEMENTAUDIT: UNPROTECTED, NOTHING CLOSED. The run could not be checked: {e}')
+        store.note('refused', sid, dict(why=str(e)))
+        return dict(decision='block', reason=f'IMPLEMENTAUDIT cannot check its run: {e}. Try the repair (`{TOOL} --session {sid} restore`), then stop again. Do not claim that the run is finished.')
+
+
+def decide(r):
+    RUN = f'{TOOL} --session {r.bound["session"]}'
+    s = r.s; s.verify(); st = s.one('select status from runs where id=?', r.id)['status']
+    if st == 'CLOSED': return None
+    if st == 'PAUSED': return dict(systemMessage=f'Run {r.id} is paused, not finished.')
+    with s.write():
+        drift = export.drift(s, r.id); r.owe('Stop'); pause = r.pause()
+        if pause: r.set_pause()
+        export.write(s, r.id)
+    s.backup(); v = r.view()
+    if pause: return dict(systemMessage='. '.join([f'Run {r.id} is paused by the owner, not finished', *([drift + ' did not match the database and was written again'] if drift else [])]))
+    why = []
+    reading = r.busy('audit-state for ' + r.id, r.owed_line())
+    notes = ([f'{drift} did not match the database and was written again'] if drift else []) + (['The app log could not be read: helpers and an owner pause are UNVERIFIED (the owner can interrupt with Esc)'] if v['log'] != 'known' else [])
+    if v['owed'] and reading: v['running'].append(f'audit-state helper {reading[-1]} is reading the state; join its answer when it returns'); v['unrecorded'] = [k for k in v['unrecorded'] if k not in reading]
+    elif v['owed']: why.append('A compaction or a takeover needs its audit-state: ' + audit(r, RUN))
+    if v['unrecorded']: why.append('Helpers without a record: ' + ', '.join(v['unrecorded']) + f'. Record each: {RUN} start, or {RUN} helper <id> --purpose CHECK|AUDIT_STATE|SIDE --reason ...')
+    if v['ready']: why.append('Ready work: ' + ' | '.join(v['ready']))
+    if not why and not v['running'] and not v['waiting']:
+        why.append('Nothing runs and nothing can start: ' + ' | '.join(v['blocked']) if v['blocked'] else f'All required tasks are done. Finish with {RUN} close' if v['done'] else 'The run has no tasks yet')
+    if why: return dict(decision='block', reason=f'Run {r.id} is not finished. ' + ' || '.join(why + notes) + '. If the owner wants a stop now, the owner writes: pause')
+    return dict(systemMessage=f'Run {r.id} goes on later. ' + '; '.join(v['running'] + v['waiting'] + notes))
+
+
+if __name__ == '__main__':
+    for f in (sys.stdin, sys.stdout): f.reconfigure(encoding='utf-8')
+    data = json.load(sys.stdin); out = (stop if data.get('hook_event_name') == 'Stop' else start)(data)
+    if out: print(json.dumps(out, ensure_ascii=False))
