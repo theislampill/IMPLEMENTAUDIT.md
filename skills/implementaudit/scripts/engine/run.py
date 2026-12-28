@@ -241,6 +241,7 @@ class Run:
         """What is still needed when every task is done: a last look at exactly this version, if there was more than one task or the main agent accepted something on its own word."""
         own = self.s.one("select 1 from attempts where run=? and status='JOINED' and checker='governor'", self.id); many = self.s.one("select count(*) n from tasks where run=? and status='DONE'", self.id)['n'] > 1
         if not own and not many or self.s.one("select 1 from rounds where run=? and kind='AUDIT' and verdict='PASS' and pin=?", self.id, records.pin(self)): return ''
+        if (why := records.standing(self, 'AUDIT', records.pin(self))) and 'afresh' not in why[:60]: return why
         return f'the finished work needs a last independent review. Start a fresh helper whose order contains "{records.round_order(self, "AUDIT")[1]}" and asks for PASS or FAIL as the first word, then: round AUDIT --by <agent id>'
 
     def order(self, t):
@@ -702,7 +703,7 @@ def c_close(r, a):
         if 'UNVERIFIED' in (t['identity'], t['checker_identity']): bad.append(f'{t["task"]}: worker or checker is unverified')
     if r.finish(): bad.append(r.finish())
     p = records.pin(r); q = records.pin(r, 'PLAN')
-    for x in r.s.all("select kind,no,helper from rounds where run=? and pin in(?,?) and verdict='FAIL'", r.id, p, q): bad.append(f'{x["kind"]} round {x["no"]} by {x["helper"]} said FAIL about exactly this version. Repair it and have the new version reviewed')
+    bad += [w for k in ('PLAN', 'REVIEW', 'AUDIT') if (w := records.standing(r, k, q if k == 'PLAN' else p))]
     if r.plan_no() and not any(x.startswith('PLAN round') for x in bad): bad.append(f'PLAN round {r.plan_no()} said FAIL and no newer round says PASS')
     bad += r.denied()
     if bad: raise Refused('the run stays open. ' + ' | '.join(bad))

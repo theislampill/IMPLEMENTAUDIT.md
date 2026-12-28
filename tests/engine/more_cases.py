@@ -1,5 +1,6 @@
 """More promises of the retired tests, found while every case got its own line.
 usage: python -X utf8 tests/engine/more_cases.py SCRATCH [name ...]"""
+import re
 import json, os, pathlib, shutil, sqlite3, sys, threading, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flow
@@ -208,6 +209,17 @@ def c123_blocks(b):
     for n, inp, err, want in (('s1', dict(file_path=r'C:\x\audit-assess\SKILL.md'), False, 'VERIFIED'), ('s2', dict(file_path='/x/audit-assess/SKILL.md'), True, 'UNVERIFIED'), ('s3', dict(file_path='/x/audit-state/SKILL.md'), False, 'UNVERIFIED')):
         p.agent(n, 'look at the packet', done=True); w(n, inp, err); o = p.ok('helper', n, '--purpose', 'AUDIT_ASSESS', '--reason', 'second opinion'); assert not has(o, 'CHILD_SKILL_ROUTE=audit-assess', 'LOAD=' + want), (n, o['show'])
     o = p.ok('close'); assert not has(o, 'STATUS=CLOSED', 'PARENT_COMPLETE=YES')
+
+
+def c124_appeal(b):
+    """seen in real session 3: a reviewer said FAIL, miscounted, and took it back. Another reviewer does not remove it; an Andon with a helper that finds the objection unfounded opens one new review; a second FAIL is final, and so is the first judgement of the objection"""
+    for case in ('UNFOUNDED', 'FOUNDED'):
+        p = P(b, 'c124' + case); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; seen = {}; now = lambda: re.search(r'audit round \d+ of R1 version ([0-9a-f]+)', json.dumps(p.ok('status'))); ask = lambda h, w: (seen.update(v=now()[1]) if now() else None, p.agent(h, f'audit round {1 if h == "r1" else 3 if h == "r4" else 2} of R1 version {seen["v"]}', done=True, says=w)); rnd = lambda h: ('round', 'AUDIT', '--by', h); note = lambda h: p.ok('helper', h, '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judged it'); wrong = 'audit-andon on the FAIL of r1: the sum is 18. No, it is 17'
+        ask('r1', 'FAIL: the sum is 18. No, it is 17, I take that back'); p.ok(*rnd('r1')); assert 'judges the objection' in json.dumps(p.ok('status')) and 'judges the objection' in json.dumps(p.hook('Stop')); ask('r2', 'PASS all right'); p.no('does not remove it', *rnd('r2')); p.ok('andon', 'N1', '--task', 'T2', '--class', 'evidence-mismatch', '--detail', 'reviewer miscounted')
+        p.agent('j1', 'audit-andon for N1: what is wrong here', done=True, says='UNFOUNDED: the sum is right'); note('j1'); p.no('does not remove it', *rnd('r2')); p.agent('j2', 'audit-andon for N1, ' + wrong, done=True, says=case + ': 3 + 5 + 9 = 17'); note('j2'); p.no('does not remove it', *rnd('r2')); p.ok('andon-close', 'N1', '--outcome', 'judged')
+        if case == 'FOUNDED': p.agent('j3', 'audit-andon for N1, ' + wrong, done=True, says='UNFOUNDED: fine'); p.no('found it right', *rnd('r2')); continue
+        ask('r3', 'FAIL: a name is missing'); p.ok(*rnd('r3')); ask('r4', 'PASS all right'); p.no('there is no appeal', *rnd('r4'))
+    p = P(b, 'c124ok'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; ask('r1', 'FAIL: the sum is 18. No, it is 17'); p.ok(*rnd('r1')); p.ok('andon', 'N1', '--task', 'T2', '--class', 'evidence-mismatch', '--detail', 'reviewer miscounted'); p.agent('j2', 'audit-andon for N1, ' + wrong, done=True, says='UNFOUNDED: 3 + 5 + 9 = 17'); note('j2'); p.ok('andon-close', 'N1', '--outcome', 'the objection was wrong'); ask('r2', 'PASS all right'); p.ok(*rnd('r2')); p.ok('close')
 
 
 def c114_text(b):

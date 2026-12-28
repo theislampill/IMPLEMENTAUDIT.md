@@ -62,6 +62,29 @@ def round_order(r, kind):
     return n + 1, f'{kind.lower()} round {n + 1} of {r.id} version {pin(r, kind)}'
 
 
+def failed(r, kind, p): return [x['helper'] for x in r.s.all("select helper from rounds where run=? and kind=? and pin=? and verdict='FAIL' order by no", r.id, kind, p)]
+
+
+def appeal(r, against):
+    """'' when the only FAIL about this version was found to be wrong: an Andon, and a helper that judged the objection and not the work. A second FAIL has no appeal."""
+    if not against: return ''
+    no = f'reviewer {against[-1]} said FAIL about exactly this version. Repair first, asking another reviewer does not remove it. '
+    if len(against) > 1: return no + 'It is the second FAIL about it, there is no appeal'
+    order = f'audit-andon on the FAIL of {against[0]}'
+    said = [m[1] for k, x in r.log['agents'].items() if order in x['text'] for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''))] if m]
+    if 'FOUNDED' in said: return no + 'A helper judged the objection and found it right. That stands'
+    if said and r.s.one("select 1 from andon where run=? and status='CLOSED' and id in(select andon from helpers where run=? and purpose='AUDIT_ANDON' and id in(select value from json_each(?)))", r.id, r.id, json.dumps([k for k, x in r.log['agents'].items() if order in x['text']])): return ''
+    return no + f'If the reviewer was plainly wrong: open an Andon, and a fresh helper judges the objection, not the work. Its order contains "audit-andon for <Andon>", "{order}" and the whole answer of the reviewer; UNFOUNDED or FOUNDED is its first word. After UNFOUNDED close the Andon and have the version reviewed afresh. This is possible once'
+
+
+def standing(r, kind, p):
+    """The one answer to: does a FAIL still stand about this version? Asked by status, by the Stop hook and by close."""
+    bad = failed(r, kind, p)
+    if not bad: return ''
+    if why := appeal(r, bad): return why.replace('reviewer ' + bad[-1], f'{kind} round {r.s.one("select no from rounds where run=? and kind=? and helper=?", r.id, kind, bad[-1])["no"]} by {bad[-1]}', 1)
+    return '' if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='PASS'", r.id, kind, p) else f'to be reviewed afresh: the FAIL of {bad[-1]} was unfounded, but no {kind} round has passed since'
+
+
 def c_round(r, a):
     no, order = round_order(r, a.kind); p = pin(r, a.kind)
     old = r.s.one('select max from rounds where run=? and kind=? order by no desc limit 1', r.id, a.kind); limit = old['max'] if old else min(a.max or 3, 3)
@@ -69,11 +92,12 @@ def c_round(r, a):
         if not a.quote: raise Refused(f'the limit is {limit}. Only the owner raises it: --quote')
         quoted(r, a.quote); limit = a.max
     if no > limit: raise Refused(f'{limit} rounds are used up. Ask the owner: another approach, or a higher limit with --max and --quote')
-    if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='FAIL'", r.id, a.kind, p): raise Refused('a reviewer said FAIL about exactly this version. Repair first, asking another reviewer does not remove it')
+    against = failed(r, a.kind, p)
+    if why := appeal(r, against): raise Refused(why)
     if r.twice(a.kind): raise Refused(r.twice(a.kind))
     if a.by == 'governor': raise Refused(f'a fresh helper reviews. Its order contains: {order}')
     who, said = r.who(a.by, order, r.bound['since'], '')
-    no_ = [x for x in r.said_no(a.kind.lower() + ' round', r.bound['since'], (p,)) if x != a.by]
+    no_ = [x for x in r.said_no(a.kind.lower() + ' round', r.bound['since'], (p,)) if x != a.by and x not in against]
     if no_: raise Refused(f'helper {no_[0]} said FAIL about exactly this version. That stands: record it with round {a.kind} --by {no_[0]}, repair, and have the new version reviewed')
     if who != 'HOST': raise Refused('the app log cannot be read, a review cannot be recorded')
     m = r.model(a.by)
