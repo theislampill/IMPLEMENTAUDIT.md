@@ -4,7 +4,24 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import export, hostlog, run, store
 from store import Broken, Refused
 
-TOOL = f'python "{pathlib.Path(__file__).resolve().parent / "run.py"}"'
+TOOL = f'python -I -B -X utf8 "{pathlib.Path(__file__).resolve().parent / "run.py"}"'
+
+
+LIMIT = 50_000_000
+
+
+def given(raw):
+    """The app's input, or a plain error. Nothing half-read is used."""
+    if len(raw) > LIMIT: raise ValueError('it is too large')
+    def once(pairs):
+        d = dict(pairs)
+        if len(d) != len(pairs): raise ValueError('it names one thing twice')
+        return d
+    d = json.loads(raw.decode('utf-8'), object_pairs_hook=once)
+    if not isinstance(d, dict) or not isinstance(d.get('session_id'), str) or not d['session_id'].strip(): raise ValueError('it names no session')
+    for k in ('transcript_path', 'cwd', 'hook_event_name'):
+        if d.get(k) is not None and not isinstance(d[k], str): raise ValueError(f'{k} is no text')
+    return d
 
 
 def linked(i):
@@ -33,6 +50,7 @@ def start(i):
     s = r.s
     try:
         if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN': return None
+        if r.taken(): return say(f'Run {r.id} was taken over by session {r.taken()}. Change nothing in it from here.')
         with s.write():
             r.owe('SessionStart'); export.write(s, r.id)
         s.verify(); s.backup(); owed = r.view()['owed']
@@ -81,6 +99,7 @@ def decide(r, said=None):
     RUN = f'{TOOL} --session {r.bound["session"]}'
     s = r.s; s.verify(); st = s.one('select status from runs where id=?', r.id)['status']
     if st == 'CLOSED': return None
+    if r.taken(): return dict(systemMessage=f'Run {r.id} was taken over by session {r.taken()}. This session no longer works on it.')
     if st == 'PAUSED': return dict(systemMessage=f'Run {r.id} is paused, not finished.')
     with s.write():
         drift = export.drift(s, r.id); r.owe('Stop'); pause = r.pause()
@@ -104,5 +123,7 @@ def decide(r, said=None):
 
 if __name__ == '__main__':
     for f in (sys.stdin, sys.stdout): f.reconfigure(encoding='utf-8')
-    data = json.load(sys.stdin); out = (stop if data.get('hook_event_name') == 'Stop' else start)(data)
+    try: data = given(sys.stdin.buffer.read(LIMIT + 1))
+    except Exception as e: out = dict(systemMessage=f'IMPLEMENTAUDIT: UNPROTECTED, NOTHING CHECKED. The input of the app could not be read: {e}')
+    else: out = (stop if data.get('hook_event_name') == 'Stop' else start)(data)
     if out: print(json.dumps(out, ensure_ascii=False))

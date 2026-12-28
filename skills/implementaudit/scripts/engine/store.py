@@ -17,7 +17,7 @@ class Broken(Exception):
 SCHEMA = """
 create table meta(key text primary key, value text not null) strict;
 create table events(seq integer primary key, at text not null, kind text not null, data text not null, prev text not null, hash text not null unique) strict;
-create table runs(id text primary key, title text not null, status text not null check(status in('OPEN','PAUSED','CLOSED')), room integer not null check(room>0)) strict;
+create table runs(id text primary key, title text not null, status text not null check(status in('OPEN','PAUSED','CLOSED')), room integer not null check(room>0), session text not null) strict;
 create table sessions(session text primary key, host text not null check(host in('claude-code','codex')), run text not null references runs(id), log text not null, since integer not null, handled integer not null) strict;
 create table helpers(run text not null references runs(id), id text not null, purpose text not null check(purpose in('CHECK','AUDIT_STATE','AUDIT_ASSESS','AUDIT_IMPLEMENT','AUDIT_ANDON','SIDE')), reason text not null, task text not null, andon text not null, primary key(run,id)) strict;
 create table tasks(run text not null references runs(id), id text not null, title text not null, required integer not null check(required in(0,1)),
@@ -30,7 +30,7 @@ create table edges(run text not null, task text not null, needs text not null, k
   foreign key(run,task) references tasks(run,id), foreign key(run,needs) references tasks(run,id)) strict;
 create table attempts(run text not null, task text not null, no integer not null, worker text not null, identity text not null check(identity in('HOST','UNVERIFIED')),
   status text not null check(status in('RUNNING','RETURNED','REJECTED','ACCEPTED','JOINED','LOST')), result text not null, check_text text not null, line integer not null, answer text not null, checker text not null,
-  checker_identity text not null check(checker_identity in('','HOST','UNVERIFIED')), reason text not null, model text not null, asked_model text not null, despite text not null, primary key(run,task,no), foreign key(run,task) references tasks(run,id)) strict;
+  checker_identity text not null check(checker_identity in('','HOST','UNVERIFIED')), reason text not null, model text not null, asked_model text not null, despite text not null, exit_code text not null, primary key(run,task,no), foreign key(run,task) references tasks(run,id)) strict;
 create table evidence(run text not null, task text not null, no integer not null, path text not null, sha256 text not null, role text not null check(role in('result','check')), superseded text not null,
   primary key(run,task,no,path), foreign key(run,task,no) references attempts(run,task,no)) strict;
 create table verdicts(run text not null, task text not null, no integer not null, criterion text not null, verdict text not null check(verdict in('PASS','FAIL')), evidence text not null,
@@ -43,7 +43,7 @@ create table rounds(run text not null references runs(id), kind text not null ch
   primary key(run,kind,no), check(no<=max)) strict;
 create table jobs(run text not null references runs(id), id text not null, task text not null, intent text not null, stop text not null, look integer not null, until text not null, rehearsal text not null,
   status text not null check(status in('RUNNING','ENDED','STOPPED')), looked text not null, outcome text not null, primary key(run,id), foreign key(run,task) references tasks(run,id)) strict;
-create table handoffs(run text not null references runs(id), no integer not null, session text not null, state text not null, reason text not null, primary key(run,no)) strict;
+create table handoffs(run text not null references runs(id), no integer not null, session text not null, state text not null, reason text not null, branch text not null, head text not null, dirty text not null, primary key(run,no)) strict;
 create table waits(run text not null references runs(id), id text not null, kind text not null check(kind in('QUESTION','OUTSIDE','BLOCKER')), detail text not null, task text not null, probe text not null,
   status text not null check(status in('OPEN','CLOSED')), primary key(run,id), foreign key(run,task) references tasks(run,id), check(kind='QUESTION' or probe<>'')) strict;
 create table andon(run text not null, id text not null, task text not null, class text not null, detail text not null, status text not null check(status in('OPEN','CLOSED')), outcome text not null,
@@ -51,7 +51,7 @@ create table andon(run text not null, id text not null, task text not null, clas
 create table compactions(run text not null references runs(id), session text not null, mark text not null, found_by text not null check(found_by in('SessionStart','Stop','open')),
   status text not null check(status in('OWED','JOINED')), helper text not null, summary text not null, bytes_read integer not null, bytes_returned integer not null, primary key(session,mark)) strict;
 create table grants(run text not null references runs(id), id text not null, action text not null check(action in('commit','push','merge','tag','publish','delete')),
-  target text not null, allowed integer not null check(allowed in(0,1)), until text not null, place text not null, quote text not null, line integer not null, primary key(run,id)) strict;
+  target text not null, allowed integer not null check(allowed in(0,1)), until text not null, place text not null, quote text not null, line integer not null, revoked text not null, primary key(run,id)) strict;
 create table effects(run text not null, id text not null, grant_id text not null, action text not null, target text not null, before text not null, after text not null, status text not null check(status in('INTENT','DONE','FAILED','UNKNOWN')), witness text not null,
   primary key(run,id), foreign key(run,grant_id) references grants(run,id), check(status not in('DONE','FAILED') or (after<>'' and witness<>''))) strict;
 create trigger events_no_change before update on events begin select raise(abort,'events are append-only'); end;
@@ -256,7 +256,7 @@ INSERT = dict(run_opened='runs', session_bound='sessions', task_added='tasks', e
               item_added='items', claim_added='claims', round_held='rounds', job_started='jobs', handed_over='handoffs', effect_intended='effects')
 CHANGE = dict(run_status=('runs', ('id',)), session_handled=('sessions', ('session',)), session_moved=('sessions', ('session',)), task_status=('tasks', ('run', 'id')), attempt_changed=('attempts', ('run', 'task', 'no')),
               wait_closed=('waits', ('run', 'id')), andon_closed=('andon', ('run', 'id')), compaction_joined=('compactions', ('session', 'mark')), item_settled=('items', ('run', 'id')), claim_settled=('claims', ('run', 'id')),
-              job_changed=('jobs', ('run', 'id')), effect_settled=('effects', ('run', 'id')), evidence_superseded=('evidence', ('run', 'task', 'no', 'path')), wait_probed=('waits', ('run', 'id')))
+              job_changed=('jobs', ('run', 'id')), effect_settled=('effects', ('run', 'id')), evidence_superseded=('evidence', ('run', 'task', 'no', 'path')), wait_probed=('waits', ('run', 'id')), grant_revoked=('grants', ('run', 'id')))
 
 
 def apply(con, kind, d):

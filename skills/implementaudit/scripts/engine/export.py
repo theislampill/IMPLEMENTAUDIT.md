@@ -1,6 +1,6 @@
 """Readable copy of a run. Written, never read back as state. A changed copy is reported."""
 import hashlib, json, os, time
-from store import TABLES
+from store import TABLES, Refused, is_link
 
 
 def folder(s, run): return s.root / '.IMPLEMENTAUDIT' / 'runs' / run
@@ -29,7 +29,10 @@ def swap(tmp, to):
 
 
 def write(s, run):
-    d = folder(s, run); d.mkdir(parents=True, exist_ok=True); md, js = render(s, run)
+    d = folder(s, run)
+    for p in (d.parent, d, d / 'STATE.md', d / 'state.json'):
+        if is_link(p): raise Refused(f'{p} is a link. The export is written only into the project itself')
+    d.mkdir(parents=True, exist_ok=True); md, js = render(s, run)
     for name, body in (('STATE.md', md), ('state.json', js)):  # a reader never sees half a file
         tmp = d / f'.{name}.{os.getpid()}.tmp'
         try: tmp.write_text(body, encoding='utf-8', newline='\n'); swap(tmp, d / name)

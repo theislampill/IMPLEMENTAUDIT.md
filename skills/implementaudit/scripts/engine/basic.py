@@ -1,5 +1,5 @@
 """Small checks that every command uses."""
-import datetime, hashlib, os, pathlib, re
+import datetime, hashlib, os, pathlib, re, stat
 from store import Refused, is_link
 
 EMPTY = set('tbd todo na none nil pending unknown evidence xxx fixme placeholder later reason detail test asdf same'.split()) | {'n a', 'not run', 'to do', 'good place to pause', 'long session', 'needs more time', 'taking a break'}
@@ -8,6 +8,8 @@ EMPTY = set('tbd todo na none nil pending unknown evidence xxx fixme placeholder
 def text(v, name):
     bare = ' '.join(re.findall(r'\w+', (v or '').casefold()))
     if len(bare.replace(' ', '')) < 2 or bare in EMPTY or re.fullmatch(r'\s*<[^>]*>\s*', v): raise Refused(f'{name}: "{v}" says nothing that can be checked')
+    if len(v) > 20000: raise Refused(f'{name}: longer than 20000 characters. Put it into a file and name the file')
+    if re.search(r'[\x00-\x08\x0b-\x1f\x7f]', v.replace('\r\n', '\n')): raise Refused(f'{name}: holds control characters')
     return v.strip()
 
 
@@ -16,18 +18,61 @@ def ident(v):
     return v
 
 
-def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def ordinary(p, name=None):
+    """Only a plain file with one name can be proof: no folder, pipe or device, no second name through which it changes unseen."""
+    i = os.lstat(p); name = name or p.name
+    if not stat.S_ISREG(i.st_mode): raise Refused(f'{name} is no ordinary file')
+    if i.st_nlink > 1: raise Refused(f'{name} has a second name (hard link), copy it')
+
+
+def sha(p):
+    """Whole content, in pieces. Refused if the file changes or is replaced meanwhile."""
+    mark = lambda i: (i.st_ino, i.st_size, i.st_mtime_ns); h = hashlib.sha256()
+    if not stat.S_ISREG(os.stat(p).st_mode): raise Refused(f'{p.name} is no ordinary file')
+    with open(p, 'rb') as f:
+        was = mark(os.fstat(f.fileno()))
+        while part := f.read(1 << 20): h.update(part)
+        now_ = mark(os.fstat(f.fileno()))
+    if was != now_ or mark(os.stat(p)) != was: raise Refused(f'{p.name} changed while it was read, try again when nobody writes to it')
+    return h.hexdigest()
+
+
+SKIP = {'.git', '.IMPLEMENTAUDIT', '__pycache__'}
+
+
+def tree(p):
+    """One digest for all names and contents below a folder, hidden files too."""
+    h, n = hashlib.sha256(), 0
+    for d, sub, files in os.walk(p):
+        sub[:] = sorted(x for x in sub if x not in SKIP and not is_link(os.path.join(d, x)))
+        for f in sorted(os.listdir(d)):
+            q = pathlib.Path(d, f)
+            if f in SKIP or q.is_dir() and not is_link(q): continue
+            n += 1
+            if n > 20000: raise Refused(f'{p.name} holds more than 20000 files, name a smaller folder in the check')
+            h.update(f'{q.relative_to(p).as_posix()}\0{"link " + os.readlink(q) if is_link(q) else sha(q) if q.is_file() else "special"}\n'.encode('utf-8', 'surrogatepass'))
+        h.update(('\0'.join(sub) + '\n').encode('utf-8', 'surrogatepass'))
+    return h.hexdigest()
+
+
+def digest(root, k):
+    """What a watched path holds now: a folder ends with a slash, ABSENT is an answer too."""
+    p = root / k
+    return tree(p) if k.endswith('/') and p.is_dir() else sha(p) if p.is_file() else 'ABSENT'
 
 
 def member(root, name):
     """A real, filled file inside the project. No part of the way to it may be a link."""
     root = root.resolve(); p = pathlib.Path(os.path.abspath(root / name))
     if not p.is_relative_to(root) or p == root: raise Refused(f'{name} is outside the project')
+    if '.IMPLEMENTAUDIT' in p.relative_to(root).parts: raise Refused(f'{name} belongs to the records of a run, it is no evidence')
     for q in (p, *p.parents):
         if q == root: break
         if is_link(q): raise Refused(f'{name}: {q.name} is a link, name the real file')
-    if not p.is_file(): raise Refused(f'evidence file {name} does not exist')
-    if not p.read_bytes().strip(): raise Refused(f'evidence file {name} is empty')
+    if not os.path.lexists(p): raise Refused(f'evidence file {name} does not exist')
+    ordinary(p, name)
+    with open(p, 'rb') as f: filled = any(part.strip() for part in iter(lambda: f.read(1 << 20), b''))
+    if not filled: raise Refused(f'evidence file {name} is empty')
     return p
 
 
@@ -38,6 +83,14 @@ def when(v, name):
         if t.tzinfo is None: raise ValueError
     except ValueError: raise Refused(f'{name}: "{v}" is not a time like 2026-12-31T18:00:00Z') from None
     return t.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def whole(least):
+    """A plain whole number on the command line."""
+    def number(v):
+        if not re.fullmatch(r'\d{1,9}', v, re.A) or int(v) < least: raise ValueError
+        return int(v)
+    return number
 
 
 def now(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')

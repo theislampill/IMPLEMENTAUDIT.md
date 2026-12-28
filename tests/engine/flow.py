@@ -32,7 +32,9 @@ class P:
         f = self.log.with_suffix('') / 'subagents' / f'agent-{aid}.jsonl'; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps(dict(type='user', message=dict(role='user', content=[dict(type='tool_result', content=text)]))) + '\n', encoding='utf-8')
 
-    def raw(self, *a, **env): return subprocess.run([sys.executable, '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(self.cwd), '--session', self.sid, *a], capture_output=True, text=True, encoding='utf-8', env=dict(self.env, **env), timeout=50)
+    def raw(self, *a, **env):
+        if a[0] == 'return' and '--exit' not in a: a += ('--exit', 'none')
+        return subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(self.cwd), '--session', self.sid, *a], capture_output=True, text=True, encoding='utf-8', env=dict(self.env, **env), timeout=50)
 
     def ok(self, *a):
         r = self.raw(*a); assert r.returncode == 0, f'{a}: {r.stderr or r.stdout}'; return json.loads(r.stdout)
@@ -42,7 +44,7 @@ class P:
 
     def hook(self, name, sid=None, **x):
         i = dict(session_id=sid or self.sid, transcript_path=str(self.log), cwd=str(self.cwd), hook_event_name=name, **x)
-        r = subprocess.run([sys.executable, '-X', 'utf8', str(HERE / 'hooks.py')], input=json.dumps(i), capture_output=True, text=True, encoding='utf-8', env=self.env, timeout=50)
+        r = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE / 'hooks.py')], input=json.dumps(i), capture_output=True, text=True, encoding='utf-8', env=self.env, timeout=50)
         assert r.returncode == 0, r.stderr; return json.loads(r.stdout) if r.stdout.strip() else None
 
     def blocked(self, word):
@@ -169,7 +171,7 @@ def c06_broken(b):
 
 def c07_tamper(b):
     """8: direct edits in the database and in the export"""
-    for k, q in enumerate(("update tasks set status='DONE'", "insert into grants values('R1','g','push','origin',1,'2099-01-01','x','x',1)", "drop trigger events_no_change; update events set data='{}' where seq=3", "drop trigger events_no_delete; delete from events where seq=(select max(seq) from events)")):
+    for k, q in enumerate(("update tasks set status='DONE'", "insert into grants values('R1','g','push','origin',1,'2099-01-01','x','x',1,'')", "drop trigger events_no_change; update events set data='{}' where seq=3", "drop trigger events_no_delete; delete from events where seq=(select max(seq) from events)")):
         p = P(b, f'c07-{k}'); p.open(); p.task('T1'); p.task('T2'); con = sqlite3.connect(p.db); con.executescript(q); con.close(); p.blocked('cannot check'); p.no('', 'verify', code=2)
         r = p.raw('close'); assert r.returncode, r.stdout
     p = P(b, 'c07-d'); p.open(); p.task('T1'); con = sqlite3.connect(p.db); con.execute('drop trigger events_no_change'); con.close(); p.no('protection', 'verify', code=2)

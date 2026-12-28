@@ -1,6 +1,6 @@
 """Commands for what stands around the tasks: instructions, findings, claims, reviews, jobs, permissions, outside effects, handover, plan.
 Same rule as run.py: every change is an event, and a refusal says what to do instead."""
-import datetime, hashlib, json, re
+import datetime, hashlib, json, os, re, subprocess
 import hostlog
 from basic import ident, member, names, now, text, when
 from store import Refused
@@ -122,11 +122,20 @@ def c_grant(r, a):
         datetime.date.fromisoformat(a.until)
     except ValueError: raise Refused(f'{a.until} is not a real date, use YYYY-MM-DD') from None
     line, said = quoted(r, a.quote)
-    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=text(a.target, 'target'), place=text(a.place, 'place'), allowed=0 if a.forbid else 1, until=a.until, quote=said, line=line)
+    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=text(a.target, 'target'), place=text(a.place, 'place'), allowed=0 if a.forbid else 1, until=a.until, quote=said, line=line, revoked='')
+
+
+def c_revoke(r, a):
+    g = r.s.one("select * from grants where run=? and id=? and revoked=''", r.id, a.id)
+    if not g: raise Refused(f'there is no grant {a.id} in force')
+    if not g['allowed']:
+        if not a.quote: raise Refused('only the owner lifts what is forbidden: --quote')
+        quoted(r, a.quote)
+    r.s.event('grant_revoked', run=r.id, id=a.id, revoked=text(a.reason, 'reason'))
 
 
 def permitted(r, action, target, place):
-    today = datetime.date.today().isoformat(); g = r.s.all('select * from grants where run=? and action=? and target=? and place=? and until>=?', r.id, action, target, place, today)
+    today = datetime.date.today().isoformat(); g = r.s.all('select * from grants where run=? and action=? and target=? and place=? and until>=? and revoked=\'\'', r.id, action, target, place, today)
     if any(not x['allowed'] for x in g): raise Refused(f'{action} to {target} at {place} is forbidden')
     if not g: raise Refused(f'there is no permission to {action} to {target} at {place}')
     return [x['id'] for x in g]
@@ -152,11 +161,37 @@ def c_effect_end(r, a):
     r.s.event('effect_settled', run=r.id, id=a.id, status=a.status, after=text(a.after, 'after') if a.after else '', witness=a.witness or '')
 
 
+def repo(root):
+    """Branch, commit and a digest of what is not committed. Looks only: no lock, no hook, no program named by the repository."""
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith('GIT_')} | dict(GIT_TERMINAL_PROMPT='0')
+    def git(*a, extra=()):
+        x = subprocess.run(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', '-c', f'core.hooksPath={os.devnull}', *extra, '-C', str(root), *a], capture_output=True, env=env, timeout=30, stdin=subprocess.DEVNULL)
+        return x.stdout if x.returncode == 0 else None
+    try:
+        head = git('rev-parse', '--verify', 'HEAD')
+        if head is None: return dict(branch='unverified', head='unverified', dirty='unverified')
+        off = [y for k in (git('config', '--name-only', '--get-regexp', r'^filter\..*\.(clean|process)$') or b'').decode('utf-8', 'replace').split('\n') if k for y in ('-c', k + '=')]
+        dirty = git('status', '--porcelain', '-z', '--untracked-files=all', '--ignore-submodules=all', '--', '.', ':(exclude).IMPLEMENTAUDIT', extra=off)
+        return dict(branch=(git('symbolic-ref', '-q', '--short', 'HEAD') or b'no branch').decode('utf-8', 'replace').strip(), head=head.decode().strip(), dirty='unverified' if dirty is None else hashlib.sha256(dirty).hexdigest() if dirty else 'clean')
+    except (OSError, subprocess.SubprocessError): return dict(branch='unverified', head='unverified', dirty='unverified')
+
+
+def differences(s, run):
+    """What is not as the last handover left it, and proof that changed since."""
+    out = []; h = s.one('select * from handoffs where run=? order by no desc limit 1', run)
+    if h:
+        n = repo(s.root)
+        for k, w in (('branch', 'branch'), ('head', 'commit'), ('dirty', 'uncommitted files')):
+            if 'unverified' in (h[k], n[k]): out.append(f'{w}: unverified, git could not be read')
+            elif h[k] != n[k]: out.append(f'{w}: was {h[k]}, is {n[k]}')
+    return out
+
+
 def c_handoff(r, a):
     v = r.view()
     if v['ready'] or v['unrecorded'] or v['owed']: raise Refused('a handover is no way out of work that can go on now: ' + '; '.join(v['ready'] + v['unrecorded'] + v['owed']))
     n = r.s.one('select max(no) n from handoffs where run=?', r.id)['n'] or 0; state = r.s.one('select hash from events order by seq desc limit 1')['hash']
-    r.s.event('handed_over', run=r.id, no=n + 1, session=r.bound['session'], state=state, reason=text(a.reason, 'reason'))
+    r.s.event('handed_over', run=r.id, no=n + 1, session=r.bound['session'], state=state, reason=text(a.reason, 'reason'), **repo(r.root))
     return dict(run=r.id, state=state, open={k: v[k] for k in ('running', 'waiting', 'blocked', 'open') if v[k]}, next=f'in the new session: open {r.id} --title "{r.id}" --state {state}. Its first step is audit-state')
 
 
