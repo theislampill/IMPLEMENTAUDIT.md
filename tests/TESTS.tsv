@@ -52,6 +52,7 @@ dogfood-bootstrap-contract.test.sh	run
 durable-identity-contract.test.sh	run
 e2e-mini-audit-loop.test.sh	run
 document/test_document.py	cases
+document/test_return.py	cases
 engine/attacks.py	cases
 engine/flow.py	cases
 engine/groups.py	cases
