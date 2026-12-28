@@ -36,7 +36,7 @@ def c50_states(b):
     p.ok('andon', 'N1', '--task', 'T6', '--class', 'plan', '--detail', 'odd result'); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T7', '--detail', 'which colour'); p.compact(); p.hook('SessionStart', source='compact')
     was = digest(p); th, t = look(p); assert was == digest(p), 'the run folder changed'
     for x in ('OPEN R1: the trial', 'NOT STARTED T1', '└─ACCEPTED    T2', '  └─JOINED      T3', 'RETURNED    T4', 'RUNNING     T5 by a5', 'REJECTED    T6', 'LOST        T7 try 2', 'waits: W1 QUESTION for T7: which colour', 'Andon N1 on T6 (plan)', 'audit-state owed', '! Andon N1 on T6 is open and has no audit-andon helper', '! T7: its last two attempts', '! an audit-state is owed'): assert x in t, (x, t)
-    say(p, 'CHILD_TASK=audit-state-1 STATUS=OPEN'); p.agent('h1', 'audit-andon for T6', done=True); p.ok('helper', 'h1', '--purpose', 'AUDIT_ANDON', '--reason', 'find the cause', '--andon', 'N1', '--task', 'T6'); t = look(p)[1]; assert 'no audit-andon' not in t and '! an audit-state' not in t and 'audit-andon helper h1' in t, t
+    say(p, 'CHILD_TASK=audit-state-1 STATUS=OPEN'); p.agent('h1', 'audit-andon for N1', done=True); p.ok('helper', 'h1', '--purpose', 'AUDIT_ANDON', '--reason', 'find the cause', '--andon', 'N1', '--task', 'T6'); t = look(p)[1]; assert 'no audit-andon' not in t and '! an audit-state' not in t and 'audit-andon helper h1' in t, t
     p.owner('pause'); p.hook('Stop'); th, t = look(p); assert 'PAUSED R1' in t; m = '\n'.join(o.ANSI.sub('', x) for x in o.screen(th, 110, 40, time.time())[0]); assert 'RUN R1 PAUSED' in m and 'key 4' in m and '1 LOST' in m, m
 
 
