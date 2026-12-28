@@ -41,7 +41,7 @@ create table items(run text not null references runs(id), id text not null, kind
 create table claims(run text not null references runs(id), id text not null, detail text not null, status text not null {claims}, task text not null,
   seen integer not null, total integer not null, truncated integer not null check(truncated in(0,1)), reason text not null, primary key(run,id), check(status<>'VERIFIED' or (seen=total and total>0 and truncated=0 and task<>'')), check(status not in('PARTIAL','NOT_APPLICABLE') or reason<>'')) strict;
 create table rounds(run text not null references runs(id), kind text not null check(kind in('PLAN','REVIEW','AUDIT')), no integer not null, max integer not null, pin text not null, helper text not null, verdict text not null check(verdict in('PASS','FAIL','NONVERDICT')), answer text not null,
-  primary key(run,kind,no), check(no<=max)) strict;
+  primary key(run,kind,no), check(max=0 or no<=max)) strict;
 create table jobs(run text not null references runs(id), id text not null, task text not null, intent text not null, stop text not null, look integer not null, until text not null, rehearsal text not null,
   status text not null {jobs}, looked text not null, outcome text not null, primary key(run,id), foreign key(run,task) references tasks(run,id)) strict;
 create table handoffs(run text not null references runs(id), no integer not null, session text not null, state text not null, reason text not null, branch text not null, head text not null, dirty text not null, primary key(run,no)) strict;
