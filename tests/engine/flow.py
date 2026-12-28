@@ -1,6 +1,6 @@
 """The conditions of JOINT.md section C with made-up app logs. Real commands and hooks, each as its own process.
 usage: python -X utf8 tests/flow.py SCRATCH [name ...]"""
-import concurrent.futures, hashlib, json, os, pathlib, shutil, sqlite3, subprocess, sys, time, traceback, uuid
+import concurrent.futures, hashlib, json, os, pathlib, shutil, sqlite3, subprocess, sys, time, traceback, uuid, tempfile
 HERE = pathlib.Path(__file__).resolve().parents[2] / 'skills/implementaudit/scripts/engine'
 
 
@@ -288,7 +288,7 @@ def one(f, base):
 
 
 def main(cases):
-    base = pathlib.Path(sys.argv[1]).resolve() / f'engine-{os.getpid()}'; base.mkdir(parents=True); todo = [f for n, f in cases.items() if not sys.argv[2:] or n in sys.argv[2:]]; bad = 0
+    at = pathlib.Path(sys.argv[1]).resolve(); at.mkdir(parents=True, exist_ok=True); base = pathlib.Path(tempfile.mkdtemp(prefix='engine-', dir=at)); todo = [f for n, f in cases.items() if not sys.argv[2:] or n in sys.argv[2:]]; bad = 0
     with concurrent.futures.ThreadPoolExecutor(6) as e:
         for f, r, why, sec in e.map(lambda f: one(f, base), todo): bad += r != 'PASS'; print(f'{r} {f.__name__} {sec:.1f}s {f.__doc__.strip()}{chr(10) + "    " + why[:900] if why else ""}')
     shutil.rmtree(base, ignore_errors=True); print(f'{len(todo) - bad} of {len(todo)} pass on {sys.platform}'); sys.exit(bool(bad or not todo))
