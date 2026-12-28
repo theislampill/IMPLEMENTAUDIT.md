@@ -13,10 +13,19 @@ One reader for all kinds: what stands in a code block, a comment or a quotation 
 not closed is refused, and a value that only looks filled (placeholder, invisible signs, bare markup) counts as empty.
 Exit 0: in order, warnings possible. 1: refused, every fault is named. 2: the file cannot be read.
 """
-import argparse, html, json, os, pathlib, re, sys, unicodedata
+import argparse, html, json, os, pathlib, re, stat, sys, unicodedata
 
 BLANK = {'\u115f', '\u1160', '\u2800', '\u3164', '\uffa0'}  # signs without a picture that count as letters or symbols
-PLACE = re.compile(r'\{\{|(tbd|todo|n/a|placeholder|fixme|xxx|\.\.\.|…)$', re.I)
+HOLE = re.compile(r'\{\{\s*(?:[A-Z][^{}]*|\.\.\.)\}\}')  # a place of a template that nobody filled in
+PLACE = re.compile(r'\{\{|(?i:(?:tbd|fixme|xxx)\b|(?:todo|placeholder)\s*(?:[:(-]|$)|(?:n/a|\.\.\.|…)$)')
+
+
+def read(path):
+    """The text of an ordinary file of bearable size."""
+    x = path.stat()
+    if not stat.S_ISREG(x.st_mode): raise ValueError('that is no ordinary file')
+    if x.st_size > 2_000_000: raise ValueError('larger than 2 MB, that is no document of this kind')
+    return path.read_text(encoding='utf-8-sig')
 
 
 class Faults(list):
@@ -33,14 +42,19 @@ def clean(v):
 
 
 def filled(v):
-    """Says something: more than markup, a checkbox or a placeholder."""
+    """Says something, and all of it: more than markup, a checkbox or a placeholder."""
+    return begun(v) and not HOLE.search(clean(v))
+
+
+def begun(v):
+    """Says something. A gap further on is a fault of its own and no reason to overlook the line."""
     v = re.sub(r'^\s*\[[ xX]?\]\s*', '', clean(v or '')); v = re.sub(r'<[^<>]*>', '', v).strip(' \t`*_~"\'')
     return any(c.isalnum() for c in v) and not PLACE.match(v)
 
 
 def live(text, bad):
     """The lines that say something themselves. Lines of examples stay as empty lines, so that numbers of lines still fit."""
-    text = text.replace('\r\n', '\n'); out, fence, after, listed = [], None, True, False
+    text = text.replace('\r\n', '\n'); out, fence, after, inside = [], None, True, []  # inside: where the text of each open list point begins
     # a comment ends where it ends, also over several lines; inside a code block it is only text, so both are read in one pass
     note = False
     for n, line in enumerate(text.split('\n'), 1):
@@ -53,8 +67,13 @@ def live(text, bad):
         line = re.sub(r'<!--.*?-->', '', line)
         if '<!--' in line: line = line.split('<!--', 1)[0]; note, start = True, n
         if m := re.match(r'(?:\s|>|(?:[-*+]|\d+[.)])\s)*(`{3,}|~{3,})(?!.*`)', line): fence, start = m[1], n; out.append(''); continue
-        if re.match(r'\s{0,3}>', line) or after and not listed and re.match(r'(\t| {4})', line): out.append(''); continue
-        if line.strip(): after = False; listed = bool(re.match(r'\s*([-*+]|\d+[.)])\s', line)) or listed and line[:1].isspace()
+        if re.match(r'\s{0,3}>', line): out.append(''); continue
+        if line.strip():
+            wide = line.expandtabs(4); at = len(wide) - len(wide.lstrip()); point = re.match(r'\s*(?:[-*+]|\d+[.)])\s+(?=\S)', wide)
+            if after or point: inside = [i for i in inside if i <= at]
+            if after and at >= (inside[-1] if inside else 0) + 4: out.append(''); continue
+            if point: inside.append(point.end())
+            after = False
         else: after = True
         out.append(line)
     if fence or note: bad(f'line {start}: this {"code block" if fence else "comment"} is never closed, so nobody can say what counts')
@@ -63,12 +82,14 @@ def live(text, bad):
 
 class Doc:
     def __init__(s, text, bad): s.bad, s.lines = bad, live(text, bad); s.text = '\n'.join(s.lines)
-    def section(s, name, rule=r'|---\s*$'):
-        """Lines below a heading up to the next one of the same rank or, in a plan, a rule. None: there is no such heading."""
-        at = [i for i, x in enumerate(s.lines) if re.match(rf'##\s+(?:.*\b)?{name}', clean(x), re.I)]
+    def section(s, name):
+        """Lines below the heading of this name up to the next one of the same rank, or to a rule with the markers of a phase below it."""
+        at = [i for i, x in enumerate(s.lines) if re.match(rf'##\s+(?:[\d.]+\s+)?{name}\s*(?:[/:(\u2013\u2014-].*|in transcript|#*\s*)$', clean(x), re.I)]
         if not at: return None
-        end = next((i for i in range(at[0] + 1, len(s.lines)) if re.match(r'##?\s' + rule, s.lines[i])), len(s.lines))
-        return s.lines[at[0] + 1:end]
+        if len(at) > 1: s.bad(f'the heading "## {name}" stands there {len(at)} times, so nobody can say which one counts')
+        for end in range(at[0] + 1, len(s.lines)):
+            if re.match(r'##?\s', s.lines[end]) or re.match(r'---\s*$', s.lines[end]) and next((x for x in s.lines[end + 1:] if x.strip()), '').startswith(MARKERS): return s.lines[at[0] + 1:end]
+        return s.lines[at[0] + 1:]
     def items(s, name):
         """The points of a list, each with the lines that belong to it."""
         out, on = [], False
@@ -104,11 +125,12 @@ def phase(d, bad):
     if 'markdown fallback:' not in d.text.casefold(): bad('missing literal field `Markdown fallback:` (any value)')
     for x in ('Work', 'Current state excerpts', 'Acceptance criteria', 'Mandatory commands', 'Evidence required', 'Rollback', 'Maintenance notes'):
         if d.section(x) is None: bad(f'missing section: ## {x}')
-    need = lambda name, sample: [x for x in d.items(name) if filled(x) and not re.search(sample, x, re.I)]
+    need = lambda name, sample: [x for x in d.items(name) if begun(x) and not re.search(sample, x, re.I)]
     for name, sample in (('Acceptance criteria', r'criterion \d'), ('Mandatory commands', r'command \d'), ('Evidence required', r'evidence \d'), ('Current state excerpts', r'^current state'), ('Maintenance notes', r'^maintenance note')):
         if d.section(name) is not None and not need(name, sample): bad(f'## {name} needs at least one non-placeholder `- ` list item')
-    steps = [x for x in d.items('Implementation steps') if filled(x) and not re.search(r'step \d+ title', x, re.I)]; new = d.section('Implementation steps') is not None
+    steps = [x for x in d.items('Implementation steps') if begun(x) and not re.search(r'step \d+ title', x, re.I)]; new = d.section('Implementation steps') is not None
     units(d, new, bad); reconstruct(d, new, steps, bad)
+    if x := [y for y in d.lines if HOLE.search(clean(y))]: bad('a place of the template is not filled in: ' + FEW(x))
     rows = need('Mandatory commands', r'command \d')
     if rows: commands(rows, bad)
     for x in d.items('Evidence required'): census(x, bad)
@@ -127,7 +149,7 @@ def units(d, new, bad):
         return
     if not re.fullmatch(r'independent|ordered\([^()]+\)', ind) or ind != 'independent' and not filled(ind[8:-1]): bad('unit_independence must be independent or ordered(<reason>)')
     if cls not in ('reversible-local', 'reversible-local-multi', 'reversible-deployed', 'irreversible-local', 'irreversible-external', 'unknown'): bad('invalid change_class')
-    if cls.startswith('reversible-local') and re.search(r'\b(publish|release|deploy|docker\s+push|kubectl\s+apply|terraform\s+apply)\b', '\n'.join(d.section('Mandatory commands') or []), re.I): bad('reversible-local cannot authorize external mutation commands')
+    if cls.startswith('reversible-local') and re.search(r'\b(publish|release|deploy|docker\s+push|kubectl\s+apply|terraform\s+apply)\b', re.sub(r'\b(?:check|verify|validate|test|build)-[\w.-]+', '', '\n'.join(d.section('Mandatory commands') or [])), re.I): bad('reversible-local cannot authorize external mutation commands')
     if cls in ('irreversible-external', 'unknown') and re.search(r'\b(per\s+batch|amortiz\w*)\b', d.text, re.I): bad('irreversible-external keeps full ceremony per unit')
 
 
@@ -138,10 +160,10 @@ def reconstruct(d, new, steps, bad):
     if not new: return bad.warn('WARNING legacy spec: no ordered `## Implementation steps` section, see templates/phase-goal.txt')
     if not steps: bad('## Implementation steps needs at least one non-placeholder step item')
     path = r'[\w-]+[./][\w./\\-]+'
-    if x := [s for s in steps if not (m := re.search(r'target:\s*([^;]*)', s, re.I)) or not filled(m[1]) or not re.search(path, s)]: bad('each implementation step names its exact target (file path, plus symbol when symbol precision is material): ' + FEW(x))
+    if x := [s for s in steps if not (m := re.search(r'target:\s*([^;]*)', s, re.I)) or not filled(m[1]) or not re.search(r'`[^`]+`|' + path, m[1])]: bad('each implementation step names its exact target (file path, plus symbol when symbol precision is material): ' + FEW(x))
     if x := [s for s in steps if not (m := re.search(r'verify:\s*([^;]*)', s, re.I)) or not filled(m[1]) or not re.search(EXPECTED, s, re.I)]: bad('each implementation step carries its own verify: command with expected success shape: ' + FEW(x))
     if d.section('Scope boundaries') is None or not filled(d.field('Out of scope')): bad('new-format spec requires ## Scope boundaries with an `Out of scope:` line')
-    stops = [x for x in d.items('STOP conditions') if filled(x) and not re.search('stop_condition', x, re.I)]
+    stops = [x for x in d.items('STOP conditions') if begun(x) and not re.search('stop_condition', x, re.I)]
     if not stops: bad('new-format spec requires ## STOP conditions with at least one non-placeholder item')
     elif not any(re.search(r'`[^`]+`|' + path, x) for x in stops): bad('boilerplate STOP conditions do not reflect this phase\'s actual risks; tie at least one STOP to a concrete file, command, marker, or assumption of this phase')
 
@@ -242,7 +264,7 @@ def census(row, bad):
 
 
 def spec(d, bad):
-    t = clean(d.text)
+    t = '\n'.join(x for x in map(clean, d.lines) if ':' not in x or not PLACE.match(x.split(':', 1)[1].strip(' *_`')))  # "Scope: TBD" names no scope
     for label, p in (('classification', r'classification:\s*(greenfield|brownfield|mixed)|task classification'), ('owner/source', 'owner/source|owner source'), ('scope', 'scope'), ('non-scope', 'non-scope|out of scope'), ('constraints/invariants', 'constraints|invariants'),
                      ('acceptance criteria', 'acceptance criteria'), ('rollback/removal path', 'rollback|removal path'), ('evidence plan', 'evidence plan'), ('generated artifact plan', 'generated artifact|generated[- ]surface'), ('Graphify sidecar status', 'graphify'),
                      ('ActiveGraph sidecar status', 'activegraph'), ('release/provenance gate status', 'release/provenance|release gate|provenance gate')):
@@ -297,16 +319,16 @@ def impact(d, bad):
     if not rows: bad('replacement requires at least one invariant carried forward')
     p = d.path.parent / v['Replacement path']
     if not p.is_file(): return bad(f"replacement file is not inspectable: {v['Replacement path']}")
-    text = '\n'.join(live(p.read_text(encoding='utf-8'), bad))
+    text = '\n'.join(live(read(p), bad))
     for _, name, _, there, proof in rows:
         mark = proof.removeprefix('contains:').strip() if proof.startswith('contains:') else ''
         if there != 'yes' or not filled(mark): bad(f'invariant {name}: replacement presence and Evidence `contains:<words>` are required')
         elif mark not in text: bad(f'invariant {name}: declared marker is absent from replacement')
 
 
-TAG = re.compile(r'</?(?:a|b|i|u|p|em|strong|span|div|code|sub|sup|kbd|tt|wbr|abbr|label)\b[^<>]*>', re.I)
-LABEL = re.compile(r'(?:state one verdict|(?:\w+ )?(?:verdict|result|outcome))(?: \((?:final|[^()]*verdict)\))?')
-NO = r'(?:fail|failed|blocked|unverified|unproven|rejected|not (?:proven|verified|tested|passed|done))'
+TAG = re.compile(r'</?[a-z][^<>]*>', re.I)
+LABEL = re.compile(r'(?:state one verdict|(?:\w+ )?(?:verdict|result|outcome|status|disposition|closure|conclusion)|overall)(?: \((?:final|[^()]*verdict)\))?')
+NO = r'(?:fail|failed|blocked|unverified|unproven|rejected|unmet|no[ -]?go|not (?:proven|verified|tested|passed|done|ready|completed?|met|accepted|approved))'
 
 
 def negative(v):
@@ -341,9 +363,9 @@ def report(d, bad):
     for x in d.lines:
         if re.match(r'\s*(?:[-*]\s+)?blocker:', x, re.I): absent(re.sub(r'^\s*[-*]\s+', '', clean(x)), bad)
     if sum(bool(re.match(r'##\s+Verdict\s*$', clean(x), re.I)) for x in d.lines) != 1: return bad('a closing report has exactly one heading "## Verdict"')
-    lines = [y for x in d.section('Verdict', '') for y in re.split(r'<br\s*/?>', x, flags=re.I)]; good = False
+    lines = [y for x in d.section('Verdict') for y in re.split(r'<br\s*/?>', x, flags=re.I)]; good = False
     for raw in lines:
-        v = re.sub('[❌✗✘✖]', ' failed ', re.sub('[✅✔✓]', ' +++ ', TAG.sub('', raw))); v = re.sub(r'[\u2010-\u2015\u2212]', '-', clean(v)).casefold(); v = ' '.join(re.sub(r'[*_`#>~<|]', '', v).split())
+        v = re.sub('[❌✗✘✖]', ' failed ', re.sub('[✅✔✓]', ' +++ ', TAG.sub('', raw))); v = re.sub(r'(?<=[^\W_])_(?=[^\W_])', ' ', re.sub(r'[\u2010-\u2015\u2212]', '-', clean(v)).casefold()); v = ' '.join(re.sub(r'[*_`#>~<|]', '', v).split())
         for _ in range(3):  # "Final verdict: 1. ..." has marks and a label in front
             v = re.sub(r'^(?:\W|\d+[.)] )+(?=\w)', '', v) if '+++' not in v else v
             if m := LABEL.match(v):
@@ -389,7 +411,7 @@ def signature(v):
 def occurrences(d):
     """[(id, class, what happened, what was done)] from a run's state.json or from the Andon table of a ledger."""
     if d.state.suffix == '.json': return [(x['id'], x['class'], x['detail'], x['outcome']) for x in json.loads(d.state.read_text(encoding='utf-8'))['andon']]
-    rows = [[c.strip() for c in x.strip().strip('|').split('|')] for x in (d if d.state == d.path else Doc(d.state.read_text(encoding='utf-8-sig'), d.bad)).section('Andon log$') or [] if x.lstrip().startswith('|')]
+    rows = [[c.strip() for c in x.strip().strip('|').split('|')] for x in (d if d.state == d.path else Doc(read(d.state), d.bad)).section('Andon log') or [] if x.lstrip().startswith('|')]
     return [(c[1], c[3], c[4], c[5]) for c in rows if len(c) >= 8]
 
 
@@ -428,8 +450,7 @@ def main(argv=None):
     for f in (sys.stdout, sys.stderr): f.reconfigure(encoding='utf-8')
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('kind', choices=('phase', 'spec', 'report', 'impact', 'lesson')); p.add_argument('file'); p.add_argument('--repo-root', default='.'); p.add_argument('--state-file'); a = p.parse_args(argv); path = pathlib.Path(a.file); bad = Faults()
     try:
-        if path.stat().st_size > 2_000_000: raise ValueError('larger than 2 MB, that is no document of this kind')
-        d = Doc(path.read_text(encoding='utf-8-sig'), bad); d.path = path; d.root = pathlib.Path(a.repo_root); d.state = pathlib.Path(a.state_file or a.file); {'phase': phase, 'spec': spec, 'report': report, 'impact': impact, 'lesson': lesson}[a.kind](d, bad)
+        d = Doc(read(path), bad); d.path = path; d.root = pathlib.Path(a.repo_root); d.state = pathlib.Path(a.state_file or a.file); {'phase': phase, 'spec': spec, 'report': report, 'impact': impact, 'lesson': lesson}[a.kind](d, bad)
     except (OSError, ValueError, KeyError, TypeError) as e: print(f'CANNOT CHECK {a.file}: {e}', file=sys.stderr); return 2
     for x in bad.warnings: print(x, file=sys.stderr)
     for x in bad: print('REFUSED:', x, file=sys.stderr)

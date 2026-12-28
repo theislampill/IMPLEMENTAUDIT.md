@@ -101,6 +101,28 @@ def c12_absent(b):
     for a, c, w in (('blocked_scope: publish | ', '', 'blocked_scope'), ('docs', 'none', 'justification'), ('docs', 'tbd', 'unblocked_work'), ('cli, api', 'cli', 'two or more'), ('cli, api', 'cli, web', 'two or more'), ('; api::http=>b.log', '', 'two or more'), ('=>b.log', '=>none', 'two or more'), ('api::http', 'api::command', 'kinds of method'), ('b.log', 'A.log', 'evidence are the same'), ('cli, api | probe_evidence: cli::command=>a.log; api', 'cli, CLI | probe_evidence: cli::command=>a.log; cli', 'methods are the same'), ('tried the older version', 'none', 'falsification'), ('capability: true', 'capability: maybe', 'true or false'), (' | falsif', ' | terminal: blocked-non-verdict | falsif', 'next_probe_or_abandon')): no(w, page(change(a, c, good)), 'report')
 
 
+def c13_no_way_round(b):
+    """what an audit found: a second heading of the same name, a rule in the middle, a no with a label or in markup, a placeholder in the middle of a line and an example below a list never slip through"""
+    page = lambda v, before='': f'# R\n\n{before}## Verdict\n\n{v}\n\n## Goal\n\nDone.\n'
+    no('FAILED', page('FAILED: all broken', '## Earlier Verdict Notes\n\nProven.\n\n'), 'report'); yes(page('Proven.', '## Earlier Verdict Notes\n\nFailed.\n\n'), 'report')
+    for v in ('Status: FAILED', 'Disposition: BLOCKED', 'Overall: unverified', 'Closure status: failed', 'NO_GO: two gates red', 'NO-GO', 'NOT_PROVEN', 'NOT_READY', 'Not met', '<mark>FAILED</mark>', '<h3>FAILED</h3>', '<font color="red">Blocked</font>'): no('closes the work', page(v), 'report')
+    for v in ('Status: proven', 'Overall: Proven with deferrals.', '<mark>Proven</mark>', 'PROVEN_WITH_DEFERRALS', 'No go-live issue is open; proven'): yes(page(v), 'report')
+    no('stands there 2 times', GOOD + '\n## Mandatory commands\n\n- gh release create v1\n'); no('stands there 2 times', GOOD + '\n## Evidence required\n\n- claim: all\n')
+    more = lambda x: re.sub(r'(?ms)^(## Evidence required[^\n]*\n.*?)(?=^## )', lambda m: m[1] + x + '\n\n', GOOD); assert more('') != GOOD; yes(more('---')); assert faults('phase', more('---\n\n- claim: all 500 files pass'))
+    three = lambda c: change('Depends on phases: none', 'Depends on phases: none\nunit_independence: independent\nchange_class: reversible-local', change('- npm run build —', f'- {c} —'))
+    for c in ('python scripts/check-release.py message a b', 'bash scripts/verify-release-notes.sh', 'bash scripts/build-release-asset.sh'): yes(three(c))
+    for c in ('bash deploy.sh', 'npm publish', 'gh release create v1', 'python scripts/check-release.py x && npm publish'): no('cannot authorize', three(c))
+    task = re.search('(?m)^Task:.*$', GOOD)[0]
+    for v in ('see {{TASK_NAME}}', 'TODO: fill this later', 'TBD by the owner', 'fixme', 'one {{...}}'): no('not filled', change(task, 'Task: ' + v))
+    for v in ('Build the todo list view', 'Todo list with filters', 'Render {{ name }} in the template engine'): yes(change(task, 'Task: ' + v))
+    no('exact target', change('target: src/app.ts (registerRoutes)', 'target: wherever')); yes(change('target: src/app.ts (registerRoutes)', 'target: `registerRoutes`'))
+    for a in ('- npm run build —', '- Create src', 'src/app.ts (registerRoutes)'): no('not filled in', change(a, a + ' {{MORE}}'))
+    end = 'IMPLEMENTAUDIT_PHASE_DONE'; cut = GOOD.replace(end, 'GONE')
+    for x in ('- a\n\n        ' + end, '1. a\n   - b\n\n            ' + end, '- a\n\ntext\n\n    ' + end, '- a\n\n\t\t' + end): no(end, cut + '\n' + x + '\n')
+    for x in ('- a\n\n  ' + end, '- a\n\n    ' + end, '- a\n  - b\n\n    ' + end, '- a\n    ' + end): yes(cut + '\n' + x + '\n')
+    good = (ROOT / 'fixtures/audit-spec/valid-mixed.md').read_text(encoding='utf-8'); yes(good, 'spec'); assert faults('spec', re.sub(r'(?m):[ \t]+\S.*$', ': TBD', good)), 'a spec of TBD passed'
+
+
 def c08_impact(b):
     """a changed requirement: both ways of searching together give exactly the listed places, each with an end and a proof; a replacement really holds what it must keep"""
     def doc(rows, lit, stem='none', rep='no', path='none', inv='', size=None):
