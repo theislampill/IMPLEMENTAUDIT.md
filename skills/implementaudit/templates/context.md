@@ -1,6 +1,6 @@
 # Context
 
-Runtime copy target: `.IMPLEMENTAUDIT/runs/<task-slug>-<id>/context.md`
+Copy to `.IMPLEMENTAUDIT/runs/<run>/context.md` when a planned run needs it.
 
 Stage 0 operating-context record. Live repo evidence wins over everything
 recorded here.
@@ -14,6 +14,7 @@ recorded here.
 | Route | greenfield / brownfield / mixed |
 | Host / session constraints |  |
 | Repo instructions read | AGENTS.md / CONTRIBUTING.md / CI files, with any conflicts noted |
-| Prior run roots found | (read-only continuity inputs) |
+| Earlier or other open runs | (`status` names them; read-only) |
+| Message board | (`scripts/board.py list`: threads that concern this work) |
 
 Owner decisions pending at intake:

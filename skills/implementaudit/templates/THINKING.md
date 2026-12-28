@@ -4,7 +4,8 @@ Runtime copy target: `.IMPLEMENTAUDIT/runs/<task-slug>-<id>/THINKING.md`
 
 This file is reviewable planning evidence for goal synthesis or phased audit
 closure. Keep it concise. Do not use it for private chain-of-thought, raw logs,
-secrets, or transient smoke debris.
+secrets, or transient smoke debris. What is done, open or allowed stands in the
+record of the run and is not kept here a second time.
 
 ## Objective
 
@@ -32,17 +33,11 @@ Invocation shape: embedded governance / direct governance / goal synthesis / gov
 
 Route: greenfield / brownfield / mixed
 
-Run root:
+Run (id and folder):
 
 Baseline ref:
 
-IMPLEMENTAUDIT_BASE:
-
-IMPLEMENTAUDIT_RUN_ROOT:
-
-IMPLEMENTAUDIT_BASELINE_REF:
-
-Legacy flat `.IMPLEMENTAUDIT/` resume status:
+Older run of another version found (stays untouched; what is still open goes into this run):
 
 ## Action selection
 
@@ -94,7 +89,7 @@ Top closure risks:
 2.
 3.
 
-Dependency order:
+Dependency order (each entry is a `--needs` of a task):
 
 Blocked / deferred relationships:
 
@@ -208,27 +203,18 @@ Direct-edit policy, if any:
 
 ## Optional sidecars
 
-Graphify status: absent / anti-triggered / scoped-fresh / `stale-sidecar` /
-legacy-fresh / orientation only
+Each one: absent / anti-triggered / fresh / `stale-sidecar` / used for orientation
+only, with the reason and the live proof (`references/sidecars.md`).
 
-Graphify trigger decision: unfamiliar + majority-code + terrain-shaped + no
-one-search answer / anti-trigger and deterministic instrument:
+Graphify: trigger (unfamiliar, majority-code, terrain-shaped, no one-search answer);
+scope; `built_at_commit` vs `git rev-parse HEAD`; `llm: false`, or the exact corpus
+and the owner-named backend and cost boundary:
 
-Graphify plan: version; outside-repo catalogue/graph; scope/population;
-`--graph-scope` output; parent reason; failure class: stale-graph /
-wrong-or-overbroad-scope / cross-scope / extractor-relation-omission /
-semantic-LLM-not-retained; live proof. Legacy:
-`built_at_commit` vs `git rev-parse HEAD`.
+TokenSave:
 
-Graphify privacy/spend: `llm: false` / separately proposed model cell; exact
-corpus; owner-named backend/model; filename heuristic; usage/cost boundary.
-
-ActiveGraph status: absent / fork / diff / optional non-authoritative mirror. Run root
-remains authority; replay does not reconstruct the run. Any Capability Ledger
-is a narrow gate-evidence derivative; no broad competence claim.
-
-Sidecars artifact: `<run-root>/sidecars.md`; canonical/live-file boundary and
-Markdown fallback:
+ActiveGraph: absent / fork / diff / optional non-authoritative mirror. The record
+of the run remains authority. Any Capability Ledger is a narrow gate-evidence
+derivative; no broad competence claim:
 
 ## Lean quality route
 

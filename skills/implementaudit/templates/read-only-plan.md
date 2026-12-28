@@ -1,6 +1,6 @@
 # Read-Only Plan Template
 
-Use this template for audit, plan, review, or direction requests when source
+The file goes to `plans/` and needs no run. Use this template for audit, plan, review, or direction requests when source
 mutation has not been authorized. A plan is still a `tdqyq-audit-object`, but
 it never reaches a mutating `ydqyq-audit-action`.
 

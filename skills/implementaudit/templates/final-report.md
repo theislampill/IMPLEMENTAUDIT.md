@@ -1,6 +1,7 @@
 # Final Report Template
 
-Use for a terminal response or tracked handoff; never outrun evidence.
+Use for a terminal response or tracked handoff; never outrun evidence. Check it
+with `scripts/check-document.py report <file>`.
 
 ## Verdict
 
@@ -45,7 +46,7 @@ publication, licence, issue creation, and provenance.
 ## Claim Rows (proof-level discipline)
 
 Give every capability/parity/surpass claim a PL1-PL7 proof level and evidence
-basis (`docs/audits/RETENTION.md` in the source repo). Command properties are
+basis (`docs/audits/RETENTION.md` in the source repo, when it is at hand). Command properties are
 `structural` / `behavioral` / `provenance`; verdict wording below PL6 states its
 limit. Full/N-of-N claims add `coverage: full`, `capture`,
 `population_definition`, `population_size`, `examined_count`, and mechanical or
@@ -64,32 +65,21 @@ projection:
 
 Private source-only changes need no row.
 
-For new verified `api`, `user-visible`, or `publication` claims, use the exact
-`external-kind`, `external-mutation-record`, `readback-sha256`, `readback-field`,
-`expected-value`, `observed-value`, `artifact-identity`, `collision-receipt`, and
-`external-evidence` (`closure-bytes`, `closure-mtime`) grammar in
-`references/repo-state-comparison.md` and
-`templates/PROTOCOL.md`; readback, not mutation output, establishes state.
+For a verified `api`, `user-visible` or `publication` claim name what was looked at
+afterwards, from where, the expected and the observed value, and the digest of the
+file. Readback, not the output of the changing command, establishes state
+(`scripts/check-release.py`; `references/repo-state-comparison.md`).
 
-For a terminal qualification, record the closure-time identity block:
+For a terminal qualification state:
 
-```text
-AUDIT_START_ANCHOR: <full-40-hex-sha>
-AUDIT_VERIFY_ANCHOR: <full-40-hex-sha>
-REANCHOR_DISPOSITION: unchanged|per-finding
-REANCHOR_EVIDENCE: none|structured-rows
-reanchor-finding: <claim-id> | disposition: reanchored | evidence-file: <relative-file> | evidence-sha256: <64-lowercase-hex>
-residual: <claim-id> | consequential: yes | disposition: SUPERSEDED_BY_CONCURRENT_MUTATION | evidence-file: <relative-file> | evidence-sha256: <64-lowercase-hex>
-equivalent_config_attempts: <N_total>/<N_passing>
-stochasticity_budget: <N>|none
-stochasticity_budget_anchor: <full-start-sha>
-stochasticity_budget_path: <tracked-file>
-terminal_qualification: QUALIFIED|PROVISIONAL
-```
-
-Use `templates/PROTOCOL.md` for reanchor/residual row grammar. Numeric budgets
-must exist in the tracked start-anchor file; otherwise repeated equivalent draws
-are `PROVISIONAL`; ordinary `1/1` is `QUALIFIED`.
+- the full commit id at `AUDIT_START` and at `AUDIT_VERIFY`. When they differ, each
+  finding is judged again on the later one. A finding whose object somebody else
+  changed meanwhile is `SUPERSEDED_BY_CONCURRENT_MUTATION` and stays a remainder.
+- `equivalent_config_attempts: <N_total>/<N_passing>`: all tries of the same
+  configuration, also the failed ones.
+- `stochasticity_budget: <N>|none` and where it was written before the first try.
+- `terminal_qualification: QUALIFIED|PROVISIONAL`. Several tries without a budget
+  written beforehand are `PROVISIONAL`; an ordinary `1/1` is `QUALIFIED`.
 
 ## Remaining Caveats
 
@@ -108,11 +98,13 @@ Class: B | M
 Finding: <finding>
 Countermeasure: <change>
 Evidence: <checks>
-Evidence anchor: claim:<Claim-ID>
+Evidence anchor: claim:<id of a verified claim of the run>
 Linkage: #<issue> | ledger-row:<id> | Andon:<id> | not-applicable
 Boundaries: No commit, push, tag, release, publication, issue creation, license
 choice, real-home install, marketplace claim, or provenance unless authorised.
 ```
+
+Check it with `scripts/check-release.py message <file> <state.json>`.
 
 ## Terminal Marker Order
 

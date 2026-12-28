@@ -1,18 +1,20 @@
 # Phase spec template — write to {{RUN_ROOT}}/phases/phase-N.md
 #
-# {{RUN_ROOT}} is this run's namespaced dir, e.g.
-#   .IMPLEMENTAUDIT/runs/add-dark-mode-Ab3Kx9
+# {{RUN_ROOT}} is the folder of the run, e.g. .IMPLEMENTAUDIT/runs/R1
 # Substitute the concrete path along with all {{...}} placeholders below.
 #
 # This is a free-form work spec the executing agent reads from disk.
 # No character-budget limit: the agent reads this file in full from disk,
 # not from chat context.
 #
-# The agent follows {{RUN_ROOT}}/PROTOCOL.md for the execution loop,
-# Andon escalation, final audit, and continuity writeback.
+# The agent follows templates/PROTOCOL.md of the installed skill for the execution
+# loop, Andon escalation and final audit. Each phase is one or more tasks of the
+# record (`task <id> ..`); this file explains them and keeps no status.
 #
 # Replace all {{...}} placeholders. Keep the IMPLEMENTAUDIT_PHASE_START block
-# verbatim so validate-phase.sh and the runtime can anchor on it.
+# verbatim so check-document.py and the runtime can anchor on it. Check the finished file:
+#   check-document.py phase <file>
+# The six Rehearsal lines are needed only with a scarce resource budget.
 
 IMPLEMENTAUDIT_PHASE_START
 Phase: {{N}} of {{TOTAL}} — {{PHASE_NAME}}
@@ -21,7 +23,7 @@ Type: {{TAGS}}
 Run root: {{RUN_ROOT}}
 Baseline ref: {{BASELINE_REF}}
 Owner/source: {{PRIMARY_OWNER_SOURCE_PATH}}
-Audit object: {{RUN_ROOT}}/ROADMAP.md  (the tdqyq-audit-object for this run)
+Audit object: {{RUN_ID_AND_TASK_IDS}}  (the tdqyq-audit-object for this run)
 Auditing operation: {{WHAT_ydqyq-audit-action_THIS_PHASE_PERFORMS}}
 Terminal object state to prove: {{WHAT_MUST_BE_TRUE_WHEN_DONE}}
 Thinking ref: <run-root>/THINKING.md
@@ -75,11 +77,8 @@ precision is material — states the change precisely, and carries its own
 verify command with expected success shape. Order steps so the tree stays
 healthy between steps when possible. Vague step language fails validation.
 Step granularity stays proportional to dependency, risk, and executor needs.
-An edit step may append `landed: occurrences:<n>:<literal>|anchor:<literal>|hunk:<line>:<literal>`;
-when present, execute the exact edit command through `--mutation-window`, which
-captures the target before the command and verifies its false-before/true-after
-transition before returning; invalid grammar and a pre-existing post-condition
-are rejected before the command is launched.
+An edit step may say what the file holds afterwards and does not hold yet. Look
+before and after the edit; when it already holds, stop and find out why.
 
 - Step 1: {{STEP_1_TITLE}} — target: {{EXACT_FILE_AND_SYMBOL_1}}; change: {{PRECISE_CHANGE_1}}; verify: {{STEP_1_COMMAND}}; expected: {{STEP_1_EXPECTED}}
 - Step 2: {{STEP_2_TITLE}} — target: {{EXACT_FILE_AND_SYMBOL_2}}; change: {{PRECISE_CHANGE_2}}; verify: {{STEP_2_COMMAND}}; expected: {{STEP_2_EXPECTED}}
@@ -119,16 +118,11 @@ separate gate. Newly authored rows also declare `coverage: full|partial` and a
 capture file. Mandatory commands require `coverage: full`; partial evidence is
 diagnostic only and records both `range:` and `omission:`.
 
-New external-state rows use the canonical prefixes `external-kind`,
-`external-mutation-record`, `artifact-identity`, `collision-receipt`, and
-`external-evidence`; legacy rows without these prefixes remain valid. A
-verified external mutation records its runner, target kind and ID, distinct
-mutation/read-back commands, zero exits, separate evidence IDs, and a bare
-contained JSON witness whose recomputed `readback-sha256` and top-level
-`readback-field` prove `expected-value = observed-value = parsed value`.
-Out-of-repo evidence records `bytes`, `mtime`, `liveness`, `still-producing`,
-`use`, `closure-bytes`, and `closure-mtime`. Same-name distinct-hash artifacts
-record the complete set in one `collision-receipt`.
+A command about something outside the repository names what is looked at, from
+where, and the expected value; the look afterwards is a command of its own and is
+not the output of the command that changed it. For a file outside the repository
+note size and time at the look and again at the end, and whether something still
+writes it. Files of the same name with different digests are all listed.
 
 - {{COMMAND_1}} > {{RUN_ROOT}}/evidence/{{COMMAND_1_LOG}} 2>&1 — property: {{structural|behavioral|provenance}}; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_1_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_1}}
 - {{COMMAND_2}} > {{RUN_ROOT}}/evidence/{{COMMAND_2_LOG}} 2>&1 — property: {{structural|behavioral|provenance}}; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_2_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_2}}
@@ -154,21 +148,21 @@ findings and evidence rows do not carry the census group.
 
 ## Graphify / ActiveGraph / Markdown fallback status
 
-Graphify: scoped-fresh / legacy-fresh (executed SHA match) / stale-sidecar / absent / skipped / unauthorized / anti-triggered
+Graphify: fresh (looked up) / stale-sidecar / absent / skipped / unauthorized / anti-triggered
 Graphify trigger and terrain use: all triggers + <terrain-shaped query/result> / anti-trigger + <ordinary method> / no
-Graphify freshness evidence: <catalog/scope/fingerprint/command + exit> / legacy <built_at_commit> vs <git rev-parse HEAD>
+Graphify freshness evidence: <scope> / <built_at_commit> vs <git rev-parse HEAD> / <commands + exit>
 Graphify broadening/failure class: none / one declared parent + reason / deterministic fallback for relation omission
 Graphify live-file confirmation: required before any mutation or criterion closure
 ActiveGraph: configured-and-authorized / configured-not-authorized / absent / skipped
 ActiveGraph checkpoint/mirror used: fork / diff / optional non-authoritative mirror / no
-ActiveGraph evidence boundary: run root remains lifecycle authority; not correctness proof
+ActiveGraph evidence boundary: the record of the run remains authority; not correctness proof
 Sidecar outputs in tracked source: no (must remain no)
-Sidecar outputs in .skill package: no (must remain no)
+Sidecar outputs in the package: no (must remain no)
 Markdown fallback: yes / no
 
 ## Cleanliness override, if any
 
-(leave blank unless this phase legitimately ships debug output or temporary markers)
+(leave empty unless this phase legitimately ships debug output or temporary markers)
 
 ## Maintenance notes
 
@@ -189,7 +183,7 @@ Phase {{N}} acceptance criteria:
 Mandatory commands:
 - {{COMMAND_1}} producer exit 0; coverage: full; capture: <run-root evidence path>; excerpt: <about 10 lines or summary read from capture>
 
-Cleanliness (bash {{RUN_ROOT}}/repo-state.sh added-lines {{BASELINE_REF}}):
+Cleanliness (repo-state.sh added-lines {{BASELINE_REF}}):
 - Debug prints added: N
 - Session debug-markers added (todo/fixme/xxx): N
 - Dead imports added: N
@@ -240,7 +234,7 @@ Follow-up:
 #
 # Acceptance criteria:
 #   - All smoke checks pass
-#   - check-added-lines-clean.sh passes (no debug debris added)
+#   - repo-state.sh added-lines shows no debug debris
 #   - No extra command branding in any tracked surface
 #   - No new feature scope introduced in this phase
 #

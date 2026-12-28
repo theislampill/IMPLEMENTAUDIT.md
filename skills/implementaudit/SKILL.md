@@ -74,7 +74,7 @@ It is not a user-selected mode. Full installed-payload readback is non-evidence.
 `ORDINARY_IMPLEMENTAUDIT_CONTROL` keeps the Execution Spine above as the whole
 route: do not load or activate the dogfood reference, broker, or event schema.
 Ordinary cheap work remains inspect -> act -> verify -> done.
-For fewer than three material units in the whole task, work serially without the graph compiler. Keep required gates.
+For fewer than three material units in the whole task, work serially, one after the other. Keep required gates.
 
 ## Governor-routed internal cognition
 `/implementaudit remains the sole stable public/default governor`. Its four child descriptions aid discovery only:
@@ -212,8 +212,9 @@ Load only for the current gate:
 - `scripts/board.py --help`: talk with agents of other runs, sessions or apps.
   Messages inform; they never permit, accept or close.
 - `references/continuity.md`: compaction, takeover, instructions, one-shots.
-- `references/repo-state-comparison.md`: baseline/final, records and helper dispatch.
-- `references/work-graph-contract.md`: how work is cut, admitted and joined.
+- `references/repo-state-comparison.md`: baseline and final state, what a push
+  starts, what is public (`check-release.py`), and which helper answers what.
+- `references/obeya.md`: the window in which a person watches runs and messages.
 - `references/sidecars.md`: optional Graphify/ActiveGraph and tooling bounds.
 - `references/lean-operating-discipline.md`: PDCA, Andon, Hansei, 5 Whys,
   Poka-yoke, and no arbitrary try/revision caps.
@@ -221,7 +222,8 @@ Load only for the current gate:
 - `references/audit-playbook.md`: detailed audit heuristics.
 - `references/plan-lifecycle.md`: self-contained plans, execution, and review.
 - `references/issue-ready-work-orders.md`: material issues or continuation loss.
-- `references/child-agents.md`: bounded fanout, ready cells, and serial fallback.
+- `references/child-agents.md`: how work is cut, admitted, checked and joined;
+  bounded fanout and serial fallback.
 - `references/terminology-integration.md`: thin terminology precedence.
   Use FMEA-lite fields when risk is material, STRIDE/trust-boundary notes when
   a material security surface exists, SOLID/GRASP generic-advice guard, and a
@@ -233,13 +235,13 @@ Load only for the current gate:
 Required helper/template anchors:
 
 - `scripts/engine/run.py`
-- `templates/PROTOCOL.md`
+- `scripts/check-document.py`: a phase spec, audit spec, final report, impact set
+  or lesson, before you rely on it
+- `scripts/check-release.py`: a push, a package, a commit text, what is public
+- `templates/PROTOCOL.md`: how a phase is worked, Andon and final audit
+- `templates/phase-goal.txt`, `templates/THINKING.md`
 - `templates/final-report.md`
 - `templates/read-only-plan.md`
-- `IMPLEMENTAUDIT_BASE`
-- `IMPLEMENTAUDIT_RUN_ROOT`
-- `IMPLEMENTAUDIT_BASELINE_REF`
-- `.IMPLEMENTAUDIT/THINKING.md`
 - `.IMPLEMENTAUDIT/runs/<run>/`
 
 LANE-ENTRY TRIGGER: audit, plan, review, or direction requests with no
@@ -299,9 +301,9 @@ the templates. They explain the work; what is done and open stands in the record
    A fresh reviewer looks at exactly this version (`round AUDIT`). `close` comes
    immediately before `AUDIT_COMPLETE`; its refusal is Andon and forbids closure.
 
-Before signaling a failed check, invoke `scripts/repo-state.sh
-interrupt-after-check <loop> <observed-exit>`. `L4` requires Andon. Invalid
-routing blocks. The helper grants no effects.
+A failed check, also a hung, timed-out or substituted one, is an Andon (`andon`)
+before a rerun or a substitute counts as evidence. Afterwards return to the step
+that was interrupted (`templates/PROTOCOL.md`).
 
 Andon:
 
@@ -328,8 +330,8 @@ Hansei records gap, cause, countermeasure and follow-up evidence. Use 5 Whys
 for root cause. Poka-yoke uses checkers, fixtures, templates or AGENTS rules to prevent recurrence.
 
 Follow PROTOCOL's "Long-running and background commands" beyond host tool
-timeouts: detach, record chain-status.txt and chain.done, contain owned-tree
-aborts, and report terminal-state-unverified without chain.done.
+timeouts: detach, register it (`job`), stop only what this run started, and
+report terminal-state-unverified while its closing file is missing.
 
 ---
 
