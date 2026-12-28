@@ -5,6 +5,13 @@ metadata:
   version: "0.4.1"
 ---
 # /implementaudit
+**When a run is opened.** A call of `/implementaudit`, or an audit, checklist,
+handoff or plan that has to be closed, opens a run before the first change, also
+when the work is small or serial: `open`, one `task` for each finding or part, and
+at the end a look by a fresh helper that did none of the work. Small work saves
+helpers, depth and parallel parts. It never saves the record or that look.
+A question, or one small fix that nobody asked to be governed, needs no run.
+
 The record of a run is a small database with one command, `scripts/engine/run.py`.
 Read `references/engine.md` before the first command of a run.
 After a compaction or takeover read `references/continuity.md` and run audit-state first.
@@ -74,7 +81,8 @@ It is not a user-selected mode. Full installed-payload readback is non-evidence.
 `ORDINARY_IMPLEMENTAUDIT_CONTROL` keeps the Execution Spine above as the whole
 route: do not load or activate the dogfood reference, broker, or event schema.
 Ordinary cheap work remains inspect -> act -> verify -> done.
-For fewer than three material units in the whole task, work serially, one after the other. Keep required gates.
+For fewer than three material units in the whole task, work serially, one after
+the other. Keep required gates, the record and the fresh look at the end.
 
 ## Governor-routed internal cognition
 `/implementaudit remains the sole stable public/default governor`. Its four child descriptions aid discovery only:

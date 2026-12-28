@@ -202,7 +202,8 @@ redispatch.
 
 Use the serial cheap path for fewer than three material units, one ready cell, a
 strict chain, no concurrency, or when coordination would cost more than the work.
-The local cheap path stays serial. Create no ready-queue artefact, minimum agent
+The local cheap path stays serial. It saves helpers, never the record of the run
+or the fresh look at its end. Create no ready-queue artefact, minimum agent
 count, utilisation target, dashboard, or artificial split for it.
 
 Specialist lanes cover:
