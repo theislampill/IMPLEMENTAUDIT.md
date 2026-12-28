@@ -85,6 +85,11 @@ public claims, generated artifacts, or unresolved gaps are in scope.
 ```text
 /goal Using /implementaudit, in <repo path>, implement <bounded target>.
 
+If this is a handover, the new thread's first action is audit-state.
+Use the full visible ini events and matching sentences in the transcript
+contract. Reconcile each open cell, its parent, evidence and remaining work.
+If that cannot be done, visibly stop before ordinary work.
+
 Input basis:
 - <audit/handoff/checklist/review/gap source>
 

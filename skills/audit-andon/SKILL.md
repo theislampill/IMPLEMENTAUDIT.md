@@ -2,10 +2,14 @@
 name: audit-andon
 description: bounded abnormality-response cognition used by /implementaudit L4 or an explicit cord-pull; returns diagnosis and countermeasure recommendations without control or mutation authority.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # audit-andon
+
+For governed work, follow `../implementaudit/references/transcript-contract.md`
+before reading a supporting skill, even to decide whether it applies.
+Wait until you receive the parent's visible selection and bounded purpose.
 
 Cross-cutting package cognition with two valid entry envelopes. It is a child of
 the `/implementaudit` governor when L4 has established a non-trivial Andon, and
@@ -46,6 +50,11 @@ authority ceiling, available facts, requested containment/diagnosis scope, and
 prohibited effects. Direct invocation requests the same bounded cognition; it
 does not create an IMPLEMENTAUDIT run, register canonical L4 state, or acquire
 authority that the caller lacks. Return to the actual caller.
+
+In a governed run your order names the Andon (`audit-andon for <id>`), the
+broken task and what happened. `run.py status` shows the record. Your answer is
+what the next attempt and the end of the Andon wait for, so name the cause or
+say plainly that it is not known and which look would settle it.
 
 Establish facts before causal claims. Perform proportional causal deepening and
 5 Whys only while another question can change the decision. Distinguish a local

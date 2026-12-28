@@ -2,10 +2,15 @@
 name: audit-assess
 description: Internal independent/adversarial assessment routed by the /implementaudit governor for an immutable digest-bound packet; returns findings without readiness or closure authority.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # audit-assess
+
+For governed work, follow `../implementaudit/references/transcript-contract.md`
+before reading a supporting skill, even to decide whether it applies.
+Wait until you receive the parent's visible selection and bounded purpose.
+Receive the immutable packet in a fresh context before choosing methods.
 
 Internal package-relative cognition only. It is not a public/default entrypoint.
 

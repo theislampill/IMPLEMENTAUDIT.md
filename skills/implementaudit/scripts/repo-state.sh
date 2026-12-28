@@ -19,16 +19,17 @@ cmd_deliverable() {
   local path="$2"
 
   if in_git_repo && baseline_ok "$baseline"; then
-    local untracked
-    untracked="$(git ls-files --others --exclude-standard -- "$path" 2>/dev/null | head -1 || true)"
-    if [ -n "$untracked" ]; then
-      printf 'present - untracked new file (%s)\n' "$untracked"
-      return 0
-    fi
-
+    # Git can collapse a missing intermediate directory in the pathspec.
     if [ -e "$path" ]; then
+      local untracked
+      untracked="$(git --literal-pathspecs ls-files --others --exclude-standard -- "$path" 2>/dev/null | head -1 || true)"
+      if [ -n "$untracked" ]; then
+        printf 'present - untracked new file (%s)\n' "$untracked"
+        return 0
+      fi
+
       local stat
-      stat="$(git diff --stat "$baseline" -- "$path" 2>/dev/null || true)"
+      stat="$(git --literal-pathspecs diff --stat "$baseline" -- "$path" 2>/dev/null || true)"
       if [ -n "$stat" ]; then
         printf 'present - changed vs baseline (%s)\n' \
           "$(printf '%s' "$stat" | tail -1 | sed 's/^[[:space:]]*//')"
@@ -39,14 +40,14 @@ cmd_deliverable() {
     fi
 
     local deleted
-    deleted="$(git ls-files --deleted -- "$path" 2>/dev/null | head -1 || true)"
+    deleted="$(git --literal-pathspecs ls-files --deleted -- "$path" 2>/dev/null | head -1 || true)"
     if [ -n "$deleted" ]; then
       printf 'missing - tracked file deleted since baseline (%s)\n' "$deleted"
       return 1
     fi
 
     local tracked
-    tracked="$(git ls-files -- "$path" 2>/dev/null | head -1 || true)"
+    tracked="$(git --literal-pathspecs ls-files -- "$path" 2>/dev/null | head -1 || true)"
     if [ -n "$tracked" ]; then
       printf 'missing - tracked path not present on disk (%s)\n' "$tracked"
       return 1
@@ -58,10 +59,6 @@ cmd_deliverable() {
 
   if [ -e "$path" ]; then
     printf 'present - exists on disk (baseline unavailable)\n'
-    return 0
-  fi
-  if in_git_repo && [ -n "$(git ls-files -- "$path" 2>/dev/null | head -1 || true)" ]; then
-    printf 'present - tracked (baseline unavailable)\n'
     return 0
   fi
   printf 'missing\n'
@@ -498,6 +495,7 @@ cmd_commit_message() {
   "${py_cmd[@]}" - "$message_file" "$ledger_linked" <<'PY'
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 message = Path(sys.argv[1]).read_text(encoding="utf-8")
@@ -537,20 +535,89 @@ has_test_path = re.search(
     body,
 ) is not None
 sentinels = {"tbd", "todo", "none", "n/a", "na", "not-applicable", "unknown", "pending"}
-command_text = re.sub(r"(?im)^[ \t]*Evidence:[ \t]*", "", body)
-command_text = re.sub(r"<[^>\n]*>", " TBD ", command_text)
-command_text = re.sub(r"\b[A-Za-z][A-Za-z0-9+.-]*://\S+", " TBD ", command_text)
-command_text = re.sub(r"(?<![A-Za-z0-9_./:-])-\S+", " TBD ", command_text)
-command_names = re.findall(
+# Use a second spelling only to veto placeholders, never to supply evidence.
+reserved_gap = re.compile('[\u2065\ufff0-\ufff8\U000e0000\U000e0002-\U000e001f'
+                           '\U000e0080-\U000e00ff\U000e01f0-\U000e0fff]').fullmatch
+def wording(text):
+    return "".join(c for c in unicodedata.normalize("NFKD", text)
+                   if not reserved_gap(c) and unicodedata.category(c) not in ("Mn", "Me", "Cf")
+                   and not unicodedata.combining(c)
+                   and c not in "\u115f\u1160\u3164\uffa0")
+
+url = re.compile(r"\b[A-Za-z][A-Za-z0-9+.-]*://\S+")
+
+def command_text(line):
+    line = re.sub(r"(?im)^[ \t]*Evidence:[ \t]*", "", line)
+    line = re.sub(r"<[^>\n]*>", " TBD ", line)
+    line = url.sub(" TBD ", line)
+    return re.sub(r"(?<![A-Za-z0-9_./:-])-\S+", " TBD ", line)
+
+command_name = re.compile(
     r"(?im)(?<![A-Za-z0-9_./:<-])"
     r"((?!-)(?:/?[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]*[A-Za-z_][A-Za-z0-9_.-]*)"
-    r"(?![A-Za-z0-9_./-]|:/)[^\n]*\bexit(?:[ \t]+|:[ \t]*)[0-9]+(?=\s|$|[),;]|\.(?![0-9]))",
-    command_text,
+    r"(?![A-Za-z0-9_./-]|:/)"
 )
-has_command_exit = any(
-    name.lower() not in sentinels and name.rsplit("/", 1)[-1].lower() not in sentinels
-    for name in command_names
+command_anchor = re.compile(
+    command_name.pattern + r"[^\n]*\b(exit)(?:[ \t]+|:[ \t]*)[0-9]+(?=\s|$|[),;]|\.(?![0-9]))"
 )
+
+def excluded_command(name):
+    key = name.lower()
+    return key in sentinels or key.rsplit("/", 1)[-1] in sentinels
+
+def compared_line(raw):
+    # Mask URL spans in the comparison only. Preserve literal text outside
+    # them so folding adjacent prose cannot supply a command.
+    if url.search(wording(raw)):
+        offsets = [i for i, char in enumerate(raw) for _ in wording(char)]
+        pieces, start = [], 0
+        for match in url.finditer(wording(raw)):
+            pieces.extend((raw[start:offsets[match.start()]], " TBD "))
+            start = offsets[match.end() - 1] + 1
+        raw = "".join(pieces) + raw[start:]
+
+    # Use command-name boundaries even where a label, option or punctuation
+    # touches a word. Fold only the label and excluded names. Turning other
+    # prose into ASCII could manufacture a command ahead of a placeholder.
+    out, token = [], []
+    for char in raw + " ":
+        view = wording(char)
+        if not view or re.fullmatch(r"[A-Za-z0-9_./-]+", view):
+            token.append(char)
+            continue
+        original = "".join(token)
+        token.clear()
+        word = wording(original)
+        if not word: original = ""  # A standalone mark cannot shield the Evidence label.
+        if view == ":" and word.lower() == "evidence":
+            out.append("Evidence:")
+        else:
+            out.append(word if excluded_command(word) else original)
+            out.append(char)
+    return "".join(out)
+
+def named_command(raw):
+    line = command_text(raw)
+    match = command_anchor.search(line)
+    if not match:
+        return False
+    names = [match[1]]
+    # A mark may split TBD after T. Preserve the literal exit boundary.
+    if not line.isascii():
+        compared = command_name.search(wording(line[:match.start(2)]))
+        if compared:
+            names.append(compared[1])
+    if not raw.isascii():
+        # Compare before stripping Evidence or masking an option that
+        # may be the end of not-applicable. Keep the exit boundary.
+        spaced = re.sub(r"(?i)\b(?=exit(?:[ \t]+|:[ \t]*)[0-9])", " ", raw)
+        compared = command_anchor.search(command_text(compared_line(spaced)))
+        if not compared:
+            return False
+        names.append(compared[1])
+    return not any(excluded_command(name) for name in names)
+
+has_command_exit = any(named_command(line) for line in body.split("\n"))
 has_occurrences = re.search(
     r"(?im)\boccurrences:\s*[0-9]+(?=\s|$|[),;]|\.(?![0-9]))",
     body,
@@ -559,7 +626,12 @@ landed_values = re.findall(
     r"(?im)\b(?:anchor|hunk):\s*([^\s<]+)(?=\s|$)",
     body,
 )
-has_landed = any(value.lower().rstrip(".,;") not in sentinels for value in landed_values)
+has_landed = any(
+    value.lower().rstrip(".,;") not in sentinels
+    and wording(value).strip()
+    and wording(value).lower().rstrip(".,;") not in sentinels
+    for value in landed_values
+)
 has_anchor = has_sha or has_path_line or has_test_path or has_command_exit or has_occurrences or has_landed
 if class_b and not has_anchor:
     print("repo-state: commit-message Class B requires an evidence anchor", file=sys.stderr)
@@ -567,18 +639,21 @@ if class_b and not has_anchor:
 
 has_issue = re.search(r"(?<![A-Za-z0-9])#[1-9][0-9]*\b", body) is not None
 direct_row_values = re.findall(
-    r"(?im)^\s*(?:finding|ledger-row|andon-row|andon):\s*([A-Za-z0-9][A-Za-z0-9._-]*)",
+    r"(?im)^\s*(?:finding|ledger-row|andon-row|andon):\s*([A-Za-z0-9][A-Za-z0-9._-]*)(\S*)",
     body,
 )
 linkage_row_values = re.findall(
-    r"(?im)^\s*linkage:\s*(?:ledger-row|andon):\s*([A-Za-z0-9][A-Za-z0-9._-]*)",
+    r"(?im)^\s*linkage:\s*(?:ledger-row|andon):\s*([A-Za-z0-9][A-Za-z0-9._-]*)(\S*)",
     body,
 )
 row_values = direct_row_values + linkage_row_values
 has_row = any(
     value.lower() not in sentinels
     and (any(ch.isdigit() for ch in value) or "-" in value)
-    for value in row_values
+    # Check the entire spelling up to the same row boundary after folding.
+    # Only the original match can supply a row identifier.
+    and re.split(r"[^a-z0-9._-]", wording(value + tail).lower(), 1)[0] not in sentinels
+    for value, tail in row_values
 )
 if ledger_linked and not (has_issue or has_row):
     print(

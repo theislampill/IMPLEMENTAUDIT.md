@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 from pathlib import Path
 
@@ -120,7 +121,6 @@ def resolve(governor: Path, child: str) -> Path:
     path = selected[child].resolve(strict=True)
     if path != selected[child]:
         fail("selected child escaped the exact package-local path")
-    print(path)
     return path
 
 
@@ -128,8 +128,26 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--governor", required=True)
     parser.add_argument("--child", required=True, choices=CHILDREN)
+    parser.add_argument("--recovery-sha256", help="deliver audit-state bytes matching the selected package")
     args = parser.parse_args(argv)
-    resolve(Path(args.governor), args.child)
+    path = resolve(Path(args.governor), args.child)
+    if args.recovery_sha256 is None:
+        print(path)
+        return 0
+    if args.child != "audit-state":
+        fail("recovery requires audit-state")
+    # Check one buffer and deliver that same buffer. This supplies source,
+    # never evidence that the host presented it or that the child ran.
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != args.recovery_sha256:
+        fail("recovery child differs from the package inventory")
+    # The standalone projection strips YAML. Never accept a layout switch
+    # or a similarly named sibling even if the caller supplies its digest.
+    header = ([b"# audit-state"] if path.name == "audit-state.md"
+              else [b"---", b"name: audit-state"])
+    if data.splitlines()[:len(header)] != header:
+        fail("wrong recovery child identity")
+    sys.stdout.buffer.write(data)
     return 0
 
 

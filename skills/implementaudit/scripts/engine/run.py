@@ -2,7 +2,7 @@
 Free text is never read for meaning: only empty and placeholder text is refused."""
 import argparse, ast, datetime, hashlib, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import export, hostlog, records, store
+import blocks, export, hostlog, records, store
 from basic import digest, ident, linked, member, one_name, names, now, ordinary, safe, sha, text, when, whole
 from store import Broken, Refused
 
@@ -233,7 +233,9 @@ class Run:
         last = max([0, *self.s.seqs('helper_noted', run=self.id, purpose='AUDIT_ANDON')])
         return f'two {kind} rounds failed. Another round alone does not help: open an Andon and find the cause first' if sum(q > last for q in self.s.seqs('round_held', run=self.id, kind=kind, verdict='FAIL')) > 1 else ''
 
-    def andon_order(self, n): return f'a fresh helper whose order contains "audit-andon for {n}" and what happened. When it has answered: helper <agent id> --purpose AUDIT_ANDON --andon {n} --reason ..'
+    def andon_order(self, n):
+        skill = blocks.source('audit-andon')
+        return f'a fresh helper whose order contains "audit-andon for {n}", that it first reads {skill}, and what happened. When it has answered: helper <agent id> --purpose AUDIT_ANDON --andon {n} --reason ..'
 
     def finish(self):
         """What is still needed when every task is done: a last look at exactly this version, if there was more than one task or the main agent accepted something on its own word."""
@@ -436,7 +438,8 @@ def do(a):
         if a.cmd == 'plan': return dict(done='plan', **CMD['plan'](r, a))
         if a.cmd == 'return': a.found = check_files(r.root, a.check)  # may read many files, so not while others wait for the lock
         with s.write():
-            r.live(a.cmd); drift = export.drift(s, r.id); out = CMD[a.cmd](r, a) or {}
+            r.live(a.cmd); drift = export.drift(s, r.id); out = CMD[a.cmd](r, a) or {}; seen = blocks.show(r, a.cmd, a, out)
+            if seen: out['show'] = seen
             try: export.write(s, r.id)  # under the same lock: of two commands the later one also writes last
             except (Refused, OSError) as e: out['export'] = f'NOT WRITTEN: {e}. The change itself is recorded, do not repeat it'
         if a.cmd == 'close': s.backup()

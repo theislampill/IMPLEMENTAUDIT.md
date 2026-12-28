@@ -1,7 +1,7 @@
 """SessionStart and Stop. Input: the app's JSON on stdin. Never blocks a tool, never stops a helper."""
 import json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import export, hostlog, run, store
+import blocks, export, hostlog, run, store
 from store import Broken, Refused
 
 TOOL = f'{pathlib.Path(sys.executable).stem} -I -B -X utf8 "{pathlib.Path(__file__).resolve().parent / "run.py"}"'
@@ -64,8 +64,9 @@ def start(i):
 
 
 def audit(r, RUN):
-    return (f'start one fresh helper whose order begins "audit-state for {r.id}": it runs exactly `{RUN} status` and answers, in at most 150 words, each open task by its id and the next step. '
-            f'When it has returned: {RUN} resume --helper <agent id>')
+    skill = blocks.source('audit-state'); show = blocks.opened(r.id, 'audit-state', 'audit-state', 'compare the record with what is there')
+    return (f'start one fresh helper whose order begins "audit-state for {r.id}": it first reads {skill}, then runs exactly `{RUN} status` and answers, in at most 150 words, each open task by its id and the next step. '
+            f'When it has returned: {RUN} resume --helper <agent id>. Show this before you start it:\n{show}')
 
 
 def say(t): return dict(hookSpecificOutput=dict(hookEventName='SessionStart', additionalContext=t))

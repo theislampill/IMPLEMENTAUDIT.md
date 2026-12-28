@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Exchange names and text with Git and Python as UTF-8, also on Windows.
+export PYTHONUTF8=1
 
 if [ "${1:-}" = "--generated-owner" ]; then
   target="${2:-}"
@@ -18,7 +20,10 @@ import pathlib
 import re
 import sys
 
-target = pathlib.Path(sys.argv[1])
+target = pathlib.Path(sys.argv[1]).resolve(strict=True)
+base = pathlib.Path.cwd().resolve(strict=True)
+if target.is_relative_to(base):
+    target = target.relative_to(base)
 text = target.read_text(encoding="utf-8")
 hand_authored = re.search(
     r"(?<![\w-])[\"']?generator[\"']?\s*:\s*[\"']?hand-authored[\"']?(?![\w-])",
@@ -60,21 +65,23 @@ for path in sorted(set(candidate_paths)):
         continue
     if needle in candidate and re.search(r"--check|regenerat|byte-identical", candidate, re.I):
         gates.append(path.as_posix())
-generated_signals = bool(marker or path_signal or gates)
-if hand_authored and (marker or gates):
+if hand_authored and marker:
     print(
         f"summarize-repo: contradictory generator authority for {target.as_posix()}: "
         f"hand-authored declaration plus generated signals",
         file=sys.stderr,
     )
     raise SystemExit(1)
-if hand_authored:
+if hand_authored and not gates:
     print(f"hand-authored: {target.as_posix()} | declaration: generator: hand-authored")
     raise SystemExit(0)
-if generated_signals:
-    print(f"generated: {target.as_posix()} | generator: {owner} | gates: {','.join(gates) or 'none'}")
+if marker or path_signal or gates:
+    if hand_authored:
+        print("declared hand-authored; verify the referenced role")
+    print(f"inspect owner: {needle} | marker: {owner if marker else 'none'} | "
+          f"output path: {path_signal} | references: {','.join(gates) or 'none'}")
     raise SystemExit(1)
-print(f"hand-authored: {target.as_posix()} | generated-signals: none")
+print(f"{needle} | generated-signals: none")
 PY
   exit $?
 fi

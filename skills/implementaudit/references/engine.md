@@ -37,6 +37,9 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py --session <session id>
 
 Every option: `COMMAND --help`.
 
+## What the user sees
+Many answers hold `show`: a short ini block and one sentence, made from what was just recorded. Put it into your next message as it stands, once. Do not write such a block yourself and do not change one. `LOAD=UNVERIFIED` means that the app's log does not show the helper reading its skill.
+
 ## Before, during, after
 Three different things. Do not take one for the other.
 - **Before: admission.** You ask first. `task` admits only work with a result, a checker, a consumer and room; `status` says what is ready; decide by it and only then start the helper. `start` refuses what is not ready, is held by another writer or exceeds the room. This is the way to work, and nobody enforces it from outside: the engine does not block the app from launching a helper.

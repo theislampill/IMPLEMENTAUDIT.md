@@ -2,10 +2,14 @@
 name: audit-implement
 description: Internal maintainer-side realised-implementation qualification and bounded non-release evidential-support cognition routed by the /implementaudit governor after branch-specific mechanical gates; returns evidence-bounded claims without mutation or release authority.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # audit-implement
+
+For governed work, follow `../implementaudit/references/transcript-contract.md`
+before reading a supporting skill, even to decide whether it applies.
+Wait until you receive the parent's visible selection and bounded purpose.
 
 One existing package-relative child, with one discriminated contract and no
 direct entry. For the maintainer-side realised-implementation qualification

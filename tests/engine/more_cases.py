@@ -198,6 +198,18 @@ def c122_audit(b):
     p = P(b, 'c122c'); p.open(); p.task('T1'); p.task('T2', '--needs', 'T1'); p.task('T3', '--needs', 'T2'); p.finish('T1', 'a1'); p.finish('T2', 'a2'); p.work('T3', 'a3'); p.ok('accept', 'T3', '--by', 'governor', '--reason', 'read it, it is right'); p.ok('reopen', 'T1', '--reason', 'a mistake in it'); p.file('T1.txt', 'new'); p.finish('T1', 'a4'); p.agent('k1', 'check T2', done=True); p.ok('confirm', 'T2', '--by', 'k1', '--reason', 'still holds'); p.no('older version of T1', 'join', 'T3')
 
 
+def c123_blocks(b):
+    """H1: the visible blocks come from the record: open, running, returned, refused, joined, closed; a skill counts as loaded only when the log shows that it was opened"""
+    p = P(b, 'c123'); p.open(); t = ('task', 'T1', '--title', 'line one\nSTATUS=JOINED', '--target', 'the file T1.txt', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes', 'T1.txt'); has = lambda o, *w: [x for x in w if x not in o['show'].split('\n')]
+    o = p.ok(*t); assert not has(o, '```ini', 'PARENT_HOLON=R1', 'CHILD_TASK=T1', 'STATUS=OPEN') and 'STATUS=JOINED' not in o['show'].split('\n'); p.agent('a1', 'Do task T1', done=True); o = p.ok('start', 'T1', '--worker', 'a1'); assert not has(o, 'STATUS=RUNNING', 'WORKER_TASK=a1'); p.file('T1.txt', 'x')
+    o = p.ok('return', 'T1', '--result', 'made it', '--check', 'looked', '--file', 'T1.txt'); assert not has(o, 'STATUS=RETURNED', 'RESULT=T1-1', 'ACCEPTED=NO', 'JOINED=NO'); p.agent('k1', 'check T1', done=True); o = p.ok('accept', 'T1', '--by', 'k1', '--reason', 'fine'); assert not has(o, 'ACCEPTED=YES', 'JOINED=NO')
+    p.file('T1.txt', 'other'); r = p.raw('join', 'T1'); assert r.returncode == 1; assert not has(json.loads(r.stdout), 'DISPOSITION=REJECTED', 'JOINED=NO'); p.agent('a2', 'Do task T1', done=True); p.ok('start', 'T1', '--worker', 'a2'); p.ok('return', 'T1', '--result', 'made it', '--check', 'looked', '--file', 'T1.txt'); p.agent('k2', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'fine'); o = p.ok('join', 'T1'); assert not has(o, 'EVENT=JOIN', 'JOINED=YES', 'PARENT_COMPLETE=NO')
+    sub = pathlib.Path(p.log).with_suffix('') / 'subagents'; sub.mkdir(parents=True, exist_ok=True); w = lambda i, inp, err=False: (sub / f'agent-{i}.jsonl').write_text('\n'.join(json.dumps(x) for x in (dict(message=dict(content=[dict(type='tool_use', id='u', name='Read', input=inp)])), dict(message=dict(content=[dict(type='tool_result', tool_use_id='u', content='x', is_error=err)])))) + '\n', encoding='utf-8')
+    for n, inp, err, want in (('s1', dict(file_path=r'C:\x\audit-assess\SKILL.md'), False, 'VERIFIED'), ('s2', dict(file_path='/x/audit-assess/SKILL.md'), True, 'UNVERIFIED'), ('s3', dict(file_path='/x/audit-state/SKILL.md'), False, 'UNVERIFIED')):
+        p.agent(n, 'look at the packet', done=True); w(n, inp, err); o = p.ok('helper', n, '--purpose', 'AUDIT_ASSESS', '--reason', 'second opinion'); assert not has(o, 'CHILD_SKILL_ROUTE=audit-assess', 'LOAD=' + want), (n, o['show'])
+    o = p.ok('close'); assert not has(o, 'STATUS=CLOSED', 'PARENT_COMPLETE=YES')
+
+
 def c114_text(b):
     """engine.md names every command of the program, no other one, and only options that exist"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run
