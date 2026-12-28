@@ -1,5 +1,5 @@
 """The visible events of the work tree, made from what was just recorded. Nobody writes them by hand, so none can claim more than the record."""
-import json, pathlib
+import json, pathlib, re
 
 HERE = pathlib.Path(__file__).resolve()
 CHILD = dict(AUDIT_STATE='audit-state', AUDIT_ASSESS='audit-assess', AUDIT_IMPLEMENT='audit-implement', AUDIT_ANDON='audit-andon')
@@ -14,18 +14,10 @@ def source(child):
 
 def loaded(r, name, child):
     """Whether the app's log of this helper shows that it opened the skill. A helper that only heard of it did not load it."""
-    p = pathlib.Path(r.bound['log']).with_suffix('') / 'subagents' / f'agent-{name}.jsonl'; asked, ends = set(), (f'{child}/SKILL.md',)
-    if not p.is_file(): return False
-    for line in p.read_text(encoding='utf-8', errors='replace').splitlines():
-        try: c = (json.loads(line).get('message') or {}).get('content')
-        except (ValueError, AttributeError): continue
-        for b in c if isinstance(c, list) else []:
-            if not isinstance(b, dict): continue
-            if b.get('type') == 'tool_use':
-                i = b.get('input') if isinstance(b.get('input'), dict) else {}; words = ' '.join(str(v) for v in i.values()).replace('\\', '/')
-                if any(e in words for e in ends) or b.get('name') == 'Skill' and str(i.get('skill', '')).split(':')[-1] == child: asked.add(b.get('id'))
-            if b.get('type') == 'tool_result' and b.get('tool_use_id') in asked and not b.get('is_error'): return True
-    return False
+    x = r.steps(name)
+    if not x: return False
+    asked = {i for i, skill, words in x['asked'] if f'{child}/SKILL.md' in re.sub(r'[\\/]+', '/', words) or skill.split(':')[-1] == child}
+    return any(i in asked for i, _ in x['got'])
 
 
 def block(say, *steps, **k):

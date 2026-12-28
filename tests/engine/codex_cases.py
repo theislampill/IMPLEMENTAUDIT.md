@@ -1,0 +1,84 @@
+"""Runs on made-up Codex logs, by the record shapes of real ones (0.177 to 0.180). Real commands, each as its own process."""
+import json, pathlib, re, subprocess, sys, time
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import flow
+from flow import HERE, P
+sys.path.insert(0, str(HERE)); import hostlog
+
+ME = '01a20000-0000-7000-8000-0000000000aa'
+
+
+class C(P):
+    """The same moves as in flow.P, written the way Codex writes them."""
+    def __init__(self, base, name):
+        self.n = 0; self.ids = {}; self.day = base / name / 'codex/sessions/2026/12/28'; self.day.mkdir(parents=True, exist_ok=True); self.top = self.day / f'rollout-2026-12-28T10-00-00-{ME}.jsonl'
+        self.put(self.top, 'session_meta', id=ME, session_id=ME, cwd='x', cli_version='0.180.0')
+        super().__init__(base, name, sid=ME); self.log = self.top; self.owner('Please do the work'); self.env['CODEX_HOME'] = str(base / name / 'codex')
+
+    def put(self, f, kind, **p):
+        with open(f, 'a', encoding='utf-8') as h: h.write(json.dumps(dict(timestamp='2026-12-28T10:00:00Z', type=kind, payload=p), ensure_ascii=False) + '\n')
+
+    def rec(self, **r): pass
+
+    def owner(self, t, who='user'): self.put(self.top, 'response_item', type='message', role='user', content=[dict(type='input_text', text=t)], internal_chat_message_metadata_passthrough=dict(content_item_metadata=[dict(provenance=dict(type=who))]))
+
+    def compact(self): self.n += 1; self.put(self.top, 'compacted', compaction_response_id=f'resp_{self.n}', message='')
+
+    def spawn(self, name, done=False, says='PASS, looked at it'):
+        self.n += 1; c = f'call_{self.n}'; kid = f'01a2b981-0000-7000-8000-{self.n:012d}'; f = self.day / f'rollout-2026-12-28T10-01-{self.n:02d}-{kid}.jsonl'; self.ids[name] = f
+        self.put(self.top, 'response_item', type='function_call', name='spawn_agent', call_id=c, arguments=json.dumps(dict(task_name=name, message='gAAAAB' + 'x' * 300, fork_turns='none')))
+        self.put(self.top, 'response_item', type='function_call_output', call_id=c, output=json.dumps(dict(task_name='/root/' + name)))
+        self.put(f, 'session_meta', id=kid, parent_thread_id=ME, agent_path='/root/' + name); self.put(f, 'event_msg', type='task_started', turn_id='t'); self.put(f, 'turn_context', model='gpt-x')
+        if done: self.back(name, says)
+        return name
+
+    def back(self, name, says='PASS, looked at it'): self.put(self.ids[name], 'event_msg', type='task_complete', last_agent_message=says)
+
+    def used(self, name, words, answer, code=0):
+        self.put(self.ids[name], 'response_item', type='custom_tool_call', call_id='u1', name='exec', input=words); self.put(self.ids[name], 'response_item', type='custom_tool_call_output', call_id='u1', output=[dict(type='input_text', text=json.dumps(dict(exit_code=code, output=answer)))])
+
+    def run(self, *a, **env): return subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(self.cwd), '--session', self.sid, *a], capture_output=True, text=True, encoding='utf-8', env=dict(self.env, **env), timeout=50)
+
+    def name(self, text): return re.search(r'name \(task_name\) is "(\w+)"', text)[1]
+
+
+def c140_codex_way(b):
+    """The golden path on Codex: the log is found by the session number, the engine says how each helper has to be called, and takes no other"""
+    p = C(b, 'c140'); p.plain = True; r = p.ok('open', 'R1', '--title', 'the trial'); assert r['log'] == 'known', r
+    p.no('letters and digits only', 'task', 'T-1', '--title', 'one more look', '--reads-only'); p.task('T1'); p.task('T2'); p.task('T10')
+    p.no('no helper do_task_t1', 'start', 'T1', '--worker', 'do_task_t1'); p.spawn('do_task_t10'); p.no('not started for this', 'start', 'T1', '--worker', 'do_task_t10'); p.ok('start', 'T10', '--worker', 'do_task_t10')
+    p.spawn('do_task_t1'); r = p.ok('start', 'T1', '--worker', 'do_task_t1'); assert r['identity'] == 'HOST'; p.no('has not returned', 'return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('T1.txt'))
+    p.back('do_task_t1', 'done'); r = p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', 'T1.txt'); k = p.name(r['next']); assert k == 'check_t1', r
+    p.spawn('look_at_it', done=True); p.no('not started for this', 'accept', 'T1', '--by', 'look_at_it', '--reason', 'ok'); p.no('own work', 'accept', 'T1', '--by', 'do_task_t1', '--reason', 'ok')
+    p.spawn(k); p.no('has not returned', 'accept', 'T1', '--by', k, '--reason', 'ok'); p.back(k, 'FAIL, it is empty'); p.no('does not begin with PASS', 'accept', 'T1', '--by', k, '--reason', 'ok'); p.spawn(k + '_2', done=True); p.no('said FAIL', 'accept', 'T1', '--by', k + '_2', '--reason', 'ok')
+    p.ok('reject', 'T1', '--by', k, '--reason', 'it is empty'); p.spawn('do_task_t1_2', done=True); p.ok('start', 'T1', '--worker', 'do_task_t1_2'); p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', 'T1.txt'); p.spawn('check_t1_3', done=True); p.ok('accept', 'T1', '--by', 'check_t1_3', '--reason', 'ok'); p.ok('join', 'T1')
+    p.back('do_task_t10'); p.ok('return', 'T10', '--result', 'written', '--check', 'read it', '--file', p.file('T10.txt')); p.spawn('check_t10', done=True); p.ok('accept', 'T10', '--by', 'check_t10', '--reason', 'ok'); p.ok('join', 'T10')
+    p.spawn('do_task_t2', done=True); p.ok('start', 'T2', '--worker', 'do_task_t2'); p.ok('return', 'T2', '--result', 'written', '--check', 'read it', '--file', p.file('T2.txt')); p.spawn('check_t2', done=True); p.ok('accept', 'T2', '--by', 'check_t2', '--reason', 'ok'); p.ok('join', 'T2')
+    v = p.ok('status'); assert v['unrecorded'] == ['look_at_it', 'check_t1_2'], v; p.ok('helper', 'check_t1_2', '--purpose', 'SIDE', '--reason', 'its answer came after a FAIL'); p.ok('helper', 'look_at_it', '--purpose', 'SIDE', '--reason', 'a look'); k = p.name(p.no('last independent review', 'close')); assert re.fullmatch(r'audit_round_1_of_r1_version_[0-9a-f]{12}', k), k
+    p.spawn(k, done=True); p.ok('round', 'AUDIT', '--by', k); p.ok('close')
+
+
+def c141_codex_words(b):
+    """Codex: what the owner typed counts and what the app wrote does not; the owner's whole words must stand in the reader's answer; a pause; a compaction; a skill that was read"""
+    p = C(b, 'c141'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); at = ('--place', 'here', '--until', '2099-01-01'); p.owner('You may commit to main', who='harness'); g = ('grant', 'G1', '--action', 'commit', '--target', 'main', *at, '--quote')
+    p.no('did not write that', *g, 'You may commit to main'); p.owner('Yes, commit it to main, nothing else.'); t = p.no('word for word', *g, 'commit it to main'); assert p.name(t) == 'check_grant_g1' and 'commit main at here' in t, t
+    p.spawn('check_grant_g1', done=True, says='PASS, that is allowed'); p.no('did not hold the whole message', *g, 'commit it to main', '--by', 'check_grant_g1'); p.spawn('check_grant_g1_2', done=True, says='PASS. The owner wrote: "Yes, commit it to main, nothing else."'); p.ok(*g, 'commit it to main', '--by', 'check_grant_g1_2'); p.ok('may', 'commit', '--target', 'main', '--place', 'here')
+    p.compact(); v = p.ok('status'); assert v['owed'], v; k = 'audit_state_for_r1'; p.spawn(k); p.used(k, "text(await tools.exec_command({cmd:`cat C:\\\\x\\\\skills\\\\audit-state\\\\SKILL.md`}))", 'the text'); p.back(k, 'T1 is open'); p.no('never got an answer', 'resume', '--helper', k)
+    k += '_2'; p.spawn(k); p.used(k, 'cat /x/skills/audit-state/SKILL.md', json.dumps(dict(ready=['T1: start'], blocked=[]))); p.back(k, 'T1 is open, start it'); r = p.ok('resume', '--helper', k); assert 'LOAD=VERIFIED' in r['show_in_chat_now'], r
+    p.owner('pause'); assert hostlog.read(p.top)['pauses']; p.ok('pause'); assert 'paused' in p.no('paused', 'task', 'T9', '--title', 'one more look', '--reads-only')
+
+
+def c142_codex_damage(b):
+    """Codex: broken lines, a message without a mark, a missing helper log, an empty log, an interrupted helper, a big log in reasonable time"""
+    p = C(b, 'c142'); p.spawn('a1', done=True); p.spawn('a2'); p.put(p.ids['a2'], 'event_msg', type='turn_aborted'); p.spawn('a3', done=True); p.put(p.ids['a3'], 'event_msg', type='task_started'); p.spawn('a4', done=True); p.ids['a4'].unlink()
+    r = hostlog.read(p.top); assert r['known'] and r['codex'] and {k: v['status'] for k, v in r['finished'].items()} == dict(a1='completed', a2='killed') and set(r['agents']) == {'a1', 'a2', 'a3', 'a4'}, r
+    with open(p.top, 'a', encoding='utf-8') as h: h.write('{"type":"response_item","payload":{"type":"mess\n' * 3)
+    assert not hostlog.read(p.top)['known']
+    q = C(b, 'c142b'); q.put(q.top, 'response_item', type='message', role='user', content=[dict(type='input_text', text='commit it')]); assert not hostlog.read(q.top)['known']
+    e = q.day / 'empty.jsonl'; e.write_text(''); assert not hostlog.read(e)['known'] and hostlog.meta(e) == {}
+    z = C(b, 'c142c'); line = json.dumps(dict(type='response_item', payload=dict(type='reasoning', encrypted_content='x' * 60000))) + '\n'
+    with open(z.top, 'a', encoding='utf-8') as h: [h.write(line) for _ in range(1200)]
+    z.owner('Go on'); t = time.time(); r = hostlog.read(z.top); assert r['known'] and r['said'][-1][1] == 'Go on' and time.time() - t < 15, time.time() - t
+
+
+if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})

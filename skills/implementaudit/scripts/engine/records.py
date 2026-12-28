@@ -70,12 +70,12 @@ def appeal(r, against):
     if not against: return ''
     no = f'reviewer {against[-1]} said FAIL about exactly this version. Repair first, asking another reviewer does not remove it. '
     if len(against) > 1: return no + 'It is the second FAIL about it, there is no appeal'
-    order = f'audit-andon on the FAIL of {against[0]}'
+    order = f'audit-andon on the FAIL of {against[0].replace("_", " ") if r.log["codex"] else against[0]}'
     answer = hostlog.plain(r.log['finished'].get(against[0], {}).get('answer', '')).casefold()
     if not answer: return no + 'Its answer is not in the log of this session, so its objection cannot be judged here: repair, or ask the owner'
-    judged = {k: m[1].upper() for k, x in r.log['agents'].items() if order in x['text'] for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''), re.I)] if m}
+    judged = {k: m[1].upper() for k, x in r.log['agents'].items() if order.casefold() in x['text'].casefold() for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''), re.I)] if m}
     if 'FOUNDED' in judged.values(): return no + 'A helper judged the objection and found it right. That stands'
-    if any(answer in hostlog.plain(r.log['agents'][k]['text']).casefold() and r.s.one("select 1 from helpers h join andon n on n.run=h.run and n.id=h.andon where h.run=? and h.id=? and h.purpose='AUDIT_ANDON' and n.status='CLOSED'", r.id, k) for k in judged): return ''  # one and the same helper saw the whole answer, judged it, and stands in the record
+    if any(answer in hostlog.plain(r.log['agents'][k]['told']).casefold() and r.s.one("select 1 from helpers h join andon n on n.run=h.run and n.id=h.andon where h.run=? and h.id=? and h.purpose='AUDIT_ANDON' and n.status='CLOSED'", r.id, k) for k in judged): return ''  # one and the same helper saw the whole answer, judged it, and stands in the record
     return no + f'If the reviewer was plainly wrong: open an Andon, and a fresh helper judges the objection, not the work. Its order contains "audit-andon for <Andon>", "{order}" and the whole answer of the reviewer; UNFOUNDED or FOUNDED is its first word. After UNFOUNDED close the Andon and have the version reviewed afresh. This is possible once'
 
 
@@ -189,13 +189,13 @@ def c_grant(r, a):
         if (g['line'], g['session']) == (line, r.bound['session']) or g['revoked'] and line <= r.after(g['revoked_line'], g['revoked_in']): raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
     reader = ''
     if not a.forbid:  # what the words mean is no question for a program: somebody who did not ask for the permission reads them
-        ident(a.id); head = f'check grant: {a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
+        ident(a.id); head = f'check grant {a.id}' if r.log['codex'] else f'check grant: {a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); what = f'{a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
         if len(whole) > 3000: whole = whole[max(0, at - 1000):at + 2000]
-        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place, and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
+        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ({what}), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
         if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
         reader, _ = r.who(a.by, head, r.after(line, r.bound['session']), 'PASS')
         if reader != 'HOST': raise Refused('the app log cannot be read, a permission cannot be recorded')
-        if whole.casefold() not in hostlog.plain(r.log['agents'][a.by]['text']).casefold(): raise Refused(f'the order of helper {a.by} did not hold the whole message of the owner. Start a fresh one with the order as it was given')
+        if whole.casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the order of helper {a.by} did not hold the whole message of the owner. Start a fresh one with the order as it was given')
         no = [x for x in r.said_no(head, r.after(line, r.bound['session'])) if x != a.by]
         if no: raise Refused(f'helper {no[0]} read the same words and said FAIL. That stands: ask the owner')
         reader = a.by; r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the words for ' + a.id, task='', andon='')
@@ -251,7 +251,7 @@ def c_effect_end(r, a):
         if not a.by: raise Refused(f'a fresh helper looks first whether the old state is really back, then the same command with --by <agent id>. Its order:\n{order}\nBefore it was: "{u["before"]}"\nLook for yourself what is there now. Is that state back? PASS, FAIL or NONVERDICT (cannot judge) as the first word, and what you saw.')
         if a.by == 'governor': raise Refused('a fresh helper looks, not the main agent')
         if r.who(a.by, order, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, an undo cannot be confirmed')
-        if hostlog.plain(u['before']).casefold() not in hostlog.plain(r.log['agents'][a.by]['text']).casefold(): raise Refused(f'the order of helper {a.by} did not say what was there before. Start a fresh one with the order as it was given')
+        if hostlog.plain(u['before']).casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the order of helper {a.by} did not say what was there before. Start a fresh one with the order as it was given')
         no = [x for x in r.said_no(order, since) if x != a.by]
         if no: raise Refused(f'helper {no[0]} looked and said FAIL. That stands: effect-end {a.id} --status FAILED, then another undo')
         r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the undo of ' + u['id'], task='', andon=''); r.s.event('effect_reverted', run=r.id, id=u['id'], status='REVERTED')

@@ -49,6 +49,13 @@ Every option: `COMMAND --help`. Every state, what it means and what it may chang
 ## What the user sees
 Many answers hold `show_in_chat_now`: a short ini block and one sentence, made from what was just recorded. Put it into your next message as it stands, once, before you call the next command. Several answers in a row: show them together. Do not write such a block yourself and do not change one. `LOAD=UNVERIFIED` means that the app's log does not show the helper reading its skill.
 
+## On Codex
+The same commands, records and rules. Different is only what the app's log lets the engine see:
+- **The name of a helper carries its order**, because Codex stores the order itself unreadably. Each answer of the engine says which `task_name` a helper needs, such as `do_task_t1` or `check_t1`; a further one for the same thing gets `_2`, `_3`. The id of a helper in all commands is that name. Ids of tasks, runs, Andons and permissions have letters and digits only.
+- What an order had to hold word for word, such as the owner's message for a permission, the helper repeats in its answer. That is weaker than on Claude Code: nobody can see from the log how a question was put to a helper.
+- Give `--session <thread id>` if the command does not know it by itself.
+- If the app starts no hooks of this plugin, nothing holds you at the end of a turn: ask `status` yourself before you stop and after every compaction.
+
 ## Before, during, after
 Three different things. Do not take one for the other.
 - **Before: admission.** You ask first. `task` admits only work with a result, a checker, a consumer and room; `status` says what is ready; decide by it and only then start the helper. `start` refuses what is not ready, is held by another writer or exceeds the room. This is the way to work, and nobody enforces it from outside: the engine does not block the app from launching a helper.

@@ -58,6 +58,7 @@ engine/attacks.py	cases
 engine/flow.py	cases
 engine/groups.py	cases
 engine/more_cases.py	cases
+engine/codex_cases.py	cases
 engine/old_cases.py	cases
 eval-harness.test.sh	run
 evidence-anchoring.test.sh	run

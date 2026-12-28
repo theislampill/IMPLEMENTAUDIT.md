@@ -182,19 +182,12 @@ class Run:
         rows = [o['mark'] for o in self.s.all("select mark from compactions where run=? and session=? and status='OWED'", self.id, self.bound['session'])]
         return max([self.log['compactions'].get(m, self.bound['since']) for m in rows + [m for m in self.log['compactions'] if self.log['compactions'][m] > self.bound['since']]] or [self.bound['since']])
 
+    def steps(self, name):
+        return hostlog.steps(self.log['files'].get(name) if self.log['codex'] else pathlib.Path(self.bound['log']).with_suffix('') / 'subagents' / f'agent-{name}.jsonl')
+
     def helper_saw(self, name):
         """What "status" really showed this helper, from its own log. None: that log is not there."""
-        p = pathlib.Path(self.bound['log']).with_suffix('') / 'subagents' / f'agent-{name}.jsonl'
-        if not p.is_file(): return None
-        out = ''
-        for line in p.read_text(encoding='utf-8', errors='replace').splitlines():
-            try: c = (json.loads(line).get('message') or {}).get('content')
-            except (ValueError, AttributeError): continue
-            for b in c if isinstance(c, list) else []:
-                if isinstance(b, dict) and b.get('type') == 'tool_result' and not b.get('is_error'):
-                    t = b.get('content'); t = t if isinstance(t, str) else '\n'.join(x.get('text', '') for x in t or [] if isinstance(x, dict))
-                    if '"ready"' in t and '"blocked"' in t: out += t
-        return out
+        x = self.steps(name); return None if x is None else ''.join(t for _, t in x['got'] if '"ready"' in t and '"blocked"' in t)
 
     def stale(self, t, no): return [w for _, w in self.moved(t, no)]
 
@@ -427,13 +420,7 @@ class Run:
 
     def model(self, name):
         """Model that the app wrote into the log of this helper."""
-        p = pathlib.Path(self.bound['log']).with_suffix('') / 'subagents' / f'agent-{name}.jsonl'; out = []
-        if p.is_file():
-            for line in p.read_text(encoding='utf-8', errors='replace').splitlines():
-                try: m = (json.loads(line).get('message') or {}).get('model')
-                except (ValueError, AttributeError): continue
-                if isinstance(m, str) and m[:1] != '<' and m not in out: out.append(m)
-        return ', '.join(out) or 'unknown'
+        return ', '.join((self.steps(name) or {}).get('models', [])) or 'unknown'
 
     def pause(self):
         """A pause of the owner that was not handled yet, also if another message followed it."""
@@ -459,10 +446,11 @@ def do(a):
         chain = s.verify()  # every command: an emptied or edited table must never read as nothing open
         if a.cmd == 'verify': return dict(chain=chain, events=s.one('select count(*) n from events')['n'])
         if a.cmd == 'open':
-            path = a.log or (store.note('sessions', a.session) or {}).get('log')
+            path = a.log or (store.note('sessions', a.session) or {}).get('log') or hostlog.codex_log(a.session)
             if not path: raise Refused(f'session {a.session} is not known to the app. Leave --session out, in Claude Code the command knows it by itself. Elsewhere name the log of the session with --log')
-            if pathlib.Path(path).stem != a.session: raise Refused(f'{path} is not the log of session {a.session}')
-            log = hostlog.read(path)
+            if pathlib.Path(path).stem != a.session and hostlog.meta(path).get('id') != a.session: raise Refused(f'{path} is not the log of session {a.session}')
+            log = hostlog.read(path); a.codex = log['codex']
+            if a.codex and not re.fullmatch('[A-Za-z0-9]+', a.run): raise Refused(f'{a.run}: on Codex an id has letters and digits only, because the name of a helper carries it')
             with s.write():
                 if s.one('select 1 from sessions where session=?', a.session) and s.one("select 1 from sessions x join runs r on r.id=x.run where x.session=? and r.session=x.session and r.status='OPEN'", a.session): raise Refused('this session already has an open run. Work in it, or close it')
                 ident(a.run)
@@ -478,7 +466,7 @@ def do(a):
                 was = s.one('select x.session from runs r join sessions x on x.session=r.session and x.run=r.id where r.id=? and r.session<>?', a.run, a.session)
                 if was: left[a.run] = Run(s, was['session']).leave()
                 floor = 0 if not known else known['floor'] if known['run'] == a.run else min(s.one('select handled from sessions where session=?', a.session)['handled'], log['lines'])
-                s.event('session_moved' if known else 'session_bound', session=text(a.session, 'session'), host='claude-code', run=a.run, log=str(path), since=log['lines'], handled=log['lines'], floor=floor)
+                s.event('session_moved' if known else 'session_bound', session=text(a.session, 'session'), host='codex' if log['codex'] else 'claude-code', run=a.run, log=str(path), since=log['lines'], handled=log['lines'], floor=floor)
                 found = lambda run, how, d: s.event('item_added', run=run, id=f"takeover-{s.one('select count(*) n from events')['n']}", kind='FINDING', detail=how + '; '.join(d), source='comparison at takeover', status='OPEN', outcome='', task='', owner='', tracker='')
                 diff = (records.differences(s, a.run) if old else []) + left.pop(a.run, [])
                 for k, d in left.items():
@@ -495,7 +483,8 @@ def do(a):
             with s.write(): export.write(s, a.run, Run(s, a.session))
             others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
             return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks', **({'older_runs': o} if not old and (o := store.older(a.cwd or os.getcwd())) else {}))
-        r = Run(s, a.session)
+        r = Run(s, a.session); a.codex = r.bound['host'] == 'codex'
+        if a.codex and a.cmd in ('task', 'andon', 'grant', 'effect') and not re.fullmatch('[A-Za-z0-9]+', a.id): raise Refused(f'{a.id}: on Codex an id has letters and digits only, because the name of a helper carries it')
         if a.cmd == 'status': v = r.answer(); del v['tasks']; n = len(v['done']) - 20; v['done'] = [*([f'{n} earlier ones, see state.json'] if n > 0 else []), *v['done'][-20:]]; b = store.board(s.root); return dict(v, board=b) if b else v  # what is read at every step stays small, however long the history
         if a.cmd == 'export':
             with s.write(): return export.write(s, r.id, r)
@@ -592,7 +581,7 @@ def c_accept(r, a):
     if a.by == at['worker']: raise Refused('nobody accepts their own work')
     if at['exit_code'] not in ('0', 'none'): raise Refused(f'{a.id}: its check ended with {at["exit_code"]}. That is no pass, reject the attempt')
     moved, can, order, hold = r.again(a.id)
-    if moved and (hold or not can or a.by == 'governor' or order not in r.log['agents'].get(a.by, {}).get('text', '')): raise Refused('CHANGED since the return: ' + r.recheck(a.id, '')[1])
+    if moved and (hold or not can or a.by == 'governor' or order.casefold() not in r.log['agents'].get(a.by, {}).get('text', '').casefold()): raise Refused('CHANGED since the return: ' + r.recheck(a.id, '')[1])
     who, said = r.who(a.by, order, r.after(at['line'], at['session']), 'PASS')
     if r.noes(a.id): raise Refused('; '.join(r.noes(a.id)))
     if at['asked_model'] and not all(at['asked_model'].casefold() in m.casefold() for m in at['model'].split(', ')):
@@ -677,7 +666,7 @@ def c_replace(r, a):
     if not r.s.one("select 1 from andon where run=? and task=? and status='OPEN'", r.id, a.id): raise Refused(f'{a.id}: a task is replaced only out of an open Andon')
     if a.by == 'governor': raise Refused('a different helper has to check the replacement: its order says "check ' + a.id + '" and names ' + ', '.join(a.into))
     if r.who(a.by, 'check ' + a.id, r.bound['since'], 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, a replacement cannot be checked now')
-    lost = [n for n in a.into if not re.search(rf'(?<![\w.-]){re.escape(n)}(?![\w-]|\.\w)', r.log['agents'][a.by]['text'])]
+    lost = [n for n in a.into if not re.search(rf'(?<![\w.-]){re.escape(n)}(?![\w-]|\.\w)', r.log['agents'][a.by]['told'])]
     if lost: raise Refused(f'the order of helper {a.by} does not name {", ".join(lost)}, so nobody checked that they cover {a.id}')
     no = r.said_no('check ' + a.id, r.bound['since'], a.into)
     if no: raise Refused(f'helper {no[0]} said FAIL about replacing {a.id} by {", ".join(a.into)}. That stands: add what is missing as a further task and have the new set checked, or ask the owner (wait --kind QUESTION)')
@@ -785,7 +774,7 @@ def exit_code(v):
 
 
 def parser():
-    p = argparse.ArgumentParser(prog='run.py', allow_abbrev=False); p.add_argument('--cwd', default=os.getcwd()); p.add_argument('--session', default=os.environ.get('IA_SESSION') or os.environ.get('CLAUDE_CODE_SESSION_ID'))
+    p = argparse.ArgumentParser(prog='run.py', allow_abbrev=False); p.add_argument('--cwd', default=os.getcwd()); p.add_argument('--session', default=os.environ.get('IA_SESSION') or os.environ.get('CLAUDE_CODE_SESSION_ID') or os.environ.get('CODEX_THREAD_ID'))
     q = p.add_subparsers(dest='cmd', required=True)
     def add(n, *pos, **opt):
         x = q.add_parser(n, allow_abbrev=False, help=COMMANDS[n], description=COMMANDS[n]); x.add_argument('--session', default=argparse.SUPPRESS)
@@ -823,10 +812,10 @@ def main(argv=None):
             see = safe if k in PLAIN else text
             if isinstance(v, str): setattr(a, k, see(v, k))
             elif isinstance(v, list): setattr(a, k, [see(x, k) for x in v])
-        out = do(a); print(json.dumps(out, ensure_ascii=False, indent=1))
+        out = do(a); out = hostlog.codex_words(out) if getattr(a, 'codex', False) else out; print(json.dumps(out, ensure_ascii=False, indent=1))
         if out.get('refused'): print('REFUSED:', out['refused'], file=sys.stderr); return 1  # recorded as a rejected attempt, and no success
         return 0
-    except Refused as e: print('REFUSED:', e, file=sys.stderr); return 1
+    except Refused as e: print('REFUSED:', hostlog.codex_words(str(e)) if getattr(a, 'codex', False) else e, file=sys.stderr); return 1
     except FileNotFoundError: print(' '.join(filter(None, ('REFUSED: this project has no run. First: run.py open.', store.older(a.cwd or os.getcwd())))), file=sys.stderr); return 1
     except Broken as e: print('CANNOT CHECK:', e, file=sys.stderr); return 2
 
