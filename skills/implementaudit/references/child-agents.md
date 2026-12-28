@@ -70,64 +70,27 @@ context. Like every child agent, the cold reviewer is non-authoritative:
 the disposition gates readiness, while mutation and closure stay with the
 main governed run.
 
-A new cold-review disposition records `cold-review: disposition: <token> |
-attestation: <run-root-relative-report> | base_sha: <40-hex> | head_sha:
-<40-hex>` in `STATE.md`. The cited report uses the `Reviewer attestation`
-header from `templates/child-agent-report.md`,
-including reviewer identity, #87's canonical `requested_model` / `actual_model`
-pair, authoring-context reuse, other-reviewer visibility, and full base/head
-SHAs. The report has exactly `Report state: FINAL`, ends with one exact gate
-token matching STATE, and binds its model pair to STATE's canonical
-`model-identity:` row. PASS requires equal requested/actual identity with bound
-claims. Its SHAs match STATE, resolve as distinct commits, and place base before
-head. A disposition without that proof does not discharge Stage 6.i.
-`authoring_context_reuse: yes` labels useful self-critique evidence; it does not
-satisfy the independent gate. Legacy roots with no prospective `cold-review:`
-row remain valid.
+In a governed run this is `round PLAN` for a plan and `round REVIEW` for a
+part (`references/engine.md`). `status` gives the exact order for the reviewer
+and the engine reads the answer from the app's own log: PASS lets work start,
+GAP-REVISE and BLOCKED are FAIL, OWNER DECISION is an `item --kind DECISION`.
+Self-critique by the author is useful evidence; it is not this gate. Written
+reviews use `templates/child-agent-report.md` and end with `Report state: FINAL`.
 
-When a reviewer returns no verdict, record `predecessor_failure_origin` from
-the existing Andon classes and whether the cause is content-deterministic or
-transient. `REVIEWER_RUNTIME_NON_VERDICT` does not consume the substantive
-verdict: its provisional findings remain provisional and travel into the
-successor packet. After a content-deterministic packet refusal, do not reissue
-an unaltered packet; record a `transport-infrastructure` Andon occurrence plus
-the packet attempt, contained scope file, verified digest, and material
-`packet_alteration`. The occurrence resolves only from STATE's canonical
-`## Andon log`, never from an arbitrary matching table. Each packet exposes one
-exact `review-packet-scope:` row;
-the checker accepts only inspectable scope narrowing, technique rewording, or
-an inline-to-reference evidence transition, not whitespace, metadata, or an
-unrelated-section digest change. The first successor also binds the refused
-predecessor packet's contained file/digest, so deterministic attempt 1 must be
-materially different; later attempts compare to the preceding successor. A
-transient channel failure may
-retry the materially identical packet. Independence attests context separation,
-not reviewer infallibility: when a reviewer corrects a defective probe and then
-finishes the review, the attestation remains valid.
+A reviewer that could not judge says NONVERDICT (`REVIEWER_RUNTIME_NON_VERDICT`
+in a written report). It does not consume the substantive verdict: nothing is
+accepted and nothing is held against the work. Its findings stay provisional and
+go into the order of the next reviewer. Find out whether the cause was the order
+itself or a passing fault of the channel. After a refusal caused by the content
+of the order, do not send the same order again: narrow it, word it differently
+or point to the evidence instead of quoting it. After a passing fault the same
+order may be sent again. Independence means a separate context, not a reviewer
+without errors: when a reviewer corrects a defective probe and then finishes the
+review, the review stays valid.
 
-The repo-side checker consumes the report's exact `successor-review:` row for
-each attempt. Runtime non-verdicts also use the exact `lane-status: status:
-REVIEWER_RUNTIME_NON_VERDICT | ... | predecessor_occurrence: <oN> |
-provisional_findings: <safe-file.md#heading refs> |
-substantive_verdict_consumed: no` row. The cited occurrence must resolve to the
-transport Andon, and every finding reference resolves to a contained unique
-heading whose first nonblank child is `finding-record: id: <heading> | status:
-provisional`. The same-occurrence successor carries the exact references before
-replacement.
-
-Whenever either exact row exists in a live run root, the shipped
-`validate-run-root.sh` invokes the repository checker from the validator's own
-source tree with `--run-root`; it never substitutes a same-named checker from
-the run-root checkout. Absence or failure is fail-closed. Calling the mode only
-from tests does not discharge the live gate.
-
-The required completed-compaction/resume audit-state route in `continuity.md`
-retains its execution obligation when currentness/epoch is unresolved. Its bound
-capsule preserves occurrence identity, physical/source evidence, observation
-scope/cutoff, reservation/result, accepted witness or absence, uncovered
-successors, historical refusals and supported retry. Child return is evidence;
-it cannot consume another occurrence or discharge currentness. This adds no
-new child, router, store or lifecycle owner.
+A helper that checks, reviews or judges gets what it needs in its order. It does
+not read what other reviewers said and does not take part in discussions about
+the work, or its verdict is no longer independent.
 
 ## Specialist loops
 
@@ -211,52 +174,36 @@ external-state gates per unit.
 
 ### Work-conserving ready-cell frontier
 
-Maintain a ready-cell frontier for a materially decomposable run. Derive the
-unfinished implementation, research, verification, review, documentation,
-package, publication, and acceptance cells only as deeply as needed to expose
-their dependency, read, write, acceptance, resource, authority, and
-composed-only boundaries. Classify cells as ready, waiting on a named
-dependency, conflicting/serial, or final-composed-only. A shared issue,
-milestone, PR train, runtime owner, package, or eventual public surface does not
-create a dependency without an overlapping current cell.
+Maintain a ready-cell frontier for a materially decomposable run. In a governed
+run the engine keeps it: `task` admits each piece with its needs, files, checker
+and consumer, and `status` says what is ready, running, waiting or blocked and
+how much room is left. Do not keep a second list and do not work it out by hand.
+Cut the work only as deeply as needed to show real dependencies and shared
+files. A shared issue, milestone, package or owner is no dependency.
 
-At initial dispatch, execute worthwhile ready cells when host capacity,
-rollback margin, and any positive operator-supplied ceiling permit;
-independence is known; and their expected engineering or information value
-exceeds dispatch and reconciliation cost. Keep the named join point. Unknown
-independence, shared write/acceptance/resource authority, and irreversible
-external effects serialise only the affected cell.
+At initial dispatch, execute worthwhile ready cells side by side, up to the room
+there is and any positive operator-supplied ceiling, when their value exceeds
+the cost of handing out and joining. Unknown independence and
+shared write/acceptance/resource authority serialise only the affected cells.
 
-Recompute after a material scheduling transition: a cell completes or blocks;
-review, verification, hosted CI, Pages, or external readback begins or ends; a
-parent or write set freezes; capacity changes; owner, source, scope, authority,
-or a mutation family changes; a conflict or dependency appears or disappears;
-a cell becomes composed-only; or new evidence changes the topology. Reconcile
-authority and boundaries before dispatch. An unchanged reminder or status
-message never redispatches work. Partition each governed cell once, from
-current evidence, as DONE, ACTIVE, READY, or BLOCKED; READY needs satisfied
-dependencies. Unknown, stale, duplicate, or
-missing state prevents dispatch. Before dispatch, expose:
-`DONE + ACTIVE + READY + BLOCKED = population`;
-`capacity = 0 at ceiling 0, host if absent, else min(host, ceiling)`;
-`free = max(0, capacity - ACTIVE)`; `dispatch = min(READY, free)`.
-Use deterministic tooling, not model estimates; ungrounded terms require
-reacquisition or serial execution.
-Completion reconciles; never infer other ACTIVE=0.
+1. Before dispatch, expose what `status` says: work that came back is checked and
+   joined first, then what is ready, never more than there is room for.
+2. Recompute after a material scheduling transition: something returned, failed,
+   was joined, reopened, or changed its cause; room, scope or permission changed.
+   Ask `status` again; it derives everything anew each time.
+3. An unchanged reminder or status message never starts work a second time.
+4. Unknown, stale or missing state prevents dispatch. Completion of one helper
+   says nothing about the others: never infer other ACTIVE=0.
 
-Ready-cell host capacity schedules already-authorised executor cells; it does not
-establish semantic retry eligibility or substitute for deadline/queue-age
-policy, downstream capacity, or recovery headroom. Host/free slots and queue
-depth alone cannot authorise retry, recovery, or redispatch. The definitive
-untriggered local cheap path stays serial and creates no ready or retry queue.
-It requires canonical `NOT_STARTED`, no semantic retry eligibility, and zero
-requested work, deadline, queue-age, downstream, and recovery fields.
+Free room schedules work that is already permitted. It does not establish
+semantic retry eligibility, deadline/queue-age policy, downstream capacity or
+recovery headroom, and free places alone cannot authorise retry, recovery, or
+redispatch.
 
-Use the serial cheap path for fewer than three material units, one ready cell,
-a strict dependency chain, unavailable concurrency, or when
-coordination would cost more than the work. Do not create a
-ready-queue artefact, mandatory child lane, minimum agent count, utilisation
-target, dashboard, or artificial split for that path.
+Use the serial cheap path for fewer than three material units, one ready cell, a
+strict chain, no concurrency, or when coordination would cost more than the work.
+The local cheap path stays serial. Create no ready-queue artefact, minimum agent
+count, utilisation target, dashboard, or artificial split for it.
 
 Specialist lanes cover:
 
@@ -275,7 +222,7 @@ statement that it does not authorize mutation or closure by itself.
 
 Before acquiring browser tabs, containers, listeners, temp roots, worktrees,
 or similar external resources, each lane records the owned resource identity
-and cleanup boundary in the run root. If the lane is interrupted, the residue
+and cleanup boundary (`job` in a governed run). If the lane is interrupted, the residue
 must remain enumerable and be classified as present, absent, partial, cleaned,
 or unknown. An undeclared resource is not silently inferred from process state.
 
