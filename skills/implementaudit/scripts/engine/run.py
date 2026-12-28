@@ -3,7 +3,7 @@ Free text is never read for meaning: only empty and placeholder text is refused.
 import argparse, ast, datetime, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import export, hostlog, records, store
-from basic import digest, ident, linked, member, names, now, ordinary, sha, text, when, whole
+from basic import digest, ident, linked, member, one_name, names, now, ordinary, safe, sha, text, when, whole
 from store import Broken, Refused
 
 def imports(rel, body):
@@ -55,6 +55,7 @@ def path_name(v):
     if v.startswith('@'): return '@' + ident(v[1:]).casefold()  # a shared thing that is no file: a port, a database, a device
     p = os.path.normpath(text(v, 'writes')).replace('\\', '/')
     if p.startswith(('../', '/')) or p == '..' or ':' in p: raise Refused(f'{v} is outside the project')
+    one_name(p)
     return p
 
 
@@ -76,7 +77,7 @@ class Run:
         if self._log is None:
             self._log = hostlog.read(self.bound['log'])
             # the app only appends. Shorter than it already was: something was taken out, so nothing in it proves anything
-            seen = max(self.bound['since'], self.bound['handled'], self.s.one("select coalesce(max(line),0) n from attempts where run=? and identity='HOST' and worker<>'governor'", self.id)['n'] if self.s.one('select count(*) n from sessions where run=?', self.id)['n'] == 1 else 0)
+            seen = max(self.bound['since'], self.bound['handled'], self.s.one("select coalesce(max(line),0) n from attempts where run=? and session=? and identity='HOST' and worker<>'governor'", self.id, self.bound['session'])['n'])
             if self._log['lines'] < seen: self._log['known'] = False
         return self._log
 
@@ -126,12 +127,26 @@ class Run:
         """Helpers that said FAIL about what stands now, and nobody recorded it as that."""
         p, q = records.pin(self), records.pin(self, 'PLAN')
         out = [f'helper {x} said FAIL about exactly this version and it is not recorded as a round' for k in ('plan', 'review', 'audit') for x in self.said_no(k + ' round', self.bound['since'], (q if k == 'plan' else p,)) if not self.s.one('select 1 from rounds where run=? and helper=?', self.id, x)]
-        return out + [f'helper {x} said FAIL about attempt {t["no"]} of {t["task"]} and it is not recorded as a rejection' for t in self.s.all("select task,no,line from attempts where run=? and status in('RETURNED','ACCEPTED')", self.id) for x in self.said_no('check ' + t['task'], max(t['line'], self.bound['since']))]
+        return out + [w for t in self.s.all("select task from attempts where run=? and status in('RETURNED','ACCEPTED','JOINED') order by rowid", self.id) for w in self.noes(t['task'])]
+
+    def noes(self, t):
+        """A FAIL about the present attempt stands, whoever asks another helper afterwards."""
+        a = self.s.one("select * from attempts where run=? and task=? order by no desc limit 1", self.id, t)
+        return [f'helper {x} said FAIL about attempt {a["no"]} of {t}. That stands: ' + (f'reject {t} --by {x}, then a new attempt' if a['status'] == 'RETURNED' else f'reopen {t}') for x in self.said_no('check ' + t, self.after(a['line'], a['session']))]
+
+    def against(self, t):
+        """All that keeps a finished piece from counting: the same for the join, for work that is confirmed again, and for the close."""
+        wait = self.unmet(t, 'needs') + self.unmet(t, 'effect') + self.parts(t); n = self.s.one("select id from andon where run=? and task=? and status='OPEN'", self.id, t)
+        return ([f'cannot be joined before {", ".join(wait)}'] if wait else []) + ([f'Andon {n["id"]} of {t} is still open. Say first how it was settled: andon-close'] if n else []) + ([f'waits for {self.asked(t)}: wait-close first'] if self.asked(t) else []) + self.noes(t)
 
     def leave(self):
         """Another session or run goes on. What this session's log still says is written down now; later words in it belong to something else."""
         self.s.event('session_handled', session=self.bound['session'], handled=max(self.bound['handled'], self.log['lines']) if self.log['known'] else 1 << 40)
         return self.denied() if self.log['known'] else [f'the app log of session {self.bound["session"]} cannot be read. What its reviewers said is unverified']
+
+    def after(self, line, session):
+        """A line number means something only in the log of its own session. All that this session's log shows since it took the run comes after what others recorded."""
+        return max(line, self.bound['since']) if session == self.bound['session'] else self.bound['since']
 
     def busy(self, order, after=0):
         """Helpers started with this order that have not returned."""
@@ -193,7 +208,7 @@ class Run:
             if st == 'RUNNING' and a['worker'] in self.log['finished']: item = ('ready', f"{t['id']}: helper {a['worker']} has ended ({self.log['finished'][a['worker']]['status'] or 'no status'}), record its return or its loss")
             elif st == 'RUNNING' and a['worker'] != 'governor' and self.log['known'] and a['worker'] not in self.log['agents']: item = ('ready', f"{t['id']}: helper {a['worker']} is not in this session, record its return or its loss")
             elif st == 'RUNNING': item = ('running' if a['worker'] != 'governor' else 'ready', f"{t['id']}: attempt {a['no']} by {a['worker']} is under way")
-            elif st == 'RETURNED' and self.busy('check ' + t['id'], a['line']): checking += self.busy('check ' + t['id'], a['line']); item = ('running', f"{t['id']}: {checking[-1]} is checking attempt {a['no']}")
+            elif st == 'RETURNED' and self.busy('check ' + t['id'], self.after(a['line'], a['session'])): checking += self.busy('check ' + t['id'], self.after(a['line'], a['session'])); item = ('running', f"{t['id']}: {checking[-1]} is checking attempt {a['no']}")
             elif st == 'RETURNED': item = ('ready', f"{t['id']}: check the return of attempt {a['no']}")
             elif st == 'ACCEPTED' and last: item = ('blocked', f"{t['id']}: is accepted, its last step waits for {', '.join(last)}")
             elif st == 'ACCEPTED' and wait and not (wait['probe'] and now() >= wait['probe']): item = ('waiting', f"{t['id']}: is accepted, then {wait['kind']} {wait['detail']}")
@@ -269,7 +284,7 @@ class Run:
     def outdate(self, t):
         """Everything finished that was built on t has to be looked at again. The rest stays valid."""
         rows = self.s.all("with recursive e(a,b) as (select task,needs from edges where run=?1 and kind in('needs','effect') union select parent,id from tasks where run=?1 and parent is not null), w(a) as (select a from e where b=?2 union select e.a from w join e on e.b=w.a) select x.id from w join tasks x on x.run=?1 and x.id=w.a where x.status='DONE'", self.id, t)
-        for x in rows: self.s.event('task_status', run=self.id, id=x['id'], status='OUTDATED', reason=f'{t}, on which it was built, changed', mark=self.log['lines'])
+        for x in rows: self.s.event('task_status', run=self.id, id=x['id'], status='OUTDATED', reason=f'{t}, on which it was built, changed', mark=self.log['lines'], mark_in=self.bound['session'])
         return [x['id'] for x in rows]
 
     def model(self, name):
@@ -315,7 +330,7 @@ def do(a):
                 ident(a.run)
                 old = s.one('select status from runs where id=?', a.run)
                 if old and old['status'] == 'CLOSED': raise Refused('this run is closed, choose another id')
-                if not old: s.event('run_opened', id=a.run, title=text(a.title, 'title'), status='OPEN', room=a.room, session=a.session)
+                if not old: s.event('run_opened', id=a.run, title=a.title, status='OPEN', room=a.room, session=a.session)
                 if not old and any(p.exists() for p in (export.folder(s, a.run),)): raise Refused(f'there are already records under the name {a.run}, choose another id')
                 if old and a.state and not s.one('select 1 from handoffs where run=? and state=?', a.run, a.state): raise Refused('no handover with this state belongs to the run')
                 known = s.one('select x.*,r.status,r.session owner from sessions x join runs r on r.id=x.run where x.session=?', a.session)
@@ -345,7 +360,9 @@ def do(a):
         if a.cmd == 'export': return export.write(s, r.id)
         if a.cmd == 'plan': return dict(done='plan', **CMD['plan'](r, a))
         with s.write():
-            r.live(a.cmd); drift = export.drift(s, r.id); out = CMD[a.cmd](r, a) or {}; export.write(s, r.id)
+            r.live(a.cmd); drift = export.drift(s, r.id); out = CMD[a.cmd](r, a) or {}
+        try: export.write(s, r.id)
+        except (Refused, OSError) as e: out['export'] = f'NOT WRITTEN: {e}. The change itself is recorded, do not repeat it'
         if a.cmd == 'close': s.backup()
         if drift: out['warning'] = f'{drift} did not match the database. Editing the export changes nothing, it was written again'
         return dict(done=a.cmd, **out)
@@ -359,8 +376,8 @@ def c_task(r, a):
         if not getattr(a, f): raise Refused(f'{a.id} is not admitted: --{f} is missing')
     if bool(a.writes) == bool(a.reads_only): raise Refused(f'{a.id}: name every file or folder it writes (--writes), or say --reads-only')
     if a.parent and r.task(a.parent)['status'] != 'OPEN': raise Refused(f'{a.parent} is {r.task(a.parent)["status"]}, it takes no new parts')
-    r.s.event('task_added', run=r.id, id=a.id, parent=a.parent, goal=text(a.goal, 'goal'), minutes=max(a.minutes, 0), budget=a.budget, mark=0, title=text(a.title, 'title'), required=0 if a.optional else 1, target=text(a.target, 'target'), checker=text(a.checker, 'checker'),
-              consumer=text(a.consumer, 'consumer'), capacity=text(a.capacity, 'capacity'), status='OPEN', reason=text(a.optional, 'reason for optional') if a.optional else '')
+    r.s.event('task_added', run=r.id, id=a.id, parent=a.parent, goal=a.goal, minutes=max(a.minutes, 0), budget=a.budget, mark=0, mark_in='', title=a.title, required=0 if a.optional else 1, target=a.target, checker=a.checker,
+              consumer=a.consumer, capacity=a.capacity, status='OPEN', reason=a.optional or '')
     for p in sorted({path_name(x) for x in a.writes or []}): r.s.event('write_named', run=r.id, task=a.id, path=p)
     for c in a.criterion or []:
         k, _, d = c.partition('='); r.s.event('criterion_added', run=r.id, task=a.id, id=ident(k.strip()), detail=text(d, 'criterion'))
@@ -387,7 +404,7 @@ def c_start(r, a):
     if why: raise Refused(f'{a.id} {why}')
     who = r.who(a.worker, 'task ' + a.id)[0]
     rest = [x['id'] for x in r.s.all("select t.id from tasks t join attempts x on x.run=t.run and x.task=t.id where t.run=? and t.goal<>? and x.status in('RETURNED','ACCEPTED')", r.id, t['goal'])]
-    r.s.event('attempt_started', run=r.id, task=a.id, no=last['no'] + 1 if last else 1, worker=a.worker, identity=who, status='RUNNING', result='', check_text='', line=r.log['lines'], answer='', checker='', checker_identity='', reason='', model='unknown', asked_model=text(a.model, 'model') if a.model else '', despite='', exit_code='')
+    r.s.event('attempt_started', run=r.id, task=a.id, no=last['no'] + 1 if last else 1, worker=a.worker, identity=who, status='RUNNING', result='', check_text='', line=r.log['lines'], session=r.bound['session'], answer='', checker='', checker_identity='', reason='', model='unknown', asked_model=a.model or '', despite='', exit_code='')
     return dict(identity=who, **(dict(warning=f'finish first: {", ".join(rest)} of another goal is not joined yet') if rest else {}))
 
 
@@ -403,13 +420,13 @@ def c_return(r, a):
     for k in files:
         for task, path, who in r.writers(a.id):
             if same(k, path) and not any(same(k, m) for m in mine): raise Refused(f'{k} is in the hands of {task}{who}, {a.id} never said that it writes there')
-    found, dark = check_files(r.root, text(a.check, 'check'))
+    found, dark = check_files(r.root, a.check)
     for x in a.expect or []:
         f, _, want = x.partition('='); p = files.get(member(r.root, f.strip()).relative_to(r.root.resolve()).as_posix())
         if not p or not want.strip() or want.strip().encode() not in p[0].read_bytes(): raise Refused(f'{f}: "{want.strip()}" does not stand in this result file')
     for k, p in found.items(): files.setdefault(k, (p, 'check'))
     for k, (p, role) in files.items(): r.s.event('evidence_added', run=r.id, task=a.id, no=at['no'], path=k, sha256=sha(p) if role == 'result' else digest(r.root, k), role=role, superseded='')
-    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='RETURNED', result=text(a.result, 'result'), check_text=text(a.check, 'check'), exit_code=a.exit, model='governor' if at['worker'] == 'governor' else r.model(at['worker']))
+    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='RETURNED', line=r.log['lines'], session=r.bound['session'], result=a.result, check_text=a.check, exit_code=a.exit, model='governor' if at['worker'] == 'governor' else r.model(at['worker']))
     return dict(watched=sorted(files), **(dict(not_followed=dark) if dark else {}))
 
 
@@ -428,57 +445,49 @@ def c_accept(r, a):
     at = r.attempt(a.id, ('RETURNED',))
     if a.by == at['worker']: raise Refused('nobody accepts their own work')
     if at['exit_code'] not in ('0', 'none'): raise Refused(f'{a.id}: its check ended with {at["exit_code"]}. That is no pass, reject the attempt')
-    who, said = r.who(a.by, 'check ' + a.id, at['line'], 'PASS', a.despite)
-    no = r.said_no('check ' + a.id, at['line'])
-    if no: raise Refused(f'helper {no[0]} said FAIL about this attempt. That stands: reject {a.id} --by {no[0]}, then a new attempt')
+    who, said = r.who(a.by, 'check ' + a.id, r.after(at['line'], at['session']), 'PASS', a.despite)
+    if r.noes(a.id): raise Refused('; '.join(r.noes(a.id)))
     bad = r.stale(a.id, at['no'])
     if bad: raise Refused('CHANGED since the return: ' + ', '.join(bad))
     if at['asked_model'] and not all(at['asked_model'].casefold() in m.casefold() for m in at['model'].split(', ')):
         begun = r.s.seqs('attempt_started', run=r.id, task=a.id, no=at['no'])[-1]; about = [n['id'] for n in r.s.all('select id,class from andon where run=? and task=?', r.id, a.id) if 'model' in n['class'].casefold()]
         if not any(q > begun for n in about for q in r.s.seqs('andon_opened', run=r.id, id=n)): raise Refused(f'{a.id} was to be done by {at["asked_model"]}, the app says {at["model"]}. Open an Andon with --class model for this attempt first')
     judge(r, a, at, said)
-    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='ACCEPTED', checker=a.by, checker_identity=who, answer=said, reason=text(a.reason, 'reason'), despite=text(a.despite, 'despite') if a.despite else '')
+    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='ACCEPTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason, despite=a.despite or '')
     return dict(checker_identity=who)
 
 
 def c_reject(r, a):
     at = r.attempt(a.id, ('RETURNED',))
     if a.by == at['worker']: raise Refused('nobody judges their own work')
-    who, said = r.who(a.by, 'check ' + a.id, at['line'], 'FAIL')
-    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', checker=a.by, checker_identity=who, answer=said, reason=text(a.reason, 'reason'))
+    who, said = r.who(a.by, 'check ' + a.id, r.after(at['line'], at['session']), 'FAIL')
+    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason)
     n = r.s.one("select count(*) n from attempts where run=? and task=? and status='REJECTED'", r.id, a.id)['n']
     return dict(next=f'open an Andon: {n} rejections' if n > 1 else 'start the next attempt')
 
 
 def c_lost(r, a):
-    at = r.attempt(a.id, ('RUNNING',)); r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='LOST', reason=text(a.reason, 'reason')); return dict(next='start the next attempt')
-
-
-def settled(r, t):
-    n = r.s.one("select id from andon where run=? and task=? and status='OPEN'", r.id, t)
-    if n: raise Refused(f'Andon {n["id"]} of {t} is still open. Say first how it was settled: andon-close')
+    at = r.attempt(a.id, ('RUNNING',)); r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='LOST', reason=a.reason); return dict(next='start the next attempt')
 
 
 def c_join(r, a):
-    at = r.attempt(a.id, ('ACCEPTED',)); wait = r.unmet(a.id, 'needs') + r.unmet(a.id, 'effect') + r.parts(a.id)
-    if wait: raise Refused(f'{a.id} cannot be joined before {", ".join(wait)}')
-    settled(r, a.id)
-    if r.asked(a.id): raise Refused(f'{a.id} waits for {r.asked(a.id)}: wait-close first')
+    at = r.attempt(a.id, ('ACCEPTED',))
+    if r.against(a.id): raise Refused(f'{a.id}: ' + '; '.join(r.against(a.id)))
     old = r.older(a.id, at['no'])
     if old: r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', reason='built on an older version of ' + ', '.join(old)); return dict(refused='built on an older version of ' + ', '.join(old), next='start the next attempt')
     bad = r.stale(a.id, at['no'])
     if bad: r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', reason='CHANGED after acceptance: ' + ', '.join(bad)); return dict(refused='CHANGED after acceptance: ' + ', '.join(bad), next='start the next attempt')
     for e in r.s.all("select o.task,o.no,o.path from evidence n join evidence o on o.run=n.run and o.path=n.path and o.task<>n.task and o.sha256<>n.sha256 and o.role='result' and o.superseded='' join attempts x on x.run=o.run and x.task=o.task and x.no=o.no and x.status='JOINED' where n.run=? and n.task=? and n.no=? and n.role='result'", r.id, a.id, at['no']):
         if not a.over: raise Refused(f'{e["path"]} was already joined by {e["task"]} with another content. If this is meant: --over "why the newer one holds"')
-        r.s.event('evidence_superseded', run=r.id, task=e['task'], no=e['no'], path=e['path'], superseded=f'{a.id}: {text(a.over, "over")}')
-    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='JOINED'); r.s.event('task_status', run=r.id, id=a.id, status='DONE', mark=r.log['lines'])
+        r.s.event('evidence_superseded', run=r.id, task=e['task'], no=e['no'], path=e['path'], superseded=f'{a.id}: {a.over}')
+    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='JOINED'); r.s.event('task_status', run=r.id, id=a.id, status='DONE', mark=r.log['lines'], mark_in=r.bound['session'])
 
 
 def c_reopen(r, a):
     """The way back when a finished task turns out stale or unverified."""
     t = r.task(a.id); at = r.attempt(a.id, ('JOINED',))
     if t['status'] not in ('DONE', 'OUTDATED'): raise Refused(f'{a.id} is {t["status"]}')
-    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', reason=text(a.reason, 'reason')); r.s.event('task_status', run=r.id, id=a.id, status='OPEN')
+    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', reason=a.reason); r.s.event('task_status', run=r.id, id=a.id, status='OPEN')
     again = [x['id'] for x in r.s.all("select id from claims where run=? and task=? and status in('VERIFIED','PARTIAL')", r.id, a.id)]; items = [x['id'] for x in r.s.all("select id from items where run=? and task=? and status='DONE'", r.id, a.id)]
     for x in again: r.s.event('claim_settled', run=r.id, id=x, status='OPEN')
     for x in items: r.s.event('item_settled', run=r.id, id=x, status='OPEN')
@@ -489,19 +498,17 @@ def c_confirm(r, a):
     """An outdated task still holds: a fresh helper has checked it against the change."""
     t = r.task(a.id); at = r.attempt(a.id, ('JOINED',))
     if t['status'] != 'OUTDATED': raise Refused(f'{a.id} is {t["status"]}')
-    wait = r.unmet(a.id, 'needs') + r.unmet(a.id, 'effect') + r.parts(a.id)
-    if wait: raise Refused(f'first {", ".join(wait)}')
-    since = max([t['mark'], *(x['mark'] for x in r.s.all("select t.mark from tasks t where t.run=?1 and (t.parent=?2 or t.id in(select needs from edges where run=?1 and task=?2 and kind in('needs','effect')))", r.id, a.id))])  # the checker must have seen the repaired work
+    if r.against(a.id): raise Refused(f'{a.id}: ' + '; '.join(r.against(a.id)))
+    since = max([r.after(t['mark'], t['mark_in']), *(r.after(x['mark'], x['mark_in']) for x in r.s.all("select t.mark,t.mark_in from tasks t where t.run=?1 and (t.parent=?2 or t.id in(select needs from edges where run=?1 and task=?2 and kind in('needs','effect')))", r.id, a.id))])  # the checker must have seen the repaired work
     if a.by == 'governor' or r.who(a.by, 'check ' + a.id, since, 'PASS', a.despite)[0] != 'HOST': raise Refused('a fresh helper has to check it, seen in the app log')
-    if r.said_no('check ' + a.id, t['mark']): raise Refused('a helper said FAIL about it. That stands: reopen the task')
-    settled(r, a.id); bad = r.stale(a.id, at['no'])
+    bad = r.stale(a.id, at['no'])
     if bad: raise Refused('reopen it: ' + ', '.join(bad))
     r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked again: ' + a.id, task=a.id, andon='')
-    r.s.event('task_status', run=r.id, id=a.id, status='DONE', mark=r.log['lines'], reason=text(a.reason, 'reason') + (f' [despite: {text(a.despite, "despite")}]' if a.despite else ''))
+    r.s.event('task_status', run=r.id, id=a.id, status='DONE', mark=r.log['lines'], mark_in=r.bound['session'], reason=a.reason + (f' [despite: {a.despite}]' if a.despite else ''))
 
 
 def c_andon(r, a):
-    r.task(a.task); r.s.event('andon_opened', run=r.id, id=ident(a.id), task=a.task, **{'class': text(a.cls, 'class')}, detail=text(a.detail, 'detail'), status='OPEN', outcome='')
+    r.task(a.task); r.s.event('andon_opened', run=r.id, id=ident(a.id), task=a.task, **{'class': a.cls}, detail=a.detail, status='OPEN', outcome='')
 
 
 def c_andon_close(r, a):
@@ -510,7 +517,7 @@ def c_andon_close(r, a):
     if r.s.one("select 1 from waits where run=? and task=? and kind='BLOCKER' and status='OPEN'", r.id, n['task']): raise Refused(f'a blocker of {n["task"]} is still open: wait-close first')
     c = r.s.one('select class from andon where run=? and id=?', r.id, a.id)['class']; k = sum(x['class'].casefold() == c.casefold() for x in r.s.all('select class from andon where run=?', r.id))
     if k > 2 and not a.mechanism: raise Refused(f'"{c}" happened {k} times in this run. Another patch is not enough: --mechanism with what is replaced so that it cannot come back')
-    r.s.event('andon_closed', run=r.id, id=a.id, status='CLOSED', outcome=text(a.outcome, 'outcome') + (f' [mechanism: {text(a.mechanism, "mechanism")}]' if a.mechanism else ''))
+    r.s.event('andon_closed', run=r.id, id=a.id, status='CLOSED', outcome=a.outcome + (f' [mechanism: {a.mechanism}]' if a.mechanism else ''))
 
 
 def c_replace(r, a):
@@ -534,13 +541,13 @@ def c_replace(r, a):
     last = r.s.one('select * from attempts where run=? and task=? order by no desc limit 1', r.id, a.id)
     if last and last['status'] in ('RUNNING', 'RETURNED', 'ACCEPTED'): raise Refused(f'{a.id}: settle attempt {last["no"]} first ({last["status"]})')
     if not r.s.one('select 1 from helpers where run=? and id=?', r.id, a.by): r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the replacement of ' + a.id, task=a.id, andon='')
-    r.s.event('task_status', run=r.id, id=a.id, status='REPLACED', reason=text(a.reason, 'reason') + (f' [despite: {text(a.despite, "despite")}]' if a.despite else '')); r.circle()
+    r.s.event('task_status', run=r.id, id=a.id, status='REPLACED', reason=a.reason + (f' [despite: {a.despite}]' if a.despite else '')); r.circle()
 
 
 def c_wait(r, a):
     r.task(a.task)
     if a.kind == 'BLOCKER' and not r.s.one("select 1 from andon where run=? and task=? and status='OPEN'", r.id, a.task): raise Refused('a blocker needs an open Andon for the same task')
-    r.s.event('wait_opened', run=r.id, id=ident(a.id), kind=a.kind, detail=text(a.detail, 'detail'), task=a.task, status='OPEN', probe=probe(a))
+    r.s.event('wait_opened', run=r.id, id=ident(a.id), kind=a.kind, detail=a.detail, task=a.task, status='OPEN', probe=probe(a))
 
 
 def probe(a):
@@ -569,7 +576,7 @@ def c_helper(r, a):
     if a.task: r.task(a.task)
     if a.andon and not r.s.one('select 1 from andon where run=? and id=?', r.id, a.andon): raise Refused(f'there is no Andon {a.andon}')
     if a.purpose == 'AUDIT_ANDON' and not a.andon: raise Refused('name the Andon it works on: --andon')
-    r.s.event('helper_noted', run=r.id, id=a.id, purpose=a.purpose, reason=text(a.reason, 'reason'), task=a.task or '', andon=a.andon or '')
+    r.s.event('helper_noted', run=r.id, id=a.id, purpose=a.purpose, reason=a.reason, task=a.task or '', andon=a.andon or '')
 
 
 def c_resume(r, a):
@@ -652,11 +659,18 @@ def parser():
     return p
 
 
+PLAIN = set('cmd cwd id run action kind status purpose session log state worker by helper task parent andon needs effect_needs into until probe exit file writes expect limit given rehearsal witness summary'.split())
+
+
 def main(argv=None):
     for f in (sys.stdout, sys.stderr): f.reconfigure(encoding='utf-8')
     a = parser().parse_args(argv)
     if a.cmd not in ('verify', 'restore') and not a.session: print('REFUSED: --session is missing', file=sys.stderr); return 1
     try:
+        for k, v in vars(a).items():  # one rule for all that is typed. What is not named here is words that somebody has to be able to check
+            see = safe if k in PLAIN else text
+            if isinstance(v, str): setattr(a, k, see(v, k))
+            elif isinstance(v, list): setattr(a, k, [see(x, k) for x in v])
         out = do(a); print(json.dumps(out, ensure_ascii=False, indent=1))
         if out.get('refused'): print('REFUSED:', out['refused'], file=sys.stderr); return 1  # recorded as a rejected attempt, and no success
         return 0

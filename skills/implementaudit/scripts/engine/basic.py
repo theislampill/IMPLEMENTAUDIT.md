@@ -8,9 +8,13 @@ EMPTY = set('tbd todo na none nil pending unknown evidence xxx fixme placeholder
 def text(v, name):
     bare = ' '.join(re.findall(r'\w+', (v or '').casefold()))
     if len(bare.replace(' ', '')) < 2 or bare in EMPTY or re.fullmatch(r'\s*<[^>]*>\s*', v): raise Refused(f'{name}: "{v}" says nothing that can be checked')
+    return safe(v, name).strip()
+
+
+def safe(v, name):
     if len(v) > 20000: raise Refused(f'{name}: longer than 20000 characters. Put it into a file and name the file')
-    if re.search(r'[\x00-\x08\x0b-\x1f\x7f]', v.replace('\r\n', '\n')): raise Refused(f'{name}: holds control characters')
-    return v.strip()
+    if re.search(r'[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff]', v.replace('\r\n', '\n')): raise Refused(f'{name}: holds control characters or broken text')
+    return v
 
 
 def ident(v):
@@ -65,15 +69,23 @@ def linked(root, p):
     return any(is_link(q) for q in (p, *p.parents) if q != root and q.is_relative_to(root))
 
 
+def one_name(p):
+    """Windows opens one file under several names. Only its plain name is taken."""
+    for x in re.split(r'[\\/]', str(p)) if os.name == 'nt' else ():
+        if ':' in x or x not in ('.', '..') and x != x.rstrip('. ') or re.search(r'~\d', x) or re.match(r'(con|prn|aux|nul|com\d|lpt\d)(\.|$)', x, re.I): raise Refused(f'{p}: "{x}" is no plain file name on Windows')
+
+
 def member(root, name):
     """A real, filled file inside the project. No part of the way to it may be a link."""
     root = root.resolve(); p = pathlib.Path(os.path.abspath(root / name))
     if not p.is_relative_to(root) or p == root: raise Refused(f'{name} is outside the project')
-    if '.IMPLEMENTAUDIT' in p.relative_to(root).parts: raise Refused(f'{name} belongs to the records of a run, it is no evidence')
+    if os.name == 'nt' and ':' in str(p.relative_to(root)): raise Refused(f'{name} is no plain file name')
     for q in (p, *p.parents):
         if q == root: break
         if is_link(q): raise Refused(f'{name}: {q.name} is a link, name the real file')
     if not os.path.lexists(p): raise Refused(f'evidence file {name} does not exist')
+    p = p.resolve()  # the long name, spelled as it is on the disk
+    if '.implementaudit' in str(p.relative_to(root)).casefold().replace('\\', '/').split('/'): raise Refused(f'{name} belongs to the records of a run, it is no evidence')
     ordinary(p, name)
     with open(p, 'rb') as f: filled = any(part.strip() for part in iter(lambda: f.read(1 << 20), b''))
     if not filled: raise Refused(f'evidence file {name} is empty')

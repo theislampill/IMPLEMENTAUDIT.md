@@ -19,7 +19,7 @@ def quoted(r, q):
 
 def c_item(r, a):
     if a.kind == 'INSTRUCTION': a.source = 'owner, log line {}: {}'.format(*quoted(r, a.source))
-    r.s.event('item_added', run=r.id, id=ident(a.id), kind=a.kind, detail=text(a.detail, 'detail'), source=text(a.source, 'source'), status='OPEN', outcome='', task='', owner='', tracker='')
+    r.s.event('item_added', run=r.id, id=ident(a.id), kind=a.kind, detail=a.detail, source=a.source, status='OPEN', outcome='', task='', owner='', tracker='')
 
 
 def c_item_close(r, a):
@@ -34,10 +34,10 @@ def c_item_close(r, a):
         quoted(r, a.quote)
     if a.status == 'DONE' and x['kind'] in ('INSTRUCTION', 'FINDING', 'RESIDUAL'):
         if not a.task or r.task(a.task)['status'] != 'DONE': raise Refused('name the finished task that settles it: --task')
-    r.s.event('item_settled', run=r.id, id=a.id, status=a.status, outcome=text(a.outcome, 'outcome') + (' [owner, log line {}: {}]'.format(*quoted(r, a.quote)) if a.quote else ''), task=a.task or '', owner=text(a.owner, 'owner') if a.owner else '', tracker=text(a.tracker, 'tracker') if a.tracker else '')
+    r.s.event('item_settled', run=r.id, id=a.id, status=a.status, outcome=a.outcome + (' [owner, log line {}: {}]'.format(*quoted(r, a.quote)) if a.quote else ''), task=a.task or '', owner=a.owner or '', tracker=a.tracker or '')
 
 
-def c_claim(r, a): r.s.event('claim_added', run=r.id, id=ident(a.id), detail=text(a.detail, 'detail'), status='OPEN', task='', seen=0, total=0, truncated=0, reason='')
+def c_claim(r, a): r.s.event('claim_added', run=r.id, id=ident(a.id), detail=a.detail, status='OPEN', task='', seen=0, total=0, truncated=0, reason='')
 
 
 def c_claim_close(r, a):
@@ -80,7 +80,7 @@ def c_round(r, a):
     v = re.match(r'\W*(PASS|FAIL)\b', said, re.I)
     if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS or FAIL')
     if v[1].upper() == 'PASS' and doubt(said) and not a.despite: raise Refused(f'the reviewer said PASS, but also: "{doubt(said)}". Clear it up, or explain it with --despite')
-    r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said + (f'\n[despite: {text(a.despite, "despite")}]' if a.despite else ''))
+    r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said + (f'\n[despite: {a.despite}]' if a.despite else ''))
     return dict(verdict=v[1].upper(), left=limit - no, model=m)
 
 
@@ -99,7 +99,7 @@ def c_job(r, a):
     if until <= now(): raise Refused('--until lies in the past')
     if a.look < 1: raise Refused('--look is the number of minutes between two looks')
     if a.scarce and (not a.rehearsal or r.task(a.rehearsal)['status'] != 'DONE'): raise Refused('a job that uses up something scarce needs a finished small rehearsal: --rehearsal <task>')
-    r.s.event('job_started', run=r.id, id=ident(a.id), task=a.task, intent=text(a.intent, 'intent'), stop=text(a.stop, 'stop'), look=a.look, until=until, rehearsal=a.rehearsal or '', status='RUNNING', looked=now(), outcome='')
+    r.s.event('job_started', run=r.id, id=ident(a.id), task=a.task, intent=a.intent, stop=a.stop, look=a.look, until=until, rehearsal=a.rehearsal or '', status='RUNNING', looked=now(), outcome='')
 
 
 def c_job_look(r, a):
@@ -115,7 +115,7 @@ def c_job_look(r, a):
 
 def c_job_end(r, a):
     if not r.s.one("select 1 from jobs where run=? and id=? and status='RUNNING'", r.id, a.id): raise Refused(f'there is no running job {a.id}')
-    r.s.event('job_changed', run=r.id, id=a.id, status=a.status, outcome=text(a.outcome, 'outcome'))
+    r.s.event('job_changed', run=r.id, id=a.id, status=a.status, outcome=a.outcome)
 
 
 def overdue(j):
@@ -157,8 +157,8 @@ def c_grant(r, a):
     line, said = quoted(r, a.quote); lim = limits(a.limit)
     if a.forbid and lim: raise Refused('what is forbidden has no limits, it is forbidden')
     for g in r.s.all('select * from grants where run=? and action=? and target=? and place=? and allowed=1', r.id, a.action, a.target.strip(), a.place.strip()) if not a.forbid else []:
-        if g['line'] == line or g['revoked'] and line <= g['revoked_line']: raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
-    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=text(a.target, 'target'), place=text(a.place, 'place'), allowed=0 if a.forbid else 1, until=a.until, quote=said, line=line, revoked='', revoked_line=0, limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
+        if (g['line'], g['session']) == (line, r.bound['session']) or g['revoked'] and line <= r.after(g['revoked_line'], g['revoked_in']): raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
+    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=a.target, place=a.place, allowed=0 if a.forbid else 1, until=a.until, quote=said, line=line, session=r.bound['session'], revoked='', revoked_line=0, revoked_in='', limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
 
 
 def c_revoke(r, a):
@@ -167,7 +167,7 @@ def c_revoke(r, a):
     if not g['allowed']:
         if not a.quote: raise Refused('only the owner lifts what is forbidden: --quote')
         quoted(r, a.quote)
-    r.s.event('grant_revoked', run=r.id, id=a.id, revoked=text(a.reason, 'reason'), revoked_line=r.log['lines'])
+    r.s.event('grant_revoked', run=r.id, id=a.id, revoked=a.reason, revoked_line=r.log['lines'], revoked_in=r.bound['session'])
 
 
 def permitted(r, action, target, place, given=None):
@@ -192,7 +192,7 @@ def c_effect(r, a):
     if a.grant not in permitted(r, g['action'], g['target'], g['place'], a.given): raise Refused(f'grant {a.grant} is not in force or does not cover this')
     open_ = r.s.one("select e.id,e.status from effects e join grants x on x.run=e.run and x.id=e.grant_id where e.run=? and e.action=? and e.target=? and x.place=? and e.status in('INTENT','UNKNOWN')", r.id, g['action'], g['target'], g['place'])
     if open_: raise Refused(f'{open_["id"]} is still {open_["status"]}: look whether it happened and settle it first, never repeat blindly')
-    r.s.event('effect_intended', run=r.id, id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=text(a.before, 'before'), after='', status='INTENT', witness='', given=json.dumps(pairs(a.given, 'with'), sort_keys=True, ensure_ascii=False), undo=text(a.undo, 'undo'))
+    r.s.event('effect_intended', run=r.id, id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=a.before, after='', status='INTENT', witness='', given=json.dumps(pairs(a.given, 'with'), sort_keys=True, ensure_ascii=False), undo=a.undo)
 
 
 def c_effect_end(r, a):
@@ -200,7 +200,7 @@ def c_effect_end(r, a):
     if a.status != 'UNKNOWN':
         if not (a.after and a.witness): raise Refused('say what is there now (--after) and name the saved proof (--witness file). If you do not know: --status UNKNOWN')
         p = member(r.root, a.witness); a.witness = f'{a.witness} sha256:{hashlib.sha256(p.read_bytes()).hexdigest()}'
-    r.s.event('effect_settled', run=r.id, id=a.id, status=a.status, after=text(a.after, 'after') if a.after else '', witness=a.witness or '')
+    r.s.event('effect_settled', run=r.id, id=a.id, status=a.status, after=a.after or '', witness=a.witness or '')
 
 
 def contents(top, status):
@@ -221,14 +221,22 @@ def contents(top, status):
     return b'\0'.join(out)
 
 
+def git_program(root):
+    """The first git on the search path that does not lie in the project: Windows would look there first."""
+    for d in os.environ.get('PATH', '').split(os.pathsep):
+        p = pathlib.Path(d.strip('"'), 'git.exe' if os.name == 'nt' else 'git')
+        if p.is_absolute() and p.is_file() and os.access(p, os.X_OK) and not p.resolve().is_relative_to(root.resolve()): return str(p)
+    raise OSError('no git')
+
+
 def repo(root):
     """Branch, commit and a digest of what is not committed. Looks only: no lock, no hook, no program named by the repository."""
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith('GIT_')} | dict(GIT_TERMINAL_PROMPT='0')
     def git(*a, extra=()):
-        x = subprocess.run(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', '-c', f'core.hooksPath={os.devnull}', *extra, '-C', str(root), *a], capture_output=True, env=env, timeout=30, stdin=subprocess.DEVNULL)
+        x = subprocess.run([program, '--no-optional-locks', '-c', 'core.fsmonitor=false', '-c', f'core.hooksPath={os.devnull}', *extra, '-C', str(root), *a], capture_output=True, env=env, timeout=30, stdin=subprocess.DEVNULL)
         return x.stdout if x.returncode == 0 else None
     try:
-        head = git('rev-parse', '--verify', 'HEAD')
+        program = git_program(root); head = git('rev-parse', '--verify', 'HEAD')
         if head is None: return dict(branch='unverified', head='unverified', dirty='unverified')
         off = [y for k in (git('config', '--name-only', '--get-regexp', r'^filter\..*\.(clean|process)$') or b'').decode('utf-8', 'replace').split('\n') if k for y in ('-c', k + '=')]
         dirty = git('status', '--porcelain', '-z', '--untracked-files=all', '--ignore-submodules=all', '--', '.', ':(exclude).IMPLEMENTAUDIT', extra=off)
@@ -254,7 +262,7 @@ def c_handoff(r, a):
     if v['ready'] or v['unrecorded'] or v['owed']: raise Refused('a handover is no way out of work that can go on now: ' + '; '.join(v['ready'] + v['unrecorded'] + v['owed']))
     if r.denied(): raise Refused('a handover hides no FAIL: ' + '; '.join(r.denied()))
     n = r.s.one('select max(no) n from handoffs where run=?', r.id)['n'] or 0; state = r.s.one('select hash from events order by seq desc limit 1')['hash']
-    r.s.event('handed_over', run=r.id, no=n + 1, session=r.bound['session'], state=state, reason=text(a.reason, 'reason'), **repo(r.root))
+    r.s.event('handed_over', run=r.id, no=n + 1, session=r.bound['session'], state=state, reason=a.reason, **repo(r.root))
     return dict(run=r.id, state=state, open={k: v[k] for k in ('running', 'waiting', 'blocked', 'open') if v[k]}, next=f'in the new session: open {r.id} --title "{r.id}" --state {state}. Its first step is audit-state')
 
 

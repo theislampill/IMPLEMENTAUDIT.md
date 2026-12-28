@@ -91,4 +91,42 @@ def c110_plan(b):
     p.ok(*G('G1')); p.no('undo', 'effect', 'E1', '--grant', 'G1', '--before', 'main is abc', code=2)
 
 
+def c111_long_log(b):
+    """line numbers belong to one log: a long first session, a short second one. What the first left returned, outdated or revoked can be judged by helpers of the second, and a FAIL there stands"""
+    p = P(b, 'c111'); p.owner('You may push main'); p.open(); [p.task(t) for t in ('T1', 'T2')]; p.task('T3', '--needs', 'T1'); p.finish('T1', 'a1'); p.finish('T3', 'a3'); [p.rec(type='assistant', message=dict(content=[])) for _ in range(400)]; p.work('T2', 'a2'); p.ok('reopen', 'T1', '--reason', 'found a fault'); p.finish('T1', 'a4')
+    q = P(b, 'c111', 'S2'); q.open(); q.agent('s1', 'audit-state for R1', done=True, says='Open: T1 done, T2 returned, T3 outdated'); q.ok('resume', '--helper', 's1', '--summary', 'T1 T2 T3'); q.agent('k1', 'check T2', done=True, says='FAIL: wrong'); q.agent('k2', 'check T2', done=True); q.no('k1 said FAIL about attempt 1 of T2', 'accept', 'T2', '--by', 'k2', '--reason', 'looks fine'); q.ok('reject', 'T2', '--by', 'k1', '--reason', 'it is wrong')
+    q.agent('k3', 'check T3', done=True); q.ok('confirm', 'T3', '--by', 'k3', '--reason', 'still holds'); q.finish('T2', 'b2'); q.agent('k4', 'check T2', done=True, says='FAIL: after all'); q.no('k4 said FAIL', 'close')
+
+
+def c112_one_place(b):
+    """a FAIL after acceptance stops the join; a check that began before the return does not count; unknown needs are refused; two open runs do not hold each other; a run without tasks does not close; an export that cannot be written is said as that"""
+    p = P(b, 'c112'); p.open(); p.no('nothing is done', 'close'); p.no('', 'task', 'T9', *T, '--reads-only', '--needs', 'T77'); p.task('T1'); p.agent('k0', 'check T1', done=True); p.work('T1', 'a1'); p.no('too early', 'accept', 'T1', '--by', 'k0', '--reason', 'looks fine'); p.ok('helper', 'k0', '--purpose', 'SIDE', '--reason', 'came too early')
+    p.agent('k1', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k1', '--reason', 'looks fine'); p.agent('k2', 'check T1', done=True, says='FAIL: wrong'); p.no('k2 said FAIL', 'join', 'T1')
+    q = P(b, 'c112', 'S2'); q.open('R2'); q.task('T1'); q.compact(); q.hook('SessionStart', source='compact'); p.task('T5'); p.finish('T5', 'a5'); assert not p.ok('status')['owed'] and q.ok('status')['owed']
+    f = p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json'; f.unlink(); f.mkdir(); (f / 'x').write_text('x'); out = p.ok('task', 'T6', *T, '--reads-only'); assert 'NOT WRITTEN' in out['export'] and 'recorded' in out['export'], out
+
+
+def c113_places(b):
+    """a file has one name on Windows: stream, device, short name, folder that is a junction; a git in the project is never started, inherited git settings lead nowhere else; on Linux names that differ in case or hold a backslash are two projects"""
+    p = P(b, 'c113'); p.open(); p.task('T1', '--writes', 'a long file name.txt'); begin(p, 'T1', 'a1'); p.file('a long file name.txt', 'x'); import subprocess
+    if os.name == 'nt':
+        for f in ('a long file name.txt:s', 'nul', 'a long file name.txt::$DATA'): p.no('', *ret('T1', f))
+        for f in ('b.txt.', 'ALONGF~1.TXT', 'sub/con.txt'): p.no('plain file name', 'task', 'T2', *T, '--writes', f)
+        (p.base / 'away').mkdir(); (p.base / 'away/x.txt').write_text('x'); subprocess.run(['cmd', '/c', 'mklink', '/J', str(p.cwd / 'jun'), str(p.base / 'away')], check=True, capture_output=True); p.no('link', *ret('T1', 'jun/x.txt'))
+        assert p.ok(*ret('T1', 'A LONG file name.txt.'))['watched'] == ['a long file name.txt']
+    else:
+        p.ok(*ret('T1', 'a long file name.txt'))
+        (b / 'c113n').mkdir()
+        for n in ('Proj', 'proj', 'a\\b'): q = P(b, 'c113n', 'S' + str(len(n)) + n[0], cwd=p.base / n); q.open('R1'); assert (p.base / n / '.IMPLEMENTAUDIT/run.db').is_file()
+    g = p.cwd / ('git.exe' if os.name == 'nt' else 'git'); g.write_text('#!/bin/sh\ntouch "$0.ran"\n'); g.chmod(0o755); sys.path.insert(0, str(flow.HERE)); import records; from basic import Refused
+    was = dict(os.environ)
+    try:
+        os.environ['PATH'] = str(p.cwd)
+        try: records.git_program(p.cwd); raise AssertionError('took the git of the project')
+        except OSError: pass
+        assert records.repo(p.cwd)['head'] == 'unverified'
+    finally: os.environ['PATH'] = was['PATH']
+    x = P(b, 'c113g'); [subprocess.run(['git', '-C', str(x.cwd), *a], check=True, capture_output=True) for a in (('init', '-q'), ('-c', 'user.name=x', '-c', 'user.email=x@example.invalid', 'commit', '-q', '--allow-empty', '-m', 'x'))]; x.env.update(GIT_DIR=str(p.cwd / 'none'), GIT_WORK_TREE=str(p.base)); x.open(); x.task('T1'); x.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); x.ok('handoff', '--reason', 'context is full'); import sqlite3; c = sqlite3.connect(x.db); assert len(c.execute('select head from handoffs').fetchone()[0]) == 40; c.close()
+
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})

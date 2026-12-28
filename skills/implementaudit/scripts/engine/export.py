@@ -28,10 +28,14 @@ def swap(tmp, to):
             time.sleep(.05)
 
 
-def write(s, run):
-    d = folder(s, run)
+def own(d):
     for p in (d.parent, d, d / 'STATE.md', d / 'state.json'):
         if is_link(p): raise Refused(f'{p} is a link. The export is written only into the project itself')
+    return d
+
+
+def write(s, run):
+    d = own(folder(s, run))
     d.mkdir(parents=True, exist_ok=True); md, js = render(s, run)
     for name, body in (('STATE.md', md), ('state.json', js)):  # a reader never sees half a file
         tmp = d / f'.{name}.{os.getpid()}.tmp'
@@ -42,6 +46,5 @@ def write(s, run):
 
 def drift(s, run):
     """Compares with what the database would write now. Export and database are written together, so a difference is an edit, or a crash between the two."""
-    d = folder(s, run)
-    md, js = render(s, run)
-    return ', '.join(n for n, want in (('STATE.md', md), ('state.json', js)) if not (d / n).exists() or (d / n).read_bytes() != want.encode())
+    d = own(folder(s, run)); md, js = render(s, run)
+    return ', '.join(n for n, want in (('STATE.md', md), ('state.json', js)) if not (d / n).is_file() or (d / n).read_bytes() != want.encode())

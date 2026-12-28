@@ -97,7 +97,7 @@ def c01_flow(b):
     v = p.ok('status'); assert any('T3: needs' in x and 'T4' in x for x in v['blocked']), v
     p.no('is REPLACED', 'start', 'T2', '--worker', 'governor'); p.no('only out of an open Andon', 'replace', 'T3', '--into', 'T4', '--reason', 'better plan', '--by', 'k1')
     p.no('was replaced', 'task', 'T6', '--title', 'late one', '--target', 'x.txt', '--checker', 'read it', '--consumer', 'owner', '--capacity', 'one', '--goal', 'the trial', '--reads-only', '--needs', 'T2')
-    p.work('T4', 'a4'); p.agent('n4', 'check T4', done=True, says='FAIL: half of it'); p.no('said FAIL about this attempt', 'accept', 'T4', '--by', 'governor', '--reason', 'I think it is fine'); p.ok('reject', 'T4', '--by', 'n4', '--reason', 'half of it'); p.finish('T4', 'a4b'); p.finish('T9', 'a9'); p.finish('T5', 'a5')
+    p.work('T4', 'a4'); p.agent('n4', 'check T4', done=True, says='FAIL: half of it'); p.no('said FAIL about attempt 1 of T4', 'accept', 'T4', '--by', 'governor', '--reason', 'I think it is fine'); p.ok('reject', 'T4', '--by', 'n4', '--reason', 'half of it'); p.finish('T4', 'a4b'); p.finish('T9', 'a9'); p.finish('T5', 'a5')
     v = p.ok('status'); assert any('AN1' in x for x in v['ready']), v
     p.ok('andon-close', 'AN1', '--outcome', 'T4 and T5 took over')
     v = p.ok('status'); assert any(x.startswith('T3: start') for x in v['ready']), v
@@ -145,7 +145,7 @@ def c04_identity(b):
     p.no('no helper nobody', 'start', 'T1', '--worker', 'nobody'); p.no('was not started for this', 'start', 'T1', '--worker', 'ghost'); p.no('no helper nobody', 'helper', 'nobody', '--purpose', 'SIDE', '--reason', 'made up')
     p.ok('start', 'T1', '--worker', 'governor'); p.blocked('governor is under way'); p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('T1.txt'))
     p.no('own work', 'accept', 'T1', '--by', 'governor', '--reason', 'fine by me'); p.no('no helper checker2', 'accept', 'T1', '--by', 'checker2', '--reason', 'fine by me'); p.no('not started for this', 'accept', 'T1', '--by', 'ghost', '--reason', 'fine by me')
-    p.agent('k1', 'check T10 please', done=True); p.no('not started for this', 'accept', 'T1', '--by', 'k1', '--reason', 'fine by me'); p.agent('g2', 'check around a bit'); p.blocked('g2'); p.end('g2'); p.ok('helper', 'g2', '--purpose', 'SIDE', '--reason', 'looked around'); p.ok('helper', 'k1', '--purpose', 'CHECK', '--reason', 'wrong task in its order'); p.agent('k2', 'Please check T1.'); p.free('k2 is checking'); p.no('has not returned', 'accept', 'T1', '--by', 'k2', '--reason', 'content is right'); p.no('has not returned', 'reject', 'T1', '--by', 'k2', '--reason', 'content is wrong'); p.end('k2', 'FAIL: wrong word'); p.blocked('check the return'); p.no('does not begin with PASS', 'accept', 'T1', '--by', 'k2', '--reason', 'content is right'); p.ok('helper', 'k2', '--purpose', 'CHECK', '--reason', 'said no'); p.agent('k3', 'Please check T1.', done=True, says='**PASS** the content is right'); p.no('said FAIL about this attempt', 'accept', 'T1', '--by', 'k3', '--reason', 'second opinion'); p.ok('helper', 'k3', '--purpose', 'SIDE', '--reason', 'second opinion'); p.ok('reject', 'T1', '--by', 'k2', '--reason', 'wrong word'); p.ok('start', 'T1', '--worker', 'governor'); p.ok('return', 'T1', '--result', 'written again', '--check', 'read it', '--file', p.file('T1.txt', 'better')); p.agent('k4', 'Please check T1.', done=True, says='**PASS** the content is right'); p.ok('accept', 'T1', '--by', 'k4', '--reason', 'content is right'); p.ok('join', 'T1')
+    p.agent('k1', 'check T10 please', done=True); p.no('not started for this', 'accept', 'T1', '--by', 'k1', '--reason', 'fine by me'); p.agent('g2', 'check around a bit'); p.blocked('g2'); p.end('g2'); p.ok('helper', 'g2', '--purpose', 'SIDE', '--reason', 'looked around'); p.ok('helper', 'k1', '--purpose', 'CHECK', '--reason', 'wrong task in its order'); p.agent('k2', 'Please check T1.'); p.free('k2 is checking'); p.no('has not returned', 'accept', 'T1', '--by', 'k2', '--reason', 'content is right'); p.no('has not returned', 'reject', 'T1', '--by', 'k2', '--reason', 'content is wrong'); p.end('k2', 'FAIL: wrong word'); p.blocked('check the return'); p.no('does not begin with PASS', 'accept', 'T1', '--by', 'k2', '--reason', 'content is right'); p.ok('helper', 'k2', '--purpose', 'CHECK', '--reason', 'said no'); p.agent('k3', 'Please check T1.', done=True, says='**PASS** the content is right'); p.no('said FAIL about attempt 1 of T1', 'accept', 'T1', '--by', 'k3', '--reason', 'second opinion'); p.ok('helper', 'k3', '--purpose', 'SIDE', '--reason', 'second opinion'); p.ok('reject', 'T1', '--by', 'k2', '--reason', 'wrong word'); p.ok('start', 'T1', '--worker', 'governor'); p.ok('return', 'T1', '--result', 'written again', '--check', 'read it', '--file', p.file('T1.txt', 'better')); p.agent('k4', 'Please check T1.', done=True, says='**PASS** the content is right'); p.ok('accept', 'T1', '--by', 'k4', '--reason', 'content is right'); p.ok('join', 'T1')
     v = p.ok('status'); assert not v['unrecorded'], v; p.ok('close')
 
 
@@ -173,7 +173,7 @@ def c06_broken(b):
 
 def c07_tamper(b):
     """8: direct edits in the database and in the export"""
-    for k, q in enumerate(("update tasks set status='DONE'", "insert into grants values('R1','g','push','origin',1,'2099-01-01','x','x',1,'',0,'{}')", "drop trigger events_no_change; update events set data='{}' where seq=3", "drop trigger events_no_delete; delete from events where seq=(select max(seq) from events)")):
+    for k, q in enumerate(("update tasks set status='DONE'", "insert into grants values('R1','g','push','origin',1,'2099-01-01','x','x',1,'S1','',0,'','{}')", "drop trigger events_no_change; update events set data='{}' where seq=3", "drop trigger events_no_delete; delete from events where seq=(select max(seq) from events)")):
         p = P(b, f'c07-{k}'); p.open(); p.task('T1'); p.task('T2'); con = sqlite3.connect(p.db); con.executescript(q); con.close(); p.blocked('cannot check'); p.no('', 'verify', code=2)
         r = p.raw('close'); assert r.returncode, r.stdout
     p = P(b, 'c07-d'); p.open(); p.task('T1'); con = sqlite3.connect(p.db); con.execute('drop trigger events_no_change'); con.close(); p.no('protection', 'verify', code=2)
@@ -259,7 +259,7 @@ def c12_kill(b):
 
 def c13_other_system(b):
     """7: a database of the other system is neither written nor repaired"""
-    p = P(b, 'c13'); p.open(); p.task('T1'); d = bytearray(p.db.read_bytes()); d[71] = 2 if os.name == 'nt' else 1; p.db.write_bytes(d); p.no('belongs to', 'task', 'T2', '--title', 'x', code=2); p.blocked('belongs to'); assert p.db.read_bytes() == bytes(d)
+    p = P(b, 'c13'); p.open(); p.task('T1'); d = bytearray(p.db.read_bytes()); d[71] = 2 if os.name == 'nt' else 1; p.db.write_bytes(d); p.no('belongs to', 'task', 'T2', '--title', 'work', code=2); p.blocked('belongs to'); assert p.db.read_bytes() == bytes(d)
 
 
 def c14_place(b):
