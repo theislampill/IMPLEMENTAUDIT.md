@@ -1,6 +1,6 @@
 """Neon's findings M01 to M11 about the first engine, each with its neighbours and with the way that must stay open.
 usage: python -X utf8 tests/engine/attacks.py SCRATCH [name ...]"""
-import json, os, pathlib, sys, threading
+import json, os, pathlib, subprocess, sys, threading
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flow
 from flow import P, link
@@ -99,6 +99,40 @@ def c91_moment(b):
     p = P(b, 'c91'); p.open(); out = []
     def one(n): out.append(p.raw('task', f'W{n}', *T, '--reads-only') if n % 2 else p.raw('status'))
     t = [threading.Thread(target=one, args=(n,)) for n in range(16)]; [x.start() for x in t]; [x.join() for x in t]; bad = [r.stderr for r in out if r.returncode and 'locked' not in r.stderr]; assert not bad, bad; p.ok('verify')
+
+
+def c92_floor(b):
+    """E01: after another session took the run, its owner's words give nothing in the next run of the first session; words said after that do; the same after a pause"""
+    p = P(b, 'c92'); p.owner('You may start'); p.open(); p.task('T1'); p.owner('You may push main today'); P(b, 'c92', 'S2').open(); p.open('R2'); p.no('not write that for this run', 'grant', 'G1', *G, 'You may push main today'); p.owner('Now you may push the tag'); p.ok('grant', 'G1', *G, 'you may push the tag')
+    p.owner('Push the docs as well'); p.owner('pause'); p.hook('Stop'); p.open('R3'); p.no('not write that for this run', 'grant', 'G2', *G, 'Push the docs as well')
+
+
+def c93_fail_left(b):
+    """E05: a FAIL filed as something else stops the handover; a session that takes over without one finds it as an open finding, for a review and for a check"""
+    p = P(b, 'c93'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2'); p.work('T2', 'a2'); p.review('r1', 'FAIL: wrong'); p.ok('helper', 'r1', '--purpose', 'SIDE', '--reason', 'just a look')
+    p.agent('k1', 'check T2', done=True, says='FAIL: wrong'); p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'just a look')
+    q = P(b, 'c93', 'S2'); d = ' '.join(q.open()['differences']); assert 'helper r1 said FAIL' in d and 'k1 said FAIL about attempt 1 of T2' in d, d; q.no('takeover-', 'close')
+    p = P(b, 'c93b'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.review('r1', 'FAIL: wrong'); p.ok('helper', 'r1', '--purpose', 'SIDE', '--reason', 'just a look'); p.no('hides no FAIL', 'handoff', '--reason', 'context is full'); p.log.rename(p.log.with_suffix('.old')); assert 'cannot be read' in ' '.join(P(b, 'c93b', 'S2').open()['differences'])
+
+
+def c94_contents(b):
+    """E02: other contents under the same names are seen at takeover: changed, new and staged files"""
+    for n, f in enumerate(('a.txt', 'new.txt', 'staged.txt')):
+        p = P(b, f'c94{n}'); git = lambda *a: subprocess.run(['git', '-C', str(p.cwd), '-c', 'user.name=x', '-c', 'user.email=x@example.invalid', '-c', 'core.autocrlf=false', *a], check=True, capture_output=True)
+        git('init', '-q'); [p.file(x, 'one') for x in ('a.txt', 'staged.txt')]; git('add', 'a.txt', 'staged.txt'); git('commit', '-qm', 'x'); p.open(); p.task('T1'); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour')
+        [p.file(x, 'two') for x in ('a.txt', 'new.txt', 'staged.txt')]; git('add', 'staged.txt'); p.file('staged.txt', 'work'); state = p.ok('handoff', '--reason', 'context is full')['state']; p.file(f, 'six')
+        if f == 'staged.txt': git('add', f); p.file(f, 'work')
+        d = P(b, f'c94{n}', 'S2').ok('open', 'R1', '--title', 'R1', '--state', state, '--log', str(P(b, f'c94{n}', 'S2').log)).get('differences', []); assert any('uncommitted files' in x for x in d), (f, d)
+
+
+def c95_small(b):
+    """E03 E04 E06 E07: empty or odd owner, tracker, model; a hook for another event; an open Andon stops confirm; a folder where a file was missing"""
+    p = P(b, 'c95'); p.open(); p.task('T1'); p.task('T2', '--needs', 'T1'); p.ok('item', 'I1', '--kind', 'FINDING', '--detail', 'odd thing', '--source', 'seen')
+    for o, t in (('   ', 'issue 7'), ('Sam Lee', 'none'), ('evil\x07', 'issue 7')): p.no('', 'item-close', 'I1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', o, '--tracker', t)
+    p.agent('a1', 'Do task T1'); p.no('control char', 'start', 'T1', '--worker', 'a1', '--model', 'bad\x07')
+    for e in ({}, dict(hook_event_name='PreToolUse')): x = subprocess.run([sys.executable, '-I', '-X', 'utf8', str(flow.HERE / 'hooks.py')], input=json.dumps(dict(session_id='S1', **e)).encode(), capture_output=True, env=p.env); assert b'NOTHING CHECKED' in x.stdout.upper(), x
+    p.finish('T1', 'a2'); p.finish('T2', 'a3'); p.ok('reopen', 'T1', '--reason', 'found a fault'); p.finish('T1', 'a4'); p.ok('andon', 'N1', '--task', 'T2', '--class', 'bug', '--detail', 'odd result'); p.agent('k1', 'check T2', done=True); p.no('Andon N1', 'confirm', 'T2', '--by', 'k1', '--reason', 'still holds')
+    p.task('T3'); p.agent('a5', 'Do task T3'); p.ok('start', 'T3', '--worker', 'a5'); p.end('a5'); p.file('out3.txt', 'x'); p.ok(*ret('T3', 'out3.txt', check='test ! -e ghost.txt')); (p.cwd / 'ghost.txt').mkdir(); p.no('ghost.txt', 'accept', 'T3', '--by', 'governor', '--reason', 'fine work')
 
 
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

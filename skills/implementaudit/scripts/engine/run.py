@@ -122,6 +122,17 @@ class Run:
         if verdict == 'PASS' and records.doubt(f['answer']) and not despite: raise Refused(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Do not use it as a yes, or explain it with --despite')
         return 'HOST', f['answer']
 
+    def denied(self):
+        """Helpers that said FAIL about what stands now, and nobody recorded it as that."""
+        p, q = records.pin(self), records.pin(self, 'PLAN')
+        out = [f'helper {x} said FAIL about exactly this version and it is not recorded as a round' for k in ('plan', 'review', 'audit') for x in self.said_no(k + ' round', self.bound['since'], (q if k == 'plan' else p,)) if not self.s.one('select 1 from rounds where run=? and helper=?', self.id, x)]
+        return out + [f'helper {x} said FAIL about attempt {t["no"]} of {t["task"]} and it is not recorded as a rejection' for t in self.s.all("select task,no,line from attempts where run=? and status in('RETURNED','ACCEPTED')", self.id) for x in self.said_no('check ' + t['task'], max(t['line'], self.bound['since']))]
+
+    def leave(self):
+        """Another session or run goes on. What this session's log still says is written down now; later words in it belong to something else."""
+        self.s.event('session_handled', session=self.bound['session'], handled=max(self.bound['handled'], self.log['lines']) if self.log['known'] else 1 << 40)
+        return self.denied() if self.log['known'] else [f'the app log of session {self.bound["session"]} cannot be read. What its reviewers said is unverified']
+
     def busy(self, order, after=0):
         """Helpers started with this order that have not returned."""
         x = re.compile(rf'\b{re.escape(order)}(?![\w-]|\.\w)', re.I)
@@ -309,13 +320,20 @@ def do(a):
                 if old and a.state and not s.one('select 1 from handoffs where run=? and state=?', a.run, a.state): raise Refused('no handover with this state belongs to the run')
                 known = s.one('select x.*,r.status,r.session owner from sessions x join runs r on r.id=x.run where x.session=?', a.session)
                 # what the owner said for an earlier run of this session gives no permission in this one
-                floor = 0 if not known else known['floor'] if known['run'] == a.run else known['handled'] if known['status'] == 'CLOSED' and known['owner'] == a.session else max([n for n, _ in log['said']] or [log['lines'] + 1]) - 1
+                left = {}
+                if known and known['run'] != a.run and known['status'] == 'PAUSED' and known['owner'] == a.session: left[known['run']] = Run(s, a.session).leave()
+                was = s.one('select x.session from runs r join sessions x on x.session=r.session and x.run=r.id where r.id=? and r.session<>?', a.run, a.session)
+                if was: left[a.run] = Run(s, was['session']).leave()
+                floor = 0 if not known else known['floor'] if known['run'] == a.run else min(s.one('select handled from sessions where session=?', a.session)['handled'], log['lines'])
                 s.event('session_moved' if known else 'session_bound', session=text(a.session, 'session'), host='claude-code', run=a.run, log=str(path), since=log['lines'], handled=log['lines'], floor=floor)
-                diff = records.differences(s, a.run) if old else []
+                found = lambda run, how, d: s.event('item_added', run=run, id=f"takeover-{s.one('select count(*) n from events')['n']}", kind='FINDING', detail=how + '; '.join(d), source='comparison at takeover', status='OPEN', outcome='', task='', owner='', tracker='')
+                diff = (records.differences(s, a.run) if old else []) + left.pop(a.run, [])
+                for k, d in left.items():
+                    if d: found(k, 'left open when the session went on with another run: ', d)
                 if old:
                     s.event('run_status', id=a.run, session=a.session); x = Run(s, a.session)
                     diff += [f'{t["task"]}: {f}' for t in s.all("select task,no from attempts where run=? and status='JOINED'", a.run) for f in x.stale(t['task'], t['no'])]
-                    if diff: s.event('item_added', run=a.run, id=f"takeover-{s.one('select count(*) n from events')['n']}", kind='FINDING', detail='not as it was handed over: ' + '; '.join(diff), source='comparison at takeover', status='OPEN', outcome='', task='', owner='', tracker='')
+                    if diff: found(a.run, 'not as it was handed over: ', diff)
                 for m in log['compactions']:
                     if not s.one('select 1 from compactions where session=? and mark=?', a.session, m):  # before this run: nothing owed
                         s.event('compaction_owed', run=a.run, session=a.session, mark=m, found_by='SessionStart', status='JOINED', helper='', summary='before this run was opened', bytes_read=0, bytes_returned=0)
@@ -356,6 +374,8 @@ def c_task(r, a):
 def c_start(r, a):
     t = r.task(a.id)
     if t['status'] != 'OPEN': raise Refused(f'{a.id} is {t["status"]}')
+    p = r.s.one("select no,verdict from rounds where run=? and kind='PLAN' order by no desc limit 1", r.id)
+    if p and p['verdict'] == 'FAIL': raise Refused(f'PLAN round {p["no"]} said FAIL. Nothing new starts until the plan is changed and a new round says PASS: a helper whose order contains "{records.round_order(r, "PLAN")[1]}"')
     w = r.asked(a.id)
     if w: raise Refused(f'{a.id} waits for {w}: wait-close first')
     last = r.s.one('select * from attempts where run=? and task=? order by no desc limit 1', r.id, a.id)
@@ -367,7 +387,7 @@ def c_start(r, a):
     if why: raise Refused(f'{a.id} {why}')
     who = r.who(a.worker, 'task ' + a.id)[0]
     rest = [x['id'] for x in r.s.all("select t.id from tasks t join attempts x on x.run=t.run and x.task=t.id where t.run=? and t.goal<>? and x.status in('RETURNED','ACCEPTED')", r.id, t['goal'])]
-    r.s.event('attempt_started', run=r.id, task=a.id, no=last['no'] + 1 if last else 1, worker=a.worker, identity=who, status='RUNNING', result='', check_text='', line=r.log['lines'], answer='', checker='', checker_identity='', reason='', model='unknown', asked_model=a.model or '', despite='', exit_code='')
+    r.s.event('attempt_started', run=r.id, task=a.id, no=last['no'] + 1 if last else 1, worker=a.worker, identity=who, status='RUNNING', result='', check_text='', line=r.log['lines'], answer='', checker='', checker_identity='', reason='', model='unknown', asked_model=text(a.model, 'model') if a.model else '', despite='', exit_code='')
     return dict(identity=who, **(dict(warning=f'finish first: {", ".join(rest)} of another goal is not joined yet') if rest else {}))
 
 
@@ -434,11 +454,15 @@ def c_lost(r, a):
     at = r.attempt(a.id, ('RUNNING',)); r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='LOST', reason=text(a.reason, 'reason')); return dict(next='start the next attempt')
 
 
+def settled(r, t):
+    n = r.s.one("select id from andon where run=? and task=? and status='OPEN'", r.id, t)
+    if n: raise Refused(f'Andon {n["id"]} of {t} is still open. Say first how it was settled: andon-close')
+
+
 def c_join(r, a):
     at = r.attempt(a.id, ('ACCEPTED',)); wait = r.unmet(a.id, 'needs') + r.unmet(a.id, 'effect') + r.parts(a.id)
     if wait: raise Refused(f'{a.id} cannot be joined before {", ".join(wait)}')
-    n = r.s.one("select id from andon where run=? and task=? and status='OPEN'", r.id, a.id)
-    if n: raise Refused(f'Andon {n["id"]} of {a.id} is still open. Say first how it was settled: andon-close')
+    settled(r, a.id)
     if r.asked(a.id): raise Refused(f'{a.id} waits for {r.asked(a.id)}: wait-close first')
     old = r.older(a.id, at['no'])
     if old: r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', reason='built on an older version of ' + ', '.join(old)); return dict(refused='built on an older version of ' + ', '.join(old), next='start the next attempt')
@@ -470,7 +494,7 @@ def c_confirm(r, a):
     since = max([t['mark'], *(x['mark'] for x in r.s.all("select t.mark from tasks t where t.run=?1 and (t.parent=?2 or t.id in(select needs from edges where run=?1 and task=?2 and kind in('needs','effect')))", r.id, a.id))])  # the checker must have seen the repaired work
     if a.by == 'governor' or r.who(a.by, 'check ' + a.id, since, 'PASS', a.despite)[0] != 'HOST': raise Refused('a fresh helper has to check it, seen in the app log')
     if r.said_no('check ' + a.id, t['mark']): raise Refused('a helper said FAIL about it. That stands: reopen the task')
-    bad = r.stale(a.id, at['no'])
+    settled(r, a.id); bad = r.stale(a.id, at['no'])
     if bad: raise Refused('reopen it: ' + ', '.join(bad))
     r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked again: ' + a.id, task=a.id, andon='')
     r.s.event('task_status', run=r.id, id=a.id, status='DONE', mark=r.log['lines'], reason=text(a.reason, 'reason') + (f' [despite: {text(a.despite, "despite")}]' if a.despite else ''))
@@ -585,11 +609,9 @@ def c_close(r, a):
         for f in r.stale(t['task'], t['no']): bad.append(f'{t["task"]}: {f}')
         if 'UNVERIFIED' in (t['identity'], t['checker_identity']): bad.append(f'{t["task"]}: worker or checker is unverified')
     if len(v['done']) > 1 and not r.s.one("select 1 from rounds where run=? and kind='AUDIT' and verdict='PASS' and pin=?", r.id, records.pin(r)): bad.append(f'the finished work needs a last independent review. Start a fresh helper whose order contains "{records.round_order(r, "AUDIT")[1]}" and asks for PASS or FAIL as the first word, then: round AUDIT --by <agent id>')
-    p = records.pin(r)
-    for x in r.s.all("select kind,no,helper from rounds where run=? and pin=? and verdict='FAIL'", r.id, p): bad.append(f'{x["kind"]} round {x["no"]} by {x["helper"]} said FAIL about exactly this version. Repair it and have the new version reviewed')
-    for k in ('plan', 'review', 'audit'):
-        for x in r.said_no(k + ' round', r.bound['since'], (p,)):
-            if not r.s.one('select 1 from rounds where run=? and helper=?', r.id, x): bad.append(f'helper {x} said FAIL about exactly this version and it is not recorded as a round')
+    p = records.pin(r); q = records.pin(r, 'PLAN')
+    for x in r.s.all("select kind,no,helper from rounds where run=? and pin in(?,?) and verdict='FAIL'", r.id, p, q): bad.append(f'{x["kind"]} round {x["no"]} by {x["helper"]} said FAIL about exactly this version. Repair it and have the new version reviewed')
+    bad += r.denied()
     if bad: raise Refused('the run stays open. ' + ' | '.join(bad))
     r.s.event('session_handled', session=r.bound['session'], handled=r.log['lines']); r.s.event('run_status', id=r.id, status='CLOSED')
 
@@ -623,7 +645,7 @@ def parser():
     pick = lambda *c: dict(required=True, choices=c)
     add('item', 'id', kind=pick('INSTRUCTION', 'DECISION', 'FINDING', 'RESIDUAL'), detail=R, source=R); add('item-close', 'id', status=pick('DONE', 'DEFERRED', 'DECLINED'), outcome=R, task={}, owner={}, tracker={}, quote={})
     add('claim', 'id', detail=R); add('claim-close', 'id', status=pick('VERIFIED', 'PARTIAL', 'NOT_APPLICABLE'), task={}, seen=N, total=N, truncated=yes, reason={})
-    x = add('round', by=R, max=dict(type=whole(1)), quote={}, despite={}); x.add_argument('kind', choices=['PLAN', 'REVIEW', 'AUDIT'])
+    x = add('round', by=R, max=dict(type=whole(1)), quote={}, despite={}, model={}); x.add_argument('kind', choices=['PLAN', 'REVIEW', 'AUDIT'])
     add('job', 'id', task=R, intent=R, stop=R, look=dict(type=whole(1), required=True), until=R, scarce=yes, rehearsal={}); add('job-look', 'id', until={}); add('job-end', 'id', status=pick('ENDED', 'STOPPED'), outcome=R)
     add('effect', 'id', grant=R, before=R, undo=R, given=dict(action='append', flag='with')); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), after={}, witness={}); add('handoff', reason=R); add('plan')
     for n in ('pause', 'continue', 'close', 'status', 'export', 'verify', 'restore'): add(n)

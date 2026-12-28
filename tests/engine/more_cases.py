@@ -74,4 +74,21 @@ def c108_race(b):
     n = both(('start', 'T1', '--worker', 'a1'), ('start', 'T1', '--worker', 'a2')); p.end(f'a{n + 1}'); p.file('T1.txt'); both(ret('T1', 'T1.txt'), ret('T1', 'T1.txt')); E = lambda i: ('effect', i, '--grant', 'G1', '--undo', 'push the old commit', '--before', 'main is abc'); both(E('E1'), E('E2')); p.ok('verify')
 
 
+def c109_paths(b):
+    """names of files: outside the project in every spelling is refused, .. inside is the same file, names in Arabic and with spaces work; the engine itself opens no network"""
+    p = P(b, 'c109'); p.open(); p.task('T1'); (p.base / 'out.txt').write_text('x'); begin(p, 'T1', 'a1')
+    for f in ('../out.txt', 'sub/../../out.txt', str(p.base / 'out.txt'), *(['C:\\Windows\\win.ini', '\\Windows\\win.ini', 'C:win.ini'] if os.name == 'nt' else ['/etc/passwd'])): p.no('', *ret('T1', f))
+    for f in ('../out.txt', '/other/x.txt', 'C:\\other', '../up'): p.no('outside', 'task', 'T2', *T, '--writes', f)
+    p.file('عمل صالح/تقرير نهائي.txt', 'محتوى'); (p.cwd / 'sub').mkdir(); assert 'عمل صالح/تقرير نهائي.txt' in p.ok(*ret('T1', 'sub/../عمل صالح/تقرير نهائي.txt'))['watched']; p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.ok('join', 'T1'); p.file('عمل صالح/تقرير نهائي.txt', 'آخر'); p.no('changed', 'close')
+    import ast; used = {n.split('.')[0] for f in flow.HERE.glob('*.py') for x in ast.walk(ast.parse(f.read_text(encoding='utf-8'))) if isinstance(x, (ast.Import, ast.ImportFrom)) for n in ([a.name for a in x.names] if isinstance(x, ast.Import) else [x.module or ''])}; assert not used & {'socket', 'urllib', 'http', 'ssl', 'ftplib', 'smtplib', 'asyncio', 'requests'}, used
+
+
+def c110_plan(b):
+    """a rejected plan starts nothing new until it changed and a new round passes; a review by another model than asked does not count; an outside effect says first how it is undone"""
+    p = P(b, 'c110'); p.owner('You may push main now'); p.open(); p.task('T1'); p.task('T2'); d = p.log.with_suffix('') / 'subagents'; d.mkdir(parents=True); say = lambda h, m: (d / f'agent-{h}.jsonl').write_text(json.dumps(dict(type='assistant', message=dict(model=m, content=[]))) + '\n')
+    p.review('r1', 'FAIL: T2 has no test', 'PLAN'); p.ok('round', 'PLAN', '--by', 'r1'); p.agent('a1', 'Do task T1'); p.no('PLAN round 1 said FAIL', 'start', 'T1', '--worker', 'a1'); p.review('r2', kind='PLAN'); p.no('exactly this version', 'round', 'PLAN', '--by', 'r2'); p.ok('helper', 'r2', '--purpose', 'SIDE', '--reason', 'asked too early')
+    p.task('T3', '--needs', 'T2'); say('r3', 'small-1'); p.review('r3', kind='PLAN'); p.no('the app says small-1', 'round', 'PLAN', '--by', 'r3', '--model', 'big-9'); p.ok('helper', 'r3', '--purpose', 'SIDE', '--reason', 'wrong model'); say('r4', 'big-9-x'); p.review('r4', kind='PLAN'); assert p.ok('round', 'PLAN', '--by', 'r4', '--model', 'big-9')['model'] == 'big-9-x'; p.ok('start', 'T1', '--worker', 'a1')
+    p.ok(*G('G1')); p.no('undo', 'effect', 'E1', '--grant', 'G1', '--before', 'main is abc', code=2)
+
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})

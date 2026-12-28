@@ -1,5 +1,5 @@
 """The run store in Obeya. usage: python -X utf8 tests/obeya/test_store.py SCRATCH [name ...]"""
-import hashlib, json, os, pathlib, sqlite3, subprocess, sys, time
+import hashlib, json, os, pathlib, sqlite3, subprocess, sys, threading, time
 HERE = pathlib.Path(__file__).resolve(); sys.path[:0] = [str(HERE.parents[1] / 'engine'), str(HERE.parents[2] / 'skills/implementaudit/scripts')]
 import flow, obeya as o
 from flow import P
@@ -17,8 +17,12 @@ def say(p, text, at=None):
     with open(p.log, 'a', encoding='utf-8', newline='') as h: h.write(json.dumps(r, separators=(',', ':')) + '\n')  # as the app writes it, without spaces
 
 
+ONE = threading.Lock()  # the tests share one environment
+
+
 def look(p, w=110, h=60):
-    os.environ['IA_DATA'] = p.env['IA_DATA']; th = o.Thread(p.log, 'claude'); th.read(); th.store = o.Store(th); th.store.check(time.time()); return th, '\n'.join(o.ANSI.sub('', x) for x in o.store_screen(th, w, h, time.time())[0])
+    with ONE: os.environ['IA_DATA'] = p.env['IA_DATA']; th = o.Thread(p.log, 'claude'); th.read(); th.store = o.Store(th); th.store.check(time.time())
+    return th, '\n'.join(o.ANSI.sub('', x) for x in o.store_screen(th, w, h, time.time())[0])
 
 
 def digest(p): return {str(f.relative_to(p.cwd)): (hashlib.sha256(f.read_bytes()).hexdigest(), f.stat().st_mtime_ns) for f in sorted(p.cwd.rglob('*')) if f.is_file()}
@@ -63,6 +67,28 @@ def c53_find(b):
     for w, h in ((40, 10), (80, 24), (200, 60)): L = o.store_screen(look(p)[0], w, h, time.time())[0]; assert len(L) == h and all(o.wide(o.ANSI.sub('', x)) <= w for x in L), (w, h)
     import shutil; shutil.rmtree(p.base / 'data/linked'); assert 'not found' in look(p)[1]; p.rec(type='user', cwd=str(p.cwd / 'sub'), message=dict(role='user', content='hello there')); assert 'OPEN R1' in look(p)[1]
     q = make(b, 5); th, t = look(q); assert 'Run store not found' in t; m = o.screen(th, 100, 40, 1e9)[0]; del th.store; assert m == o.screen(th, 100, 40, 1e9)[0]
+
+
+def c54_audit(b):
+    """O01 O03: the audit-state helper is known by the field for the chosen skill; a block that says joined about outdated work is named; a takeover is named"""
+    p = make(b, 7); p.open(); p.task('T1'); p.task('T2', '--needs', 'T1'); p.finish('T1', 'a1'); p.finish('T2', 'a2'); old = time.time() - 60; say(p, 'CHILD_TASK=T2 STATUS=OPEN', old); say(p, 'CHILD_TASK=T2 STATUS=RETURNED ACCEPTED=YES JOINED=YES', old); assert '≠' not in look(p)[1]
+    p.ok('reopen', 'T1', '--reason', 'found a fault'); assert '≠ T2: block says JOINED, store says OUTDATED' in look(p)[1]; p.compact(); p.hook('SessionStart', source='compact'); m = 'no helper for it was announced'; assert m in look(p)[1]
+    say(p, 'CHILD_TASK=post_compaction_capture CHILD_TASK_KIND=GOVERNED_CHILD_SKILL CHILD_SKILL_SELECTED=audit-state STATUS=OPEN'); assert m not in look(p)[1]; assert 'taken over' not in look(p)[1]
+    P(p.base.parent, 'x', SID + '9').open(); th = look(p)[0]; assert 'taken over by session 11111111' in '\n'.join(o.ANSI.sub('', x) for x in o.screen(th, 160, 40, time.time())[0])
+
+
+def c55_shape(b):
+    """O02 O04: a state.json with any part missing or of another type, a link, a pipe or a folder in its place: said, no crash, nothing foreign shown, no waiting"""
+    p = make(b, 8); p.open(); p.task('T1'); p.finish('T1', 'a1'); f = p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json'; good = json.loads(f.read_text(encoding='utf-8')); m = 'cannot be read'
+    for k in good:
+        for v in (None, 7, [7], [{}]): d = dict(good); d[k] = v; f.write_text(json.dumps(d), encoding='utf-8'); look(p)
+        d = dict(good); del d[k]; f.write_text(json.dumps(d), encoding='utf-8'); look(p)
+    for k in ('last', 'tasks', 'attempts', 'andon', 'waits', 'helpers', 'compactions'): d = dict(good); del d[k]; f.write_text(json.dumps(d), encoding='utf-8'); assert m in look(p)[0].store.note, k
+    f.unlink(); f.mkdir(); assert 'no plain file' in look(p)[0].store.note; f.rmdir(); text = json.dumps(good); f.write_text(text, encoding='utf-8'); assert not look(p)[0].store.note
+    if os.name == 'nt':
+        r = f.parent; r.rename(p.base / 'away'); subprocess.run(['cmd', '/c', 'mklink', '/J', str(r), str(p.base / 'away')], check=True, capture_output=True); assert 'no plain file' in look(p)[0].store.note
+    else:
+        g = p.base / 'away.json'; f.rename(g); f.symlink_to(g); assert 'no plain file' in look(p)[0].store.note; f.unlink(); os.mkfifo(f); assert 'no plain file' in look(p)[0].store.note; f.unlink(); f.write_text(text, encoding='utf-8'); p.db.rename(p.base / 'away.db'); os.mkfifo(p.db); assert 'it is not opened' in look(p)[0].store.note
 
 
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

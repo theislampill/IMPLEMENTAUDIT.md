@@ -6,7 +6,7 @@ Threads you opened stay in a recent list until they have been silent for 24 hour
 Key 4 shows the run store of the thread: tasks, attempts, waits, Andons and where the blocks and the store differ.
 Keys: up/down pick a task (also page up/down, home, end), left/right look at its earlier or later steps, enter open or close the picked card, 1 active, 2 needs andon, 3 finished (Tab goes round), a everything, c all cards big or small, r replay, b back to the start screen, q quit.
 """
-import argparse, json, math, os, pathlib, re, shutil, sys, textwrap, threading, time, unicodedata
+import argparse, json, math, os, pathlib, re, shutil, stat, sys, textwrap, threading, time, unicodedata
 HOME = pathlib.Path(os.environ.get('CODEX_HOME') or pathlib.Path.home() / '.codex') / 'sessions'
 CLAUDE = pathlib.Path(os.environ.get('CLAUDE_CONFIG_DIR') or pathlib.Path.home() / '.claude') / 'projects'
 
@@ -868,8 +868,12 @@ class Store:
             return False
         i = s.th.path.stem[-36:]
         files = []
+        odd = []
         try:
             for f in (s.root / '.IMPLEMENTAUDIT' / 'runs').glob('*/state.json'):
+                if not s.plain(f):
+                    odd.append(f.parent.name)
+                    continue
                 x = f.stat()
                 files.append((str(f), x.st_mtime_ns, x.st_size))
         except OSError:
@@ -877,9 +881,9 @@ class Store:
         db = s.root / '.IMPLEMENTAUDIT' / 'run.db'
         try:
             x = db.stat()
-            stamp = (sorted(files), x.st_mtime_ns, x.st_size)
+            stamp = (sorted(files), x.st_mtime_ns, x.st_size, odd)
         except OSError:
-            stamp = (sorted(files), 0, 0)
+            stamp = (sorted(files), 0, 0, odd)
         if stamp == s.stamp:
             return False
         found = []
@@ -888,9 +892,9 @@ class Store:
             try:
                 d = json.loads(pathlib.Path(f).read_text(encoding='utf-8'))
                 if any(x['session'] == i for x in d['sessions']):
-                    d['runs'][0]['status'], d['events'] + 0, epoch(d['at'])
+                    s.sound(d)
                     found.append(d)
-            except (OSError, ValueError, KeyError, TypeError, IndexError):
+            except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError):
                 bad.append(pathlib.Path(f).parent.name)
         s.stamp = stamp
         if found:
@@ -900,11 +904,43 @@ class Store:
             s.note = 'state.json cannot be read now, this is the last good picture.'
         elif bad:
             s.note = f"the state.json of {', '.join(sorted(bad))} cannot be read."
+        elif odd:
+            s.note = f"the state.json of {', '.join(sorted(odd))} is a link or no plain file, it is not opened."
         return True
+
+    def plain(s, p):
+        """A real file inside the project, no link on the way. Anything else could show foreign data or never answer."""
+        try:
+            for q in (p, *p.parents):
+                x = os.lstat(q)
+                if q == s.root:
+                    return stat.S_ISREG(os.lstat(p).st_mode)
+                if stat.S_ISLNK(x.st_mode) or getattr(x, 'st_reparse_tag', 0):
+                    return False
+        except OSError:
+            pass
+        return False
+
+    def sound(s, d):
+        """Raises if something that is shown is missing or has another type."""
+        epoch(d['at'])
+        want = dict(runs='id title status', sessions='session', tasks='id title status', attempts='task no status worker', andon='id task class detail status', waits='id kind task detail status', helpers='id purpose task andon', compactions='mark status')
+        for k, names in want.items():
+            for x in d[k]:
+                if not all(isinstance(x[n], int if n == 'no' else str) for n in names.split()):
+                    raise TypeError(k)
+        for x in d['tasks']:
+            x['parent'], x['required']
+        for x in d['waits']:
+            x['probe']
+        if not d['runs'] or not isinstance(d['events'], int) or not isinstance(d['last'], str):
+            raise TypeError('runs')
 
     def behind(s, db, d):
         """Compares the last event with the database. In words, or ''."""
         import sqlite3
+        if os.path.lexists(db) and not s.plain(db):
+            return 'the database is a link or no plain file, it is not opened. This is its last written copy.'
         try:
             with open(db, 'rb') as h:
                 head = h.read(72)
@@ -939,9 +975,12 @@ class Store:
                 cards[ids[k.name.upper()]] = k
         for t, k in cards.items():
             a = s.tries(t)
-            here = a[-1]['status'] if a else 'no attempt'
+            now = next(x['status'] for x in s.run['tasks'] if x['id'] == t)
+            here = now if now in ('OUTDATED', 'REPLACED') else a[-1]['status'] if a else 'no attempt'
             got = k.now
             says = 'JOINED' if got.get('JOINED') == 'YES' else 'ACCEPTED' if got.get('ACCEPTED') == 'YES' else (broke(got) or '').upper() or ('RETURNED' if got.get('STATUS') == 'RETURNED' else 'RUNNING')
+            if now in ('OUTDATED', 'REPLACED') and says != 'JOINED':
+                continue
             if says == here or RANK.get(says, 0) and RANK.get(says, 0) < RANK.get(here, 0):
                 continue
             if says in ('REJECTED', 'BLOCKED', 'REFUSED', 'FAILED') and here in ('REJECTED', 'LOST'):
@@ -964,7 +1003,7 @@ class Store:
             if t['status'] in ('OPEN', 'OUTDATED') and len(a) > 1 and all(x['status'] in ('REJECTED', 'LOST') for x in a[-2:]):
                 out.append(f"{t['id']}: its last two attempts were rejected or lost")
         owed = [c for c in r['compactions'] if c['status'] == 'OWED']
-        if owed and not any('audit-state' in (k.name + ' ' + k.now.get('SKILL_SELECTED', '') + ' ' + k.why).lower() and not k.ended for k in s.th.tasks):
+        if owed and not any(not k.ended and 'audit-state' in ' '.join([k.name, k.why, *(str(f.get(w) or '') for _, f, _ in k.frames for w in ('SKILL_SELECTED', 'CHILD_SKILL_SELECTED', 'CHILD_SKILL_ROUTE'))]).lower() for k in s.th.tasks):
             out.append('an audit-state is owed and no helper for it was announced')
         return out
 
@@ -982,7 +1021,9 @@ class Store:
                 n[w] = n.get(w, 0) + 1
         c = dict(OPEN=G, PAUSED=Y).get(st, D)
         odd = sum(not late for late, _ in s.odd())
-        return f" {D}RUN {W}{clean(r['runs'][0]['id'])} {c}{clean(st)}{D} (key 4)  " + ', '.join(f'{v} {clean(k)}' for k, v in n.items()) + (f'  {R}{odd} differ from the blocks{D}' if odd else '') + f"  event {r['events']}, {ago(epoch(r['at']), now)} ago{X}"
+        other = r['runs'][0].get('session', '')
+        gone = f"  {Y}taken over by session {clean(str(other))[:8]}{D}" if other and other != s.th.path.stem[-36:] else ''
+        return f" {D}RUN {W}{clean(r['runs'][0]['id'])} {c}{clean(st)}{D} (key 4)  " + ', '.join(f'{v} {clean(k)}' for k, v in n.items()) + gone + (f'  {R}{odd} differ from the blocks{D}' if odd else '') + f"  event {r['events']}, {ago(epoch(r['at']), now)} ago{X}"
 
     def lines(s, now):
         """The whole store view."""

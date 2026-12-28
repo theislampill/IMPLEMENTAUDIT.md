@@ -1,8 +1,8 @@
 """Commands for what stands around the tasks: instructions, findings, claims, reviews, jobs, permissions, outside effects, handover, plan.
 Same rule as run.py: every change is an event, and a refusal says what to do instead."""
-import datetime, hashlib, json, os, re, subprocess
+import datetime, hashlib, json, os, pathlib, re, subprocess
 import hostlog
-from basic import ident, member, names, now, text, when
+from basic import ident, is_link, member, names, now, sha, text, when
 from store import Refused
 
 BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b', re.I)
@@ -34,7 +34,7 @@ def c_item_close(r, a):
         quoted(r, a.quote)
     if a.status == 'DONE' and x['kind'] in ('INSTRUCTION', 'FINDING', 'RESIDUAL'):
         if not a.task or r.task(a.task)['status'] != 'DONE': raise Refused('name the finished task that settles it: --task')
-    r.s.event('item_settled', run=r.id, id=a.id, status=a.status, outcome=text(a.outcome, 'outcome') + (' [owner, log line {}: {}]'.format(*quoted(r, a.quote)) if a.quote else ''), task=a.task or '', owner=a.owner or '', tracker=a.tracker or '')
+    r.s.event('item_settled', run=r.id, id=a.id, status=a.status, outcome=text(a.outcome, 'outcome') + (' [owner, log line {}: {}]'.format(*quoted(r, a.quote)) if a.quote else ''), task=a.task or '', owner=text(a.owner, 'owner') if a.owner else '', tracker=text(a.tracker, 'tracker') if a.tracker else '')
 
 
 def c_claim(r, a): r.s.event('claim_added', run=r.id, id=ident(a.id), detail=text(a.detail, 'detail'), status='OPEN', task='', seen=0, total=0, truncated=0, reason='')
@@ -48,19 +48,22 @@ def c_claim_close(r, a):
     r.s.event('claim_settled', run=r.id, id=a.id, status=a.status, task=a.task or '', seen=a.seen, total=a.total, truncated=1 if a.truncated else 0, reason=text(a.reason, 'reason') if a.reason or a.status != 'VERIFIED' else '')
 
 
-def pin(r):
-    """The exact joined work that a review is about."""
+def pin(r, kind='AUDIT'):
+    """The exact thing that a review is about: the joined work, or for PLAN the tasks and how they hang together."""
+    if kind == 'PLAN':
+        q = ("select id,title,required,target,checker,consumer,capacity,coalesce(parent,''),goal,status='REPLACED' from tasks where run=? order by id", 'select task,id,detail from criteria where run=? order by 1,2', 'select task,path from writes where run=? order by 1,2', 'select task,needs,kind from edges where run=? order by 1,2,3')
+        return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q]).encode()).hexdigest()[:12]
     rows = r.s.all("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", r.id)
     return hashlib.sha256(json.dumps([tuple(x) for x in rows]).encode()).hexdigest()[:12]
 
 
 def round_order(r, kind):
     n = r.s.one('select max(no) n from rounds where run=? and kind=?', r.id, kind)['n'] or 0
-    return n + 1, f'{kind.lower()} round {n + 1} of {r.id} version {pin(r)}'
+    return n + 1, f'{kind.lower()} round {n + 1} of {r.id} version {pin(r, kind)}'
 
 
 def c_round(r, a):
-    no, order = round_order(r, a.kind); p = pin(r)
+    no, order = round_order(r, a.kind); p = pin(r, a.kind)
     old = r.s.one('select max from rounds where run=? and kind=? order by no desc limit 1', r.id, a.kind); limit = old['max'] if old else min(a.max or 3, 3)
     if (a.max or 0) > limit:
         if not a.quote: raise Refused(f'the limit is {limit}. Only the owner raises it: --quote')
@@ -72,11 +75,13 @@ def c_round(r, a):
     no_ = [x for x in r.said_no(a.kind.lower() + ' round', r.bound['since'], (p,)) if x != a.by]
     if no_: raise Refused(f'helper {no_[0]} said FAIL about exactly this version. That stands: record it with round {a.kind} --by {no_[0]}, repair, and have the new version reviewed')
     if who != 'HOST': raise Refused('the app log cannot be read, a review cannot be recorded')
+    m = r.model(a.by)
+    if a.model and not all(a.model.casefold() in x.casefold() for x in m.split(', ')): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
     v = re.match(r'\W*(PASS|FAIL)\b', said, re.I)
     if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS or FAIL')
     if v[1].upper() == 'PASS' and doubt(said) and not a.despite: raise Refused(f'the reviewer said PASS, but also: "{doubt(said)}". Clear it up, or explain it with --despite')
     r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said + (f'\n[despite: {text(a.despite, "despite")}]' if a.despite else ''))
-    return dict(verdict=v[1].upper(), left=limit - no)
+    return dict(verdict=v[1].upper(), left=limit - no, model=m)
 
 
 def doubt(said):
@@ -198,6 +203,24 @@ def c_effect_end(r, a):
     r.s.event('effect_settled', run=r.id, id=a.id, status=a.status, after=text(a.after, 'after') if a.after else '', witness=a.witness or '')
 
 
+def contents(top, status):
+    """What git calls changed or new, each with what is in it now. Links are named, not followed."""
+    out, parts, size = [], iter(status.split(b'\0')), 0
+    for x in parts:
+        if not x: continue
+        if x[:1] in b'RC' or x[1:2] in b'RC': out.append(next(parts, b''))
+        p = top / os.fsdecode(x[3:])
+        if not os.path.lexists(p): d = 'gone'
+        elif is_link(p): d = 'link ' + os.readlink(p)
+        elif p.is_file():
+            size += p.stat().st_size
+            if size > 1 << 31: raise Refused('more than 2 GiB is not committed')
+            d = sha(p)
+        else: d = 'folder' if p.is_dir() else 'special'
+        out += [x, os.fsencode(d)]
+    return b'\0'.join(out)
+
+
 def repo(root):
     """Branch, commit and a digest of what is not committed. Looks only: no lock, no hook, no program named by the repository."""
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith('GIT_')} | dict(GIT_TERMINAL_PROMPT='0')
@@ -209,8 +232,10 @@ def repo(root):
         if head is None: return dict(branch='unverified', head='unverified', dirty='unverified')
         off = [y for k in (git('config', '--name-only', '--get-regexp', r'^filter\..*\.(clean|process)$') or b'').decode('utf-8', 'replace').split('\n') if k for y in ('-c', k + '=')]
         dirty = git('status', '--porcelain', '-z', '--untracked-files=all', '--ignore-submodules=all', '--', '.', ':(exclude).IMPLEMENTAUDIT', extra=off)
+        if dirty:  # the names alone would not show another content
+            index = git('diff-index', '--cached', '--raw', '-z', '--no-ext-diff', '--ignore-submodules=all', 'HEAD', extra=off); top = git('rev-parse', '--show-toplevel'); dirty = contents(pathlib.Path(os.fsdecode(top.rstrip(b'\r\n'))), dirty) + index if index is not None and top else None
         return dict(branch=(git('symbolic-ref', '-q', '--short', 'HEAD') or b'no branch').decode('utf-8', 'replace').strip(), head=head.decode().strip(), dirty='unverified' if dirty is None else hashlib.sha256(dirty).hexdigest() if dirty else 'clean')
-    except (OSError, subprocess.SubprocessError): return dict(branch='unverified', head='unverified', dirty='unverified')
+    except (OSError, subprocess.SubprocessError, Refused): return dict(branch='unverified', head='unverified', dirty='unverified')
 
 
 def differences(s, run):
@@ -227,6 +252,7 @@ def differences(s, run):
 def c_handoff(r, a):
     v = r.view()
     if v['ready'] or v['unrecorded'] or v['owed']: raise Refused('a handover is no way out of work that can go on now: ' + '; '.join(v['ready'] + v['unrecorded'] + v['owed']))
+    if r.denied(): raise Refused('a handover hides no FAIL: ' + '; '.join(r.denied()))
     n = r.s.one('select max(no) n from handoffs where run=?', r.id)['n'] or 0; state = r.s.one('select hash from events order by seq desc limit 1')['hash']
     r.s.event('handed_over', run=r.id, no=n + 1, session=r.bound['session'], state=state, reason=text(a.reason, 'reason'), **repo(r.root))
     return dict(run=r.id, state=state, open={k: v[k] for k in ('running', 'waiting', 'blocked', 'open') if v[k]}, next=f'in the new session: open {r.id} --title "{r.id}" --state {state}. Its first step is audit-state')

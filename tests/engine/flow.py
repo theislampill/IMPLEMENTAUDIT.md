@@ -67,6 +67,7 @@ class P:
 
     def review(self, aid, says='PASS, looked at every file', kind='AUDIT', *a):
         c = sqlite3.connect(self.db); run = c.execute('select run from sessions where session=?', (self.sid,)).fetchone()[0]; n = c.execute('select count(*) from rounds where run=? and kind=?', (run, kind.upper())).fetchone()[0]
+        if kind.upper() == 'PLAN': sys.path.insert(0, str(HERE)); import records, types; q = types.SimpleNamespace(id=run, s=types.SimpleNamespace(all=lambda s, *a: c.execute(s, a).fetchall())); order = f'plan round {n + 1} of {run} version {records.pin(q, "PLAN")}'; c.close(); self.agent(aid, order, done=True, says=says); return order
         rows = c.execute("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", (run,)).fetchall(); c.close()
         order = f'{kind.lower()} round {n + 1} of {run} version {hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:12]}'
         self.agent(aid, order, done=True, says=says); return order

@@ -21,6 +21,7 @@ def given(raw):
     if not isinstance(d, dict) or not isinstance(d.get('session_id'), str) or not d['session_id'].strip(): raise ValueError('it names no session')
     for k in ('transcript_path', 'cwd', 'hook_event_name'):
         if d.get(k) is not None and not isinstance(d[k], str): raise ValueError(f'{k} is no text')
+    if d.get('hook_event_name') not in ('SessionStart', 'Stop'): raise ValueError('it is for no event that is handled here')
     return d
 
 

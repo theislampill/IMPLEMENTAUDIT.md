@@ -57,7 +57,7 @@ def tree(p):
 
 def digest(root, k):
     """What a watched path holds now: a folder ends with a slash, ABSENT is an answer too."""
-    p = root / k; d = tree(p) if k.endswith('/') and p.is_dir() else sha(p) if p.is_file() else 'ABSENT'
+    p = root / k; d = tree(p) if k.endswith('/') and p.is_dir() else sha(p) if p.is_file() else 'ABSENT' if not os.path.lexists(p) else 'folder ' + tree(p) if p.is_dir() else 'special'
     return hashlib.sha256(f'link {p.resolve()} {d}'.encode('utf-8', 'surrogatepass')).hexdigest() if linked(root, p) else d  # the same bytes behind a link are not the same file
 
 
