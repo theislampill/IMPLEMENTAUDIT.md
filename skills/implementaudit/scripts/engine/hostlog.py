@@ -21,10 +21,11 @@ def typed(x, r):
     o = x.get('origin'); return o is None or isinstance(o, dict) and o.get('kind') == 'human'
 
 
-def owner(out, c, n):
+def owner(out, c, n, marked):
     text = c if isinstance(c, str) else '\n'.join(b.get('text', '') for b in c if isinstance(b, dict) and b.get('type') == 'text') if isinstance(c, list) else ''
     if plain(text) and not re.match(r'<(local-command|command-|task-notification|bash-)', plain(text)):
         out['human'] = text; out['said'].append((n, plain(text)))
+        if not marked: out['loose'].add(n)
         if is_pause(text): out['pauses'].append(n)
 
 
@@ -37,7 +38,7 @@ def ended(out, note):
 
 
 def read(path):
-    out = dict(known=False, lines=0, compactions={}, agents={}, calls={}, finished={}, human='', said=[], pauses=[], problems=0)
+    out = dict(known=False, lines=0, compactions={}, agents={}, calls={}, finished={}, human='', said=[], loose=set(), pauses=[], problems=0)
     kinds = 0
     try: handle = open(path, encoding='utf-8', errors='replace')
     except (OSError, TypeError): return out
@@ -67,10 +68,12 @@ def read(path):
                 elif isinstance(c, list):
                     for b in c:  # a launch the app refused never became a helper
                         if isinstance(b, dict) and b.get('type') == 'tool_result' and b.get('is_error'): out['calls'].pop(b.get('tool_use_id'), None)
-                if typed(r, r): owner(out, c, n)
+                if typed(r, r): owner(out, c, n, bool(r.get('origin')))
             q = r.get('attachment') if r['type'] == 'attachment' else None  # typed while the agent was working
-            if isinstance(q, dict) and q.get('type') == 'queued_command' and q.get('commandMode') == 'prompt' and typed(q, r): owner(out, q.get('prompt'), n)
+            if isinstance(q, dict) and q.get('type') == 'queued_command' and q.get('commandMode') == 'prompt' and typed(q, r): owner(out, q.get('prompt'), n, bool(q.get('origin')))
             note = r.get('content') if r['type'] == 'queue-operation' else c if isinstance(c, str) else ''
             if isinstance(note, str) and not (isinstance(r.get('origin'), dict) and r['origin'].get('kind') == 'human'): ended(out, note)
+    loose = out.pop('loose')  # the app marks what a person typed. Unmarked text gives a permission only in a session where nothing is marked, driven by a program; a pause counts always
+    if len(loose) < len(out['said']): out['said'] = [x for x in out['said'] if x[0] not in loose]
     out['known'] = kinds > 0 and out['problems'] * 20 <= out['lines']
     return out

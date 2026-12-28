@@ -119,7 +119,7 @@ def decide(r, said=None):
     if v['ready']: why.append('Ready work: ' + ' | '.join(v['ready']))
     if v['open'] and not v['running'] and not v['waiting'] and not v['blocked']: why.append('Still open: ' + ' | '.join(v['open']))
     if not why and not v['running'] and not v['waiting']:
-        why.append('Nothing runs and nothing can start: ' + ' | '.join(v['blocked']) if v['blocked'] else f'All required tasks are done. Finish with {RUN} close' if v['done'] else 'The run has no tasks yet')
+        why.append('Nothing runs and nothing can start: ' + ' | '.join(v['blocked']) if v['blocked'] else (f'All required tasks are done, but {r.finish()}' if r.finish() else f'All required tasks are done. Finish with {RUN} close') if v['done'] else 'The run has no tasks yet')
     if why: return dict(decision='block', reason=f'Run {r.id} is not finished. ' + ' || '.join(why + notes) + '. If the owner wants a stop now, the owner writes: pause')
     return dict(systemMessage=f'Run {r.id} goes on later. ' + '; '.join(v['running'] + v['waiting'] + notes))
 

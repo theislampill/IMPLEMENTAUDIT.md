@@ -17,7 +17,7 @@ def accepted(p, t, aid): begin(p, t, aid); p.ok(*ret(t, p.file(t + '.txt'))); p.
 
 def c80_quotes(b):
     """M01: words for a closed run give nothing in the next one, the opening words of each run do; taking a run back keeps its words"""
-    p = P(b, 'c80'); p.owner('You may push main for the first run'); p.open(); p.task('T1'); p.ok('grant', 'G1', *G, 'You may push main'); p.finish('T1', 'a1'); p.ok('close'); p.owner('Now the second run, you may push the tag too'); p.open('R2'); was = 'not write that for this run'
+    p = P(b, 'c80'); p.owner('You may push main for the first run'); p.open(); p.task('T1'); p.ok('grant', 'G1', *G, 'You may push main'); p.finish('T1', 'a1'); p.shut(); p.owner('Now the second run, you may push the tag too'); p.open('R2'); was = 'not write that for this run'
     p.no(was, 'grant', 'G1', *G, 'You may push main'); p.no(was, 'item', 'I1', '--kind', 'INSTRUCTION', '--detail', 'push it', '--source', 'You may push main'); p.ok('item', 'I2', '--kind', 'FINDING', '--detail', 'odd thing', '--source', 'seen'); p.no(was, 'item-close', 'I2', '--status', 'DECLINED', '--outcome', 'no need', '--quote', 'You may push main'); p.ok('grant', 'G2', *G, 'you may push the tag too')
     q = P(b, 'c80', 'S2'); q.open('R2'); q.no(was, 'grant', 'G3', *G, 'you may push the tag too'); p.owner('Please work on something else'); p.ok('open', 'R3', '--title', 'third run', '--log', str(p.log)); p.no(was, 'grant', 'G4', *G, 'you may push the tag too'); p.ok('grant', 'G4', *G, 'work on something else')
     r = P(b, 'c80b'); r.owner('You may push main today'); r.open(); r.task('T1'); P(b, 'c80b', 'S2').open(); r.open(); r.ok('grant', 'G1', *G, 'You may push main today')
@@ -25,7 +25,7 @@ def c80_quotes(b):
 
 def c81_helpers(b):
     """M02: a helper of an earlier run is recorded for no purpose in the next"""
-    p = P(b, 'c81'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.ok('close'); p.open('R2'); p.task('T2'); p.ok('andon', 'N1', '--task', 'T2', '--class', 'bug', '--detail', 'odd result')
+    p = P(b, 'c81'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.shut(); p.open('R2'); p.task('T2'); p.ok('andon', 'N1', '--task', 'T2', '--class', 'bug', '--detail', 'odd result')
     for w in ('CHECK', 'AUDIT_ANDON', 'AUDIT_ASSESS', 'SIDE'): p.no('before this run was opened', 'helper', 'a1', '--purpose', w, '--andon', 'N1', '--reason', 'used again')
     p.agent('a2', 'audit-andon for T2'); p.ok('helper', 'a2', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'its cause')
 
@@ -40,8 +40,8 @@ def c82_model(b):
 
 def c83_fail_stands(b):
     """M04: close is refused over a FAIL about exactly this version, one task or two, any kind, recorded or hidden as a side helper; a repaired version closes"""
-    p = P(b, 'c83'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.review('r1', says='FAIL: a flaw'); p.no('r1', 'close'); p.ok('helper', 'r1', '--purpose', 'SIDE', '--reason', 'only a look'); p.no('not recorded as a round', 'close'); redo(p, 'T1', 'a2'); p.ok('close')
-    q = P(b, 'c83b'); q.open(); q.task('T1'); q.finish('T1', 'a1'); q.review('r1', says='FAIL: a flaw'); q.ok('round', 'AUDIT', '--by', 'r1'); q.no('said FAIL about exactly this version', 'close'); redo(q, 'T1', 'a2'); q.ok('close')
+    p = P(b, 'c83'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.review('r1', says='FAIL: a flaw'); p.no('r1', 'close'); p.ok('helper', 'r1', '--purpose', 'SIDE', '--reason', 'only a look'); p.no('not recorded as a round', 'close'); redo(p, 'T1', 'a2'); p.shut()
+    q = P(b, 'c83b'); q.open(); q.task('T1'); q.finish('T1', 'a1'); q.review('r1', says='FAIL: a flaw'); q.ok('round', 'AUDIT', '--by', 'r1'); q.no('said FAIL about exactly this version', 'close'); redo(q, 'T1', 'a2'); q.shut()
     s = P(b, 'c83c'); s.open(); [s.task(t) for t in ('T1', 'T2')]; s.finish('T1', 'a1'); s.finish('T2', 'a2'); s.review('r1'); s.ok('round', 'AUDIT', '--by', 'r1'); s.review('r2', kind='review', says='FAIL: a hole'); s.ok('round', 'REVIEW', '--by', 'r2'); s.no('REVIEW round 1 by r2 said FAIL', 'close')
 
 
@@ -54,7 +54,7 @@ def c84_words(b):
 def c85_optional(b):
     """M06: optional work that something begun or required rests on is shown as work to do; other optional work holds nothing up"""
     O = ('--optional', 'nice to have'); p = P(b, 'c85'); p.open(); p.task('O2', *O); p.task('O1', *O, '--effect-needs', 'O2', '--writes', 's.txt'); p.task('T1', '--writes', 's.txt'); p.task('O3', *O); begin(p, 'O1', 'a1'); p.ok(*ret('O1', p.file('s.txt'))); p.ok('accept', 'O1', '--by', 'governor', '--reason', 'fine work'); v = p.ok('status'); assert any('O2: start' in x for x in v['ready']) and any('O1:' in x for x in v['blocked']) and len(v['optional']) == 1, v
-    p.finish('O2', 'a2'); p.ok('join', 'O1'); p.finish('T1', 'a3', file='T1.txt'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('close')
+    p.finish('O2', 'a2'); p.ok('join', 'O1'); p.finish('T1', 'a3', file='T1.txt'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.shut()
     q = P(b, 'c85b'); q.open(); q.task('O1', *O); q.task('T1', '--needs', 'O1'); assert any('O1: start' in x for x in q.ok('status')['ready'])
 
 
@@ -90,7 +90,7 @@ def c89_rounds(b):
 def c90_confirm(b):
     """M11: who confirms outdated work has started after the repair, for needs, effects and parts, and also after a repair in a later round"""
     for k, rel in (('n', ('--needs', 'T1')), ('e', ('--effect-needs', 'T1'))):
-        p = P(b, 'c90' + k); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2', *rel); p.finish('T2', 'a2'); con = lambda h: ('confirm', 'T2', '--by', h, '--reason', 'still holds'); p.ok('reopen', 'T1', '--reason', 'a mistake in it'); p.agent('k0', 'check T2 against T1', done=True); p.file('T1.txt', 'new'); p.finish('T1', 'a3'); p.no('too early', *con('k0')); p.agent('k1', 'check T2 against T1', done=True); redo(p, 'T1', 'a4'); p.no('too early', *con('k1')); p.agent('k2', 'check T2 against T1', done=True); p.ok(*con('k2'))
+        p = P(b, 'c90' + k); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2', *rel); p.finish('T2', 'a2'); con = lambda h: ('confirm', 'T2', '--by', h, '--reason', 'still holds'); p.ok('reopen', 'T1', '--reason', 'a mistake in it'); p.agent('k0', 'check T2 against T1', done=True); p.file('T1.txt', 'new'); p.finish('T1', 'a3'); p.no('too early', *con('k0')); p.agent('k1', 'check T2 against T1', done=True); p.ok('andon', 'N1', '--task', 'T1', '--class', 'mistake', '--detail', 'wrong twice'); p.ok('andon-close', 'N1', '--outcome', 'cause found'); redo(p, 'T1', 'a4'); p.no('too early', *con('k1')); p.agent('k2', 'check T2 against T1', done=True); p.ok(*con('k2'))
     p = P(b, 'c90p'); p.open(); p.task('M'); p.task('C', '--parent', 'M'); p.finish('C', 'a1'); p.finish('M', 'a2'); p.ok('reopen', 'C', '--reason', 'a mistake in it'); p.agent('k0', 'check M against C', done=True); p.file('C.txt', 'new'); p.finish('C', 'a3'); p.no('too early', 'confirm', 'M', '--by', 'k0', '--reason', 'still holds')
 
 

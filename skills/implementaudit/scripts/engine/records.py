@@ -79,8 +79,8 @@ def c_round(r, a):
     if a.model and not all(a.model.casefold() in x.casefold() for x in m.split(', ')): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
     v = re.match(r'\W*(PASS|FAIL)\b', said, re.I)
     if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS or FAIL')
-    if v[1].upper() == 'PASS' and doubt(said) and not a.despite: raise Refused(f'the reviewer said PASS, but also: "{doubt(said)}". Clear it up, or explain it with --despite')
-    r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said + (f'\n[despite: {a.despite}]' if a.despite else ''))
+    if v[1].upper() == 'PASS' and doubt(said): r.notes.append(f'the reviewer said PASS, but also: "{doubt(said)}". Read the whole answer before you build on it')
+    r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
     return dict(verdict=v[1].upper(), left=limit - no, model=m)
 
 
@@ -157,8 +157,12 @@ def c_grant(r, a):
     line, said = quoted(r, a.quote); lim = limits(a.limit)
     if a.forbid and lim: raise Refused('what is forbidden has no limits, it is forbidden')
     for g in r.s.all('select * from grants where run=? and action=? and target=? and place=? and allowed=1', r.id, a.action, a.target.strip(), a.place.strip()) if not a.forbid else []:
-        if (g['line'], g['session']) == (line, r.bound['session']) or g['revoked'] and line <= r.after(g['revoked_line'], g['revoked_in']): raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
-    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=a.target, place=a.place, allowed=0 if a.forbid else 1, until=a.until, quote=said, line=line, session=r.bound['session'], revoked='', revoked_line=0, revoked_in='', limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
+        if g['revoked'] and line <= r.after(g['revoked_line'], g['revoked_in']): raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
+    words = hostlog.plain(a.quote); whole = next(x for n, x in r.log['said'] if n == line).casefold(); at = whole.index(words.casefold())
+    for g in r.s.all('select * from grants where run=? and line=? and session=?', r.id, line, r.bound['session']) if not a.forbid else []:
+        b = whole.find(g['words'].casefold())
+        if b < at + len(words) and at < b + len(g['words']): raise Refused(f'these words of the owner already stood behind {g["id"]}. One place in a message gives one permission: quote the words for this one')
+    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=a.target, place=a.place, allowed=0 if a.forbid else 1, until=a.until, quote=said, words=words, line=line, session=r.bound['session'], revoked='', revoked_line=0, revoked_in='', limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
 
 
 def c_revoke(r, a):
@@ -183,7 +187,8 @@ def permitted(r, action, target, place, given=None):
     return ok
 
 
-def c_may(r, a): return dict(allowed=permitted(r, a.action, a.target, a.place, a.given))
+def c_may(r, a):
+    ok = permitted(r, a.action, a.target, a.place, a.given); return dict(allowed=ok, the_owner_wrote=[r.s.one('select quote from grants where run=? and id=?', r.id, g)['quote'] for g in ok])
 
 
 def c_effect(r, a):

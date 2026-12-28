@@ -9,16 +9,17 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py --session <session id>
 1. **Open.** `open R1 --title "..."`. The words of the owner count from here on, not those for an earlier run.
 2. **Admit.** `task T1 --title .. --target .. --checker .. --consumer .. --capacity .. --goal .. --writes <files>` or `--reads-only`. A task is admitted only when it is known what it makes, who checks it, who needs it and what room it takes. `--needs T0` holds the start, `--effect-needs` only the join, `--parent` makes it a part, `--criterion "c1=.."` is judged one by one, `--optional <reason>` may stay undone.
 3. **Look.** `status` is the one answer to "what now": ready, running, waiting, blocked, owed. `plan` shows the longest chain. Finish and join before you start new goals.
-4. **Work.** Start a helper whose order contains `Do task T1`, then `start T1 --worker <agent id>`. When it has returned: `return T1 --result .. --check "<command or look>" --exit <number|timeout|none> --file <file>`. `lost T1 --reason ..` if it never came back.
-5. **Check.** A fresh helper whose order contains `check T1`, started after the return, answers with PASS or FAIL as its first word, and with one line for each criterion. `accept T1 --by <agent id> --reason ..` or `reject`. Nobody accepts their own work, and a FAIL stands: another helper does not outvote it.
-6. **Join.** `join T1` counts it. If a file changed since, the join refuses and the attempt is rejected.
-7. **Review and close.** With more than one finished task, `round AUDIT --by <agent id>`: a fresh reviewer looks at exactly this version. Then `close`. It refuses while anything is open, owed, running or changed, and names it.
+4. **Work.** Start a helper whose order contains `Do task T1`, then `start T1 --worker <agent id>`. When it has returned: `return T1 --result .. --check "<command or look>" --exit <number|timeout|none> --file <file> <file>`. Its answer gives the exact order for the checker, so read it before you start one. `lost T1 --reason ..` if it never came back.
+5. **Check.** A fresh helper whose order contains `check T1`, started after the return, answers with PASS or FAIL as its first word, and for each criterion with a line such as `c1: PASS 3 tests ran`. `accept T1 --by <agent id> --reason ..` or `reject`. Nobody accepts their own work, and a FAIL stands: another helper does not outvote it.
+6. **Join.** `join T1` counts it. If a file changed since, the join refuses and the attempt is rejected. `--over` says why a newer content of a joined file holds. A parent also needs its own attempt: a look at whether its parts together do what it promised.
+7. **Review and close.** With more than one finished task, or if you accepted something on your own word, a fresh reviewer looks at exactly this version: `status` gives its order, then `round AUDIT --by <agent id>`. Then `close`. It refuses while anything is open, owed, running or changed, and names it.
 
 ## The other commands
 | Need | Command |
 |---|---|
 | Finished work must be done again; what was built on it becomes outdated | `reopen`, then `confirm` for each outdated task that still holds, checked by a fresh helper |
-| Something is odd or fails twice | `andon N1 --task T1 --class .. --detail ..`, helper with `helper <id> --purpose AUDIT_ANDON --andon N1`, then `andon-close N1 --outcome ..`; the third of one class also needs `--mechanism` |
+| A later task changed a file that a finished check rests on | `status` says so at once and gives the order for a fresh check of exactly this version, then `confirm` |
+| Something is odd, or two attempts failed (the third start waits for the Andon) | `andon N1 --task T1 --class .. --detail ..`, helper with `helper <id> --purpose AUDIT_ANDON --andon N1`, then `andon-close N1 --outcome ..`; the third of one class also needs `--mechanism` |
 | The task was the wrong one | `replace T1 --into T2 T3 --by <checker> --reason ..`, only out of an open Andon |
 | A question, an outside wait, a blocker | `wait W1 --kind QUESTION --task T1 --detail ..`, `wait-probe`, `wait-close`. It holds this task only |
 | After a compaction, a takeover or a new session | a helper whose order contains `audit-state for R1`, then `resume --helper <agent id>`. Running work goes on meanwhile |
@@ -42,9 +43,11 @@ Every option: `COMMAND --help`.
 
 ## What it cannot do
 Say these openly, do not promise around them.
+- It protects against a forgetful, lazy or over-eager agent, against accidents and against broken input. It does not protect against a hostile program of the same user.
+- Whether the owner's words really mean the action is a judgement. One place in a message gives one permission, and `may` shows the whole passage.
 - It records what the worker says about a check and what the checker saw. It does not start checks, and leftover programs of a check are not seen.
 - Whether a proof is good is the judgement of the independent checker.
 - Facts about helpers come from the app's own log. An unknown or shortened log makes them "unverified", and then the run does not close as complete.
 - It does not see a helper before it starts, an unregistered background program, a changed interpreter or library, or a file that was changed and put back between two looks.
-- Any program of the same user can write to the project folder. Careless edits of the database are found; a careful forger is not kept out.
+- Careless edits of the database are found; a careful forger is not kept out.
 - Submodules are not compared at takeover. A project on a network drive is not supported.

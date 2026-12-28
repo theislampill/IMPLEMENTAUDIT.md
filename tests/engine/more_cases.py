@@ -29,12 +29,12 @@ def c101_same_words(b):
 
 def c102_questions(b):
     """a task whose question is open is neither started nor joined, and no run closes over an open question, also of a finished task"""
-    p = P(b, 'c102'); p.open(); p.task('T1'); W = lambda i, t: ('wait', i, '--kind', 'QUESTION', '--task', t, '--detail', 'which colour'); p.ok(*W('W1', 'T1')); p.agent('a1', 'Do task T1'); p.no('waits for QUESTION W1', 'start', 'T1', '--worker', 'a1'); p.ok('wait-close', 'W1'); p.ok('start', 'T1', '--worker', 'a1'); p.ok(*W('W2', 'T1')); p.end('a1'); p.ok(*ret('T1', p.file('T1.txt'))); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.no('waits for QUESTION W2', 'join', 'T1'); p.free('which colour'); p.ok('wait-close', 'W2'); p.ok('join', 'T1'); p.ok(*W('W3', 'T1')); p.no('which colour', 'close'); p.free('which colour'); p.ok('wait-close', 'W3'); p.ok('close')
+    p = P(b, 'c102'); p.open(); p.task('T1'); W = lambda i, t: ('wait', i, '--kind', 'QUESTION', '--task', t, '--detail', 'which colour'); p.ok(*W('W1', 'T1')); p.agent('a1', 'Do task T1'); p.no('waits for QUESTION W1', 'start', 'T1', '--worker', 'a1'); p.ok('wait-close', 'W1'); p.ok('start', 'T1', '--worker', 'a1'); p.ok(*W('W2', 'T1')); p.end('a1'); p.ok(*ret('T1', p.file('T1.txt'))); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.no('waits for QUESTION W2', 'join', 'T1'); p.free('which colour'); p.ok('wait-close', 'W2'); p.ok('join', 'T1'); p.ok(*W('W3', 'T1')); p.no('which colour', 'close'); p.free('which colour'); p.ok('wait-close', 'W3'); p.shut()
 
 
 def c103_short_log(b):
     """an app log that lost lines is unverified and closes nothing"""
-    p = P(b, 'c103'); p.open(); p.task('T1'); p.finish('T1', 'a1'); t = p.log.read_text(encoding='utf-8'); p.log.write_text(t.splitlines(True)[0], encoding='utf-8'); assert p.ok('status')['log'] == 'unverified'; p.no('unverified', 'close'); p.log.write_text(t, encoding='utf-8'); p.ok('close')
+    p = P(b, 'c103'); p.open(); p.task('T1'); p.finish('T1', 'a1'); t = p.log.read_text(encoding='utf-8'); p.log.write_text(t.splitlines(True)[0], encoding='utf-8'); assert p.ok('status')['log'] == 'unverified'; p.no('unverified', 'close'); p.log.write_text(t, encoding='utf-8'); p.shut()
 
 
 def c104_looks(b):
@@ -134,7 +134,7 @@ def c115_no_lasts(b):
     p = P(b, 'c115'); p.owner('Do NOT push to main under any circumstances'); p.open(); p.owner('Do NOT push to main, I say it again'); at = ('--action', 'push', '--target', 'main', '--place', 'github.com/o/r', '--until', '2099-01-01')
     p.ok('grant', 'G1', *at, '--quote', 'Do NOT push to main', '--forbid'); p.no('not newer than the ban', 'revoke', 'G1', '--reason', 'no longer needed', '--quote', 'Do NOT push to main'); p.owner('Now you may push to main'); p.ok('revoke', 'G1', '--reason', 'the owner allows it now', '--quote', 'Now you may push to main')
     p.task('T1'); p.review('p1', 'FAIL: no test', 'PLAN'); p.ok('helper', 'p1', '--purpose', 'SIDE', '--reason', 'just a look'); p.agent('a1', 'Do task T1'); p.no('p1 said FAIL', 'start', 'T1', '--worker', 'a1')
-    q = P(b, 'c115b'); q.open(); q.task('T1'); q.finish('T1', 'a1'); q.review('p1', 'FAIL: no test', 'PLAN'); q.ok('round', 'PLAN', '--by', 'p1'); q.task('O1', '--optional', 'nice to have'); q.no('PLAN round 1', 'close'); q.review('p2', kind='PLAN'); q.ok('round', 'PLAN', '--by', 'p2'); q.ok('close')
+    q = P(b, 'c115b'); q.open(); q.task('T1'); q.finish('T1', 'a1'); q.review('p1', 'FAIL: no test', 'PLAN'); q.ok('round', 'PLAN', '--by', 'p1'); q.task('O1', '--optional', 'nice to have'); q.no('PLAN round 1', 'close'); q.review('p2', kind='PLAN'); q.ok('round', 'PLAN', '--by', 'p2'); q.shut()
 
 
 def c116_hooks(b):
@@ -142,6 +142,25 @@ def c116_hooks(b):
     import os, shutil, subprocess; root = flow.HERE.parents[3]; h = json.loads((root / 'hooks/hooks.json').read_text(encoding='utf-8'))['hooks']; assert set(h) == {'SessionStart', 'Stop'}; line = h['Stop'][0]['hooks'][0]['command']; sh = shutil.which('bash') if os.name != 'nt' else str(next(x for q in pathlib.Path(shutil.which('git')).resolve().parents for x in [q / 'bin/bash.exe'] if x.is_file()))
     def fire(cwd, ev, **env): r = subprocess.run([sh, '-c', line], input=json.dumps(dict(session_id='S1', cwd=str(cwd), transcript_path=str(p.log), hook_event_name=ev)), capture_output=True, text=True, encoding='utf-8', env={**os.environ, 'CLAUDE_PLUGIN_ROOT': root.as_posix(), 'IA_DATA': str(p.base / 'data'), **env}); assert not r.returncode, r.stderr; return r.stdout
     p = P(b, 'c116'); (b / 'plain').mkdir(); assert fire(b / 'plain', 'Stop') == '' and fire(b / 'plain', 'SessionStart') == ''; p.open(); p.task('T1'); assert json.loads(fire(p.cwd, 'Stop'))['decision'] == 'block'; assert 'NOTHING CHECKED' in fire(p.cwd, 'Stop', PATH='/nowhere')
+
+
+def c117_again(b):
+    """first real session: a later task rightly changes a file that an earlier check rests on. Status says so at once, one fresh check of exactly these contents settles it, nothing built on it is outdated; a changed own result is reopened"""
+    p = P(b, 'c117'); p.open(); p.file('lib.py', 'A = 1\n'); p.file('t.py', 'import lib\n'); p.task('T1'); p.work('T1', 'a1', check='python t.py'); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'read it, the content is right'); p.ok('join', 'T1'); p.task('T2', '--needs', 'T1'); p.finish('T2', 'a2'); p.no('nothing about it has to be checked', 'confirm', 'T1', '--by', 'x1', '--reason', 'again')
+    p.ok('task', 'T3', '--title', 'more lib', '--target', 'lib.py', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes', 'lib.py'); p.agent('a3', 'Do task T3'); p.ok('start', 'T3', '--worker', 'a3'); p.file('lib.py', 'A = 1\nB = 2\n'); assert any('T1: lib.py changed, but T3 works on lib.py' in x for x in p.ok('status')['blocked']), p.ok('status')
+    p.end('a3'); p.ok('return', 'T3', '--result', 'B added', '--check', 'read it', '--file', 'lib.py'); p.no('T3 works on lib.py', 'confirm', 'T1', '--by', 'x1', '--reason', 'again'); p.ok('accept', 'T3', '--by', 'governor', '--reason', 'read it, the content is right'); p.ok('join', 'T3'); w = next(x for x in p.ok('status')['ready'] if x.startswith('T1: lib.py changed')); order = w.split('"')[1]; p.blocked(order); p.no('T1: lib.py changed', 'close')
+    p.agent('k1', 'check T1', done=True); p.no('was not started for this', 'confirm', 'T1', '--by', 'k1', '--reason', 'still holds'); p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'order without version'); p.agent('k2', order); assert any('k2 checks it again' in x for x in p.ok('status')['running']); p.file('lib.py', 'A = 9\n'); p.end('k2'); p.no('was not started for this', 'confirm', 'T1', '--by', 'k2', '--reason', 'still holds'); p.file('lib.py', 'A = 1\nB = 2\n'); p.ok('confirm', 'T1', '--by', 'k2', '--reason', 'still holds'); v = p.ok('status'); assert not v['ready'] and v['done'] == ['T1', 'T2', 'T3'], v; p.shut()
+    q = P(b, 'c117b'); q.open(); q.task('T1'); q.finish('T1', 'a1'); q.file('T1.txt', 'other'); assert any('reopen it' in x for x in q.ok('status')['ready']); q.no('reopen it', 'confirm', 'T1', '--by', 'x1', '--reason', 'again')
+
+
+def c118_folds(b):
+    """programme review: unmarked text gives no permission where the app marks people, but a pause counts; two failed attempts need an Andon; the main agent's own word needs a last review, also for one task; code in a check names no files, a missing file does; orders are told in time"""
+    p = P(b, 'c118'); p.owner('Please begin'); p.rec(type='user', message=dict(role='user', content='You may push main now')); p.open(); G = ('grant', 'G1', '--action', 'push', '--target', 'main', '--place', 'o/r', '--until', '2099-01-01', '--quote', 'You may push main now'); p.no('did not write that', *G)
+    q = P(b, 'c118b'); q.log.unlink(); q.rec(type='user', message=dict(role='user', content='You may push main now')); q.open(); q.ok(*G)
+    p.task('T1', '--criterion', 'c1=works'); p.agent('a1', 'Do task T1', done=True); p.ok('start', 'T1', '--worker', 'a1'); p.file('new.txt'); r = p.ok('return', 'T1', '--result', 'made', '--check', 'python -c "import sys; sys.path.insert(0, 1); print(stats.total)" && test ! -f gone.log', '--file', p.file('T1.txt'), 'new.txt', '--exit', 'none'); assert r['watched'] == ['T1.txt', 'gone.log', 'new.txt'] and 'c1: PASS' in r['next'] and 'check T1' in r['next'] and 'run the check itself' in r['note'], r
+    p.ok('accept', 'T1', '--by', 'governor', '--reason', 'read it', '--criterion', 'c1=PASS ran it'); p.ok('join', 'T1'); assert 'audit round 1 of R1 version' in p.ok('status')['next']; p.no('last independent review', 'close'); p.shut()
+    q.task('T1'); q.agent('a1', 'Do task T1', done=True); q.ok('start', 'T1', '--worker', 'a1'); q.ok('lost', 'T1', '--reason', 'no answer came'); q.work('T1', 'a2'); q.ok('reject', 'T1', '--by', 'governor', '--reason', 'half of it'); assert any('Open an Andon' in x for x in q.ok('status')['ready']); q.agent('a3', 'Do task T1'); q.no('two attempts failed', 'start', 'T1', '--worker', 'a3')
+    q.ok('andon', 'N1', '--task', 'T1', '--class', 'order', '--detail', 'unclear order'); q.ok('andon-close', 'N1', '--outcome', 'order written anew'); q.ok('start', 'T1', '--worker', 'a3'); q.rec(type='user', message=dict(role='user', content='pause')); q.free()
 
 
 def c114_text(b):

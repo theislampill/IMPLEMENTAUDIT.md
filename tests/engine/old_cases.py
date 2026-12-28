@@ -83,15 +83,17 @@ def c64_handover(b):
 def c65_exit(b):
     """D5, D9: a check that failed, was killed or timed out is no pass, whatever the words say; the expected text must stand in the file"""
     p = P(b, 'c65'); p.open(); p.task('T1')
-    for n, x in enumerate(('1', '-9', 'timeout', '137')): begin(p, 'T1', f'a{n}'); p.ok(*ret('T1', p.file('T1.txt', 'all good, 0 failed'), '--exit', x)); p.no('That is no pass', 'accept', 'T1', '--by', 'governor', '--reason', 'looks good'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'check failed')
-    begin(p, 'T1', 'b1'); p.no('exit', *ret('T1', 'T1.txt', '--exit', 'fine'), code=2); p.no('does not stand', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.no('does not exist', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'other.txt=12')); p.file('T1.txt', 'x\n12 passed\n'); p.ok(*ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work')
+    for n, x in enumerate(('1', '-9', 'timeout', '137')):
+        if n in (2,): p.agent('ax', 'Do task T1'); p.no('two attempts failed', 'start', 'T1', '--worker', 'ax'); p.ok('helper', 'ax', '--purpose', 'SIDE', '--reason', 'started too soon'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'check', '--detail', 'the check fails'); p.ok('andon-close', 'N1', '--outcome', 'the check was repaired')
+        begin(p, 'T1', f'a{n}'); p.ok(*ret('T1', p.file('T1.txt', 'all good, 0 failed'), '--exit', x)); p.no('That is no pass', 'accept', 'T1', '--by', 'governor', '--reason', 'looks good'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'check failed')
+    p.ok('andon', 'N2', '--task', 'T1', '--class', 'check two', '--detail', 'fails again'); p.ok('andon-close', 'N2', '--outcome', 'repaired once more'); begin(p, 'T1', 'b1'); p.no('exit', *ret('T1', 'T1.txt', '--exit', 'fine'), code=2); p.no('does not stand', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.no('does not exist', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'other.txt=12')); p.file('T1.txt', 'x\n12 passed\n'); p.ok(*ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work')
 
 
 def c66_grants(b):
     """D6: revoked grant, the other one stays; only the owner lifts what is forbidden; an unknown effect blocks the same target under any id"""
-    p = P(b, 'c66'); p.owner('Yes, you may do this for me.'); p.open(); g = lambda i, *a: p.ok('grant', i, '--action', 'push', '--target', i, '--place', 'o/r', '--until', '2099-01-01', '--quote', 'you may do this for me', *a); may = lambda t: ('may', 'push', '--target', t, '--place', 'o/r')
+    p = P(b, 'c66'); p.owner(' '.join(f'Yes, you may do {i} for me.' for i in ('G1', 'G2', 'G3'))); p.open(); g = lambda i, *a: p.ok('grant', i, '--action', 'push', '--target', i, '--place', 'o/r', '--until', '2099-01-01', '--quote', f'you may do {i} for me', *a); may = lambda t: ('may', 'push', '--target', t, '--place', 'o/r')
     g('G1'); g('G2'); p.ok('revoke', 'G1', '--reason', 'not needed any more'); p.no('no permission', *may('G1')); p.ok(*may('G2')); p.no('no grant G1 in force', 'revoke', 'G1', '--reason', 'once more'); p.no('no permission', 'effect', 'E0', '--grant', 'G1', '--undo', 'put the old commit back', '--before', 'main is abc'); g('G3', '--forbid'); p.no('only the owner', 'revoke', 'G3', '--reason', 'it is in the way'); p.owner('G3 is allowed again from now on'); p.ok('revoke', 'G3', '--reason', 'owner said so', '--quote', 'G3 is allowed again')
-    p.ok('effect', 'E1', '--grant', 'G2', '--undo', 'put the old commit back', '--before', 'main is abc'); p.no('E1 is still INTENT', 'effect', 'E2', '--grant', 'G2', '--undo', 'put the old commit back', '--before', 'main is abc'); p.no('unique', 'grant', 'G2', '--action', 'push', '--target', 'x1', '--place', 'o/r', '--until', '2099-01-01', '--quote', 'you may do this for me')
+    p.ok('effect', 'E1', '--grant', 'G2', '--undo', 'put the old commit back', '--before', 'main is abc'); p.no('E1 is still INTENT', 'effect', 'E2', '--grant', 'G2', '--undo', 'put the old commit back', '--before', 'main is abc'); p.no('unique', 'grant', 'G2', '--action', 'push', '--target', 'x1', '--place', 'o/r', '--until', '2099-01-01', '--quote', 'G3 is allowed again')
 
 
 def c67_shared(b):
@@ -156,7 +158,7 @@ def c75_places(b):
     """one project under other spellings, from inside, without git; a moved project keeps its proof"""
     p = P(b, 'c75'); p.open(); p.task('T1'); p.finish('T1', 'a1'); (p.cwd / 'sub/deep').mkdir(parents=True); at = lambda c: subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(c), '--session', 'S1', 'verify'], capture_output=True, text=True, env=p.env, cwd=b)
     first = at(p.cwd).stdout; ways = [p.cwd / 'sub/deep', p.cwd / 'sub/..', os.path.relpath(p.cwd, b), *([str(p.cwd).upper(), str(p.cwd).replace('\\', '/')] if os.name == 'nt' else [])]; assert '"events"' in first and all(at(w).stdout == first for w in ways), [at(w) for w in ways]
-    new = p.base / 'moved'; p.cwd.rename(new); p.cwd = new; import shutil; shutil.rmtree(p.base / 'data/linked'); p.ok('close')
+    new = p.base / 'moved'; p.cwd.rename(new); p.cwd = new; import shutil; shutil.rmtree(p.base / 'data/linked'); p.shut()
 
 
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

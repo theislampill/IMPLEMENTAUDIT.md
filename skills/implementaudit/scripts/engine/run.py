@@ -1,6 +1,6 @@
 """Commands. The rules live here and in records.py, every change goes through store.event.
 Free text is never read for meaning: only empty and placeholder text is refused."""
-import argparse, ast, datetime, json, os, pathlib, re, sys
+import argparse, ast, datetime, hashlib, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import export, hostlog, records, store
 from basic import digest, ident, linked, member, one_name, names, now, ordinary, safe, sha, text, when, whole
@@ -26,11 +26,12 @@ def imports(rel, body):
 def check_files(root, command):
     """Files and folders named by the check, files named inside those files, and names that are not there yet. Returns them and what could not be followed."""
     todo, seen, dark = re.findall(r'[\w./\\-]+', command), {}, []; top = root.resolve()
+    words = {x.replace('\\', '/') for x in re.findall(r'''(?<![^\s'"=<>])[\w./\\-]+(?![^\s'";|&<>)])''', re.sub(r'''"[^"]*[\s(;][^"]*"|'[^']*[\s(;][^']*\'''', ' ', command))}  # a file that is not there yet counts only as a word of its own, not inside quoted code
     for w in todo:
         w = w.replace('\\', '/').rstrip('.'); p = pathlib.Path(os.path.abspath(top / w)) if w else top
         if p == top or not p.is_relative_to(top) or {'.git', '.IMPLEMENTAUDIT'} & set(p.relative_to(top).parts): continue
         if p.is_dir(): seen[p.relative_to(top).as_posix() + '/'] = p
-        elif not p.exists() and re.search(r'\w\.\w+$', w): seen[p.relative_to(top).as_posix()] = p
+        elif w in words and not p.exists() and re.search(r'\w\.\w+$', w): seen[p.relative_to(top).as_posix()] = p
     while todo:
         w = todo.pop().replace('\\', '/').rstrip('.')
         for base in (root, *{f.parent for f in [*seen.values()] if f.is_file()}):
@@ -66,7 +67,7 @@ def same(a, b):
 
 class Run:
     def __init__(self, s, session=None):
-        self.s, self.root = s, s.root; self.bound = None
+        self.s, self.root = s, s.root; self.bound = None; self.notes = []
         if session:
             self.bound = s.one('select * from sessions where session=?', session)
             if not self.bound: raise Refused(f'session {session} belongs to no run. First: run.py open')
@@ -104,7 +105,7 @@ class Run:
         """A helper serves once: one task as worker, one check, or one audit-state."""
         s = self.s; return bool(s.one('select 1 from attempts where run=? and (worker=? or checker=?)', self.id, name, name) or s.one('select 1 from compactions where run=? and helper=?', self.id, name) or s.one('select 1 from rounds where run=? and helper=?', self.id, name) or s.one("select 1 from helpers where run=? and id=? and (reason like 'checked the replacement of %' or reason like 'checked again: %')", self.id, name))
 
-    def who(self, name, order, after=0, verdict=None, despite=None):
+    def who(self, name, order, after=0, verdict=None):
         """HOST only if the app log shows this helper, started with this order. A helper that gives an answer must be new, ended properly and have said it itself."""
         ident(name)
         if name == 'governor': return 'HOST', ''
@@ -120,7 +121,7 @@ class Run:
         if not f: raise Refused(f'helper {name} has not returned yet, wait for its answer')
         if f['status'] != 'completed' or not f['answer']: raise Refused(f'helper {name} ended without an answer ({f["status"] or "no status"}), start a fresh one')
         if verdict and not re.match(rf'\W*{verdict}\b', f['answer'], re.I): raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}')
-        if verdict == 'PASS' and records.doubt(f['answer']) and not despite: raise Refused(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Do not use it as a yes, or explain it with --despite')
+        if verdict == 'PASS' and records.doubt(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
 
     def plan_no(self):
@@ -182,15 +183,54 @@ class Run:
                     if '"ready"' in t and '"blocked"' in t: out += t
         return out
 
-    def stale(self, t, no):
+    def stale(self, t, no): return [w for _, w in self.moved(t, no)]
+
+    def moved(self, t, no):
+        """What an attempt rests on and what is no longer as it was: the evidence, and what happened to it."""
         bad = []
         for e in self.s.all("select * from evidence where run=? and task=? and no=? and superseded=''", self.id, t, no):
             try:
                 if e['role'] == 'result': member(self.root, e['path'])
                 is_ = digest(self.root, e['path'])
-            except (Refused, OSError) as x: bad.append(f"{e['path']} is no longer good: {x}" if os.path.lexists(self.root / e['path']) else e['path'] + ' is gone'); continue
-            if is_ != e['sha256']: bad.append(e['path'] + (' is gone' if is_ == 'ABSENT' else ' appeared' if e['sha256'] == 'ABSENT' else ' changed'))
+            except (Refused, OSError) as x: bad.append((e, f"{e['path']} is no longer good: {x}" if os.path.lexists(self.root / e['path']) else e['path'] + ' is gone')); continue
+            if is_ != e['sha256']: bad.append((e, e['path'] + (' is gone' if is_ == 'ABSENT' else ' appeared' if e['sha256'] == 'ABSENT' else ' changed')))
         return bad
+
+    def again(self, t):
+        """The one rule for finished work whose ground moved: what moved, whether a fresh check can settle it, the order for that check, and who still works on it."""
+        at = self.s.one("select * from attempts where run=? and task=? and status='JOINED' order by no desc limit 1", self.id, t); m = self.moved(t, at['no']) if at else []
+        if not m: return m, False, f'check {t}', []
+        see = hashlib.sha256()
+        for e, w in m:
+            try: see.update(f"{e['path']}\0{digest(self.root, e['path'])}\n".encode())
+            except (Refused, OSError): see.update(w.encode())
+        hold = [f'{x} works on {p}' for x, p, _ in self.writers(t) if any(same(e['path'], p) for e, _ in m)]
+        return m, all(e['role'] == 'check' for e, _ in m), f'check {t} version {see.hexdigest()[:12]}', hold
+
+    def recheck(self, t, why):
+        """Where a task stands that has to be checked again: the list it belongs to and the words for it."""
+        m, can, order, hold = self.again(t); why = ', '.join([*([why] if why else []), *(w for _, w in m)])
+        if hold: return 'blocked', f'{t}: {why}, but {hold[0]}. Checked again after that'
+        if m and not can: return 'ready', f'{t}: {why}. Its own result is another one now: reopen it'
+        b = self.busy(order, 0)
+        if b: return 'running', f'{t}: {b[-1]} checks it again'
+        return 'ready', f'{t}: {why}. Have it checked again: a fresh helper whose order contains "{order}", then confirm. Or reopen it'
+
+    def tired(self, t):
+        """Two attempts failed since the last Andon about this task."""
+        if self.tries(t) < 2: return False
+        last = max([0, *self.s.seqs('andon_opened', run=self.id, task=t)])
+        return sum(q > last for st in ('REJECTED', 'LOST') for q in self.s.seqs('attempt_changed', run=self.id, task=t, status=st)) > 1
+
+    def finish(self):
+        """What is still needed when every task is done: a last look at exactly this version, if there was more than one task or the main agent accepted something on its own word."""
+        own = self.s.one("select 1 from attempts where run=? and status='JOINED' and checker='governor'", self.id); many = self.s.one("select count(*) n from tasks where run=? and status='DONE'", self.id)['n'] > 1
+        if not own and not many or self.s.one("select 1 from rounds where run=? and kind='AUDIT' and verdict='PASS' and pin=?", self.id, records.pin(self)): return ''
+        return f'the finished work needs a last independent review. Start a fresh helper whose order contains "{records.round_order(self, "AUDIT")[1]}" and asks for PASS or FAIL as the first word, then: round AUDIT --by <agent id>'
+
+    def order(self, t):
+        c = [x['id'] for x in self.s.all('select id from criteria where run=? and task=?', self.id, t)]
+        return f'a fresh helper whose order contains "check {t}" and asks for PASS or FAIL as the first word' + (' and a line "' + '", "'.join(f'{k}: PASS what was seen' for k in c) + '"' if c else '')
 
     def view(self):
         """The one answer: ready, running, waiting, lost, unrecorded, owed, done."""
@@ -203,9 +243,12 @@ class Run:
         for t in s.all('select * from tasks where run=? order by rowid', i):
             if t['status'] in ('REPLACED', 'DONE') and self.asked(t['id']): v['waiting'].append(f"{t['id']}: {self.asked(t['id'])}")
             if t['status'] == 'REPLACED': continue
-            if t['status'] == 'DONE': v['done'].append(t['id']); continue
+            if t['status'] == 'DONE':
+                v['done'].append(t['id'])
+                if self.again(t['id'])[0]: k, w = self.recheck(t['id'], ''); v[k].append(w); checking += self.busy('check ' + t['id'], 0)
+                continue
             if t['status'] == 'OUTDATED' and (need := self.unmet(t['id'], 'needs') + self.unmet(t['id'], 'effect') + self.parts(t['id'])): late.append((1, t, 'blocked', f"{t['id']}: {t['reason']}. First {', '.join(need)}")); continue
-            if t['status'] == 'OUTDATED': late.append((1, t, 'ready', f"{t['id']}: {t['reason']}. Have it checked again (confirm) or reopen it")); continue
+            if t['status'] == 'OUTDATED': late.append((1, t, *self.recheck(t['id'], t['reason']))); continue
             a = s.one('select * from attempts where run=? and task=? order by no desc limit 1', i, t['id'])
             need = self.unmet(t['id'], 'needs'); last = self.unmet(t['id'], 'effect') + self.parts(t['id'])
             wait = s.one("select * from waits where run=? and task=? and status='OPEN'", i, t['id'])
@@ -214,7 +257,7 @@ class Run:
             elif st == 'RUNNING' and a['worker'] != 'governor' and self.log['known'] and a['worker'] not in self.log['agents']: item = ('ready', f"{t['id']}: helper {a['worker']} is not in this session, record its return or its loss")
             elif st == 'RUNNING': item = ('running' if a['worker'] != 'governor' else 'ready', f"{t['id']}: attempt {a['no']} by {a['worker']} is under way")
             elif st == 'RETURNED' and self.busy('check ' + t['id'], self.after(a['line'], a['session'])): checking += self.busy('check ' + t['id'], self.after(a['line'], a['session'])); item = ('running', f"{t['id']}: {checking[-1]} is checking attempt {a['no']}")
-            elif st == 'RETURNED': item = ('ready', f"{t['id']}: check the return of attempt {a['no']}")
+            elif st == 'RETURNED': item = ('ready', f"{t['id']}: check the return of attempt {a['no']}: {self.order(t['id'])}")
             elif st == 'ACCEPTED' and last: item = ('blocked', f"{t['id']}: is accepted, its last step waits for {', '.join(last)}")
             elif st == 'ACCEPTED' and wait and not (wait['probe'] and now() >= wait['probe']): item = ('waiting', f"{t['id']}: is accepted, then {wait['kind']} {wait['detail']}")
             elif st == 'ACCEPTED' and not wait: item = ('ready', f"{t['id']}: join the accepted attempt {a['no']}")
@@ -222,6 +265,7 @@ class Run:
             elif wait: item = ('waiting', f"{t['id']}: {wait['kind']} {wait['detail']}")
             elif need: item = ('blocked', f"{t['id']}: needs {', '.join(need)}")
             elif self.tries(t['id']) >= t['budget']: item = ('ready', f"{t['id']}: all {t['budget']} attempts are used. Open an Andon and replace the task")
+            elif self.tired(t['id']): item = ('ready', f"{t['id']}: two attempts failed. Open an Andon for it before the next one")
             elif self.held(t['id'], busy, room): item = ('blocked', f"{t['id']}: {self.held(t['id'], busy, room)}")
             else: item = ('ready', f"{t['id']}: {'try again after ' + st if st in ('REJECTED', 'LOST') else 'start'}: {t['title']}")
             order = 0 if st == 'ACCEPTED' else 1 if st == 'RETURNED' else 2 if st == 'RUNNING' else 3 if t['goal'] in begun else 4
@@ -363,7 +407,7 @@ def do(a):
             others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
             return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks')
         r = Run(s, a.session)
-        if a.cmd == 'status': return dict(r.view(), **(dict(taken_over_by=r.taken()) if r.taken() else {}))
+        if a.cmd == 'status': v = r.view(); return dict(v, **(dict(next=r.finish() or 'close') if v['done'] and not any(v[k] for k in ('ready', 'running', 'waiting', 'blocked', 'open', 'owed', 'unrecorded')) and r.s.one('select status from runs where id=?', r.id)['status'] == 'OPEN' else {}), **(dict(taken_over_by=r.taken()) if r.taken() else {}))
         if a.cmd == 'export':
             with s.write(): return export.write(s, r.id)
         if a.cmd == 'plan': return dict(done='plan', **CMD['plan'](r, a))
@@ -372,6 +416,7 @@ def do(a):
             try: export.write(s, r.id)  # under the same lock: of two commands the later one also writes last
             except (Refused, OSError) as e: out['export'] = f'NOT WRITTEN: {e}. The change itself is recorded, do not repeat it'
         if a.cmd == 'close': s.backup()
+        if r.notes: out['read'] = r.notes
         if drift: out['warning'] = f'{drift} did not match the database. Editing the export changes nothing, it was written again'
         return dict(done=a.cmd, **out)
     finally: s.close()
@@ -408,6 +453,7 @@ def c_start(r, a):
     open_ = r.unmet(a.id, 'needs')  # REPLACED: its successors were added as needs
     if open_: raise Refused(f'{a.id} needs {", ".join(open_)} first')
     if r.tries(a.id) >= t['budget']: raise Refused(f'{a.id}: all {t["budget"]} attempts are used. Open an Andon and replace the task')
+    if r.tired(a.id): raise Refused(f'{a.id}: two attempts failed since the last Andon about it. Find out why first: andon <id> --task {a.id}, with a helper for audit-andon')
     why = r.held(a.id, r.occupied(a.worker), r.s.one('select room from runs where id=?', r.id)['room'])
     if why: raise Refused(f'{a.id} {why}')
     who = r.who(a.worker, 'task ' + a.id)[0]
@@ -435,7 +481,7 @@ def c_return(r, a):
     for k, p in found.items(): files.setdefault(k, (p, 'check'))
     for k, (p, role) in files.items(): r.s.event('evidence_added', run=r.id, task=a.id, no=at['no'], path=k, sha256=sha(p) if role == 'result' else digest(r.root, k), role=role, superseded='')
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='RETURNED', line=r.log['lines'], session=r.bound['session'], result=a.result, check_text=a.check, exit_code=a.exit, model='governor' if at['worker'] == 'governor' else r.model(at['worker']))
-    return dict(watched=sorted(files), **(dict(not_followed=dark) if dark else {}))
+    return dict(watched=sorted(files), next=r.order(a.id), **(dict(note='no exit code was recorded: the checker has to run the check itself') if a.exit == 'none' else {}), **(dict(not_followed=dark) if dark else {}))
 
 
 def judge(r, a, at, said):
@@ -453,7 +499,7 @@ def c_accept(r, a):
     at = r.attempt(a.id, ('RETURNED',))
     if a.by == at['worker']: raise Refused('nobody accepts their own work')
     if at['exit_code'] not in ('0', 'none'): raise Refused(f'{a.id}: its check ended with {at["exit_code"]}. That is no pass, reject the attempt')
-    who, said = r.who(a.by, 'check ' + a.id, r.after(at['line'], at['session']), 'PASS', a.despite)
+    who, said = r.who(a.by, 'check ' + a.id, r.after(at['line'], at['session']), 'PASS')
     if r.noes(a.id): raise Refused('; '.join(r.noes(a.id)))
     bad = r.stale(a.id, at['no'])
     if bad: raise Refused('CHANGED since the return: ' + ', '.join(bad))
@@ -461,7 +507,7 @@ def c_accept(r, a):
         begun = r.s.seqs('attempt_started', run=r.id, task=a.id, no=at['no'])[-1]; about = [n['id'] for n in r.s.all('select id,class from andon where run=? and task=?', r.id, a.id) if 'model' in n['class'].casefold()]
         if not any(q > begun for n in about for q in r.s.seqs('andon_opened', run=r.id, id=n)): raise Refused(f'{a.id} was to be done by {at["asked_model"]}, the app says {at["model"]}. Open an Andon with --class model for this attempt first')
     judge(r, a, at, said)
-    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='ACCEPTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason, despite=a.despite or '')
+    r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='ACCEPTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason, despite='')
     return dict(checker_identity=who)
 
 
@@ -505,14 +551,16 @@ def c_reopen(r, a):
 def c_confirm(r, a):
     """An outdated task still holds: a fresh helper has checked it against the change."""
     t = r.task(a.id); at = r.attempt(a.id, ('JOINED',))
-    if t['status'] != 'OUTDATED': raise Refused(f'{a.id} is {t["status"]}')
+    moved, can, order, hold = r.again(a.id)
+    if t['status'] not in ('OUTDATED', 'DONE') or t['status'] == 'DONE' and not moved: raise Refused(f'{a.id} is {t["status"]}, nothing about it has to be checked again')
+    if hold: raise Refused(f'{hold[0]}, check {a.id} again after that')
+    if moved and not can: raise Refused('reopen it: ' + ', '.join(w for _, w in moved))
     if r.against(a.id): raise Refused(f'{a.id}: ' + '; '.join(r.against(a.id)))
     since = max([r.after(t['mark'], t['mark_in']), *(r.after(x['mark'], x['mark_in']) for x in r.s.all("select t.mark,t.mark_in from tasks t where t.run=?1 and (t.parent=?2 or t.id in(select needs from edges where run=?1 and task=?2 and kind in('needs','effect')))", r.id, a.id))])  # the checker must have seen the repaired work
-    if a.by == 'governor' or r.who(a.by, 'check ' + a.id, since, 'PASS', a.despite)[0] != 'HOST': raise Refused('a fresh helper has to check it, seen in the app log')
-    bad = r.stale(a.id, at['no'])
-    if bad: raise Refused('reopen it: ' + ', '.join(bad))
+    if a.by == 'governor' or r.who(a.by, order, since, 'PASS')[0] != 'HOST': raise Refused('a fresh helper has to check it, seen in the app log')
+    for e, _ in moved: r.s.event('evidence_renewed', run=r.id, task=a.id, no=at['no'], path=e['path'], sha256=digest(r.root, e['path']))
     r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked again: ' + a.id, task=a.id, andon='')
-    r.s.event('task_status', run=r.id, id=a.id, status='DONE', mark=r.log['lines'], mark_in=r.bound['session'], reason=a.reason + (f' [despite: {a.despite}]' if a.despite else ''))
+    r.s.event('task_status', run=r.id, id=a.id, status='DONE', mark=r.log['lines'], mark_in=r.bound['session'], reason=a.reason)
 
 
 def c_andon(r, a):
@@ -533,7 +581,7 @@ def c_replace(r, a):
     if t['status'] != 'OPEN': raise Refused(f'{a.id} is {t["status"]}')
     if not r.s.one("select 1 from andon where run=? and task=? and status='OPEN'", r.id, a.id): raise Refused(f'{a.id}: a task is replaced only out of an open Andon')
     if a.by == 'governor': raise Refused('a different helper has to check the replacement: its order says "check ' + a.id + '" and names ' + ', '.join(a.into))
-    if r.who(a.by, 'check ' + a.id, r.bound['since'], 'PASS', a.despite)[0] != 'HOST': raise Refused('the app log cannot be read, a replacement cannot be checked now')
+    if r.who(a.by, 'check ' + a.id, r.bound['since'], 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, a replacement cannot be checked now')
     lost = [n for n in a.into if not re.search(rf'(?<![\w.-]){re.escape(n)}(?![\w-]|\.\w)', r.log['agents'][a.by]['text'])]
     if lost: raise Refused(f'the order of helper {a.by} does not name {", ".join(lost)}, so nobody checked that they cover {a.id}')
     no = r.said_no('check ' + a.id, r.bound['since'], a.into)
@@ -549,7 +597,7 @@ def c_replace(r, a):
     last = r.s.one('select * from attempts where run=? and task=? order by no desc limit 1', r.id, a.id)
     if last and last['status'] in ('RUNNING', 'RETURNED', 'ACCEPTED'): raise Refused(f'{a.id}: settle attempt {last["no"]} first ({last["status"]})')
     if not r.s.one('select 1 from helpers where run=? and id=?', r.id, a.by): r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the replacement of ' + a.id, task=a.id, andon='')
-    r.s.event('task_status', run=r.id, id=a.id, status='REPLACED', reason=a.reason + (f' [despite: {a.despite}]' if a.despite else '')); r.circle()
+    r.s.event('task_status', run=r.id, id=a.id, status='REPLACED', reason=a.reason); r.circle()
 
 
 def c_wait(r, a):
@@ -621,9 +669,8 @@ def c_close(r, a):
     if v['log'] != 'known': bad.append('the app log is unverified')
     if not v['done']: bad.append('nothing is done')
     for t in r.s.all("select a.* from attempts a join tasks t on t.run=a.run and t.id=a.task where a.run=? and a.status='JOINED'", r.id):
-        for f in r.stale(t['task'], t['no']): bad.append(f'{t["task"]}: {f}')
         if 'UNVERIFIED' in (t['identity'], t['checker_identity']): bad.append(f'{t["task"]}: worker or checker is unverified')
-    if len(v['done']) > 1 and not r.s.one("select 1 from rounds where run=? and kind='AUDIT' and verdict='PASS' and pin=?", r.id, records.pin(r)): bad.append(f'the finished work needs a last independent review. Start a fresh helper whose order contains "{records.round_order(r, "AUDIT")[1]}" and asks for PASS or FAIL as the first word, then: round AUDIT --by <agent id>')
+    if r.finish(): bad.append(r.finish())
     p = records.pin(r); q = records.pin(r, 'PLAN')
     for x in r.s.all("select kind,no,helper from rounds where run=? and pin in(?,?) and verdict='FAIL'", r.id, p, q): bad.append(f'{x["kind"]} round {x["no"]} by {x["helper"]} said FAIL about exactly this version. Repair it and have the new version reviewed')
     if r.plan_no() and not any(x.startswith('PLAN round') for x in bad): bad.append(f'PLAN round {r.plan_no()} said FAIL and no newer round says PASS')
@@ -653,15 +700,15 @@ def parser():
     N = dict(type=whole(0), default=0); many = dict(action='append'); yes = dict(action='store_true')
     add('open', 'run', title=R, log={}, state={}, room=dict(type=whole(1), default=4))
     add('task', 'id', title=R, target={}, checker={}, consumer={}, capacity={}, goal={}, writes=dict(nargs='+'), reads_only=yes, parent={}, needs=dict(nargs='*'), effect_needs=dict(nargs='*'), criterion=many, minutes=N, budget=dict(type=whole(1), default=5), optional=dict(metavar='REASON'))
-    add('start', 'id', worker=R, model={}); add('return', 'id', result=R, check=R, file=dict(action='append'), expect=many, exit=dict(required=True, type=exit_code)); add('accept', 'id', by=R, reason=R, criterion=many, despite={}); add('reject', 'id', by=R, reason=R)
-    add('lost', 'id', reason=R); add('join', 'id', over={}); add('confirm', 'id', by=R, reason=R, despite={}); add('reopen', 'id', reason=R); add('andon', 'id', task=R, detail=R, **{'class': dict(required=True, dest='cls')}); add('andon-close', 'id', outcome=R, mechanism={})
-    add('replace', 'id', into=dict(nargs='+', required=True), reason=R, by=R, despite={}); add('wait', 'id', kind=dict(required=True, choices=['QUESTION', 'OUTSIDE', 'BLOCKER']), task=R, detail=R, probe={}); add('wait-probe', 'id', probe=R); add('wait-close', 'id')
+    add('start', 'id', worker=R, model={}); add('return', 'id', result=R, check=R, file=dict(action='extend', nargs='+'), expect=many, exit=dict(required=True, type=exit_code)); add('accept', 'id', by=R, reason=R, criterion=many); add('reject', 'id', by=R, reason=R)
+    add('lost', 'id', reason=R); add('join', 'id', over={}); add('confirm', 'id', by=R, reason=R); add('reopen', 'id', reason=R); add('andon', 'id', task=R, detail=R, **{'class': dict(required=True, dest='cls')}); add('andon-close', 'id', outcome=R, mechanism={})
+    add('replace', 'id', into=dict(nargs='+', required=True), reason=R, by=R); add('wait', 'id', kind=dict(required=True, choices=['QUESTION', 'OUTSIDE', 'BLOCKER']), task=R, detail=R, probe={}); add('wait-probe', 'id', probe=R); add('wait-close', 'id')
     add('helper', 'id', purpose=dict(required=True, choices=['CHECK', 'AUDIT_STATE', 'AUDIT_ASSESS', 'AUDIT_IMPLEMENT', 'AUDIT_ANDON', 'SIDE']), reason=R, task={}, andon={}); add('resume', helper=R, summary={})
     add('grant', 'id', action=dict(required=True, choices=['commit', 'push', 'merge', 'tag', 'publish', 'delete']), target=R, place=R, until=R, quote=R, forbid=yes, limit=many); add('may', 'action', target=R, place=R, given=dict(action='append', flag='with')); add('revoke', 'id', reason=R, quote={})
     pick = lambda *c: dict(required=True, choices=c)
     add('item', 'id', kind=pick('INSTRUCTION', 'DECISION', 'FINDING', 'RESIDUAL'), detail=R, source=R); add('item-close', 'id', status=pick('DONE', 'DEFERRED', 'DECLINED'), outcome=R, task={}, owner={}, tracker={}, quote={})
     add('claim', 'id', detail=R); add('claim-close', 'id', status=pick('VERIFIED', 'PARTIAL', 'NOT_APPLICABLE'), task={}, seen=N, total=N, truncated=yes, reason={})
-    x = add('round', by=R, max=dict(type=whole(1)), quote={}, despite={}, model={}); x.add_argument('kind', choices=['PLAN', 'REVIEW', 'AUDIT'])
+    x = add('round', by=R, max=dict(type=whole(1)), quote={}, model={}); x.add_argument('kind', choices=['PLAN', 'REVIEW', 'AUDIT'])
     add('job', 'id', task=R, intent=R, stop=R, look=dict(type=whole(1), required=True), until=R, scarce=yes, rehearsal={}); add('job-look', 'id', until={}); add('job-end', 'id', status=pick('ENDED', 'STOPPED'), outcome=R)
     add('effect', 'id', grant=R, before=R, undo=R, given=dict(action='append', flag='with')); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), after={}, witness={}); add('handoff', reason=R); add('plan')
     for n in ('pause', 'continue', 'close', 'status', 'export', 'verify', 'restore'): add(n)
