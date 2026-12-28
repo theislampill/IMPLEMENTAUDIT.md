@@ -1,5 +1,5 @@
 """The run store in Obeya. usage: python -X utf8 tests/obeya/test_store.py SCRATCH [name ...]"""
-import hashlib, json, os, pathlib, sqlite3, subprocess, sys, threading, time
+import hashlib, json, os, pathlib, re, sqlite3, subprocess, sys, threading, time
 HERE = pathlib.Path(__file__).resolve(); sys.path[:0] = [str(HERE.parents[1] / 'engine'), str(HERE.parents[2] / 'skills/implementaudit/scripts')]
 import flow, obeya as o
 from flow import P
@@ -70,15 +70,17 @@ def c59_project(b):
     from more_cases import told
     p = make(b, 7); p.open(); p.task('T1'); q = P(p.base.parent, 'x', SID + 'c'); q.ok('open', 'R2', '--title', 'the other', '--log', str(q.log)); q.task('U1'); q.ok('wait', 'W1', '--task', 'U1', '--kind', 'QUESTION', '--detail', 'red or blue'); t = look(p)[1]
     assert 'OTHER RUNS' in t and 'R2 OPEN  0 of 1 required' in t and '1 waits on you' in t and 'MESSAGE BOARD' not in t and 'R1 OPEN' not in t, t
-    root = p.cwd / '.IMPLEMENTAUDIT'; f = root / 'runs/R2/status.json'; old = f.read_bytes(); q.task('U2'); f.write_bytes(old); assert 'behind, ' in look(p)[1]; f.write_bytes(b'{'); assert 'R2: its status.json is missing or cannot be read' in look(p)[1]; f.write_bytes(old.replace(b'"OPEN"', b'"CLOSED"', 1)); assert '1 closed' in look(p)[1]
+    root = p.cwd / '.IMPLEMENTAUDIT'; f = root / 'runs/R2/status.json'; old = f.read_bytes(); q.task('U2'); f.write_bytes(old); assert 'behind, ' in look(p)[1]; f.write_bytes(re.sub(rb'"last": ?"[0-9a-f]+"', b'"last": "' + b'0' * 64 + b'"', old)); assert 'does not belong to this state' in look(p)[1]; f.write_bytes(b'{'); assert 'R2: its status.json is missing or cannot be read' in look(p)[1]; f.write_bytes(old.replace(b'"OPEN"', b'"CLOSED"', 1)); assert '1 closed' in look(p)[1]
     told(p, 'anna', 'post', '--kind', 'QUESTION', '--subject', 'which \u202eport', '--body', 'x', '--about', 'task:R1/T1'); told(p, 'ben', 'post', '--kind', 'REQUEST', '--subject', 'look at R2', '--body', 'x', '--about', 'run:R2'); told(p, 'ben', 'post', '--kind', 'NOTE', '--subject', 'just so', '--body', 'x', '--about', 'run:R1')
     th, t = look(p); assert '2 unanswered, 1 of them about this run, 3 messages' in t, t
     def view(wide, asked): s = th.store; s.wide_, s.asked = wide, asked; s.around(); return '\n'.join(o.ANSI.sub('', x) for x in o.store_screen(th, 110, 60, time.time(), talk=True)[0])
     assert [sum(x in view(*w) for x in ('which', 'look at R2', 'just so')) for w in ((0, 1), (1, 1), (0, 0), (1, 0))] == [1, 2, 2, 3] and 'no permission' in view(0, 1) and '\u202e' not in view(1, 0)
+    import sqlite3 as q3; c = q3.connect(root / 'board.db'); c.execute('drop trigger m_keep1'); c.execute("update message set at='not-a-date' where id=3"); c.commit(); c.close(); x = view(1, 0); assert 'its time is damaged' in x and 'look at R2' in x
     log = p.base / (SID + 'd.jsonl'); log.write_text(json.dumps(dict(type='user', uuid='u', isSidechain=False, cwd=str(p.cwd), message=dict(role='user', content='hi'))) + '\n', encoding='utf-8')
     class Q: pass
-    z = Q(); z.log, z.env = log, p.env; t = look(z)[1]; assert 'R1 OPEN' in t and '2 unanswered' in t, t
-    db = root / 'board.db'; import sqlite3 as q3; c = q3.connect(db, isolation_level=None); c.execute('begin exclusive'); at = time.time(); t = look(p)[1]; assert 'locked' in t and 'R1' in t and time.time() - at < 3, t; c.execute('rollback'); c.close(); db.write_bytes(b'nonsense' * 50); assert 'damaged' in look(p)[1]
+    z = Q(); z.log, z.env = log, p.env; t = look(z)[1]; assert 'R1 OPEN' in t and '2 unanswered' in t and 'about this run' not in t, t
+    r = root / 'run.db'; good = r.read_bytes(); r.write_bytes(good[:68] + (0x49410003).to_bytes(4, 'big') + good[72:]); t = look(z)[1]; assert 'belongs to the other operating system' in t and 'R1 OPEN' in t, t; r.write_bytes(good)
+    db = root / 'board.db'; c = q3.connect(db, isolation_level=None); c.execute('begin exclusive'); at = time.time(); t = look(p)[1]; assert 'locked' in t and 'R1' in t and time.time() - at < 3, t; c.execute('rollback'); c.close(); db.write_bytes(b'nonsense' * 50); assert 'damaged' in look(p)[1]
 
 
 def c51_differ(b):

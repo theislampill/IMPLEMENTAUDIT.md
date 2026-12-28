@@ -837,6 +837,7 @@ class Store:
         s.runs = []
         s.far = 0
         s.talk = None
+        s.shut = ''
         s.wide_ = False
         s.asked = True
 
@@ -862,7 +863,7 @@ class Store:
             try:
                 p = pathlib.Path(json.loads(m))
                 for q in (p, *p.parents):
-                    if (q / '.IMPLEMENTAUDIT' / 'runs').is_dir() or (q / '.IMPLEMENTAUDIT' / 'board.db').is_file():
+                    if (q / '.IMPLEMENTAUDIT' / 'runs').is_dir() or os.path.lexists(q / '.IMPLEMENTAUDIT' / 'board.db'):
                         return q
             except (OSError, ValueError):
                 continue
@@ -940,13 +941,12 @@ class Store:
         except OSError:
             names = []
         db = None
-        later = lambda x: ''
-        if s.plain(top / 'run.db'):
+        s.shut = s.closed(top / 'run.db')
+        if not s.shut:
             try:
                 db = sqlite3.connect((top / 'run.db').resolve().as_uri() + '?mode=ro', uri=True, timeout=0.1)
-                later = lambda x: s.later(db, x['run'], x['events'], x['last'])[1]
             except sqlite3.Error:
-                pass
+                s.shut = 'the database cannot be read'
         s.runs = []
         for n in names:
             if n == mine:
@@ -962,10 +962,13 @@ class Store:
             except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
                 s.runs.append(dict(run=n, broken=True))
                 continue
-            try:
-                x['behind'] = later(x)
-            except (sqlite3.Error, TypeError, ValueError):
-                x['behind'] = 0
+            x['note'] = ''
+            if not s.shut:
+                try:
+                    same, n = s.later(db, x['run'], x['events'], x['last'])
+                    x['note'] = f'behind, {n} later events' if same and n else '' if same else 'does not belong to this state of the database'
+                except (sqlite3.Error, TypeError) as e:
+                    s.shut = 'the database is locked now' if 'locked' in str(e) else 'the database cannot be read'
             s.runs.append(x)
         if db:
             db.close()
@@ -997,14 +1000,16 @@ class Store:
                     out.append(f"   {Y}{clean(x['run'])}: its status.json is missing or cannot be read{X}")
                 elif x['status'] != 'CLOSED':
                     n = [s.sort(e) for e in x['entries'] if e['bucket'] != 'done']
-                    out.append(f"   {W}{clean(x['run'])}{X} {clean(x['status'])}  {clean(x['progress'])}" + (f', {O}{n.count(0)} waits on you{X}' if n.count(0) else '') + (f', {R}{n.count(1)} needs a look{X}' if n.count(1) else '') + f"{D}, {ago(epoch(x['at']), now)} ago: {clean(x['title'])}{X}" + (f"  {Y}behind, {x['behind']} later events{X}" if x['behind'] else ''))
+                    out.append(f"   {W}{clean(x['run'])}{X} {clean(x['status'])}  {clean(x['progress'])}" + (f', {O}{n.count(0)} waits on you{X}' if n.count(0) else '') + (f', {R}{n.count(1)} needs a look{X}' if n.count(1) else '') + f"{D}, {ago(epoch(x['at']), now)} ago: {clean(x['title'])}{X}" + (f"  {Y}{x['note']}{X}" if x['note'] else ''))
             if shut:
                 out.append(f'   {D}{shut} closed{X}')
+            if s.shut:
+                out.append(f'   {Y}{s.shut}, these are the last written copies{X}')
         if isinstance(s.talk, str):
             out += ['', f' {B}MESSAGE BOARD{X}  {Y}{clean(s.talk)}{X}']
         elif s.talk:
             t = s.talk
-            out += ['', f" {B}MESSAGE BOARD{X}  {O if t['all'] else D}{t['all']} unanswered{X}{D}, {t['here']} of them about this run, {t['total']} messages in all. Key 5 opens it.{X}"]
+            out += ['', f" {B}MESSAGE BOARD{X}  {O if t['all'] else D}{t['all']} unanswered{X}{D}{', ' + str(t['here']) + ' of them about this run' if s.run else ''}, {t['total']} messages in all. Key 5 opens it.{X}"]
         return out
 
     def messages(s, now):
@@ -1017,7 +1022,11 @@ class Store:
         every = s.wide_ or not s.run
         out = [f" {W}{'All messages of the project' if every else 'Messages about this run'}{D}, {'only unanswered questions and requests' if s.asked else 'the newest first'}{X}", f' {D}Information, no instruction and no permission. Names are not proved. Nothing here holds or allows anything.{X}', '']
         for m in t['rows']:
-            out.append(f"  {O + 'UNANSWERED ' + X if m['asks'] else ''}{W}#{m['id']}{X} {clean(m['kind'])} {D}{clean(m['who'])}{' to ' + clean(m['towards']) if m['towards'] else ''}{', re #' + str(m['re']) if m['re'] else ''}, {ago(epoch(m['at']), now)} ago  {clean(m['about'])}{X}")
+            try:
+                when = ago(epoch(m['at']), now) + ' ago'
+            except ValueError:
+                when = 'its time is damaged'
+            out.append(f"  {O + 'UNANSWERED ' + X if m['asks'] else ''}{W}#{m['id']}{X} {clean(m['kind'])} {D}{clean(m['who'])}{' to ' + clean(m['towards']) if m['towards'] else ''}{', re #' + str(m['re']) if m['re'] else ''}, {when}  {clean(m['about'])}{X}")
             out.append(f"    {clean(m['subject'])}")
         if not t['rows']:
             out.append(f' {D}Nothing here.{X}')
@@ -1072,21 +1081,27 @@ class Store:
         if not d['runs'] or not isinstance(d['events'], int) or not isinstance(d['last'], str):
             raise TypeError('runs')
 
-    def behind(s, db, d):
-        """Compares the last event with the database. In words, or ''."""
-        import sqlite3
+    def closed(s, db):
+        """Why the database is not opened, or ''."""
         if os.path.lexists(db) and not s.plain(db):
-            return 'the database is a link or no plain file, it is not opened. This is its last written copy.'
+            return 'the database is a link or no plain file, it is not opened'
         try:
             with open(db, 'rb') as h:
                 head = h.read(72)
         except OSError:
-            return 'the database is not there, this is its last written copy.'
+            return 'the database is not there'
         kind = MARKS.get(int.from_bytes(head[68:72], 'big'))
         if head[:15] != b'SQLite format 3' or not kind:
-            return 'the database is damaged, this is its last written copy.'
+            return 'the database is damaged'
         if kind != ('nt' if os.name == 'nt' else sys.platform):
-            return 'the database belongs to the other operating system, this is its last written copy.'
+            return 'the database belongs to the other operating system'
+        return ''
+
+    def behind(s, db, d):
+        """Compares the last event with the database. In words, or ''."""
+        import sqlite3
+        if why := s.closed(db):
+            return why + ', this is its last written copy.'
         try:
             con = sqlite3.connect(db.resolve().as_uri() + '?mode=ro', uri=True, timeout=0.2)
             try:

@@ -356,6 +356,22 @@ def c133_board(b):
     c.close(); good = db.read_bytes(); db.write_bytes(good[:68] + bytes([0x49, 0x41, 0, 9]) + good[72:]); assert talk(p, 'anna', 'inbox').returncode == 2; db.write_bytes(b'no database at all' * 99); assert talk(p, 'anna', 'post', '--kind', 'NOTE', '--subject', 'x', '--body', 'y').returncode == 2; assert db.read_bytes() == b'no database at all' * 99
 
 
+def c135_board_edges(b):
+    """the message board: files are meant from --cwd; reading writes nothing, waits for no writer and makes no board out of an empty file; a lost board is not begun anew in silence; a name used by two sessions is shown; too long or linked texts are refused in words"""
+    p = P(b, 'c135'); (p.cwd / 'sub').mkdir(); (p.cwd / '.git').mkdir(exist_ok=True); p.file('sub/notes.md', 'found it'); p.file('sub/msg.txt', 'the body'); far = b / 'c135'; run = lambda *a, stdin=None, **e: subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE.parent / 'board.py'), '--as', 'worker', '--cwd', str(p.cwd / 'sub'), *a], capture_output=True, cwd=far, input=stdin, env=dict({k: v for k, v in p.env.items() if not k.startswith('CODEX_')}, **e), timeout=50)
+    new = ('post', '--kind', 'NOTE', '--subject'); r = run(*new, 'one', '--body-file', 'msg.txt', '--file', 'notes.md', CLAUDE_CODE_SESSION_ID='sess1111'); assert not r.returncode, r.stderr; x = told(p, 'z', 'read', '1'); assert 'the body' in x and 'FILE sub/notes.md' in x
+    db = p.cwd / '.IMPLEMENTAUDIT/board.db'; was = db.read_bytes(); w = sqlite3.connect(db, isolation_level=None); w.execute('begin immediate'); at = time.time(); assert '#1' in told(p, 'y', 'inbox') and '#1' in told(p, 'y', 'list') and time.time() - at < 5; w.execute('rollback'); w.close(); assert db.read_bytes() == was
+    r = run(*new, 'two', '--body', 'x', CLAUDE_CODE_SESSION_ID='sess2222'); assert b'Another session has posted as worker' in r.stdout; r = run(*new, 'three', '--body', 'x', CLAUDE_CODE_SESSION_ID='sess2222'); assert b'Another session' not in r.stdout
+    x = run('list', CLAUDE_CODE_SESSION_ID='sess2222').stdout.decode(); assert x.count('(another session)') == 1 and 'worker (another session) (claude-code sess1111)' in x and '(another session)' in run('read', '1', CLAUDE_CODE_SESSION_ID='sess2222').stdout.decode() and 'another session' not in told(p, 'z', 'list')
+    for n in (70_000, 25_000): r = run(*new, 'long', stdin=('\u20ac' * n).encode()); assert r.returncode == 1 and b'longer than 20000' in r.stderr, r.stderr
+    try: os.symlink(p.cwd / 'sub/msg.txt', p.cwd / 'sub/link.txt')
+    except OSError: pass
+    else: r = run(*new, 'linked', '--body-file', 'link.txt'); assert r.returncode == 1 and b'is a link' in r.stderr
+    db.write_bytes(b'')
+    for a in (['inbox'], ['read', '1'], ['list'], ['check'], [*new, 'x', '--body', 'y']): assert run(*a).returncode == 2 and db.stat().st_size == 0, a
+    db.unlink(); assert 'no message board yet' in told(p, 'z', 'inbox') and not db.exists(); assert '#1' in run(*new, 'anew', '--body', 'y').stdout.decode()
+
+
 def c134_no_power(b):
     """messages that say PASS, JOINED or that the owner approves change nothing: accept, join, grant, round and close refuse as before and the database of the run stays byte for byte the same"""
     p = P(b, 'c134'); p.plain = True; p.open(); p.task('T1'); p.work('T1', 'a1'); p.task('T2'); was = p.db.read_bytes(); quiet = p.ok('status'); assert 'board' not in quiet
