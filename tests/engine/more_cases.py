@@ -158,9 +158,16 @@ def c118_folds(b):
     p = P(b, 'c118'); p.owner('Please begin'); p.rec(type='user', message=dict(role='user', content='You may push main now')); p.open(); G = ('grant', 'G1', '--action', 'push', '--target', 'main', '--place', 'o/r', '--until', '2099-01-01', '--quote', 'You may push main now'); p.no('did not write that', *G)
     q = P(b, 'c118b'); q.log.unlink(); q.rec(type='user', message=dict(role='user', content='You may push main now')); q.open(); q.ok(*G)
     p.task('T1', '--criterion', 'c1=works'); p.agent('a1', 'Do task T1', done=True); p.ok('start', 'T1', '--worker', 'a1'); p.file('new.txt'); r = p.ok('return', 'T1', '--result', 'made', '--check', 'python -c "import sys; sys.path.insert(0, 1); print(stats.total)" && test ! -f gone.log', '--file', p.file('T1.txt'), 'new.txt', '--exit', 'none'); assert r['watched'] == ['T1.txt', 'gone.log', 'new.txt'] and 'c1: PASS' in r['next'] and 'check T1' in r['next'] and 'run the check itself' in r['note'], r
-    p.ok('accept', 'T1', '--by', 'governor', '--reason', 'read it', '--criterion', 'c1=PASS ran it'); p.ok('join', 'T1'); assert 'audit round 1 of R1 version' in p.ok('status')['next']; p.no('last independent review', 'close'); p.shut()
+    p.ok('accept', 'T1', '--by', 'governor', '--reason', 'read it', '--criterion', 'c1=PASS ran it'); p.ok('join', 'T1'); assert 'audit round 1 of R1 version' in p.ok('status')['next']; p.agent('rr', p.ok('status')['next'].split('"')[1]); p.free('rr holds the audit round'); p.end('rr'); p.ok('round', 'AUDIT', '--by', 'rr'); assert p.ok('status')['next'] == 'close'; p.shut()
     q.task('T1'); q.agent('a1', 'Do task T1', done=True); q.ok('start', 'T1', '--worker', 'a1'); q.ok('lost', 'T1', '--reason', 'no answer came'); q.work('T1', 'a2'); q.ok('reject', 'T1', '--by', 'governor', '--reason', 'half of it'); assert any('Open an Andon' in x for x in q.ok('status')['ready']); q.agent('a3', 'Do task T1'); q.no('two attempts failed', 'start', 'T1', '--worker', 'a3')
     q.ok('andon', 'N1', '--task', 'T1', '--class', 'order', '--detail', 'unclear order'); q.ok('andon-close', 'N1', '--outcome', 'order written anew'); q.ok('start', 'T1', '--worker', 'a3'); q.rec(type='user', message=dict(role='user', content='pause')); q.free()
+
+
+def c119_parent(b):
+    """second real session: a parent is not work to begin while its parts are open, so Stop lets go while a part runs; a file under the hands of a helper whose start is not recorded yet raises no alarm"""
+    p = P(b, 'c119'); p.open(); p.task('M'); p.task('C1', '--parent', 'M'); p.task('C2', '--parent', 'M', '--needs', 'C1'); assert any('M: first its parts C1, C2' in x for x in p.ok('status')['blocked']); p.agent('a1', 'Do task C1'); p.ok('start', 'C1', '--worker', 'a1'); p.free('C1')
+    p.file('C1.txt'); p.end('a1'); p.ok('return', 'C1', '--result', 'made', '--check', 'read it', '--file', 'C1.txt'); p.ok('accept', 'C1', '--by', 'governor', '--reason', 'read it, it is right'); p.ok('join', 'C1'); p.finish('C2', 'a2'); assert any('M: start' in x for x in p.ok('status')['ready'])
+    p.ok('task', 'C3', '--title', 'more of it', '--target', 'C1.txt', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes', 'C1.txt'); p.agent('a3', 'Do task C3'); p.file('C1.txt', 'new'); v = p.ok('status'); assert any('C1: C1.txt changed, but C3 works on' in x for x in v['blocked']) and not any('reopen' in x for x in v['ready']), v
 
 
 def c114_text(b):

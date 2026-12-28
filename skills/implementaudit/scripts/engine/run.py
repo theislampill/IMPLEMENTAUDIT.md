@@ -156,8 +156,12 @@ class Run:
 
     def busy(self, order, after=0):
         """Helpers started with this order that have not returned."""
+        return [k for k in self.sent(order, after) if k not in self.log['finished']]
+
+    def sent(self, order, after=0):
+        """Helpers started with this order that nothing in the record names yet."""
         x = re.compile(rf'\b{re.escape(order)}(?![\w-]|\.\w)', re.I)
-        return [k for k, a in self.log['agents'].items() if a['line'] > max(after, self.bound['since']) and k not in self.log['finished'] and not self.used(k) and x.search(a['text'])]
+        return [k for k, a in self.log['agents'].items() if a['line'] > max(after, self.bound['since']) and not self.used(k) and x.search(a['text'])]
 
     def said_no(self, order, after, names=()):
         """Helpers whose answer to this check began with FAIL. A no stands: another helper or another question does not remove it."""
@@ -204,7 +208,8 @@ class Run:
         for e, w in m:
             try: see.update(f"{e['path']}\0{digest(self.root, e['path'])}\n".encode())
             except (Refused, OSError): see.update(w.encode())
-        hold = [f'{x} works on {p}' for x, p, _ in self.writers(t) if any(same(e['path'], p) for e, _ in m)]
+        begun = [(x['task'], x['path']) for x in self.s.all("select w.task,w.path from writes w join tasks t on t.run=w.run and t.id=w.task where w.run=? and t.status='OPEN' and w.task<>?", self.id, t) if self.sent('task ' + x['task'])]  # its helper is at work, the start is not recorded yet
+        hold = [f'{x} works on {p}' for x, p in dict.fromkeys([*((x, p) for x, p, _ in self.writers(t)), *begun]) if any(same(e['path'], p) for e, _ in m)]
         return m, all(e['role'] == 'check' for e, _ in m), f'check {t} version {see.hexdigest()[:12]}', hold
 
     def recheck(self, t, why):
@@ -264,6 +269,7 @@ class Run:
             elif wait and wait['probe'] and now() >= wait['probe']: item = ('ready', f"{t['id']}: look again at {wait['id']} ({wait['detail']}): wait-close, or wait-probe with a new time")
             elif wait: item = ('waiting', f"{t['id']}: {wait['kind']} {wait['detail']}")
             elif need: item = ('blocked', f"{t['id']}: needs {', '.join(need)}")
+            elif self.parts(t['id']) and st in ('', 'REJECTED', 'LOST'): item = ('blocked', f"{t['id']}: first its parts {', '.join(self.parts(t['id']))}, then a look at the whole")
             elif self.tries(t['id']) >= t['budget']: item = ('ready', f"{t['id']}: all {t['budget']} attempts are used. Open an Andon and replace the task")
             elif self.tired(t['id']): item = ('ready', f"{t['id']}: two attempts failed. Open an Andon for it before the next one")
             elif self.held(t['id'], busy, room): item = ('blocked', f"{t['id']}: {self.held(t['id'], busy, room)}")
@@ -281,6 +287,8 @@ class Run:
         v['open'] += [f"claim {x['id']}: {x['detail']}" for x in s.all("select * from claims where run=? and status='OPEN'", i)]
         v['ready'] += [f"effect {x['id']} is {x['status']}: look whether it happened, then effect-end" for x in s.all("select * from effects where run=? and status in('INTENT','UNKNOWN')", i)]
         known = {r[0] for r in s.all('select worker from attempts where run=? union select id from helpers where run=? union select helper from compactions where run=? union select checker from attempts where run=? union select helper from rounds where run=?', i, i, i, i, i)}
+        for k in ('plan', 'review', 'audit'):
+            for h in self.busy(k + ' round'): checking.append(h); v['running'].append(f'{h} holds the {k} round')
         v['unrecorded'] = [k for k, a in self.log['agents'].items() if a['line'] > self.bound['since'] and k not in known and k not in checking]
         named = ' '.join(v['running']); v['running'] += [f'helper {k} is still running' for k, a in self.log['agents'].items() if a['line'] > self.bound['since'] and k in known and k not in self.log['finished'] and k not in named]
         return v
