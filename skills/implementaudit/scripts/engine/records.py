@@ -166,7 +166,7 @@ def c_revoke(r, a):
     if not g: raise Refused(f'there is no grant {a.id} in force')
     if not g['allowed']:
         if not a.quote: raise Refused('only the owner lifts what is forbidden: --quote')
-        quoted(r, a.quote)
+        if quoted(r, a.quote)[0] <= r.after(g['line'], g['session']): raise Refused('these words are not newer than the ban itself. Only new words of the owner lift it')
     r.s.event('grant_revoked', run=r.id, id=a.id, revoked=a.reason, revoked_line=r.log['lines'], revoked_in=r.bound['session'])
 
 

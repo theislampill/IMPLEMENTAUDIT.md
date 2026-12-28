@@ -98,7 +98,7 @@ def c91_moment(b):
     """the full check of every command sees one moment: many readers while others write report no damage"""
     p = P(b, 'c91'); p.open(); out = []
     def one(n): out.append(p.raw('task', f'W{n}', *T, '--reads-only') if n % 2 else p.raw('status'))
-    t = [threading.Thread(target=one, args=(n,)) for n in range(16)]; [x.start() for x in t]; [x.join() for x in t]; bad = [r.stderr for r in out if r.returncode and 'locked' not in r.stderr]; assert not bad, bad; p.ok('verify')
+    t = [threading.Thread(target=one, args=(n,)) for n in range(16)]; [x.start() for x in t]; [x.join() for x in t]; bad = [r.stderr for r in out if r.returncode and 'locked' not in r.stderr]; assert not bad, bad; odd = [r.stdout for r in out if 'did not match' in r.stdout or 'NOT WRITTEN' in r.stdout]; assert not odd, odd; assert 'warning' not in p.ok('verify'); f = p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json'; t = f.read_bytes(); p.ok('export'); assert f.read_bytes() == t, 'an older export was written last'
 
 
 def c92_floor(b):

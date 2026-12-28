@@ -979,8 +979,8 @@ class Store:
             if k.name.upper() in ids and k.frames:
                 cards[ids[k.name.upper()]] = k
         for t, k in cards.items():
-            a = s.tries(t)
-            here = s.word(next(x for x in s.run['tasks'] if x['id'] == t)) if a else 'no attempt'
+            here = s.word(next(x for x in s.run['tasks'] if x['id'] == t))
+            here = here if s.tries(t) or here != 'OPEN' else 'no attempt'
             got = k.now
             says = 'JOINED' if got.get('JOINED') == 'YES' else 'ACCEPTED' if got.get('ACCEPTED') == 'YES' else (broke(got) or '').upper() or ('RETURNED' if got.get('STATUS') == 'RETURNED' else 'RUNNING')
             if here in ('OUTDATED', 'REPLACED') and says != 'JOINED':

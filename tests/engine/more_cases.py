@@ -129,6 +129,14 @@ def c113_places(b):
     x = P(b, 'c113g'); [subprocess.run(['git', '-C', str(x.cwd), *a], check=True, capture_output=True) for a in (('init', '-q'), ('-c', 'user.name=x', '-c', 'user.email=x@example.invalid', 'commit', '-q', '--allow-empty', '-m', 'x'))]; x.env.update(GIT_DIR=str(p.cwd / 'none'), GIT_WORK_TREE=str(p.base)); x.open(); x.task('T1'); x.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); x.ok('handoff', '--reason', 'context is full'); import sqlite3; c = sqlite3.connect(x.db); assert len(c.execute('select head from handoffs').fetchone()[0]) == 40; c.close()
 
 
+def c115_no_lasts(b):
+    """S01 S02: a ban is not lifted with the words of the ban; a plan that failed holds every start and the close, recorded or not, until a newer round passes, whatever was added meanwhile"""
+    p = P(b, 'c115'); p.owner('Do NOT push to main under any circumstances'); p.open(); p.owner('Do NOT push to main, I say it again'); at = ('--action', 'push', '--target', 'main', '--place', 'github.com/o/r', '--until', '2099-01-01')
+    p.ok('grant', 'G1', *at, '--quote', 'Do NOT push to main', '--forbid'); p.no('not newer than the ban', 'revoke', 'G1', '--reason', 'no longer needed', '--quote', 'Do NOT push to main'); p.owner('Now you may push to main'); p.ok('revoke', 'G1', '--reason', 'the owner allows it now', '--quote', 'Now you may push to main')
+    p.task('T1'); p.review('p1', 'FAIL: no test', 'PLAN'); p.ok('helper', 'p1', '--purpose', 'SIDE', '--reason', 'just a look'); p.agent('a1', 'Do task T1'); p.no('p1 said FAIL', 'start', 'T1', '--worker', 'a1')
+    q = P(b, 'c115b'); q.open(); q.task('T1'); q.finish('T1', 'a1'); q.review('p1', 'FAIL: no test', 'PLAN'); q.ok('round', 'PLAN', '--by', 'p1'); q.task('O1', '--optional', 'nice to have'); q.no('PLAN round 1', 'close'); q.review('p2', kind='PLAN'); q.ok('round', 'PLAN', '--by', 'p2'); q.ok('close')
+
+
 def c114_text(b):
     """engine.md names every command of the program, no other one, and only options that exist"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run

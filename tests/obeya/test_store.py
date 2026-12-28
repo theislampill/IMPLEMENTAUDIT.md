@@ -77,6 +77,12 @@ def c54_audit(b):
     P(p.base.parent, 'x', SID + '9').open(); th = look(p)[0]; assert 'taken over by session 11111111' in '\n'.join(o.ANSI.sub('', x) for x in o.screen(th, 160, 40, time.time())[0])
 
 
+def c56_replaced(b):
+    """S03: a task that was replaced before anyone began it is no contradiction to its old block; one that is open and never begun is"""
+    p = make(b, 9); p.open(); p.task('T1'); p.task('T2'); p.task('T9'); old = time.time() - 60; say(p, 'CHILD_TASK=T1 STATUS=OPEN', old); say(p, 'CHILD_TASK=T9 STATUS=OPEN', old); p.ok('andon', 'N1', '--task', 'T1', '--class', 'plan', '--detail', 'the wrong task'); p.agent('k1', 'check T1: is it covered by T2', done=True); p.ok('replace', 'T1', '--into', 'T2', '--by', 'k1', '--reason', 'T2 does it all'); t = look(p)[1]
+    assert 'T1: block' not in t and 'T9: block says OPEN, store says no attempt' in t, t
+
+
 def c55_shape(b):
     """O02 O04: a state.json with any part missing or of another type, a link, a pipe or a folder in its place: said, no crash, nothing foreign shown, no waiting"""
     p = make(b, 8); p.open(); p.task('T1'); p.finish('T1', 'a1'); f = p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json'; good = json.loads(f.read_text(encoding='utf-8')); m = 'cannot be read'

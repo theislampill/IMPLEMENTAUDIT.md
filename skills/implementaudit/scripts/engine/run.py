@@ -123,11 +123,16 @@ class Run:
         if verdict == 'PASS' and records.doubt(f['answer']) and not despite: raise Refused(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Do not use it as a yes, or explain it with --despite')
         return 'HOST', f['answer']
 
-    def denied(self):
+    def plan_no(self):
+        """The newest PLAN round, if it said FAIL. It stands until a newer round says PASS, whatever was changed in between."""
+        p = self.s.one("select no,verdict from rounds where run=? and kind='PLAN' order by no desc limit 1", self.id)
+        return p['no'] if p and p['verdict'] == 'FAIL' else 0
+
+    def denied(self, kinds=('plan', 'review', 'audit')):
         """Helpers that said FAIL about what stands now, and nobody recorded it as that."""
         p, q = records.pin(self), records.pin(self, 'PLAN')
-        out = [f'helper {x} said FAIL about exactly this version and it is not recorded as a round' for k in ('plan', 'review', 'audit') for x in self.said_no(k + ' round', self.bound['since'], (q if k == 'plan' else p,)) if not self.s.one('select 1 from rounds where run=? and helper=?', self.id, x)]
-        return out + [w for t in self.s.all("select task from attempts where run=? and status in('RETURNED','ACCEPTED','JOINED') order by rowid", self.id) for w in self.noes(t['task'])]
+        out = [f'helper {x} said FAIL about exactly this version and it is not recorded as a round' for k in kinds for x in self.said_no(k + ' round', self.bound['since'], (q if k == 'plan' else p,)) if not self.s.one('select 1 from rounds where run=? and helper=?', self.id, x)]
+        return out if kinds == ('plan',) else out + [w for t in self.s.all("select task from attempts where run=? and status in('RETURNED','ACCEPTED','JOINED') order by rowid", self.id) for w in self.noes(t['task'])]
 
     def noes(self, t):
         """A FAIL about the present attempt stands, whoever asks another helper afterwards."""
@@ -353,16 +358,19 @@ def do(a):
                     if not s.one('select 1 from compactions where session=? and mark=?', a.session, m):  # before this run: nothing owed
                         s.event('compaction_owed', run=a.run, session=a.session, mark=m, found_by='SessionStart', status='JOINED', helper='', summary='before this run was opened', bytes_read=0, bytes_returned=0)
                 if old and s.one("select 1 from tasks where run=? and status in('OPEN','OUTDATED')", a.run): s.event('compaction_owed', run=a.run, session=a.session, mark=f"handover-{a.session}-{log['lines']}", found_by='open', status='OWED', helper='', summary='', bytes_read=0, bytes_returned=0)
-            store.note('linked', a.session, dict(root=str(s.root))); s.backup(); export.write(s, a.run); others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
+            store.note('linked', a.session, dict(root=str(s.root))); s.backup()
+            with s.write(): export.write(s, a.run)
+            others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
             return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks')
         r = Run(s, a.session)
         if a.cmd == 'status': return dict(r.view(), **(dict(taken_over_by=r.taken()) if r.taken() else {}))
-        if a.cmd == 'export': return export.write(s, r.id)
+        if a.cmd == 'export':
+            with s.write(): return export.write(s, r.id)
         if a.cmd == 'plan': return dict(done='plan', **CMD['plan'](r, a))
         with s.write():
             r.live(a.cmd); drift = export.drift(s, r.id); out = CMD[a.cmd](r, a) or {}
-        try: export.write(s, r.id)
-        except (Refused, OSError) as e: out['export'] = f'NOT WRITTEN: {e}. The change itself is recorded, do not repeat it'
+            try: export.write(s, r.id)  # under the same lock: of two commands the later one also writes last
+            except (Refused, OSError) as e: out['export'] = f'NOT WRITTEN: {e}. The change itself is recorded, do not repeat it'
         if a.cmd == 'close': s.backup()
         if drift: out['warning'] = f'{drift} did not match the database. Editing the export changes nothing, it was written again'
         return dict(done=a.cmd, **out)
@@ -391,8 +399,8 @@ def c_task(r, a):
 def c_start(r, a):
     t = r.task(a.id)
     if t['status'] != 'OPEN': raise Refused(f'{a.id} is {t["status"]}')
-    p = r.s.one("select no,verdict from rounds where run=? and kind='PLAN' order by no desc limit 1", r.id)
-    if p and p['verdict'] == 'FAIL': raise Refused(f'PLAN round {p["no"]} said FAIL. Nothing new starts until the plan is changed and a new round says PASS: a helper whose order contains "{records.round_order(r, "PLAN")[1]}"')
+    if r.denied(('plan',)): raise Refused('; '.join(r.denied(('plan',))) + '. Record it: round PLAN')
+    if r.plan_no(): raise Refused(f'PLAN round {r.plan_no()} said FAIL. Nothing new starts until the plan is changed and a new round says PASS: a helper whose order contains "{records.round_order(r, "PLAN")[1]}"')
     w = r.asked(a.id)
     if w: raise Refused(f'{a.id} waits for {w}: wait-close first')
     last = r.s.one('select * from attempts where run=? and task=? order by no desc limit 1', r.id, a.id)
@@ -618,6 +626,7 @@ def c_close(r, a):
     if len(v['done']) > 1 and not r.s.one("select 1 from rounds where run=? and kind='AUDIT' and verdict='PASS' and pin=?", r.id, records.pin(r)): bad.append(f'the finished work needs a last independent review. Start a fresh helper whose order contains "{records.round_order(r, "AUDIT")[1]}" and asks for PASS or FAIL as the first word, then: round AUDIT --by <agent id>')
     p = records.pin(r); q = records.pin(r, 'PLAN')
     for x in r.s.all("select kind,no,helper from rounds where run=? and pin in(?,?) and verdict='FAIL'", r.id, p, q): bad.append(f'{x["kind"]} round {x["no"]} by {x["helper"]} said FAIL about exactly this version. Repair it and have the new version reviewed')
+    if r.plan_no() and not any(x.startswith('PLAN round') for x in bad): bad.append(f'PLAN round {r.plan_no()} said FAIL and no newer round says PASS')
     bad += r.denied()
     if bad: raise Refused('the run stays open. ' + ' | '.join(bad))
     r.s.event('session_handled', session=r.bound['session'], handled=r.log['lines']); r.s.event('run_status', id=r.id, status='CLOSED')
