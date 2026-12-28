@@ -71,7 +71,7 @@ def main():
     bad = skipped = 0
     with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs)) as pool:
         for (name, case), word, out, took in pool.map(go, jobs):
-            left = re.findall(r'(?m)^SKIP.*', out); skipped += len(left); bad += word == 'FAIL'; print(word, name, case, f'{took:.1f}s', flush=True)
+            left = re.findall(r'(?m)^(?:SKIP|.*: SKIP\b|.*\bskipped=[1-9]).*', out); skipped += len(left); bad += word == 'FAIL'; print(word, name, case, f'{took:.1f}s', flush=True)
             for x in left: print('    ' + x)
             if word == 'FAIL': print('    ' + '\n    '.join(out.strip().splitlines()[-25:]))
     off = [f'{n}: {h[4:]}' for n, h in rows.items() if h.startswith('off ')]

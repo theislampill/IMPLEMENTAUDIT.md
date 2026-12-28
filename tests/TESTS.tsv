@@ -198,3 +198,4 @@ work-graph-verifier-cases.py	by work-graph-verifier.test.sh
 work-graph-verifier-properties-cases.py	off nobody started it before; step 5a of the route decides
 work-graph-verifier-transport-cases.py	by work-graph-verifier.test.sh
 work-graph-verifier.test.sh	run
+package/test_source.py	run

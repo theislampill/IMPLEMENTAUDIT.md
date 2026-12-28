@@ -248,6 +248,8 @@ class Run:
         own = self.s.one("select 1 from attempts where run=? and status='JOINED' and checker='governor'", self.id); many = self.s.one("select count(*) n from tasks where run=? and status='DONE'", self.id)['n'] > 1
         if not own and not many or self.s.one("select 1 from rounds where run=? and kind='AUDIT' and verdict='PASS' and pin=?", self.id, records.pin(self)): return ''
         if (why := records.standing(self, 'AUDIT', records.pin(self))) and 'afresh' not in why[:60]: return why
+        last = self.s.one("select no,max from rounds where run=? and kind='AUDIT' order by no desc limit 1", self.id)
+        if last and last['no'] >= last['max']: return f'the {last["max"]} AUDIT rounds are used up without a PASS. Ask the owner (item <id> --kind DECISION): another approach, or more rounds (round AUDIT --max <n> --quote "<the words of the owner>")'
         return f'the finished work needs a last independent review. Start a fresh helper whose order contains "{records.round_order(self, "AUDIT")[1]}" and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word, then: round AUDIT --by <agent id>'
 
     def order(self, t):
@@ -257,7 +259,7 @@ class Run:
     def view(self):
         """The one answer to "what now". Each line also knows what it is about (model.Line)."""
         s, i, v = self.s, self.id, dict(ready=[], running=[], waiting=[], blocked=[], open=[], done=[], optional=[], unrecorded=[], owed=[], log='known' if self.log['known'] else 'unverified')
-        checking, late = [], []; busy = self.occupied(); room = s.one('select room from runs where id=?', i)['room']; v['room'] = f'{len(busy)} of {room} places taken'
+        checking, late = [], []; busy = self.occupied(); room = s.one('select room from runs where id=?', i)['room']; back = self.undrained(); v['room'] = f'{len(busy)} of {room} places taken' + (f', {len(back)} more by work that waits for its check or join' if back else '')
         for o in s.all("select mark from compactions where run=? and session=? and status='OWED'", i, self.bound['session']): v['owed'].append(o['mark'])
         v['owed'] += [m for m in self.log['compactions'] if not s.one('select 1 from compactions where session=? and mark=?', self.bound['session'], m)]  # the app writes its mark after the start hook
         v['owed'] = [Line('compactions', m, 'OWED', f'audit-state after the compaction or takeover {m}') for m in v['owed']]
@@ -351,7 +353,16 @@ class Run:
         mine = [x['path'] for x in self.s.all('select path from writes where run=? and task=?', self.id, t)]
         for task, path, who in self.writers(t):
             if any(same(m, path) for m in mine): return f'waits for {task}{who}, which also writes {path}'
-        return f'waits for a free place, {len(busy)} of {room} are taken' if len(busy) >= room else ''
+        if len(busy) >= room: return f'waits for a free place, {len(busy)} of {room} are taken'
+        back = self.undrained()
+        return f'waits for a free place, {len(busy)} of {room} are taken and {", ".join(back)} must be checked or joined first' if back and len(busy) + len(back) >= room else ''
+
+    def undrained(self):
+        """Returned work that nobody checks yet, and accepted work that can be joined now. Its place is free only when it is through: more work in front of a full check only makes the pile grow."""
+        out = []
+        for a in self.s.all("select * from attempts a where run=? and status in('RETURNED','ACCEPTED') and no=(select max(no) from attempts where run=a.run and task=a.task) order by rowid", self.id):
+            if a['status'] == 'RETURNED' and not self.busy('check ' + a['task'], self.after(a['line'], a['session'])) or a['status'] == 'ACCEPTED' and not (self.unmet(a['task'], 'effect') or self.parts(a['task']) or self.asked(a['task'])): out.append(a['task'])
+        return out
 
     def writers(self, t):
         """Files in the hands of others: work under way or not joined yet, and a helper given up as lost that still runs."""
@@ -460,7 +471,7 @@ def do(a):
             others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
             return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks')
         r = Run(s, a.session)
-        if a.cmd == 'status': v = r.answer(); del v['tasks']; return v  # the lines say it already
+        if a.cmd == 'status': v = r.answer(); del v['tasks']; n = len(v['done']) - 20; v['done'] = [*([f'{n} earlier ones, see state.json'] if n > 0 else []), *v['done'][-20:]]; return v  # what is read at every step stays small, however long the history
         if a.cmd == 'export':
             with s.write(): return export.write(s, r.id, r)
         if a.cmd == 'plan': return dict(done='plan', **CMD['plan'](r, a))

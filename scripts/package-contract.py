@@ -53,6 +53,7 @@ REQUIRED_METADATA = (
     CONTRACT_PATH.as_posix(),
     *EXPECTED_MANIFESTS.values(),
     ".claude-plugin/marketplace.json",
+    ".agents/plugins/marketplace.json",
     HOOK_MANIFEST,
 )
 EXPECTED_PUBLISHER = {"name": "theislampill"}
@@ -71,7 +72,7 @@ EXPECTED_BUDGETS = {
     role: {"measurement": "final_deterministic_compressed_bytes", "cap_bytes": 512000}
     for role in EXPECTED_PROJECTIONS
 }
-TEXT_SUFFIXES = {".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
+TEXT_SUFFIXES = {".py", ".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
 INVENTORY_NAME = "IMPLEMENTAUDIT_INVENTORY.json"
 PACKAGE_NAME = "IMPLEMENTAUDIT_PACKAGE.json"
 BLOCKED_PARTS = {
@@ -215,6 +216,14 @@ def validate_contract(root: Path) -> dict[str, Any]:
             "plugins": [{"name": contract["package_name"], "description": contract["description"], "source": source}],
         },
     )
+    codex = load_json(root / ".agents/plugins/marketplace.json")
+    offered = codex.get("plugins")
+    named = offered[0].get("source") if isinstance(offered, list) and len(offered) == 1 and isinstance(offered[0], dict) else None
+    if (codex.get("name") != contract["marketplace"]["name"] or not isinstance(named, dict) or offered[0].get("name") != contract["package_name"]
+            or named.get("source") != "url" or named.get("url") != REPOSITORY_URL or not re.fullmatch(r"[0-9a-f]{40}", str(named.get("sha")))):
+        raise ContractError(".agents/plugins/marketplace.json names no commit of this repository")
+    if source != "./":
+        require_equal("the commit that both marketplaces name", named["sha"], source["sha"])
     for shared_root in EXPECTED_SHARED_ROOTS:
         if not (root / shared_root).is_dir():
             raise ContractError(f"missing shared resource root: {shared_root}")
@@ -575,6 +584,29 @@ def plugin_commit(root: Path, contract: dict[str, Any]) -> str:
     return made
 
 
+def verify_source_binding(root: Path, source: dict[str, Any], contract: dict[str, Any], require_clean: bool) -> None:
+    """The one rule for where a zip or a plugin commit comes from. Tests, documents
+    and pins may be committed after the payload, so an older commit of this history
+    is good, but only if no member of the payload has changed since."""
+    if source.get("worktree_state") not in {"clean", "dirty"}:
+        raise ContractError("inventory worktree_state must be clean or dirty")
+    if not all(re.fullmatch(r"[0-9a-f]{40}", str(source.get(key))) for key in ("commit", "tree")):
+        raise ContractError("inventory commit/tree identity is malformed")
+    here = source_identity(root)
+    if require_clean and "dirty" in (source["worktree_state"], here["worktree_state"]):
+        raise ContractError("release/install artifact source binding is dirty")
+    if source["commit"] == here["commit"]:
+        require_equal("inventory source binding", source, here)
+        return
+    require_equal("inventory source tree", source["tree"],
+                  git_output(root, "show", "-s", "--format=%T", source["commit"]).strip())
+    git_output(root, "merge-base", "--is-ancestor", source["commit"], here["commit"])
+    paths = [CONTRACT_PATH.as_posix(), "skills", *(name for name, _data, _mode in artifact_payload_entries(root, "canonical_plugin", contract))]
+    changed = git_output(root, "diff", "--name-only", source["commit"], here["commit"], "--", *sorted(set(paths))).split()
+    if changed:
+        raise ContractError(f"the payload changed after its named source commit: {', '.join(changed[:5])}")
+
+
 def verify_plugin_commit(root: Path, contract: dict[str, Any], commit: str) -> None:
     """The commit holds the present payload byte for byte, and no other file."""
     listed = {}
@@ -593,7 +625,9 @@ def verify_plugin_commit(root: Path, contract: dict[str, Any], commit: str) -> N
     require_equal("plugin commit members", listed,
                   {path: ("100755" if mode == 0o755 else "100644", blob(data)) for path, data, mode in [*entries, EOL_GUARD]})
     source = json.loads(git_output(root, "cat-file", "blob", inventory[1]))["source"]
-    git_output(root, "merge-base", "--is-ancestor", source["commit"], "HEAD")
+    verify_source_binding(root, source, contract, require_clean=True)
+    if git_output(root, "show", "-s", "--format=%P", commit).strip():
+        raise ContractError("the plugin commit has a parent, so an install would fetch the whole repository")
     require_equal("plugin commit inventory", inventory[1], blob(inventory_bytes("canonical_plugin", contract, source, entries)))
 
 
@@ -659,24 +693,7 @@ def verify_artifact(
         source = inventory.get("source")
         if not isinstance(source, dict) or set(source) != {"commit", "tree", "worktree_state"}:
             raise ContractError("inventory source binding is incomplete")
-        if source["worktree_state"] not in {"clean", "dirty"}:
-            raise ContractError("inventory worktree_state must be clean or dirty")
-        if require_clean_source and source["worktree_state"] != "clean":
-            raise ContractError("release/install artifact source binding is dirty")
-        if not re.fullmatch(r"[0-9a-f]{40}", str(source["commit"])) or not re.fullmatch(
-            r"[0-9a-f]{40}", str(source["tree"])
-        ):
-            raise ContractError("inventory commit/tree identity is malformed")
-        # Tests, documents and pins may be committed after the payload. Every
-        # member is compared with the present files below, so an older source
-        # commit is good as long as it is part of this history.
-        here = source_identity(root)
-        if source["commit"] == here["commit"]:
-            require_equal("inventory source binding", source, here)
-        else:
-            require_equal("inventory source tree", source["tree"],
-                          git_output(root, "show", "-s", "--format=%T", source["commit"]))
-            git_output(root, "merge-base", "--is-ancestor", source["commit"], here["commit"])
+        verify_source_binding(root, source, contract, require_clean_source)
 
         observed_members = []
         for name in names:

@@ -73,7 +73,7 @@ def appeal(r, against):
     order = f'audit-andon on the FAIL of {against[0]}'
     answer = hostlog.plain(r.log['finished'].get(against[0], {}).get('answer', '')).casefold()
     if not answer: return no + 'Its answer is not in the log of this session, so its objection cannot be judged here: repair, or ask the owner'
-    judged = {k: m[1] for k, x in r.log['agents'].items() if order in x['text'] for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''))] if m}
+    judged = {k: m[1].upper() for k, x in r.log['agents'].items() if order in x['text'] for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''), re.I)] if m}
     if 'FOUNDED' in judged.values(): return no + 'A helper judged the objection and found it right. That stands'
     if any(answer in hostlog.plain(r.log['agents'][k]['text']).casefold() and r.s.one("select 1 from helpers h join andon n on n.run=h.run and n.id=h.andon where h.run=? and h.id=? and h.purpose='AUDIT_ANDON' and n.status='CLOSED'", r.id, k) for k in judged): return ''  # one and the same helper saw the whole answer, judged it, and stands in the record
     return no + f'If the reviewer was plainly wrong: open an Andon, and a fresh helper judges the objection, not the work. Its order contains "audit-andon for <Andon>", "{order}" and the whole answer of the reviewer; UNFOUNDED or FOUNDED is its first word. After UNFOUNDED close the Andon and have the version reviewed afresh. This is possible once'

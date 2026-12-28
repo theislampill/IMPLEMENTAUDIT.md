@@ -186,7 +186,7 @@ def c121_andon(b):
     """an Andon is no label: the next attempt after two failures and the end of the Andon wait for the answer of a helper that looked for the cause; while it looks, Stop lets go"""
     p = P(b, 'c121'); p.plain = True; p.open(); p.task('T1')
     for h in ('a1', 'a2'): p.agent(h, 'Do task T1', done=True); p.ok('start', 'T1', '--worker', h); p.ok('lost', 'T1', '--reason', 'no useful answer')
-    p.agent('a3', 'Do task T1'); p.no('two attempts failed', 'start', 'T1', '--worker', 'a3'); assert 'audit-andon for N1' in p.ok('andon', 'N1', '--task', 'T1', '--class', 'order', '--detail', 'twice nothing')['next']; p.no('two attempts failed', 'start', 'T1', '--worker', 'a3'); p.no('nobody has looked', 'andon-close', 'N1', '--outcome', 'surely fine now'); p.end('a3'); p.ok('helper', 'a3', '--purpose', 'SIDE', '--reason', 'started too soon')
+    p.agent('a3', 'Do task T1'); p.no('two attempts failed', 'start', 'T1', '--worker', 'a3'); assert 'audit-andon for N1' in p.ok('andon', 'N1', '--task', 'T1', '--class', 'order', '--detail', 'twice nothing')['next']; p.no('stopped by Andon N1', 'start', 'T1', '--worker', 'a3'); p.no('nobody has looked', 'andon-close', 'N1', '--outcome', 'surely fine now'); p.end('a3'); p.ok('helper', 'a3', '--purpose', 'SIDE', '--reason', 'started too soon')
     p.blocked('find the cause'); p.agent('h1', 'audit-andon for N1: twice nothing'); p.no('has not returned', 'helper', 'h1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'cause'); assert any('h1 looks for the cause' in x for x in p.ok('status')['running']); p.end('h1', 'The order names no file'); p.ok('helper', 'h1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'order names no file'); p.agent('a4', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a4'); p.ok('andon-close', 'N1', '--outcome', 'order names the file')
 
 
@@ -284,6 +284,26 @@ def c128_cord(b):
     p.ok('andon', 'N1', '--task', 'T1', '--class', 'plan', '--detail', 'wrong file'); v = p.ok('status'); assert any(x.startswith('T1: is stopped by Andon N1') for x in v['blocked']) and not any('try again' in x for x in v['ready']) and any(x.startswith('T2: start') for x in v['ready']), v
     p.agent('a2', 'Do task T1'); p.no('stopped by Andon N1', 'start', 'T1', '--worker', 'a2'); p.agent('a3', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a3')
     p.agent('j1', 'audit-andon for N1', done=True, says='The order named the wrong file'); p.ok('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'find the cause'); p.ok('start', 'T1', '--worker', 'a2')
+
+
+def c129_drain(b):
+    """capacity counts what still has to be checked and joined: nothing new starts in front of a full check, draining makes room again; an accepted task that waits for another one does not lock the run; a FAIL, a changed cause and a freed place each change what may start next"""
+    p = P(b, 'c129'); p.ok('open', 'R1', '--title', 'the trial', '--log', str(p.log), '--room', '2'); [p.task(t) for t in ('T1', 'T2', 'T3')]; ready = lambda: sorted(x.split(':')[0] for x in p.ok('status')['ready'] if ': start' in x or 'try again' in x)
+    p.work('T1', 'a1'); assert ready() == ['T2', 'T3']; p.work('T2', 'a2'); v = p.ok('status'); assert not ready() and any('T1, T2 must be checked or joined first' in x for x in v['blocked']) and '2 more by work' in v['room'], v
+    p.agent('a3', 'Do task T3'); p.no('must be checked or joined first', 'start', 'T3', '--worker', 'a3'); p.end('a3'); p.ok('helper', 'a3', '--purpose', 'SIDE', '--reason', 'too early')
+    p.agent('k1', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k1', '--reason', 'fine work'); assert not ready(); p.ok('join', 'T1'); assert ready() == ['T3']
+    p.agent('k2', 'check T2', done=True, says='FAIL: wrong'); p.ok('reject', 'T2', '--by', 'k2', '--reason', 'wrong file'); assert ready() == ['T2', 'T3']; p.task('T4', '--needs', 'T1'); assert ready() == ['T2', 'T3', 'T4']; p.ok('reopen', 'T1', '--reason', 'a fault was found'); assert ready() == ['T1', 'T2', 'T3']
+    p = P(b, 'c129e'); p.ok('open', 'R1', '--title', 'the trial', '--log', str(p.log), '--room', '1'); p.task('T2'); p.task('T1', '--effect-needs', 'T2'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k1', '--reason', 'fine work'); p.agent('a2', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a2')
+
+
+def c130_spent(b):
+    """three AUDIT rounds without a PASS: status and Stop do not ask for a fourth that would be refused, they send it to the owner; with the question recorded Stop lets go; done work in status stays short; a small-letter Founded counts"""
+    p = P(b, 'c130'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'version ([0-9a-f]+)', p.ok('status')['next'])[1]
+    for n in (1, 2, 3): p.agent(f'r{n}', f'audit round {n} of R1 version {v}', done=True, says='NONVERDICT: cannot open it'); p.ok('round', 'AUDIT', '--by', f'r{n}')
+    x = p.ok('status')['next']; assert 'used up' in x and 'Ask the owner' in x and 'audit round 4' not in x, x; p.blocked('used up'); p.ok('item', 'Q1', '--kind', 'DECISION', '--detail', 'more rounds or another way', '--source', 'three rounds without a verdict'); p.free('Q1'); p.no('', 'close')
+    p = P(b, 'c130f'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2'); p.finish('T2', 'a2'); v = re.search(r'version ([0-9a-f]+)', p.ok('status')['next'])[1]; p.agent('r1', f'audit round 1 of R1 version {v}', done=True, says='FAIL: a name is missing'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'review', '--detail', 'odd FAIL')
+    for h, w in (('j1', 'Founded: the reviewer was right'), ('j2', 'UNFOUNDED: it is there')): p.agent(h, 'audit-andon for N1, audit-andon on the FAIL of r1: FAIL: a name is missing', done=True, says=w); p.ok('helper', h, '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judge the FAIL')
+    p.ok('andon-close', 'N1', '--outcome', 'judged'); p.agent('r2', f'audit round 2 of R1 version {v}', done=True); p.no('found it right', 'round', 'AUDIT', '--by', 'r2')
 
 
 def c114_text(b):
