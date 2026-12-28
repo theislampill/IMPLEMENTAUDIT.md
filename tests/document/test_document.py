@@ -1,5 +1,5 @@
 """check-document.py: every fault the old checkers refused, and the false passes they had. Each case changes one thing in a good document."""
-import json, os, pathlib, re, subprocess, sys, time
+import functools, json, os, pathlib, re, subprocess, sys, time
 HERE = pathlib.Path(__file__).resolve(); ROOT = HERE.parents[2]; sys.path.insert(0, str(ROOT / 'tests/engine'))
 import flow, importlib.util
 TOOL = ROOT / 'skills/implementaudit/scripts/check-document.py'; SPEC = importlib.util.spec_from_file_location('check_document', TOOL); m = importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(m)
@@ -130,4 +130,11 @@ def c11_quirk(b):
     assert any('without Workaround' in x for x in look(one, (t, q(2), 'again'))) and not look(one, (t, q(2), 'Not memoized: gone with the next version')) and any('nonempty reason' in x for x in look(one, (t, q(2), 'Not memoized: \u200b'))) and any('must use Class' in x for x in look(one, ('test-verification', q(2), 'x')))
     n = b / '.IMPLEMENTAUDIT/host-notes.md'; assert any('found 0' in x for x in look(one, way)); n.parent.mkdir(); row = '2026-12-28T10:00:00Z | ' + m.signature('ParserError: Empty pipe') + ' | a script file | first-seen-run: R1\n'; n.write_text('# notes\n' + row); assert not look(one, way), look(one, way); n.write_text(row * 2); assert any('found 2' in x for x in look(one, way))
 
-if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})
+def own(f):
+    """The cases run at the same time, so each gets its own folder."""
+    @functools.wraps(f)
+    def g(b): p = b / f.__name__; p.mkdir(); f(p)
+    return g
+
+
+if __name__ == '__main__': flow.main({k: own(v) for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})
