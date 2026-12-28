@@ -7,14 +7,14 @@ CHILD = dict(AUDIT_STATE='audit-state', AUDIT_ASSESS='audit-assess', AUDIT_IMPLE
 
 def source(child):
     """The text of an internal skill, as plugin or as single skill."""
-    for p in (HERE.parents[3] / child / 'SKILL.md', HERE.parents[2] / 'internal-procedures' / f'{child}.md'):
+    for p in (HERE.parents[3] / child / 'SKILL.md',):
         if p.is_file(): return p
     return HERE.parents[3] / child / 'SKILL.md'
 
 
 def loaded(r, name, child):
     """Whether the app's log of this helper shows that it opened the skill. A helper that only heard of it did not load it."""
-    p = pathlib.Path(r.bound['log']).with_suffix('') / 'subagents' / f'agent-{name}.jsonl'; asked, ends = set(), (f'{child}/SKILL.md', f'internal-procedures/{child}.md')
+    p = pathlib.Path(r.bound['log']).with_suffix('') / 'subagents' / f'agent-{name}.jsonl'; asked, ends = set(), (f'{child}/SKILL.md',)
     if not p.is_file(): return False
     for line in p.read_text(encoding='utf-8', errors='replace').splitlines():
         try: c = (json.loads(line).get('message') or {}).get('content')

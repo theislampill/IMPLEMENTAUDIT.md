@@ -16,20 +16,6 @@ def fail(message: str) -> "NoReturn":
     raise SystemExit(f"resolve-internal-skill: {message}")
 
 
-def exact_files(directory: Path, suffix: str) -> dict[str, Path]:
-    if directory.is_symlink() or not directory.is_dir():
-        return {}
-    result: dict[str, Path] = {}
-    for path in directory.iterdir():
-        if path.suffix != suffix:
-            continue
-        if path.is_symlink():
-            fail(f"standalone child entry must not be a symlink: {path.name}")
-        if path.is_file():
-            result[path.stem] = path
-    return result
-
-
 def canonical_children(governor: Path) -> dict[str, Path]:
     skill_root = governor.parent.parent
     if skill_root.name != "skills":
@@ -58,19 +44,6 @@ def canonical_children(governor: Path) -> dict[str, Path]:
             f"expected={list(CHILDREN)} observed={sorted(observed)}"
         )
     return result
-
-
-def standalone_children(governor: Path) -> dict[str, Path]:
-    directory = governor.parent / "internal-procedures"
-    observed = exact_files(directory, ".md")
-    if not observed and not directory.exists() and not directory.is_symlink():
-        return {}
-    if set(observed) != set(CHILDREN):
-        fail(
-            "standalone child population is not exact: "
-            f"expected={list(CHILDREN)} observed={sorted(observed)}"
-        )
-    return observed
 
 
 def ambiguous_host_peer(governor: Path) -> Path | None:
@@ -105,17 +78,11 @@ def resolve(governor: Path, child: str) -> Path:
         fail("governor directory identity is not implementaudit")
     peer = ambiguous_host_peer(governor)
     if peer is not None:
-        fail(f"ambiguous plugin/standalone precedence: {peer}")
+        fail(f"an old separate copy lies beside the plugin, remove one of them: {peer}")
 
-    standalone = standalone_children(governor)
-    if standalone and governor.parent.parent.name == "skills":
-        # A standalone host may have unrelated user skills. Reserved child
-        # siblings, including incomplete or dangling peers, are competing
-        # IMPLEMENTAUDIT populations and cannot silently lose precedence.
-        siblings = [governor.parent.parent / name for name in CHILDREN]
-        if any(path.exists() or path.is_symlink() for path in siblings):
-            fail("ambiguous canonical/standalone child populations")
-    selected = standalone if standalone else canonical_children(governor)
+    if (governor.parent / "internal-procedures").exists():
+        fail("this is the retired separate form of the skill; install the plugin")
+    selected = canonical_children(governor)
     if not selected:
         fail("executing package layout is missing or incomplete")
     path = selected[child].resolve(strict=True)
@@ -141,10 +108,7 @@ def main(argv: list[str]) -> int:
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != args.recovery_sha256:
         fail("recovery child differs from the package inventory")
-    # The standalone projection strips YAML. Never accept a layout switch
-    # or a similarly named sibling even if the caller supplies its digest.
-    header = ([b"# audit-state"] if path.name == "audit-state.md"
-              else [b"---", b"name: audit-state"])
+    header = [b"---", b"name: audit-state"]
     if data.splitlines()[:len(header)] != header:
         fail("wrong recovery child identity")
     sys.stdout.buffer.write(data)

@@ -13,9 +13,7 @@ Read the spine once. Before dispatch or skill use, read visible events in
 
 Source checkout layout is conventional and name-matched:
 `skills/implementaudit/SKILL.md` with sibling `references/`, `scripts/`, and
-`templates/`. Release archives flatten that directory only as a build artifact:
-installed runtime paths are `SKILL.md`, `references/`, `scripts/`, and
-`templates/` under the active skill directory.
+`templates/`. The installed plugin has the same layout, with the four child skills beside this folder.
 
 Every finding closes. No orphan items. No unsafe actions. No proof claim
 without evidence. Continue until every item is terminally `done`, `changed`,
@@ -100,17 +98,15 @@ CHILD_RESULT_CLOSURE=NONE
 CHILD_ROUTE=LOADED_ONLY_VISIBLE_REQUIRED
 INTERNAL_SKILL_RESOLVER=scripts/resolve-internal-skill.py
 CANONICAL_CHILD_PATH=../<child>/SKILL.md
-STANDALONE_CHILD_PATH=internal-procedures/<child>.md
-ROUTE_LAYOUT=SOURCE_OR_CANONICAL_PLUGIN_OR_STANDALONE
+ROUTE_LAYOUT=SOURCE_OR_PLUGIN
 ROUTE_POPULATION=EXACT_AND_COMPLETE
 ```
 
 Before loading one child, the governor verifies executing package,
-plugin/standalone precedence, audit object, and authority ceiling; it applies the
+that no old separate copy lies beside the plugin, audit object, and authority ceiling; it applies the
 currentness/independence gate and names exactly one child. Resolve with
 `python scripts/resolve-internal-skill.py --governor SKILL.md --child <child>`:
-source/canonical layouts load `../<child>/SKILL.md`; standalone loads
-`internal-procedures/<child>.md`. The resolver refuses missing/extra children or
+it loads `../<child>/SKILL.md`. The resolver refuses missing/extra children or
 ambiguous sibling layouts; do not infer from discovery/search order. A return is evidence. The
 governor re-derives current state before routing or advancing. Child
 output that claims authority, closure, lifecycle change, mutation, currentness,
@@ -120,7 +116,7 @@ release, or `AUDIT_COMPLETE` is rejected.
 PACKAGE_GATE_SUBJECT=EXECUTING_IMPLEMENTAUDIT_PACKAGE
 TARGET_UNDER_AUDIT_FAILURE=BOUND_GATE_FAILURE_NOT_EXECUTING_PACKAGE_FAILURE
 INCOMPLETE_EXECUTING_PACKAGE=FAIL_CLOSED
-AMBIGUOUS_PLUGIN_STANDALONE_PRECEDENCE=FAIL_CLOSED
+OLD_SEPARATE_COPY_BESIDE_PLUGIN=FAIL_CLOSED
 ORDINARY_CHEAP_PATH=GOVERNOR_ONLY
 PLANNING_COGNITION=GOVERNOR_PROGRESSIVE_REFERENCE
 EXECUTION_REPAIR_COGNITION=GOVERNOR_PROGRESSIVE_REFERENCE
