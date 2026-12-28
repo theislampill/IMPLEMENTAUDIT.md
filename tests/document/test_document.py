@@ -110,4 +110,24 @@ def c09_program(b):
     f.write_bytes(GOOD.replace('\n', '\r\n').encode('utf-8-sig')); assert run('phase', f).returncode == 0; f.write_text('x'); r = run('phase', f); assert r.returncode == 1 and r.stderr.count('REFUSED:') > 12; f.write_bytes(b'\xff\xfe\x00'); assert run('phase', f).returncode == 2 and run('phase', b / 'none').returncode == 2 and run('phase', b).returncode == 2 and [x.name for x in b.iterdir()] == ['p.md']
 
 
+def c10_lesson(b):
+    """one lesson has one decision with a reason; an example neither causes a refusal nor counts as the decision; a wrapped second one and invisible signs are seen"""
+    path = b / 'l.md'; path.write_text('x')
+    def look(text, state=None): bad = m.Faults(); d = m.Doc(text, bad); d.path = path; d.root = b; d.state = state or path; path.write_text(text, encoding='utf-8'); m.lesson(d, bad); return list(bad)
+    good = 'Qualifying trigger: recurrence\nLesson-lift: decision: no-lift; reason: the tool is gone; destination: no lift\n'; second = 'Lesson-lift: decision: lift; reason: x; destination: template\n'
+    assert not look(good) and not look('A typo was fixed.\nNo-lift: one-off typo\n')
+    for t, w in ((good + second, 'exactly ONE'), (good + 'Lesson-\nlift: decision: lift; reason: x\n', 'exactly ONE'), (good + '\nLesson-lift:\n  decision: lift; reason: x\n', 'exactly ONE'), (good + 'So the recurrence is prevented.\n', 'prevented'), (good + 'So the recur\u200brence is pre\u2060vented.\n', 'prevented'), (good.replace('the tool is gone', '\u200b'), 'empty reason'), (good.replace('the tool is gone', '{{REASON}}'), 'empty reason'), (good.replace('the tool is gone', 'cheap to redo by hand'), 'insufficient'), ('Qualifying trigger: recurrence\n', 'without a Lesson-lift')):
+        assert any(w in x for x in look(t)), (t, look(t))
+    for ex in ('```\n' + second + 'recurrence prevented\n```\n', '> ' + second, '<!-- ' + second + '-->\n'): assert not look(good + ex), ex; assert any('without a Lesson-lift' in x for x in look('Qualifying trigger: recurrence\n' + ex)), ex
+    act = 'Lesson-lift: decision: lift; reason: x; destination: checker; target: t.py; active: yes; enforcement state: ACTIVE; red exercise: bad file, exit 1\n'; assert any('missing/empty' in x for x in look(act)); (b / 't.py').write_text('x'); assert not look(act); assert any('red exercise' in x for x in look(act.replace('exit 1', 'exit 0'))); assert any('names no target' in x for x in look(act.replace('t.py', '')))
+
+
+def c11_quirk(b):
+    """an error of the computer that came twice has a written way round, once for all worktrees of the project, or a reason why not; it is read from a run's own state.json too"""
+    (b / '.git').mkdir(); f = b / 'state.json'; path = b / 'l.md'; path.write_text('')
+    def look(*rows): f.write_text(json.dumps({'andon': [dict(id=f'A{n}', **{'class': c}, detail=w, outcome=o) for n, (c, w, o) in enumerate(rows)]})); bad = m.Faults(); d = m.Doc('', bad); d.path = path; d.root = b; d.state = f; m.lesson(d, bad); return list(bad)
+    t = 'transport-infrastructure'; q = lambda x: f'Blocker: environment-quirk (ParserError: Empty pipe at C:\\\\x y\\\\{x}.ps1 line {x})'; one = (t, q(1), 'again'); way = (t, q(22), 'Workaround: a script file'); assert not look(one) and not look(one, (t, 'Blocker: environment-quirk (TypeError: other)', 'x'))
+    assert any('without Workaround' in x for x in look(one, (t, q(2), 'again'))) and not look(one, (t, q(2), 'Not memoized: gone with the next version')) and any('nonempty reason' in x for x in look(one, (t, q(2), 'Not memoized: \u200b'))) and any('must use Class' in x for x in look(one, ('test-verification', q(2), 'x')))
+    n = b / '.IMPLEMENTAUDIT/host-notes.md'; assert any('found 0' in x for x in look(one, way)); n.parent.mkdir(); row = '2026-12-28T10:00:00Z | ' + m.signature('ParserError: Empty pipe') + ' | a script file | first-seen-run: R1\n'; n.write_text('# notes\n' + row); assert not look(one, way), look(one, way); n.write_text(row * 2); assert any('found 2' in x for x in look(one, way))
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

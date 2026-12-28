@@ -1,16 +1,19 @@
 """Checks a document before anybody builds on it. It judges the form, never whether the content is true, and gives no permission.
 
-python -I -B -X utf8 <skill>/scripts/check-document.py KIND FILE
+python -I -B -X utf8 <skill>/scripts/check-document.py KIND FILE [--repo-root DIR] [--state-file FILE]
   phase    the plan of one piece of work: header, steps, scope, STOP conditions, commands, evidence, numbers (templates/phase-goal.txt)
   spec     an audit spec: classification, owner, scope, criteria, way back, evidence plan
   report   a closing report: it has one verdict, and that is no negative one (templates/final-report.md)
   impact   what a changed requirement touches (templates/respec-impact-set.md)
+  lesson   a closing record with a lesson: one decision with a reason, no promise that it never happens again, and an error of
+           the computer or a tool that came twice has a written way round. The errors stand in the "## Andon log" of the file,
+           or in --state-file: a ledger, or the state.json of a run
 
 One reader for all kinds: what stands in a code block, a comment or a quotation is an example and never counts, a block that is
 not closed is refused, and a value that only looks filled (placeholder, invisible signs, bare markup) counts as empty.
 Exit 0: in order, warnings possible. 1: refused, every fault is named. 2: the file cannot be read.
 """
-import argparse, html, os, pathlib, re, sys, unicodedata
+import argparse, html, json, os, pathlib, re, sys, unicodedata
 
 BLANK = {'\u115f', '\u1160', '\u2800', '\u3164', '\uffa0'}  # signs without a picture that count as letters or symbols
 PLACE = re.compile(r'\{\{|(tbd|todo|n/a|placeholder|fixme|xxx|\.\.\.|…)$', re.I)
@@ -333,13 +336,80 @@ def report(d, bad):
     if not good: bad('there is no verdict below "## Verdict"')
 
 
+def lesson(d, bad):
+    """What was learned goes to exactly one place, and closing never promises that something cannot come back."""
+    lines = [re.sub(r'^\W+', '', clean(x)) for x in d.lines]; flat = re.sub(r'(?<=\w)- (?=\w)', '-', ' '.join(' '.join(lines).split()))
+    if re.search(r'recurrence[ _-]?prevented|prevented recurrence|will not recur|cannot recur|recurrence[^.]{0,60}\b(prevented|averted)\b|\bprevents\b[^.]{0,40}\brecurrence', flat, re.I): bad('closure claims recurrence prevented: prevention is future evidence, not a closure-time claim')
+    marks = list(re.finditer(r'\blesson-\s?lift\W*:', flat, re.I)); start = sum(bool(re.match(r'lesson-lift\W*:', x, re.I)) for x in lines); parts = [flat[m.start():n] for m, n in zip(marks, [m.start() for m in marks[1:]] + [len(flat)])]; n = max(start, sum(bool(re.search(r'\bdecision\W*:', p, re.I)) for p in parts))
+    if n > 1: bad(f'found {n} Lesson-lift records: one qualifying lesson produces exactly ONE canonical record')
+    said = ' '.join(x for x in lines if not re.match('no-lift:', x, re.I))
+    if not n and re.search(r'qualifying trigger:|recurrence|governing[ -]rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request', said, re.I): bad('qualifying lesson closed without a Lesson-lift routing record')
+    if re.search(r'(no-lift|no lift)[^.]*\b(easy|cheap|trivial) to redo by hand', flat, re.I): bad("no-lift reason 'easy/cheap to redo by hand' is insufficient: record a substantive reason")
+    rec = next((p for p in parts if re.search(r'\bdecision\W*:', p, re.I)), ''); has = lambda p: re.search(p, rec, re.I)
+    if has(r'decision\W*: *no-lift') and not filled((has(r'\breason *[=:] *([^;]*)') or ['', ''])[1]): bad('no-lift decision with an empty reason: rejecting a lift requires a recorded reason')
+    if has(r'destination: *(checker|deterministic test)'):
+        if re.search(r'cited as countermeasure: *yes', flat, re.I) and has('enforcement state: *ADOPTED_UNENFORCED|mechanically active: *no'): bad('ADOPTED_UNENFORCED remediation cited as a countermeasure')
+        if has(r'\bactive: *yes'):
+            target = (has(r'\btarget: *([^ ;,]+)') or ['', ''])[1].strip('`')
+            if not has('enforcement state: *ACTIVE'): bad('checker destination claims active without enforcement state ACTIVE')
+            if not filled(target): bad('checker destination claims active but names no target file')
+            elif not (p := d.root / target).is_file() or not p.stat().st_size: bad(f"claimed-vs-active mismatch: destination is a checker/test claimed active, but target '{target}' is missing/empty")
+            if not has(r'red exercise: *[^;]+exit[ =:]+[1-9]'): bad('checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)')
+    quirks(d, bad)
+
+
+def signature(v):
+    """The first word that names an error and six more, without places, numbers and times."""
+    v = v.lower()
+    for p in (r'\s+at\s+[\'"]?(?:[a-z]:[\\/]|/).*$', r'(\s+at\s+)?[a-z]:\\[^ )|,;]+', r'(\s+at\s+)?/([^ /|,;]+/)*[^ )|,;]+', r'\d{4}-\d\d-\d\d[t ]\d\d:\d\d:\d\d([.,]\d+)?(z|[+-]\d\d:\d\d)?', r'\b(pid|process|line|column|col)\s*[:=#]?\s*\d+\b', r':\d+(:\d+)?\b', r'\b[0-9a-f]{6,}\b'): v = re.sub(p, ' ', v)
+    w = re.sub('[^a-z0-9]+', ' ', v.replace("'", '')).split(); at = next((i for i, x in enumerate(w) if x.endswith(('error', 'exception'))), None); return '' if at is None else ' '.join(w[at:at + 7])
+
+
+def occurrences(d):
+    """[(id, class, what happened, what was done)] from a run's state.json or from the Andon table of a ledger."""
+    if d.state.suffix == '.json': return [(x['id'], x['class'], x['detail'], x['outcome']) for x in json.loads(d.state.read_text(encoding='utf-8'))['andon']]
+    rows = [[c.strip() for c in x.strip().strip('|').split('|')] for x in (d if d.state == d.path else Doc(d.state.read_text(encoding='utf-8-sig'), d.bad)).section('Andon log$') or [] if x.lstrip().startswith('|')]
+    return [(c[1], c[3], c[4], c[5]) for c in rows if len(c) >= 8]
+
+
+def quirks(d, bad):
+    """The same error of computer or tool for the second time: a way round is written down once for this computer, or it is said why not."""
+    most = os.environ.get('IMPLEMENTAUDIT_QUIRK_THRESHOLD', '2')
+    if most not in ('0', '2'): return bad('IMPLEMENTAUDIT_QUIRK_THRESHOLD must be 0 or 2')
+    if most == '0': return
+    seen = {}
+    for occ, cls, what, done in occurrences(d):
+        mark = re.search(r'Blocker:\s*environment-quirk\s*\((.*)\)', what, re.I)
+        if mark and cls != 'transport-infrastructure': bad('environment-quirk discriminator must use Class transport-infrastructure')
+        for k, text in (('Workaround:', 'requires nonempty text'), ('Not memoized:', 'requires a nonempty reason')):
+            if k in done and not filled(done.split(k, 1)[1].split(';')[0]): bad(f'{k} {text}')
+        if (mark or cls == 'transport-infrastructure') and (sign := signature(mark[1] if mark else what)):
+            x = seen.setdefault(sign, {}).setdefault(occ, set()); x |= {k for k, yes in (('class', cls == 'transport-infrastructure'), ('mark', mark), ('way', 'Workaround:' in done), ('why', 'Not memoized:' in done)) if yes}
+    for sign, occs in seen.items():
+        if len(occs) < 2: continue
+        x = list(occs.values())[1]
+        if 'class' not in x: bad('second distinct occurrence must use Class transport-infrastructure')
+        elif 'mark' not in x: bad('second distinct occurrence must use Blocker: environment-quirk')
+        elif not x & {'way', 'why'}: bad(f"environment-quirk signature '{sign}' reached 2 distinct occurrences without Workaround: or Not memoized:")
+        elif 'why' not in x:
+            f = family(d.root) / '.IMPLEMENTAUDIT/host-notes.md'; rows = [[c.strip() for c in y.split('|')] for y in f.read_text(encoding='utf-8').splitlines() if y.strip()[:1] != '#'] if f.is_file() else []
+            n = sum(len(c) == 4 and all(map(filled, c[:3])) and c[1].lower() == sign and bool(re.match(r'first-seen-run:\s*\S', c[3])) for c in rows)
+            if n != 1: bad(f"environment-quirk signature '{sign}' must have exactly one host-note row (found {n})")
+
+
+def family(root):
+    """The main folder of a repository, which all its worktrees share."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / 'engine')); from store import root_of
+    return root_of(root)
+
+
 def main(argv=None):
     for f in (sys.stdout, sys.stderr): f.reconfigure(encoding='utf-8')
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('kind', choices=('phase', 'spec', 'report', 'impact')); p.add_argument('file'); a = p.parse_args(argv); path = pathlib.Path(a.file); bad = Faults()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('kind', choices=('phase', 'spec', 'report', 'impact', 'lesson')); p.add_argument('file'); p.add_argument('--repo-root', default='.'); p.add_argument('--state-file'); a = p.parse_args(argv); path = pathlib.Path(a.file); bad = Faults()
     try:
         if path.stat().st_size > 2_000_000: raise ValueError('larger than 2 MB, that is no document of this kind')
-        d = Doc(path.read_text(encoding='utf-8-sig'), bad); d.path = path; {'phase': phase, 'spec': spec, 'report': report, 'impact': impact}[a.kind](d, bad)
-    except (OSError, ValueError) as e: print(f'CANNOT CHECK {a.file}: {e}', file=sys.stderr); return 2
+        d = Doc(path.read_text(encoding='utf-8-sig'), bad); d.path = path; d.root = pathlib.Path(a.repo_root); d.state = pathlib.Path(a.state_file or a.file); {'phase': phase, 'spec': spec, 'report': report, 'impact': impact, 'lesson': lesson}[a.kind](d, bad)
+    except (OSError, ValueError, KeyError, TypeError) as e: print(f'CANNOT CHECK {a.file}: {e}', file=sys.stderr); return 2
     for x in bad.warnings: print(x, file=sys.stderr)
     for x in bad: print('REFUSED:', x, file=sys.stderr)
     if not bad: print(f'{a.kind} ok: {a.file}. The form is in order, nothing more')
