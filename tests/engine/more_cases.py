@@ -314,6 +314,17 @@ def c131_abroad(b):
     p.end('a1'); p.ok('lost', 'T1', '--reason', 'no useful answer'); q.ok('start', 'U1', '--worker', 'b1')
 
 
+def c132_no_lock(b):
+    """with one place, finished work that cannot go through never locks the run: its cause was opened again, an Andon needs a repair, a question is out, or a late check said FAIL"""
+    def one(n, *extra): p = P(b, 'c132' + n); p.ok('open', 'R1', '--title', 'the trial', '--log', str(p.log), '--room', '1'); return p
+    def took(p, t, by): p.agent(by, 'check ' + t, done=True); p.ok('accept', t, '--by', by, '--reason', 'fine work')
+    p = one('a'); p.task('T0'); p.work('T0', 'a0'); took(p, 'T0', 'k0'); p.ok('join', 'T0'); p.task('T1', '--needs', 'T0'); p.work('T1', 'a1'); took(p, 'T1', 'k1'); p.ok('reopen', 'T0', '--reason', 'a fault was found')
+    v = p.ok('status'); assert any('T1: is accepted' in x and 'T0' in x for x in v['blocked']) and [x for x in v['ready'] if x.startswith('T0')], v; p.agent('a2', 'Do task T0'); p.ok('start', 'T0', '--worker', 'a2')
+    p = one('b'); p.task('T1'); p.work('T1', 'a1'); took(p, 'T1', 'k1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'regression', '--detail', 'it broke the other part'); p.task('T2'); assert not any('join the accepted' in x for x in p.ok('status')['ready']); p.agent('a2', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a2')
+    p = one('c'); p.task('T1'); p.work('T1', 'a1'); p.ok('wait', 'W1', '--task', 'T1', '--kind', 'QUESTION', '--detail', 'ask the owner before the check'); v = p.ok('status'); assert any('T1' in x for x in v['waiting']) and not v['ready'], v; p.free('ask the owner'); p.task('T2'); p.agent('a2', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a2')
+    p = one('d'); p.task('T1'); p.work('T1', 'a1'); took(p, 'T1', 'k1'); p.agent('k2', 'check T1', done=True, says='FAIL: missed the edge'); assert any('reject T1 --by k2' in x for x in p.ok('status')['ready']); p.no('That stands', 'join', 'T1'); p.no('own work', 'reject', 'T1', '--by', 'a1', '--reason', 'no'); p.ok('reject', 'T1', '--by', 'k2', '--reason', 'missed the edge'); p.agent('a2', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a2')
+
+
 def c114_text(b):
     """engine.md names every command of the program, no other one, and only options that exist"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run

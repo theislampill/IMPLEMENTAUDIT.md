@@ -1045,7 +1045,7 @@ class Store:
             text = short(text)
             out[n][2].append(text + (', and has ended since' if b == 'running' and busy.get(e['id']) in gone else ''))
         if s.says['next']:
-            out[3][2].append('all required work is joined: ' + short(s.says['next']))
+            out[3 if s.says['next'] == 'close' else 1][2].append('all required work is joined: ' + short(s.says['next']))
         return [x for x in out if x[2]]
 
     def line(s, now):

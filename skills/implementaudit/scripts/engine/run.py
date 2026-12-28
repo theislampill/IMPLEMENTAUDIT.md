@@ -140,12 +140,16 @@ class Run:
         """A FAIL about the present attempt stands, whoever asks another helper afterwards."""
         a = self.s.one("select * from attempts where run=? and task=? order by no desc limit 1", self.id, t); now_ = self.again(t)[2]
         def other(x): m = a['status'] == 'JOINED' and re.search(rf'\bcheck {re.escape(t)} version [0-9a-f]{{12}}', self.log['agents'][x]['text'], re.I); return m and m[0].casefold() != now_.casefold()  # said about contents that are no longer there
-        return [f'helper {x} said FAIL about attempt {a["no"]} of {t}. That stands: ' + (f'reject {t} --by {x}, then a new attempt' if a['status'] == 'RETURNED' else f'reopen {t}') for x in self.said_no('check ' + t, self.after(a['line'], a['session'])) if not other(x)]
+        return [f'helper {x} said FAIL about attempt {a["no"]} of {t}. That stands: ' + (f'reject {t} --by {x}, then a new attempt' if a['status'] in ('RETURNED', 'ACCEPTED') else f'reopen {t}') for x in self.said_no('check ' + t, self.after(a['line'], a['session'])) if not other(x)]
 
     def against(self, t):
         """All that keeps a finished piece from counting: the same for the join, for work that is confirmed again, and for the close."""
+        return self.hindered(t) + self.noes(t)
+
+    def hindered(self, t):
+        """What keeps an accepted piece from its join and lies outside the piece itself. While there is any, the piece takes no place: what it waits for has to be able to start."""
         wait = self.unmet(t, 'needs') + self.unmet(t, 'effect') + self.parts(t); n = self.s.one("select id from andon where run=? and task=? and status='OPEN'", self.id, t)
-        return ([f'cannot be joined before {", ".join(wait)}'] if wait else []) + ([f'Andon {n["id"]} of {t} is still open. Say first how it was settled: andon-close'] if n else []) + ([f'waits for {self.asked(t)}: wait-close first'] if self.asked(t) else []) + self.noes(t)
+        return ([f'cannot be joined before {", ".join(wait)}'] if wait else []) + ([f'Andon {n["id"]} of {t} is still open. Say first how it was settled: andon-close'] if n else []) + ([f'waits for {self.asked(t)}: wait-close first'] if self.asked(t) else [])
 
     def leave(self):
         """Another session or run goes on. What this session's log still says is written down now; later words in it belong to something else."""
@@ -281,16 +285,18 @@ class Run:
             elif st == 'RUNNING' and a['worker'] != 'governor' and self.log['known'] and a['worker'] not in self.log['agents']: item = ('ready', f"{t['id']}: helper {a['worker']} is not in this session, record its return or its loss")
             elif st == 'RUNNING': item = ('running' if a['worker'] != 'governor' else 'ready', f"{t['id']}: attempt {a['no']} by {a['worker']} is under way")
             elif st == 'RETURNED' and self.busy('check ' + t['id'], self.after(a['line'], a['session'])): checking += self.busy('check ' + t['id'], self.after(a['line'], a['session'])); item = ('running', f"{t['id']}: {checking[-1]} is checking attempt {a['no']}")
-            elif st == 'RETURNED': item = ('ready', f"{t['id']}: check the return of attempt {a['no']}: {self.order(t['id'])}")
-            elif st == 'ACCEPTED' and last: item = ('blocked', f"{t['id']}: is accepted, its last step waits for {', '.join(last)}")
+            elif st == 'RETURNED' and not wait: item = ('ready', f"{t['id']}: check the return of attempt {a['no']}: {self.order(t['id'])}")
+            elif st == 'ACCEPTED' and need + last: item = ('blocked', f"{t['id']}: is accepted, its last step waits for {', '.join(need + last)}")
             elif st == 'ACCEPTED' and wait and not (wait['probe'] and now() >= wait['probe']): item = ('waiting', f"{t['id']}: is accepted, then {wait['kind']} {wait['detail']}")
+            elif st == 'ACCEPTED' and not wait and self.hindered(t['id']): item = ('blocked', f"{t['id']}: is accepted. {'; '.join(self.hindered(t['id']))}")
+            elif st == 'ACCEPTED' and not wait and self.noes(t['id']): item = ('ready', f"{t['id']}: {'; '.join(self.noes(t['id']))}")
             elif st == 'ACCEPTED' and not wait: item = ('ready', f"{t['id']}: join the accepted attempt {a['no']}")
             elif wait and wait['probe'] and now() >= wait['probe']: item = ('ready', f"{t['id']}: look again at {wait['id']} ({wait['detail']}): wait-close, or wait-probe with a new time")
             elif wait: item = ('waiting', f"{t['id']}: {wait['kind']} {wait['detail']}")
             elif need: item = ('blocked', f"{t['id']}: needs {', '.join(need)}")
             elif self.parts(t['id']) and st in ('', 'REJECTED', 'LOST'): item = ('blocked', f"{t['id']}: first its parts {', '.join(self.parts(t['id']))}, then a look at the whole")
-            elif self.tries(t['id']) >= t['budget']: item = ('ready', f"{t['id']}: all {t['budget']} attempts are used. Open an Andon and replace the task")
             elif self.stopped(t['id']): item = ('blocked', f"{t['id']}: {self.stopped(t['id'])}")
+            elif self.tries(t['id']) >= t['budget']: item = ('ready', f"{t['id']}: all {t['budget']} attempts are used. Open an Andon and replace the task")
             elif self.tired(t['id']): item = ('ready', f"{t['id']}: two attempts failed. Open an Andon for it and have the cause found before the next one")
             elif self.abroad(t['id']): item = ('waiting', f"{t['id']}: {self.abroad(t['id'])}")
             elif self.held(t['id'], busy, room): item = ('blocked', f"{t['id']}: {self.held(t['id'], busy, room)}")
@@ -362,7 +368,7 @@ class Run:
         """Returned work that nobody checks yet, and accepted work that can be joined now. Its place is free only when it is through: more work in front of a full check only makes the pile grow."""
         out = []
         for a in self.s.all("select * from attempts a where run=? and status in('RETURNED','ACCEPTED') and no=(select max(no) from attempts where run=a.run and task=a.task) order by rowid", self.id):
-            if a['status'] == 'RETURNED' and not self.busy('check ' + a['task'], self.after(a['line'], a['session'])) or a['status'] == 'ACCEPTED' and not (self.unmet(a['task'], 'effect') or self.parts(a['task']) or self.asked(a['task'])): out.append(a['task'])
+            if a['status'] == 'RETURNED' and not self.busy('check ' + a['task'], self.after(a['line'], a['session'])) and not self.asked(a['task']) or a['status'] == 'ACCEPTED' and not self.hindered(a['task']): out.append(a['task'])
         return out
 
     def writers(self, t):
@@ -587,7 +593,7 @@ def c_accept(r, a):
 
 
 def c_reject(r, a):
-    at = r.attempt(a.id, ('RETURNED',))
+    at = r.attempt(a.id, ('RETURNED', 'ACCEPTED'))
     if a.by == at['worker']: raise Refused('nobody judges their own work')
     who, said = r.who(a.by, 'check ' + a.id, r.after(at['line'], at['session']), 'FAIL')
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason)
