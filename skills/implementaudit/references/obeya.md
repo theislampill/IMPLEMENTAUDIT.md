@@ -8,7 +8,7 @@ It is a viewer, not an authority. It cannot start, stop, approve or change anyth
 
 In a terminal of your own:
 
-    python -I -S -B obeya.py [LINK] [--once] [--store] [--all] [--plain] [--no-recent]
+    python -I -S -B obeya.py [LINK] [--once] [--tasks] [--store] [--all] [--plain] [--no-recent]
 
 Then paste one of these:
 
@@ -44,15 +44,22 @@ An audit-andon task belongs to a broken task when it is its child, or when it sa
 
 ## The run store
 
-If the thread works in an IMPLEMENTAUDIT run, one line shows the run: its status (OPEN, PAUSED or CLOSED), its tasks by status, and the number and age of the last event. Key `4`, or `--store`, shows the whole picture:
+If the thread works in an IMPLEMENTAUDIT run, this is the first screen. Key `4` or `b` changes to the announced tasks and `4` back. `--tasks` begins there. The sorting is the engine's own answer to "what now", the same that `status` gives the agent. Obeya only puts it in this order:
+
+1. **WAITS ON YOU**: a question or a decision that only you can settle
+2. **NEEDS A LOOK**: an open Andon, a task that failed twice, a helper nobody recorded, an owed audit-state, an outside effect that may have happened
+3. **RUNNING**, with a note when the app says that a helper has ended since
+4. **CAN GO ON NOW**
+5. waits for something outside, blocked by other work, to settle before the end, optional
+
+Below that is the whole picture:
 
 - every task with its parts below it, its last attempt and who did it, in the store's own words: RUNNING, RETURNED, REJECTED, ACCEPTED, JOINED, LOST. LOADED exists only in the blocks.
 - helpers of audit-state, audit-assess, audit-implement and audit-andon, open waits, open Andons, and audit-states that are owed after a compaction.
 - `≠` a block and the store say different things. Both sides are shown. Obeya does not choose. The store ahead of the blocks is no difference: the step was only not announced.
 - `?` the block is newer than the store's last event, so it is not in the store yet.
-- `!` something that deserves a look: an open Andon without an audit-andon helper, two attempts in a row rejected or lost, an owed audit-state that nobody announced.
 
-The picture comes from `state.json`, the copy that the engine writes after every command. Obeya compares its last event with the database and says so when they differ, or when the database is locked, damaged, missing or from another operating system. It finds the run through the engine's note about the session, otherwise through the folders named in the thread's log. Without a run the window looks as before.
+The picture comes from `state.json` and `status.json`, the copies that the engine writes after every command. What the app did since then is in it only after the next command. Obeya compares its last event with the database and says so when they differ, or when the database is locked, damaged, missing or from another operating system. It finds the run through the engine's note about the session, otherwise through the folders named in the thread's log. Without a run the window looks as before.
 
 ## Keys
 
@@ -63,7 +70,7 @@ The picture comes from `state.json`, the copy that the engine writes after every
 | shift+down or `m` | read the whole text, shift+up or Esc closes it |
 | Enter, `c` | size of one card, of all cards |
 | `1` `2` `3`, Tab, `a` | views |
-| `4` | the run store, and back |
+| `4` | the run, and back |
 | `r` | replay |
 | `b` | back to the start screen |
 | `q` | quit |
@@ -72,7 +79,7 @@ The picture comes from `state.json`, the copy that the engine writes after every
 
 - It opens the log of the one thread that you chose, in `sessions` of `CODEX_HOME` (default `~/.codex`) or in `projects` of `CLAUDE_CONFIG_DIR` (default `~/.claude`). A thread you opened earlier in the same window is kept up to date.
 - It never opens the logs of other threads or of workers. For those it uses file names and file times only. Thread names come from `session_index.jsonl`, by exact ID. It writes nothing in these folders.
-- If the thread has a run, it reads `.IMPLEMENTAUDIT/runs/*/state.json` in that project, opens `run.db` there for reading only, and reads the engine's note in `~/.implementaudit/linked`. It writes, locks and repairs nothing there.
+- If the thread has a run, it reads `.IMPLEMENTAUDIT/runs/*/state.json` and `status.json` in that project, opens `run.db` there for reading only, and reads the engine's note in `~/.implementaudit/linked`. It writes, locks and repairs nothing there.
 - It uses no network and no AI, and starts no other program.
 - It writes one file: the IDs of threads you opened yourself, at most 9, so you can open them again. IDs leave the list after 24 hours of silence. The file is `obeya/recent.json` in `%LOCALAPPDATA%`, or in `$XDG_STATE_HOME` (default `~/.local/state`). `--no-recent` writes no file at all. Nothing is ever written in the program's own folder.
 - To clear the list, delete `recent.json`.
@@ -86,7 +93,7 @@ Needs Python and nothing else. Tested with Python 3.11 on Windows 11 and Python 
 ## Limits
 
 - The window needs at least 40 columns and 10 lines.
-- Only tasks announced with `CHILD_TASK` blocks appear. What a parent told a worker in its prompt is not shown.
+- In the views `1` to `3` only tasks announced with `CHILD_TASK` blocks appear. What a parent told a worker in its prompt is not shown.
 - An archived thread is named as archived, not opened. A thread that was resumed may continue in another log file.
 - The size of a card counts characters. Some wide characters can move a border by one column.
 - Claude Code writes no "turn finished" line. Obeya takes the reason in the last message. After a crash a turn can look active for ten minutes.

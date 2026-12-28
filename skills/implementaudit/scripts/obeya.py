@@ -819,6 +819,10 @@ def title(thread):
 RANK = dict(RUNNING=1, RETURNED=2, ACCEPTED=3, JOINED=4)
 MARKS = {0x49410001: 'nt', 0x49410002: 'linux', 0x49410003: 'darwin'}
 
+def short(t):
+    """The engine's line without the order that the agent copies."""
+    return re.sub(r'(: a|\. Start a) fresh helper whose order contains .*', ': a fresh helper is needed', t, flags=re.S)
+
 class Store:
     """The run store of the chosen thread, as its last written copy state.json shows it. Never written, locked for writing, or repaired."""
 
@@ -828,6 +832,7 @@ class Store:
         s.looked = 0
         s.stamp = None
         s.run = None
+        s.says = None
         s.note = ''
 
     def home(s):
@@ -875,7 +880,8 @@ class Store:
                     odd.append(f.parent.name)
                     continue
                 x = f.stat()
-                files.append((str(f), x.st_mtime_ns, x.st_size))
+                q = f.with_name('status.json')
+                files.append((str(f), x.st_mtime_ns, x.st_size, q.stat().st_mtime_ns if s.plain(q) else 0))
         except OSError:
             pass
         db = s.root / '.IMPLEMENTAUDIT' / 'run.db'
@@ -888,7 +894,7 @@ class Store:
             return False
         found = []
         bad = []
-        for f, _, _ in files:
+        for f, _, _, _ in files:
             try:
                 d = json.loads(pathlib.Path(f).read_text(encoding='utf-8'))
                 if any(x['session'] == i for x in d['sessions']):
@@ -899,7 +905,10 @@ class Store:
         s.stamp = stamp
         if found:
             s.run = max(found, key=lambda d: d['events'])
+            s.says = s.answer(s.run, s.says)
             s.note = s.behind(db, s.run)
+            if not s.says:
+                s.note = ' '.join(filter(None, (s.note, 'status.json, the answer of the engine, is missing or cannot be read. Only the stored tasks are shown.')))
         elif s.run:
             s.note = 'state.json cannot be read now, this is the last good picture.'
         elif bad:
@@ -907,6 +916,25 @@ class Store:
         elif odd:
             s.note = f"the state.json of {', '.join(sorted(odd))} is a link or no plain file, it is not opened."
         return True
+
+    def answer(s, d, old):
+        """What the engine's `status` said after the same event, or the last one it said about this run. Obeya has no second opinion on what is ready or wrong."""
+        f = s.root / '.IMPLEMENTAUDIT' / 'runs' / d['runs'][0]['id'] / 'status.json'
+        for n in range(4):
+            try:
+                if not s.plain(f):
+                    return None
+                x = json.loads(f.read_text(encoding='utf-8'))
+                if not all(isinstance(e[k], str) for e in x['entries'] for k in ('bucket', 'thing', 'id', 'state', 'text')) or not all(isinstance(v, str) for v in (*x['tasks'].values(), x['progress'], x['room'], x['next'], x['last'], x['at'])):
+                    raise TypeError
+                if x['last'] == d['last']:
+                    return x
+                old = x if x['run'] == d['runs'][0]['id'] else old
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                pass
+            # the two files are written one after the other
+            time.sleep(0.02)
+        return old if old and old.get('run') == d['runs'][0]['id'] else None
 
     def plain(s, p):
         """A real file inside the project, no link on the way. Anything else could show foreign data or never answer."""
@@ -954,20 +982,23 @@ class Store:
         try:
             con = sqlite3.connect(db.resolve().as_uri() + '?mode=ro', uri=True, timeout=0.2)
             try:
-                seq, last = con.execute('select seq,hash from events order by seq desc limit 1').fetchone()
+                same = con.execute('select hash from events where seq=?', (d['events'],)).fetchone()
+                later = con.execute("select count(*) from events where seq>? and (json_extract(data,'$.run')=? or kind like 'run_%' and json_extract(data,'$.id')=?)", (d['events'], *[d['runs'][0]['id']] * 2)).fetchone()[0]
             finally:
                 con.close()
         except (sqlite3.Error, TypeError) as e:
             return ('the database is locked now' if 'locked' in str(e) else 'the database cannot be read') + ', this is its last written copy.'
-        return '' if last == d['last'] else f"this copy is at event {d['events']}, the database at {seq}."
+        if not same or same[0] != d['last']:
+            return 'this copy does not belong to this state of the database.'
+        # another run in the same project also adds events
+        return f"this copy is behind: {later} later events of this run are only in the database." if later else ''
 
     def tries(s, t):
         return sorted((a for a in s.run['attempts'] if a['task'] == t), key=lambda a: a['no'])
 
     def word(s, t):
-        """The one word for where a task stands."""
-        a = s.tries(t['id'])
-        return t['status'] if t['status'] in ('OUTDATED', 'REPLACED') or not a else a[-1]['status']
+        """Where a task stands, in the engine's word."""
+        return (s.says or {}).get('tasks', {}).get(t['id'], t['status'])
 
     def odd(s):
         """Where a block and the store say different things. Both sides, no judgement."""
@@ -995,21 +1026,27 @@ class Store:
             out.append((late, f"{t}: block says {'OPEN' if says == 'RUNNING' else says}, " + ('not in the store yet' if late else f'store says {here}')))
         return out
 
-    def marks(s):
-        """What deserves a look. Marked, not judged."""
-        r = s.run
-        out = []
-        for n in r['andon']:
-            if n['status'] == 'OPEN' and not any(h['purpose'] == 'AUDIT_ANDON' and h['andon'] == n['id'] for h in r['helpers']):
-                out.append(f"Andon {n['id']} on {n['task']} is open and has no audit-andon helper")
-        for t in r['tasks']:
-            a = s.tries(t['id'])
-            if t['status'] in ('OPEN', 'OUTDATED') and len(a) > 1 and all(x['status'] in ('REJECTED', 'LOST') for x in a[-2:]):
-                out.append(f"{t['id']}: its last two attempts were rejected or lost")
-        owed = [c for c in r['compactions'] if c['status'] == 'OWED']
-        if owed and not any(not k.ended and 'audit-state' in ' '.join([k.name, k.why, *(str(f.get(w) or '') for _, f, _ in k.frames for w in ('SKILL_SELECTED', 'CHILD_SKILL_SELECTED', 'CHILD_SKILL_ROUTE'))]).lower() for k in s.th.tasks):
-            out.append('an audit-state is owed and no helper for it was announced')
-        return out
+    def board(s):
+        """[(heading, colour, lines)], what matters most first. The sorting is the engine's; here it only gets its order."""
+        if not s.says:
+            return []
+        E = s.says['entries']
+        gone = {s.th.ids.get(w, w) for (w, _), t in s.th.ended.items() if t > epoch(s.says['at'])}
+        busy = {a['task']: a['worker'] for a in s.run['attempts'] if a['status'] == 'RUNNING'}
+        wrong = lambda e: e['thing'] in ('andon', 'compactions') or e['state'] in ('STUCK', 'UNKNOWN', 'UNRECORDED')
+        mine = lambda e: e['state'] in ('QUESTION', 'DECISION')
+        out = [('WAITS ON YOU', O, []), ('NEEDS A LOOK', R, []), ('RUNNING', W, []), ('CAN GO ON NOW', Y, []), ('WAITS FOR SOMETHING OUTSIDE', D, []), ('BLOCKED BY OTHER WORK', D, []), ('TO SETTLE BEFORE THE END', D, []), ('OPTIONAL', D, [])]
+        for e in E:
+            b = e['bucket']
+            if b == 'done':
+                continue
+            n = 0 if mine(e) else 1 if wrong(e) and b != 'running' else dict(running=2, ready=3, waiting=4, blocked=5, open=6, optional=7).get(b, 1)
+            text = e['text'] if e['state'] != 'UNRECORDED' else f"helper {e['id']} is not recorded"
+            text = short(text)
+            out[n][2].append(text + (', and has ended since' if b == 'running' and busy.get(e['id']) in gone else ''))
+        if s.says['next']:
+            out[3][2].append('all required work is joined: ' + short(s.says['next']))
+        return [x for x in out if x[2]]
 
     def line(s, now):
         """One line for the main picture."""
@@ -1022,11 +1059,13 @@ class Store:
             if t['status'] != 'REPLACED':
                 w = s.word(t)
                 n[w] = n.get(w, 0) + 1
+        if s.says:
+            n = {k.lower(): len(x) for k, _, x in s.board()[:4]}
         c = dict(OPEN=G, PAUSED=Y).get(st, D)
         odd = sum(not late for late, _ in s.odd())
         other = r['runs'][0].get('session', '')
         gone = f"  {Y}taken over by session {clean(str(other))[:8]}{D}" if other and other != s.th.path.stem[-36:] else ''
-        return f" {D}RUN {W}{clean(r['runs'][0]['id'])} {c}{clean(st)}{D} (key 4)  " + ', '.join(f'{v} {clean(k)}' for k, v in n.items()) + gone + (f'  {R}{odd} differ from the blocks{D}' if odd else '') + f"  event {r['events']}, {ago(epoch(r['at']), now)} ago{X}"
+        return f" {D}RUN {W}{clean(r['runs'][0]['id'])} {c}{clean(st)}{D} (key 4)" + gone + '  ' + (clean(s.says['progress'].replace(' required tasks', '')) + ', ' if s.says else '') + ', '.join(f'{v} {clean(k)}' for k, v in n.items()) + (f'  {R}{odd} differ from the blocks{D}' if odd else '') + f"  event {r['events']}, {ago(epoch(r['at']), now)} ago{X}"
 
     def lines(s, now):
         """The whole store view."""
@@ -1041,12 +1080,11 @@ class Store:
         if s.note:
             out.append(f' {Y}{clean(s.note)}')
         out += [f' {R}≠ {clean(x)}' if not late else f' {Y}? {clean(x)}' for late, x in s.odd()]
-        out += [f' {Y}! {clean(x)}' for x in s.marks()]
-        owed = [c for c in r['compactions'] if c['status'] == 'OWED']
-        out += [f" {Y}audit-state owed: {clean(c['mark'])}" for c in owed]
-        out += [f" {O}waits: {clean(x['id'])} {clean(x['kind'])} for {clean(x['task'])}: {clean(x['detail'])}{(' (look again ' + clean(x['probe']) + ')') if x['probe'] else ''}" for x in r['waits'] if x['status'] == 'OPEN']
-        out += [f" {R}Andon {clean(x['id'])} on {clean(x['task'])} ({clean(x['class'])}): {clean(x['detail'])}" for x in r['andon'] if x['status'] == 'OPEN']
-        out.append('')
+        if s.says:
+            out.append(f" {W}{clean(s.says['progress'])}{D}, {clean(s.says['room'])}{X}")
+        for name, c, x in s.board():
+            out += ['', f' {c}{B}{name}{X} {D}{len(x)}{X}'] + [f'   {c if c != D else ""}{clean(y)}{X}' for y in x]
+        out += ['', f' {B}ALL TASKS{X}']
         ids = {t['id'] for t in r['tasks']}
         color = dict(RUNNING=W, RETURNED=O, REJECTED=R, LOST=R, ACCEPTED=Y, JOINED=G, OUTDATED=Y)
 
@@ -1083,11 +1121,12 @@ def store_screen(th, w, h, now, off=0):
             body.append(x)
         else:
             hue = re.match('\\s*((?:\x1b\\[[0-9;]*m)*)', x)[1]
-            body += [(' ' if n == 0 else '     ') + hue + y + X for n, y in enumerate(fold_(text.strip(), w - 6))]
+            lead = ' ' * (len(text) - len(text.lstrip()))
+            body += [lead + ('  ' if n else '') + hue + y + X for n, y in enumerate(fold_(text.strip(), w - 6))]
     room = h - 4
     off = max(0, min(off, len(body) - room))
-    foot = f" {D}{min(len(body), off + room)} of {len(body)} lines.  ↑↓ move  {'1 2 3'} views  4 or b back  q quit"
-    L = [cut(f' {B}{W}RUN STORE{X}{D}  read only', w), ''] + [cut(x, w) for x in body[off:off + room]]
+    foot = f" {D}{min(len(body), off + room)} of {len(body)} lines.  ↑↓ move  {'1 2 3'} or b: tasks as announced  q quit"
+    L = [cut(f' {B}{W}THE RUN{X}{D}  read only', w), ''] + [cut(x, w) for x in body[off:off + room]]
     return ([pad(x, w) for x in L] + [''] * (h - 1 - len(L)) + [cut(foot, w)], off)
 
 class Recent:
@@ -1732,7 +1771,8 @@ def main():
     a.add_argument('--no-recent', action='store_true', help='remember nothing, write no file')
     a.add_argument('--all', action='store_true')
     a.add_argument('--once', action='store_true')
-    a.add_argument('--store', action='store_true', help='begin with the run store')
+    a.add_argument('--store', action='store_true', help='begin with the run, also when the thread has none')
+    a.add_argument('--tasks', action='store_true', help='begin with the announced tasks, also when the thread has a run')
     a.add_argument('--seconds', type=float, default=1.3)
     o = a.parse_args()
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -1773,7 +1813,7 @@ def main():
     if o.once:
         if not th:
             raise SystemExit(note or 'Give a thread link.')
-        if o.store:
+        if o.store or th.store.run and not (o.tasks or o.all):
             s = size()
             print('\n'.join(store_screen(th, s[0], max(s[1], len(th.store.lines(time.time())) + 5), time.time())[0]))
         else:
@@ -1809,7 +1849,8 @@ def main():
     threading.Thread(target=watch, daemon=True).start()
     born = time.time() - (99 if o.plain else 0)
     reading = False
-    board = o.store
+    # a run is the first thing to see: the engine's answer, the announced blocks are the detail
+    board = o.store or bool(th and th.store.run and not (o.tasks or o.all))
     off = 0
 
     def show():
@@ -1943,6 +1984,8 @@ def main():
                         th.busy = False
                     if new:
                         th = new
+                        board = o.store or bool(th.store.run and not (o.tasks or o.all))
+                        off = 0
                         born = 0
                         reading = False
                         scroll = 0

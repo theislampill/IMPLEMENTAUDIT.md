@@ -13,6 +13,11 @@ Q = ('--place', 'github.com/o/r', '--quote', 'you may do this for me')
 def soon(s): return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=s)).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def past(t):
+    """Waits by the clock that the engine reads. A virtual machine may set it back."""
+    while soon(0) <= t: time.sleep(.2)
+
+
 def c30_fixes(b):
     """#18: a helper of an earlier run, a small-letter fail, a pause next to a broken database"""
     p = P(b, 'c30'); p.open(); p.task('T1'); p.agent('a1', 'Do task T1', done=True); p.finish('T1', 'a2'); p.ok('helper', 'a1', '--purpose', 'SIDE', '--reason', 'extra'); p.agent('late', 'Do task T1', done=True); p.ok('helper', 'late', '--purpose', 'SIDE', '--reason', 'extra'); p.shut()
@@ -68,8 +73,8 @@ def c35_a6(b):
     """A6: background jobs, next look, rehearsal; waits with a time"""
     p = P(b, 'c35'); p.open(); p.task('T1'); p.task('T0'); j = lambda i, *a, stop='kill pid 77', until=FAR, look='30': ('job', i, '--task', 'T1', '--intent', 'long test', '--stop', stop, '--look', look, '--until', until, *a)
     p.no('programs of others', *j('J1', stop='taskkill /IM python.exe')); p.no('programs of others', *j('J1', stop='pkill python')); p.no('in the past', *j('J1', until='2020-01-01T00:00:00Z')); p.no('not a time', *j('J1', until='tomorrow')); p.no('small rehearsal', *j('J1', '--scarce', '--rehearsal', 'T0')); p.finish('T0', 'a0')
-    p.ok(*j('J1', '--scarce', '--rehearsal', 'T0')); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); p.free('job J1'); p.ok(*j('J2', until=soon(8))); p.no('when to look again', 'wait', 'W2', '--kind', 'OUTSIDE', '--task', 'T0', '--detail', 'quota'); time.sleep(8.5); p.blocked('job J2: its time is over'); p.ok('job-look', 'J2', '--until', FAR); p.free('job J2'); p.no('job J1', 'close'); p.ok('job-end', 'J1', '--status', 'ENDED', '--outcome', 'green'); p.ok('job-end', 'J2', '--status', 'STOPPED', '--outcome', 'not needed any more'); p.no('no running job', 'job-end', 'J2', '--status', 'ENDED', '--outcome', 'twice')
-    p.ok('wait-close', 'W1'); p.ok('wait', 'W3', '--kind', 'OUTSIDE', '--task', 'T1', '--detail', 'quota', '--probe', soon(8)); p.free('quota'); time.sleep(8.5); p.blocked('look again at W3'); p.ok('wait-probe', 'W3', '--probe', FAR); p.free('quota')
+    p.ok(*j('J1', '--scarce', '--rehearsal', 'T0')); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); p.free('job J1'); end = soon(8); p.ok(*j('J2', until=end)); p.no('when to look again', 'wait', 'W2', '--kind', 'OUTSIDE', '--task', 'T0', '--detail', 'quota'); past(end); p.blocked('job J2: its time is over'); p.ok('job-look', 'J2', '--until', FAR); p.free('job J2'); p.no('job J1', 'close'); p.ok('job-end', 'J1', '--status', 'ENDED', '--outcome', 'green'); p.ok('job-end', 'J2', '--status', 'STOPPED', '--outcome', 'not needed any more'); p.no('no running job', 'job-end', 'J2', '--status', 'ENDED', '--outcome', 'twice')
+    p.ok('wait-close', 'W1'); p.ok('wait', 'W3', '--kind', 'OUTSIDE', '--task', 'T1', '--detail', 'quota', '--probe', (end := soon(8))); p.free('quota'); past(end); p.blocked('look again at W3'); p.ok('wait-probe', 'W3', '--probe', FAR); p.free('quota')
 
 
 def c36_a7(b):

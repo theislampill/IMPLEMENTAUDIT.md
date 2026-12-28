@@ -51,9 +51,18 @@ def c50_states(b):
     for n in (1, 2): p.agent(f'l{n}', 'Do task T7'); p.ok('start', 'T7', '--worker', f'l{n}'); p.end(f'l{n}'); p.ok('lost', 'T7', '--reason', 'no answer')
     p.ok('andon', 'N1', '--task', 'T6', '--class', 'plan', '--detail', 'odd result'); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T7', '--detail', 'which colour'); p.compact(); p.hook('SessionStart', source='compact')
     was = digest(p); th, t = look(p); assert was == digest(p), 'the run folder changed'
-    for x in ('OPEN R1: the trial', 'NOT STARTED T1', '└─ACCEPTED    T2', '  └─JOINED      T3', 'RETURNED    T4', 'RUNNING     T5 by a5', 'REJECTED    T6', 'LOST        T7 try 2', 'waits: W1 QUESTION for T7: which colour', 'Andon N1 on T6 (plan)', 'audit-state owed', '! Andon N1 on T6 is open and has no audit-andon helper', '! T7: its last two attempts', '! an audit-state is owed'): assert x in t, (x, t)
-    say(p, 'CHILD_TASK=audit-state-1 STATUS=OPEN'); p.agent('h1', 'audit-andon for N1', done=True); p.ok('helper', 'h1', '--purpose', 'AUDIT_ANDON', '--reason', 'find the cause', '--andon', 'N1', '--task', 'T6'); t = look(p)[1]; assert 'no audit-andon' not in t and '! an audit-state' not in t and 'audit-andon helper h1' in t, t
-    p.owner('pause'); p.hook('Stop'); th, t = look(p); assert 'PAUSED R1' in t; m = '\n'.join(o.ANSI.sub('', x) for x in o.screen(th, 110, 40, time.time())[0]); assert 'RUN R1 PAUSED' in m and 'key 4' in m and '1 LOST' in m, m
+    for x in ('OPEN R1: the trial', 'NOT STARTED T1', '└─ACCEPTED    T2', '  └─JOINED      T3', 'RETURNED    T4', 'RUNNING     T5 by a5', 'REJECTED    T6', 'LOST        T7 try 2', '1 of 7 required tasks joined', 'WAITS ON YOU 1', 'T7: QUESTION which colour', 'NEEDS A LOOK 2', 'Andon N1 (plan) is open, find the cause', 'audit-state after the compaction', 'T6: is stopped by Andon N1', 'T5: attempt 1 by a5 is under way', 'T2: join the accepted attempt 1', 'T4: check the return'): assert x in t, (x, t)
+    order = [t.index(x) for x in ('WAITS ON YOU', 'NEEDS A LOOK', 'RUNNING 1', 'CAN GO ON NOW', 'BLOCKED BY', 'ALL TASKS')]; assert order == sorted(order), t
+    say(p, 'CHILD_TASK=audit-state-1 STATUS=OPEN'); p.agent('h1', 'audit-andon for N1', done=True); p.ok('helper', 'h1', '--purpose', 'AUDIT_ANDON', '--reason', 'find the cause', '--andon', 'N1', '--task', 'T6'); t = look(p)[1]; assert 'find the cause' not in t and 'repair or replace the task, then andon-close' in t and 'is stopped' not in t and 'audit-andon helper h1' in t, t
+    th = look(p)[0]; th.ids['w'] = 'a5'; th.ended['w', 1] = time.time() + 5; assert any('by a5 is under way, and has ended since' in x for _, _, y in th.store.board() for x in y)
+    p.owner('pause'); p.hook('Stop'); th, t = look(p); assert 'PAUSED R1' in t; m = '\n'.join(o.ANSI.sub('', x) for x in o.screen(th, 110, 40, time.time())[0]); assert 'RUN R1 PAUSED' in m and 'key 4' in m and '1 of 7 joined, 1 waits on you' in m, m
+
+
+def c58_answer(b):
+    """the first screen is the engine's answer: gone or broken it is said, the stored tasks stay; another run in the project is no reason to call this copy old; one that is finished says what is next"""
+    p = make(b, 6); p.open(); p.task('T1'); p.finish('T1', 'a1'); f = p.cwd / '.IMPLEMENTAUDIT/runs/R1/status.json'; good = f.read_bytes(); t = look(p)[1]; assert 'all required work is joined: the finished work needs a last independent review' in t and '1 of 1 required' in t, t
+    for x in (b'{', b'[]', b'{"run":"R1"}', good.replace(b'"entries": [', b'"entries": [7,')): f.write_bytes(x); t = look(p)[1]; assert 'cannot be read' in t and 'JOINED      T1' in t.replace('DONE        T1', 'JOINED      T1') and 'CAN GO ON' not in t, (x, t)
+    f.unlink(); assert 'status.json, the answer of the engine, is missing' in look(p)[1]; f.write_bytes(good); q = P(p.base.parent, 'x', SID + 'b'); q.ok('open', 'R2', '--title', 'another one', '--log', str(q.log)); q.task('U1'); t = look(p)[1]; assert 'this copy' not in t and 'R1' in t, t
 
 
 def c51_differ(b):
@@ -69,7 +78,7 @@ def c51_differ(b):
 def c52_damage(b):
     """old copy, half-written, missing; database locked, damaged, missing, of another system: said, never repaired"""
     p = make(b, 3); p.open(); p.task('T1'); f = p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json'; old = f.read_bytes(); p.task('T2'); new = f.read_bytes(); assert 'this copy' not in look(p)[1]
-    f.write_bytes(old); assert 'this copy is at event' in look(p)[1]; f.write_bytes(new); th = look(p)[0]; f.write_bytes(new[:200]); th.store.looked = 0; assert th.store.check(time.time()) and 'last good picture' in th.store.note and th.store.run; assert 'cannot be read' in look(p)[1]; f.unlink(); assert 'Run store not found' in look(p)[1]; f.write_bytes(new)
+    f.write_bytes(old); assert 'this copy is behind: ' in look(p)[1]; f.write_bytes(new); th = look(p)[0]; f.write_bytes(new[:200]); th.store.looked = 0; assert th.store.check(time.time()) and 'last good picture' in th.store.note and th.store.run; assert 'cannot be read' in look(p)[1]; f.unlink(); assert 'Run store not found' in look(p)[1]; f.write_bytes(new)
     con = sqlite3.connect(p.db, isolation_level=None); con.execute('begin exclusive'); assert 'locked now' in look(p)[1]; con.execute('rollback'); con.close(); good = p.db.read_bytes()
     x = bytearray(good); x[68:72] = (0x49410002 if os.name == 'nt' else 0x49410001).to_bytes(4, 'big'); p.db.write_bytes(x); assert 'other operating system' in look(p)[1]; p.db.write_bytes(b'broken'); assert 'damaged' in look(p)[1] and p.db.read_bytes() == b'broken'; p.db.unlink(); assert 'is not there' in look(p)[1] and not p.db.exists()
 
@@ -88,8 +97,8 @@ def c53_find(b):
 def c54_audit(b):
     """O01 O03: the audit-state helper is known by the field for the chosen skill; a block that says joined about outdated work is named; a takeover is named"""
     p = make(b, 7); p.open(); p.task('T1'); p.task('T2', '--needs', 'T1'); p.finish('T1', 'a1'); p.finish('T2', 'a2'); old = time.time() - 60; say(p, 'CHILD_TASK=T2 STATUS=OPEN', old); say(p, 'CHILD_TASK=T2 STATUS=RETURNED ACCEPTED=YES JOINED=YES', old); assert '≠' not in look(p)[1]
-    p.ok('reopen', 'T1', '--reason', 'found a fault'); assert '≠ T2: block says JOINED, store says OUTDATED' in look(p)[1]; p.compact(); p.hook('SessionStart', source='compact'); m = 'no helper for it was announced'; assert m in look(p)[1]
-    say(p, 'CHILD_TASK=post_compaction_capture CHILD_TASK_KIND=GOVERNED_CHILD_SKILL CHILD_SKILL_SELECTED=audit-state STATUS=OPEN'); assert m not in look(p)[1]; assert 'taken over' not in look(p)[1]
+    p.ok('reopen', 'T1', '--reason', 'found a fault'); assert '≠ T2: block says JOINED, store says OUTDATED' in look(p)[1]; p.compact(); p.hook('SessionStart', source='compact'); m = 'audit-state after the compaction'; assert m in look(p)[1]
+    say(p, 'CHILD_TASK=post_compaction_capture CHILD_TASK_KIND=GOVERNED_CHILD_SKILL CHILD_SKILL_SELECTED=audit-state STATUS=OPEN'); p.agent('s1', 'audit-state for R1', done=True, says='T1 is open again, T2 is outdated and waits for T1'); p.ok('resume', '--helper', 's1'); assert m not in look(p)[1]; assert 'taken over' not in look(p)[1]
     P(p.base.parent, 'x', SID + '9').open(); th = look(p)[0]; assert 'taken over by session 11111111' in '\n'.join(o.ANSI.sub('', x) for x in o.screen(th, 160, 40, time.time())[0])
 
 

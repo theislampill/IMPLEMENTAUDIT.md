@@ -278,6 +278,14 @@ def c127_model(b):
     p.no('could never have been recorded', 'verify', code=2)
 
 
+def c128_cord(b):
+    """an open Andon stops its task at once, after one failure or none: no new attempt until its helper has answered; other tasks go on"""
+    p = P(b, 'c128'); p.plain = True; p.open(); p.task('T1'); p.task('T2'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True, says='FAIL: wrong file'); p.ok('reject', 'T1', '--by', 'k1', '--reason', 'wrong file')
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'plan', '--detail', 'wrong file'); v = p.ok('status'); assert any(x.startswith('T1: is stopped by Andon N1') for x in v['blocked']) and not any('try again' in x for x in v['ready']) and any(x.startswith('T2: start') for x in v['ready']), v
+    p.agent('a2', 'Do task T1'); p.no('stopped by Andon N1', 'start', 'T1', '--worker', 'a2'); p.agent('a3', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a3')
+    p.agent('j1', 'audit-andon for N1', done=True, says='The order named the wrong file'); p.ok('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'find the cause'); p.ok('start', 'T1', '--worker', 'a2')
+
+
 def c114_text(b):
     """engine.md names every command of the program, no other one, and only options that exist"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run

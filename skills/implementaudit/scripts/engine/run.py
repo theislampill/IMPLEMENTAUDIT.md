@@ -229,6 +229,11 @@ class Run:
         last = max([0, *(q for n in self.s.all('select id from andon where run=? and task=?', self.id, t) for q in self.s.seqs('helper_noted', run=self.id, purpose='AUDIT_ANDON', andon=n['id']))])
         return sum(q > last for st in ('REJECTED', 'LOST') for q in self.s.seqs('attempt_changed', run=self.id, task=t, status=st)) > 1
 
+    def stopped(self, t):
+        """An open Andon stops its task until a helper has answered what the cause is."""
+        x = self.s.one("select id from andon n where run=? and task=? and status='OPEN' and not exists(select 1 from helpers h where h.run=n.run and h.andon=n.id and h.purpose='AUDIT_ANDON')", self.id, t)
+        return f'is stopped by Andon {x["id"]} until its audit-andon helper has answered' if x else ''
+
     def twice(self, kind):
         """The same for reviews of one kind."""
         last = max([0, *self.s.seqs('helper_noted', run=self.id, purpose='AUDIT_ANDON')])
@@ -258,7 +263,7 @@ class Run:
         v['owed'] = [Line('compactions', m, 'OWED', f'audit-state after the compaction or takeover {m}') for m in v['owed']]
         begun = {x['goal'] for x in s.all('select distinct t.goal from tasks t join attempts a on a.run=t.run and a.task=t.id where t.run=?', i)}
         for t in s.all('select * from tasks where run=? order by rowid', i):
-            if t['status'] in ('REPLACED', 'DONE') and self.asked(t['id']): v['waiting'].append(Line('tasks', t['id'], t['status'], f"{t['id']}: {self.asked(t['id'])}"))
+            if t['status'] in ('REPLACED', 'DONE') and self.asked(t['id']): v['waiting'].append(Line('tasks', t['id'], s.one("select kind from waits where run=? and task=? and status='OPEN' order by kind<>'QUESTION'", i, t['id'])['kind'], f"{t['id']}: {self.asked(t['id'])}"))
             if t['status'] == 'REPLACED': continue
             if t['status'] == 'DONE':
                 v['done'].append(Line('tasks', t['id'], 'DONE', t['id']))
@@ -283,14 +288,16 @@ class Run:
             elif need: item = ('blocked', f"{t['id']}: needs {', '.join(need)}")
             elif self.parts(t['id']) and st in ('', 'REJECTED', 'LOST'): item = ('blocked', f"{t['id']}: first its parts {', '.join(self.parts(t['id']))}, then a look at the whole")
             elif self.tries(t['id']) >= t['budget']: item = ('ready', f"{t['id']}: all {t['budget']} attempts are used. Open an Andon and replace the task")
+            elif self.stopped(t['id']): item = ('blocked', f"{t['id']}: {self.stopped(t['id'])}")
             elif self.tired(t['id']): item = ('ready', f"{t['id']}: two attempts failed. Open an Andon for it and have the cause found before the next one")
             elif self.held(t['id'], busy, room): item = ('blocked', f"{t['id']}: {self.held(t['id'], busy, room)}")
             else: item = ('ready', f"{t['id']}: {'try again after ' + st if st in ('REJECTED', 'LOST') else 'start'}: {t['title']}")
             order = 0 if st == 'ACCEPTED' else 1 if st == 'RETURNED' else 2 if st == 'RUNNING' else 3 if t['goal'] in begun else 4
             late.append((order, t, *item))
+        wait_ = {w['task']: w['kind'] for w in s.all("select task,kind from waits where run=? and status='OPEN' order by kind='QUESTION'", i)}
         must = {t['id'] for n, t, *_ in late if t['required'] or n < 3}  # what was begun has to be finished, optional or not, and so does all that it rests on
         while more := {x for t in must for x in self.unmet(t, 'needs') + self.unmet(t, 'effect') + self.parts(t)} - must: must |= more
-        for n, t, k, w in sorted(late, key=lambda x: x[0]): v[k if t['id'] in must else 'optional'].append(Line('tasks', t['id'], self.stands(t), w))
+        for n, t, k, w in sorted(late, key=lambda x: x[0]): v[k if t['id'] in must else 'optional'].append(Line('tasks', t['id'], wait_[t['id']] if k == 'waiting' else 'STUCK' if k == 'ready' and 'Open an Andon' in w else self.stands(t), w))
         for n in s.all("select * from andon where run=? and status='OPEN'", i):
             if not s.one("select 1 from waits where run=? and task=? and status='OPEN'", i, n['task']): 
                 h = self.busy('audit-andon for ' + n['id']); checking += h; seen = self.s.one("select 1 from helpers where run=? and andon=? and purpose='AUDIT_ANDON'", i, n['id'])
@@ -309,13 +316,14 @@ class Run:
             for h in self.busy(k + ' round'): checking.append(h); v['running'].append(Line('rounds', h, 'RUNNING', f'{h} holds the {k} round'))
         v['unrecorded'] = [Line('helpers', k, 'UNRECORDED', k) for k, a in self.log['agents'].items() if a['line'] > self.bound['since'] and k not in known and k not in checking]
         named = ' '.join(v['running']); v['running'] += [Line('helpers', k, 'RUNNING', f'helper {k} is still running') for k, a in self.log['agents'].items() if a['line'] > self.bound['since'] and k in known and k not in self.log['finished'] and k not in named]
+        v['tasks'] = {t['id']: self.stands(t) for t in s.all('select id,status from tasks where run=? order by rowid', i)}
         need = [t['status'] for t in s.all("select status from tasks where run=? and required=1 and status<>'REPLACED'", i)]; v['progress'] = f'{need.count("DONE")} of {len(need)} required tasks joined'
         return v
 
     def stands(self, t):
         """The one word for where a task stands: its own, or that of its last attempt."""
         a = self.s.one('select status from attempts where run=? and task=? order by no desc limit 1', self.id, t['id'])
-        return a['status'] if a and t['status'] == 'OPEN' else t['status']
+        return a['status'] if a and t['status'] not in ('OUTDATED', 'REPLACED') else t['status']
 
     def answer(self):
         """What `status` says, and what its written copy says."""
@@ -452,7 +460,7 @@ def do(a):
             others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
             return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks')
         r = Run(s, a.session)
-        if a.cmd == 'status': return r.answer()
+        if a.cmd == 'status': v = r.answer(); del v['tasks']; return v  # the lines say it already
         if a.cmd == 'export':
             with s.write(): return export.write(s, r.id, r)
         if a.cmd == 'plan': return dict(done='plan', **CMD['plan'](r, a))
@@ -500,6 +508,7 @@ def c_start(r, a):
     open_ = r.unmet(a.id, 'needs')  # REPLACED: its successors were added as needs
     if open_: raise Refused(f'{a.id} needs {", ".join(open_)} first')
     if r.tries(a.id) >= t['budget']: raise Refused(f'{a.id}: all {t["budget"]} attempts are used. Open an Andon and replace the task')
+    if r.stopped(a.id): raise Refused(f'{a.id} {r.stopped(a.id)}')
     if r.tired(a.id): raise Refused(f'{a.id}: two attempts failed and nobody looked for the cause since. First: andon <id> --task {a.id}, and an answer of its audit-andon helper')
     why = r.held(a.id, r.occupied(a.worker), r.s.one('select room from runs where id=?', r.id)['room'])
     if why: raise Refused(f'{a.id} {why}')

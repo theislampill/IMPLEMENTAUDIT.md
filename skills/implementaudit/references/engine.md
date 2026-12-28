@@ -19,7 +19,7 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py --session <session id>
 |---|---|
 | Finished work must be done again; what was built on it becomes outdated | `reopen`, then `confirm` for each outdated task that still holds, checked by a fresh helper |
 | A later task changed a file that a finished check rests on | `status` says so at once and gives the order for a fresh check of exactly this version, then `confirm` |
-| Something is odd, or two attempts or two reviews failed | `andon N1 --task T1 --class .. --detail ..`, then a fresh helper whose order contains `audit-andon for N1` looks for the cause, `helper <id> --purpose AUDIT_ANDON --andon N1 --reason ..` records its answer, repair, `andon-close N1 --outcome ..`. The third attempt and the end of the Andon wait for that answer; the third Andon of one class also needs `--mechanism` |
+| Something is odd, or two attempts or two reviews failed | `andon N1 --task T1 --class .. --detail ..`, then a fresh helper whose order contains `audit-andon for N1` looks for the cause, `helper <id> --purpose AUDIT_ANDON --andon N1 --reason ..` records its answer, repair, `andon-close N1 --outcome ..`. The next attempt and the end of the Andon wait for that answer, so do they after two failures without an Andon; the third Andon of one class also needs `--mechanism` |
 | The task was the wrong one | `replace T1 --into T2 T3 --by <checker> --reason ..`, only out of an open Andon |
 | A question, an outside wait, a blocker | `wait W1 --kind QUESTION --task T1 --detail ..`, `wait-probe`, `wait-close`. It holds this task only |
 | After a compaction, a takeover or a new session | a helper whose order contains `audit-state for R1`, then `resume --helper <agent id>`. Running work goes on meanwhile |
