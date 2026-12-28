@@ -85,7 +85,7 @@ def root_of(cwd):
 
 
 def data_dir():
-    v = os.environ.get('IA_DATA') or os.environ.get('CLAUDE_PLUGIN_DATA') or os.environ.get('PLUGIN_DATA')
+    v = os.environ.get('IA_DATA')  # not the plugin folder of the app: only hooks are told about it, the agent's commands and Obeya are not
     return pathlib.Path(v) if v else pathlib.Path.home() / '.implementaudit'
 
 

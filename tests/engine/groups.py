@@ -120,6 +120,12 @@ def c45_words(b):
     p.owner('pause'); o = stop('AUDIT_COMPLETE'); assert 'decision' not in o and 'not true' in o['systemMessage'], o
 
 
+def c47_one_folder(b):
+    """hooks, commands and Obeya share one notes folder, also when the app gives a plugin folder to hooks only"""
+    p = P(b, 'c47'); [p.env.pop(k, None) for k in ('IA_DATA', 'CLAUDE_PLUGIN_DATA')]; h = p.base / 'home'; h.mkdir(); p.env.update(HOME=str(h), USERPROFILE=str(h)); tool = p.env; p.env = dict(tool, CLAUDE_PLUGIN_DATA=str(p.base / 'plugin'))
+    p.hook('SessionStart', source='startup'); app, p.env = p.env, tool; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.env = app; p.blocked('T1: start'); p.env = tool; p.db.write_bytes(b'broken'); p.ok('restore'); p.ok('verify'); assert not (p.base / 'plugin').exists()
+
+
 def c46_schema(b):
     """17, 9: the database itself refuses a value outside its list, also past the commands"""
     import sqlite3

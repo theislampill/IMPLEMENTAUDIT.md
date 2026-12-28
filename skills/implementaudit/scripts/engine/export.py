@@ -7,8 +7,8 @@ def folder(s, run): return s.root / '.IMPLEMENTAUDIT' / 'runs' / run
 
 
 def render(s, run):
-    n = s.one('select count(*) n, max(hash) h from events')['n']; last = s.one('select hash from events order by seq desc limit 1')['hash']
-    out = [f'# Run {run}', '', 'Written by run.py from the database. Editing this file changes nothing.', '', f'Events: {n}. Last event: {last}', '']
+    n = s.one('select count(*) n, max(hash) h from events')['n']; last, at = s.one('select hash,at from events order by seq desc limit 1')
+    out = [f'# Run {run}', '', 'Written by run.py from the database. Editing this file changes nothing.', '', f'Events: {n}. Last event: {last} at {at}', '']
     data = {}
     for t in TABLES:
         rows = [dict(r) for r in s.all(f'select * from {t} where {"id" if t == "runs" else "run"}=? order by rowid', run)]
@@ -17,7 +17,7 @@ def render(s, run):
         cols = [c for c in rows[0] if c != 'run']; cell = lambda v: str(v).replace('\\', '\\\\').replace('|', '\\|').replace('\n', ' ')
         out += [f'## {t}', '', '| ' + ' | '.join(cols) + ' |', '|' + '---|' * len(cols)] + ['| ' + ' | '.join(cell(r[c]) for c in cols) + ' |' for r in rows] + ['']
     body = '\n'.join(out)
-    return body + '\nsha256 of the text above: ' + hashlib.sha256(body.encode()).hexdigest() + '\n', json.dumps(dict(events=n, last=last, **data), ensure_ascii=False, indent=1) + '\n'
+    return body + '\nsha256 of the text above: ' + hashlib.sha256(body.encode()).hexdigest() + '\n', json.dumps(dict(events=n, last=last, at=at, **data), ensure_ascii=False, indent=1) + '\n'
 
 
 def swap(tmp, to):
