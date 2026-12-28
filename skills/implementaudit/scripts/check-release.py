@@ -178,8 +178,20 @@ def c_push(a, bad):
 # --- the run behind a release
 
 def run_state(path):
-    try: s = json.loads(text(path), object_pairs_hook=once); s['attempts'], s['evidence'], s['rounds'], s['claims']; return s
-    except (ValueError, KeyError, TypeError) as e: raise Unknown(f'{path} is no state.json of a run: {e}')
+    """The file only names the run. What counts is the database beside it, and both have to say the same."""
+    p = pathlib.Path(path).absolute(); said = text(path)
+    if p.name != 'state.json' or p.parents[1].name != 'runs' or p.parents[2].name != '.IMPLEMENTAUDIT': raise Unknown(f'{path} is no state.json of a run in its project')
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / 'engine'))
+    import export, store
+    try:
+        s = store.Store(p.parents[3])
+        try: s.verify(); now = json.loads(export.render(s, p.parent.name)[1])
+        finally: s.close()
+        said = json.loads(said, object_pairs_hook=once); head = ('events', 'last', 'at')  # these also move with other runs
+        if {k: v for k, v in said.items() if k not in head} != {k: v for k, v in now.items() if k not in head}: raise Unknown(f'{path} is not what the database says. Write it again with run.py export and look what was changed')
+        if not now['runs']: raise Unknown(f'the database knows no run {p.parent.name}')
+        return now
+    except (store.Broken, OSError, ValueError, AttributeError) as e: raise Unknown(f'the run behind {path} cannot be read: {e}')
 
 
 def c_ready(a, bad):

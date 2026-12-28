@@ -52,8 +52,10 @@ def main():
         if how not in ('run', 'cases') or not (root / 'tests' / name).is_file(): continue
         cases = re.findall(r'(?m)^def (c\d+\w*)\(b\)', (root / 'tests' / name).read_text(encoding='utf-8')) if how == 'cases' else ['']
         if not cases: wrong.append(f'{name} holds no case')
+        if how == 'cases': wrong += [f'{name}: {x} looks like a case, but nothing starts it. A case is written `def {x}(b):`' for x in re.findall(r'(?m)^[ \t]*(?:async +)?def (c\d+\w*)', (root / 'tests' / name).read_text(encoding='utf-8')) if x not in cases]
         jobs += [(name, c) for c in cases]
     unknown = [n for n in a.names if not any(n in f'{x} {c}' for x, c in jobs)]
+    every = len(jobs)
     if a.names: jobs = [j for j in jobs if any(n in f'{j[0]} {j[1]}' for n in a.names)]
     for w in wrong + [f'no test is called {n}' for n in unknown]: print('WRONG', w)
     if a.list: [print(*j) for j in jobs]; return bool(wrong or unknown)
@@ -76,7 +78,7 @@ def main():
             if word == 'FAIL': print('    ' + '\n    '.join(out.strip().splitlines()[-25:]))
     off = [f'{n}: {h[4:]}' for n, h in rows.items() if h.startswith('off ')]
     for x in off: print('OFF', x)
-    print(f'{len(jobs) - bad} of {len(jobs)} pass, {bad} fail, {skipped} parts skipped, {len(off)} files off, {len(wrong)} errors in the table, {sys.platform}, {time.time() - t0:.0f} s')
+    print(f'{len(jobs) - bad} of {len(jobs)} pass, {bad} fail, {skipped} parts skipped, {len(off)} files off, {every - len(jobs)} not chosen, {len(wrong)} errors in the table, {sys.platform}, {time.time() - t0:.0f} s')
     return bool(bad or wrong or unknown or not jobs)
 
 

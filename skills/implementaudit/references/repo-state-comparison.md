@@ -136,7 +136,7 @@ the command that made the change:
 | Before or after | Command of `scripts/check-release.py` |
 |---|---|
 | Before a push: which workflows and deployments does it start by itself? | `push <repo> <branch> --plan <plan>` |
-| Before a release or an install: was exactly this file accepted and reviewed? | `ready <state.json> <file>` |
+| Before a release or an install: was exactly this file accepted and reviewed? | `ready <state.json> <file>`, with the file in its place in the project: the database beside it is asked too |
 | After a change to an issue, pull request, release, label or milestone | `object <address> --is <field>=<value>` |
 | After a publication: tag, commit and every file, byte for byte | `published <owner/repo> <tag> --commit <full id> --asset <file>` |
 | Is older evidence still about this commit? | `anchored <file> <commit> --paths <file with paths>` |

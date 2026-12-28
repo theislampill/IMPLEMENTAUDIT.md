@@ -17,7 +17,7 @@ def tool(answers=None):
 
 def ask(m, *a):
     """(exit code, everything it said). The commands are called directly, so that the cases can run at the same time."""
-    bad = m.document.Faults(); say = []; m.print = lambda *x, **k: say.append(' '.join(map(str, x))); m.sys = type('S', (), dict(stdout=io.TextIOWrapper(io.BytesIO()), stderr=io.TextIOWrapper(io.BytesIO())))
+    bad = m.document.Faults(); say = []; m.print = lambda *x, **k: say.append(' '.join(map(str, x))); m.sys = type('S', (), dict(path=sys.path, stdout=io.TextIOWrapper(io.BytesIO()), stderr=io.TextIOWrapper(io.BytesIO())))
     return m.main([str(x) for x in a]), '\n'.join(say)
 
 
@@ -64,17 +64,21 @@ def c03_plan(b):
 def c04_ready(b):
     """a package goes out only when these exact bytes are joined work and the last REVIEW of exactly this work passed"""
     e = flow.P(b, 'ready'); e.open(); e.task('T1'); e.finish('T1', 'a1'); s = json.loads((e.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json').read_text(encoding='utf-8')); row = next(x for x in s['evidence'] if x['role'] == 'result'); f = b / 'pkg'; f.write_bytes((e.cwd / row['path']).read_bytes()); st = b / 'state.json'; m = tool()
-    def go(**k): st.write_text(json.dumps(dict(s, **k)), encoding='utf-8'); return m, 'ready', st, f
+    def go(**k): m.run_state = lambda _: dict(s, **k); return m, 'ready', st, f
     rows = sorted((x['task'], x['no'], x['path'], x['sha256']) for x in s['evidence']); pin = hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:12]
     ok = dict(kind='REVIEW', pin=pin, verdict='PASS'); no('no REVIEW', *go()); yes(*go(rounds=[ok])); no('said FAIL', *go(rounds=[ok, dict(ok, verdict='FAIL')])); no('no REVIEW', *go(rounds=[dict(ok, pin='0' * 12), dict(ok, kind='PLAN')]))
     no('still OPEN', *go(rounds=[ok], tasks=s['tasks'] + [dict(s['tasks'][0], id='T2', status='OPEN')])); yes(*go(rounds=[ok], tasks=s['tasks'] + [dict(s['tasks'][0], id='T2', status='OPEN')]), '--open-task', 'T2')
     chk = next((x for x in s['evidence'] if x['role'] == 'result'), None); no('no accepted', *go(rounds=[ok], evidence=[dict(x, role='check') if x is chk else x for x in s['evidence']]))  # what only checked the work is no delivery
-    f.write_text('other'); no('no accepted', *go(rounds=[ok])); st.write_text('{}'); cannot('no state.json', m, 'ready', st, f)
+    f.write_text('other'); no('no accepted', *go(rounds=[ok]))
+    # the real thing: what counts is the database, a copy written by hand is not believed
+    m = tool(); real = e.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json'; f.write_bytes((e.cwd / row['path']).read_bytes()); no('no REVIEW', m, 'ready', real, f); e.review('v1', kind='REVIEW'); e.ok('round', 'REVIEW', '--by', 'v1'); yes(m, 'ready', real, f); good = real.read_text(encoding='utf-8')
+    st.write_text(good, encoding='utf-8'); cannot('no state.json', m, 'ready', st, f); real.write_text(good.replace('v1', 'v2'), encoding='utf-8'); cannot('not what the database says', m, 'ready', real, f); real.write_text('{}'); cannot('not what the database says', m, 'message', f, real)
+    e.ok('export'); yes(m, 'ready', real, f); e.db.write_bytes(b'nonsense' * 500); cannot('cannot be read', m, 'ready', real, f)
 
 
 def c05_message(b):
     """a commit text with a number or a result names a claim that the run has verified"""
-    m = tool(); f, st = b / 'msg', b / 'state.json'; st.write_text(json.dumps(dict(attempts=[], evidence=[], rounds=[], claims=[dict(id='C1', status='VERIFIED'), dict(id='C2', status='OPEN')])))
+    m = tool(); f, st = b / 'msg', b / 'state.json'; m.run_state = lambda _: dict(claims=[dict(id='C1', status='VERIFIED'), dict(id='C2', status='OPEN')])
     def go(t): f.write_text(t, encoding='utf-8'); return m, 'message', f, st
     yes(*go('Explain the plan\n\nWords only.\n\nCo-Authored-By: Opus 5 <x@y>\n')); [yes(*go(f'Tests pass\n\nEvidence anchor:{x}\n')) for x in (' claim:C1', ' claim:C1 ', '  claim:C1')]
     for t in ('Tests pass\n', '12 files\n', 'Bug fixed\n', 'Tests pa\u200bss\n'): no('names no', *go(t))

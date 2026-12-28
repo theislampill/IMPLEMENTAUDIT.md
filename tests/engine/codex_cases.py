@@ -1,5 +1,5 @@
 """Runs on made-up Codex logs, by the record shapes of real ones (0.177 to 0.180). Real commands, each as its own process."""
-import json, os, pathlib, re, subprocess, sys, time
+import json, os, sqlite3, pathlib, re, subprocess, sys, time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import flow
 from flow import HERE, P
@@ -95,6 +95,13 @@ def c143_codex_no_stands(b):
     k = re.search(r'name \(task_name\) is "([\w<>]+)"', m)[1].replace('<andon>', 'n1'); assert len(k) < 50 and k.startswith('audit_andon_for_n1_fail_1_'), k
     r.ok('andon', 'N1', '--task', 'T1', '--class', 'review', '--detail', 'the objection is wrong'); r.spawn(k, done=True, says='UNFOUNDED. The reviewer wrote: "FAIL, the title is missing", but no title was asked for'); r.ok('helper', k, '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judged the objection'); r.ok('andon-close', 'N1', '--outcome', 'the objection was wrong')
     n = r.name(r.no('last independent review', 'close')); r.spawn(n + '_3', done=True); r.ok('round', 'AUDIT', '--by', n + '_3')
+
+
+def c147_codex_takeover(b):
+    """Codex takes no run over whose open work, Andon, permission or effect has a name that no helper there can carry"""
+    p = C(b, 'c147'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'scope', '--detail', 'too big')
+    con = sqlite3.connect(p.db); s = con.execute("select 1 from andon where run='R1' and status='OPEN' and id='N1'").fetchone(); con.close(); assert s
+    q = P(b, 'c147b'); q.open(); q.task('T1'); q.ok('andon', 'N-1', '--task', 'T1', '--class', 'scope', '--detail', 'too big'); r = C(b, 'c147c'); r.cwd = q.cwd; r.env['IA_DATA'] = q.env['IA_DATA']; r.plain = True; r.no('what is open in it', 'open', 'R1', '--title', 'the trial')
 
 
 def c144_codex_heads(b):
