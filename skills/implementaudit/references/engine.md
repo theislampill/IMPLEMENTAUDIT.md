@@ -1,7 +1,7 @@
 # The record of a run
 One database per project, `.IMPLEMENTAUDIT/run.db`, holds what a governed run did, what is open and who said so. Every command appends to it in one transaction. A refused command changes nothing unless it says so. `runs/<run>/STATE.md`, `state.json` and `status.json` (what `status` said after the last command) are copies for reading: never edit them, never decide from them.
 
-A call of `/implementaudit`, an audit, checklist, handoff or plan opens a run, also for small work. A question, or a small fix that nobody asked to be governed, needs none, and the hooks stay silent there.
+A call of `/implementaudit`, an audit, checklist, handoff or plan opens a run, also for small work. One finding is enough. A question, or a small fix that no audit, checklist, handoff or plan asks for, needs none, and the hooks stay silent there.
 
 Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py COMMAND`, one call at a time. In Claude Code the app itself tells the command which session this is: leave `--session` out and never invent one. Elsewhere give `--session <session id>`. **Put the text under `show_in_chat_now` of each answer into your next message**, so that the user sees every step. `REFUSED` (exit 1) says what to do instead. `CANNOT CHECK` (exit 2) means the database cannot be read: nothing is protected, `restore` brings back the last good copy.
 

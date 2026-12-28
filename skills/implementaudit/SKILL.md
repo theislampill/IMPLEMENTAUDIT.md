@@ -1,6 +1,6 @@
 ---
 name: implementaudit
-description: "Execute audit-governed work to closure or an explicit handoff, with a record of every task, check, permission and open item. Activate for /implementaudit, an audit, handoff, checklist or plan that has to be closed, and to go on with an open run. After a compaction or takeover run audit-state first; running work goes on. Ordinary questions and small fixes need no run. For scheduling, dispatch and resource limits read references/child-agents.md."
+description: "Execute audit-governed work to closure or an explicit handoff, with a record of every task, check, permission and open item. Activate for /implementaudit, an audit, handoff, checklist or plan that has to be closed, and to go on with an open run. After a compaction or takeover run audit-state first; running work goes on. One finding is enough for a run. Only a question, or a small fix that no audit, checklist, handoff or plan asks for, needs none. For scheduling, dispatch and resource limits read references/child-agents.md."
 metadata:
   version: "0.4.1"
 ---
@@ -10,7 +10,8 @@ handoff or plan that has to be closed, opens a run before the first change, also
 when the work is small or serial: `open`, one `task` for each finding or part, and
 at the end a look by a fresh helper that did none of the work. Small work saves
 helpers, depth and parallel parts. It never saves the record or that look.
-A question, or one small fix that nobody asked to be governed, needs no run.
+One finding in an audit file is an audit to close. Only a question, or a small fix
+that no audit, checklist, handoff or plan asks for, needs no run.
 
 The record of a run is a small database with one command, `scripts/engine/run.py`.
 Read `references/engine.md` before the first command of a run. What an answer holds
@@ -82,7 +83,7 @@ It is not a user-selected mode. Full installed-payload readback is non-evidence.
 
 `ORDINARY_IMPLEMENTAUDIT_CONTROL` keeps the Execution Spine above as the whole
 route: do not load or activate the dogfood reference, broker, or event schema.
-Ordinary cheap work remains inspect -> act -> verify -> done.
+Cheap work remains inspect -> act -> verify -> done, inside its run.
 For fewer than three material units in the whole task, work serially, one after
 the other. Keep required gates, the record and the fresh look at the end.
 
