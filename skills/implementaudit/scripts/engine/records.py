@@ -12,8 +12,8 @@ def quoted(r, q):
     """The owner's own words, found in the app log. Returns the line and what stands around them, so that a cut-off quote shows."""
     w = hostlog.plain(text(q, 'quote')).casefold()
     if len(w) < 8: raise Refused(f'"{q}" is too short to be recognised, quote the whole sentence of the owner')
-    hit = [(n, said) for n, said in r.log['said'] if w in said.casefold()]
-    if not hit: raise Refused('the owner did not write that in this session. Quote the exact words')
+    hit = [(n, said) for n, said in r.log['said'] if n > r.bound['floor'] and w in said.casefold()]
+    if not hit: raise Refused('the owner did not write that for this run in this session. Quote the exact words. What was said for an earlier run does not count here')
     n, said = hit[-1]; at = said.casefold().index(w); return n, said[max(0, at - 200):at + len(w) + 200]
 
 
@@ -61,9 +61,9 @@ def round_order(r, kind):
 
 def c_round(r, a):
     no, order = round_order(r, a.kind); p = pin(r)
-    old = r.s.one('select max from rounds where run=? and kind=? order by no desc limit 1', r.id, a.kind); limit = old['max'] if old else a.max or 3
+    old = r.s.one('select max from rounds where run=? and kind=? order by no desc limit 1', r.id, a.kind); limit = old['max'] if old else min(a.max or 3, 3)
     if (a.max or 0) > limit:
-        if not a.quote: raise Refused(f'the limit was set to {limit}. Only the owner raises it: --quote')
+        if not a.quote: raise Refused(f'the limit is {limit}. Only the owner raises it: --quote')
         quoted(r, a.quote); limit = a.max
     if no > limit: raise Refused(f'{limit} rounds are used up. Ask the owner: another approach, or a higher limit with --max and --quote')
     if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='FAIL'", r.id, a.kind, p): raise Refused('a reviewer said FAIL about exactly this version. Repair first, asking another reviewer does not remove it')

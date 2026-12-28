@@ -56,7 +56,10 @@ def c52_damage(b):
 
 def c53_find(b):
     """found by the engine's note, else by the folder in the log; no run: the window is as before; hostile text stays text"""
-    p = make(b, 4); p.open(); p.ok('task', 'T1', '--title', 'evil \x1b[2J\x07 title ' + 'long ' * 60, '--target', 'the file', '--checker', 'read it', '--consumer', 'the owner', '--capacity', 'one', '--goal', 'the trial', '--reads-only'); raw = o.store_screen(look(p)[0], 80, 20, time.time())[0]; assert not any('\x1b[2J' in x or '\x07' in x for x in raw)
+    p = make(b, 4); p.open(); T = ('--target', 'the file', '--checker', 'read it', '--consumer', 'the owner', '--capacity', 'one', '--goal', 'the trial', '--reads-only'); evil = 'evil \x1b[2J\x07 title ' + 'long ' * 60; p.no('control characters', 'task', 'T1', '--title', evil, *T); p.ok('task', 'T1', '--title', 'plain title', *T)
+    sys.path.insert(0, str(flow.HERE)); import store; w = store.Store(p.cwd)  # past the check of the command: Obeya must not rely on it
+    with w.write(): t = dict(w.one("select * from tasks where id='T1'")); w.event('task_added', **dict(t, id='T2', title=evil))
+    w.close(); p.ok('export'); assert 'evil' in look(p)[1]; raw = o.store_screen(look(p)[0], 80, 20, time.time())[0]; assert not any('\x1b[2J' in x or '\x07' in x for x in raw)
     for w, h in ((40, 10), (80, 24), (200, 60)): L = o.store_screen(look(p)[0], w, h, time.time())[0]; assert len(L) == h and all(o.wide(o.ANSI.sub('', x)) <= w for x in L), (w, h)
     import shutil; shutil.rmtree(p.base / 'data/linked'); assert 'not found' in look(p)[1]; p.rec(type='user', cwd=str(p.cwd / 'sub'), message=dict(role='user', content='hello there')); assert 'OPEN R1' in look(p)[1]
     q = make(b, 5); th, t = look(q); assert 'Run store not found' in t; m = o.screen(th, 100, 40, 1e9)[0]; del th.store; assert m == o.screen(th, 100, 40, 1e9)[0]

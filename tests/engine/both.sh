@@ -4,5 +4,6 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; py="$(command -v python3 |
 "$py" -X utf8 "$here/flow.py" "$1" > "$1/flow.txt" 2>&1 & a=$!
 "$py" -X utf8 "$here/groups.py" "$1" > "$1/groups.txt" 2>&1 & b=$!
 "$py" -X utf8 "$here/old_cases.py" "$1" > "$1/old.txt" 2>&1 & c=$!
-wait $a; x=$?; wait $b; y=$?; wait $c; z=$?
-cat "$1/flow.txt" "$1/groups.txt" "$1/old.txt"; exit $((x | y | z))
+"$py" -X utf8 "$here/attacks.py" "$1" > "$1/attacks.txt" 2>&1 & d=$!
+wait $a; x=$?; wait $b; y=$?; wait $c; z=$?; wait $d; w=$?
+cat "$1/flow.txt" "$1/groups.txt" "$1/old.txt" "$1/attacks.txt"; exit $((x | y | z | w))

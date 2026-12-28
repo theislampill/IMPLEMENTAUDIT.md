@@ -91,7 +91,9 @@ def claimed(r, said):
     """Closing words, alone on a line, that the store does not confirm. They can only make a stop fail, never help it."""
     if not isinstance(said, str): return ''
     said = re.sub(r'(?ms)^ {0,3}(```|~~~).*?^ {0,3}\1', '', said); w = set(re.findall(r'(?m)^[ \t*`]*(AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)[ \t*`]*$', said))
-    if r.s.one('select 1 from handoffs where run=? and session=?', r.id, r.bound['session']): w -= {'AUDIT_HANDOFF', 'ANDON_HANDOFF'}
+    if w & {'AUDIT_HANDOFF', 'ANDON_HANDOFF'}:  # true only while nothing happened in this run after the handover and nothing can go on
+        last = [e['kind'] for e in r.s.all('select kind,data from events order by seq desc') if r.id in (json.loads(e['data']).get('run'), json.loads(e['data']).get('id'))][:1]; v = r.view()
+        if last == ['handed_over'] and not (v['ready'] or v['unrecorded'] or v['owed']): w -= {'AUDIT_HANDOFF', 'ANDON_HANDOFF'}
     return ', '.join(sorted(w))
 
 
@@ -100,7 +102,7 @@ def decide(r, said=None):
     s = r.s; s.verify(); st = s.one('select status from runs where id=?', r.id)['status']
     if st == 'CLOSED': return None
     if r.taken(): return dict(systemMessage=f'Run {r.id} was taken over by session {r.taken()}. This session no longer works on it.')
-    if st == 'PAUSED': return dict(systemMessage=f'Run {r.id} is paused, not finished.')
+    if st == 'PAUSED': false = claimed(r, said); return dict(systemMessage=f'Run {r.id} is paused, not finished.' + (f' The last message says {false}, that is not true.' if false else ''))
     with s.write():
         drift = export.drift(s, r.id); r.owe('Stop'); pause = r.pause()
         if pause: r.set_pause()

@@ -18,7 +18,7 @@ SCHEMA = """
 create table meta(key text primary key, value text not null) strict;
 create table events(seq integer primary key, at text not null, kind text not null, data text not null, prev text not null, hash text not null unique) strict;
 create table runs(id text primary key, title text not null, status text not null check(status in('OPEN','PAUSED','CLOSED')), room integer not null check(room>0), session text not null) strict;
-create table sessions(session text primary key, host text not null check(host in('claude-code','codex')), run text not null references runs(id), log text not null, since integer not null, handled integer not null) strict;
+create table sessions(session text primary key, host text not null check(host in('claude-code','codex')), run text not null references runs(id), log text not null, since integer not null, handled integer not null, floor integer not null) strict;
 create table helpers(run text not null references runs(id), id text not null, purpose text not null check(purpose in('CHECK','AUDIT_STATE','AUDIT_ASSESS','AUDIT_IMPLEMENT','AUDIT_ANDON','SIDE')), reason text not null, task text not null, andon text not null, primary key(run,id)) strict;
 create table tasks(run text not null references runs(id), id text not null, title text not null, required integer not null check(required in(0,1)),
   target text not null, checker text not null, consumer text not null, capacity text not null,
@@ -164,6 +164,10 @@ class Store:
     def one(self, q, *a):
         r = self.all(q, *a); return r[0] if r else None
 
+    def seqs(self, kind, /, **want):
+        """Numbers of the events of this kind with these values, oldest first. The order of events decides, not the clock and not the log."""
+        return [e['seq'] for e in self.all('select seq,data from events where kind=? order by seq', kind) if want.items() <= json.loads(e['data']).items()]
+
     def event(self, kind, /, **data):
         """Only inside write(). Appends the event and applies it."""
         last = self.con.execute('select seq,hash from events order by seq desc limit 1').fetchone()
@@ -174,7 +178,15 @@ class Store:
         apply(self.con, kind, data)
 
     def verify(self):
-        """Chain, then a replay of all events compared with every table."""
+        """Chain, then a replay of all events compared with every table, all seen at one moment: another command may be writing."""
+        if self.con.in_transaction: return self._verify()
+        try: self.con.execute('begin')
+        except sqlite3.Error as e: raise Broken(f'the database cannot be checked: {e}') from e
+        try: return self._verify()
+        finally:
+            if self.con.in_transaction: self.con.execute('rollback')
+
+    def _verify(self):
         prev, mem = '', sqlite3.connect(':memory:', isolation_level=None); mem.row_factory = sqlite3.Row; mem.execute('pragma foreign_keys=on')
         for s in _statements(SCHEMA): mem.execute(s)
         try:
@@ -217,6 +229,8 @@ def owner_of(path):
 def restore(cwd):
     """Checks everything first and only then moves the damaged file aside."""
     root, path, copy = place(cwd)
+    for p in (path.parent, path, copy.parent, copy):
+        if is_link(p): raise Broken(f'{p} is a link. Nothing was changed')
     if not copy.exists(): raise Refused('there is no copy to restore')
     for f in (path, copy):
         if f.exists() and owner_of(f) not in (None, SYSTEM): raise Broken(f'{f} belongs to {owner_of(f)}, this is {SYSTEM}. Nothing was changed')

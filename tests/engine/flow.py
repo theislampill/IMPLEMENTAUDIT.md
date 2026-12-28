@@ -1,6 +1,6 @@
 """The conditions of JOINT.md section C with made-up app logs. Real commands and hooks, each as its own process.
 usage: python -X utf8 tests/flow.py SCRATCH [name ...]"""
-import concurrent.futures, json, os, pathlib, shutil, sqlite3, subprocess, sys, time, traceback, uuid
+import concurrent.futures, hashlib, json, os, pathlib, shutil, sqlite3, subprocess, sys, time, traceback, uuid
 HERE = pathlib.Path(__file__).resolve().parents[2] / 'skills/implementaudit/scripts/engine'
 
 
@@ -66,8 +66,9 @@ class P:
     def finish(self, i, aid, **k): self.work(i, aid, **k); self.ok('accept', i, '--by', 'governor', '--reason', 'read it, the content is right'); self.ok('join', i)
 
     def review(self, aid, says='PASS, looked at every file', kind='AUDIT', *a):
-        import re; r = self.raw('close') if kind == 'AUDIT' else None
-        order = re.search(r'contains "([^"]+)"', r.stderr)[1] if r and 'contains "' in r.stderr else kind.lower() + ' round'
+        c = sqlite3.connect(self.db); run = c.execute('select run from sessions where session=?', (self.sid,)).fetchone()[0]; n = c.execute('select count(*) from rounds where run=? and kind=?', (run, kind.upper())).fetchone()[0]
+        rows = c.execute("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", (run,)).fetchall(); c.close()
+        order = f'{kind.lower()} round {n + 1} of {run} version {hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:12]}'
         self.agent(aid, order, done=True, says=says); return order
 
     @property
@@ -196,7 +197,7 @@ def c09_changed_check(b):
     p.agent('a1', 'task T1'); p.ok('start', 'T1', '--worker', 'a1'); p.end('a1'); p.no('does not exist', 'return', 'T1', '--result', 'written', '--check', 'bash ./checks/run.sh', '--file', 'nothing.txt'); p.no('outside the project', 'return', 'T1', '--result', 'written', '--check', 'x1', '--file', '../S1.jsonl')
     w = p.ok('return', 'T1', '--result', 'written', '--check', 'bash ./checks/run.sh', '--file', p.file('T1.txt'))['watched']; assert w == ['T1.txt', 'checks/deep.py', 'checks/helper.py', 'checks/lib.sh', 'checks/run.sh'], w
     p.file('checks/helper.py', 'A=2'); p.no('helper.py changed', 'accept', 'T1', '--by', 'governor', '--reason', 'ran the check'); p.file('checks/helper.py', 'A=1'); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'ran the check')
-    p.file('checks/lib.sh', 'false'); assert 'lib.sh changed' in p.ok('join', 'T1')['refused']; p.finish('T1', 'a2', check='bash checks/run.sh'); (p.cwd / 'T1.txt').unlink(); p.no('T1.txt is gone', 'close')
+    p.file('checks/lib.sh', 'false'); p.no('lib.sh changed', 'join', 'T1'); p.finish('T1', 'a2', check='bash checks/run.sh'); (p.cwd / 'T1.txt').unlink(); p.no('T1.txt is gone', 'close')
 
 
 def c18_imports(b):

@@ -1,6 +1,7 @@
 """Promises of the retired tests that no other engine test names. See the map of retired cases.
 usage: python -X utf8 tests/engine/old_cases.py SCRATCH [name ...]"""
 import hashlib, json, os, pathlib, sqlite3, subprocess, sys, threading
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flow
 from flow import HERE, P, link
 
@@ -35,7 +36,7 @@ def c61_kinds(b):
     """D2, D10: folder, hard link, pipe, file of another run as evidence; swapped for a link or deleted before accept, join and close; large and non-UTF-8 content"""
     p = P(b, 'c61'); p.open(); p.task('T1'); begin(p, 'T1', 'a1'); (p.cwd / 'dir').mkdir(); p.no('no ordinary file', *ret('T1', 'dir')); p.file('one.txt'); os.link(p.cwd / 'one.txt', p.cwd / 'two.txt'); p.no('second name', *ret('T1', 'two.txt')); p.no('records of a run', *ret('T1', '.IMPLEMENTAUDIT/runs/R1/STATE.md'))
     if hasattr(os, 'mkfifo'): os.mkfifo(p.cwd / 'pipe'); p.no('no ordinary file', *ret('T1', 'pipe'))
-    (p.cwd / 'big.bin').write_bytes(b'\xff\xfe' * 6_000_000); p.ok(*ret('T1', 'big.bin')); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); (p.cwd / 'big.bin').write_bytes(b'\xff\xfe' * 5_999_999 + b'xx'); assert 'CHANGED' in p.ok('join', 'T1')['refused']
+    (p.cwd / 'big.bin').write_bytes(b'\xff\xfe' * 6_000_000); p.ok(*ret('T1', 'big.bin')); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); (p.cwd / 'big.bin').write_bytes(b'\xff\xfe' * 5_999_999 + b'xx'); p.no('CHANGED', 'join', 'T1')
     q = P(b, 'c61b'); q.open(); q.task('T1'); begin(q, 'T1', 'a1'); q.ok(*ret('T1', q.file('d/r.txt', 'content'))); (q.cwd / 'd').rename(q.cwd / 'e'); link(q.cwd / 'e', q.cwd / 'd'); q.no('is a link', 'accept', 'T1', '--by', 'governor', '--reason', 'fine work'); (q.cwd / 'd').rmdir() if os.name == 'nt' else (q.cwd / 'd').unlink(); (q.cwd / 'e').rename(q.cwd / 'd'); q.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); q.ok('join', 'T1'); (q.cwd / 'd/r.txt').unlink(); q.no('is gone', 'close')
 
 
@@ -132,7 +133,7 @@ def c71_reading(b):
 def c72_compactions(b):
     """an audit-state from before the second compaction does not clear it; repeated hooks owe nothing twice; another session's or helper's marks do not count"""
     p = P(b, 'c72'); p.open(); p.task('T1'); p.compact(); [p.hook('SessionStart', source='compact') for _ in range(3)]; assert len(p.ok('status')['owed']) == 1; p.agent('h1', 'audit-state for R1', done=True, says='T1 is open, start it next'); p.compact(); assert len(p.ok('status')['owed']) == 2; p.no('too early', 'resume', '--helper', 'h1'); p.ok('helper', 'h1', '--purpose', 'AUDIT_STATE', '--reason', 'came too early')
-    p.agent('h2', 'audit-state for R1', done=True, says='T1 is open, start it next'); p.ok('resume', '--helper', 'h2'); assert not p.ok('status')['owed']; p.hook('SessionStart', source='compact'); assert not p.ok('status')['owed']; q = P(b, 'c72', 'S9'); q.compact(); p.rec(type='system', subtype='compact_boundary', content='x', note='of a helper') if 0 else None; assert not p.ok('status')['owed']; p.no('no audit-state is owed', 'resume', '--helper', 'h3')
+    p.agent('h2', 'audit-state for R1', done=True, says='T1 is open, start it next'); p.ok('resume', '--helper', 'h2'); assert not p.ok('status')['owed']; p.hook('SessionStart', source='compact'); assert not p.ok('status')['owed']; q = P(b, 'c72', 'S9'); q.compact(); assert not p.ok('status')['owed']; p.no('no audit-state is owed', 'resume', '--helper', 'h3')
 
 
 def c73_returns(b):
