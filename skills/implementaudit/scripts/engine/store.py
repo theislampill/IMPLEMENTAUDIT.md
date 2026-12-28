@@ -1,6 +1,7 @@
 """The store: one SQLite file is the only home of control state. The only module that opens it.
 Detects careless edits (hash chain, replay). It does not stop somebody who rewrites the whole chain."""
 import contextlib, datetime, hashlib, json, os, pathlib, sqlite3, stat, sys
+from model import STATES, allowed, may_change
 
 SYSTEM = 'windows' if os.name == 'nt' else 'macos' if sys.platform == 'darwin' else 'linux'
 MARK = dict(windows=0x49410001, linux=0x49410002, macos=0x49410003)  # application_id: readable without SQLite
@@ -17,46 +18,47 @@ class Broken(Exception):
 SCHEMA = """
 create table meta(key text primary key, value text not null) strict;
 create table events(seq integer primary key, at text not null, kind text not null, data text not null, prev text not null, hash text not null unique) strict;
-create table runs(id text primary key, title text not null, status text not null check(status in('OPEN','PAUSED','CLOSED')), room integer not null check(room>0), session text not null) strict;
+create table runs(id text primary key, title text not null, status text not null {runs}, room integer not null check(room>0), session text not null) strict;
 create table sessions(session text primary key, host text not null check(host in('claude-code','codex')), run text not null references runs(id), log text not null, since integer not null, handled integer not null, floor integer not null) strict;
 create table helpers(run text not null references runs(id), id text not null, purpose text not null check(purpose in('CHECK','AUDIT_STATE','AUDIT_ASSESS','AUDIT_IMPLEMENT','AUDIT_ANDON','SIDE')), reason text not null, task text not null, andon text not null, primary key(run,id)) strict;
 create table tasks(run text not null references runs(id), id text not null, title text not null, required integer not null check(required in(0,1)),
   target text not null, checker text not null, consumer text not null, capacity text not null,
-  status text not null check(status in('OPEN','DONE','OUTDATED','REPLACED')), reason text not null, parent text, goal text not null, minutes integer not null, budget integer not null check(budget>0), mark integer not null, mark_in text not null,
+  status text not null {tasks}, reason text not null, parent text, goal text not null, minutes integer not null, budget integer not null check(budget>0), mark integer not null, mark_in text not null,
   primary key(run,id), foreign key(run,parent) references tasks(run,id)) strict;
 create table writes(run text not null, task text not null, path text not null, primary key(run,task,path), foreign key(run,task) references tasks(run,id)) strict;
 create table criteria(run text not null, task text not null, id text not null, detail text not null, primary key(run,task,id), foreign key(run,task) references tasks(run,id)) strict;
 create table edges(run text not null, task text not null, needs text not null, kind text not null check(kind in('needs','effect','replaces')), primary key(run,task,needs,kind),
   foreign key(run,task) references tasks(run,id), foreign key(run,needs) references tasks(run,id)) strict;
 create table attempts(run text not null, task text not null, no integer not null, worker text not null, identity text not null check(identity in('HOST','UNVERIFIED')),
-  status text not null check(status in('RUNNING','RETURNED','REJECTED','ACCEPTED','JOINED','LOST')), result text not null, check_text text not null, line integer not null, session text not null, answer text not null, checker text not null,
+  status text not null {attempts}, result text not null, check_text text not null, line integer not null, session text not null, answer text not null, checker text not null,
   checker_identity text not null check(checker_identity in('','HOST','UNVERIFIED')), reason text not null, model text not null, asked_model text not null, despite text not null, exit_code text not null, primary key(run,task,no), foreign key(run,task) references tasks(run,id)) strict;
 create table evidence(run text not null, task text not null, no integer not null, path text not null, sha256 text not null, role text not null check(role in('result','check')), superseded text not null,
   primary key(run,task,no,path), foreign key(run,task,no) references attempts(run,task,no)) strict;
 create table verdicts(run text not null, task text not null, no integer not null, criterion text not null, verdict text not null check(verdict in('PASS','FAIL')), evidence text not null,
   primary key(run,task,no,criterion), foreign key(run,task,no) references attempts(run,task,no), foreign key(run,task,criterion) references criteria(run,task,id)) strict;
 create table items(run text not null references runs(id), id text not null, kind text not null check(kind in('INSTRUCTION','DECISION','FINDING','RESIDUAL')), detail text not null, source text not null,
-  status text not null check(status in('OPEN','DONE','DEFERRED','DECLINED')), outcome text not null, task text not null, owner text not null, tracker text not null, primary key(run,id), check(status<>'DEFERRED' or (owner<>'' and tracker<>''))) strict;
-create table claims(run text not null references runs(id), id text not null, detail text not null, status text not null check(status in('OPEN','VERIFIED','PARTIAL','NOT_APPLICABLE')), task text not null,
+  status text not null {items}, outcome text not null, task text not null, owner text not null, tracker text not null, primary key(run,id), check(status<>'DEFERRED' or (owner<>'' and tracker<>''))) strict;
+create table claims(run text not null references runs(id), id text not null, detail text not null, status text not null {claims}, task text not null,
   seen integer not null, total integer not null, truncated integer not null check(truncated in(0,1)), reason text not null, primary key(run,id), check(status<>'VERIFIED' or (seen=total and total>0 and truncated=0 and task<>'')), check(status not in('PARTIAL','NOT_APPLICABLE') or reason<>'')) strict;
 create table rounds(run text not null references runs(id), kind text not null check(kind in('PLAN','REVIEW','AUDIT')), no integer not null, max integer not null, pin text not null, helper text not null, verdict text not null check(verdict in('PASS','FAIL','NONVERDICT')), answer text not null,
   primary key(run,kind,no), check(no<=max)) strict;
 create table jobs(run text not null references runs(id), id text not null, task text not null, intent text not null, stop text not null, look integer not null, until text not null, rehearsal text not null,
-  status text not null check(status in('RUNNING','ENDED','STOPPED')), looked text not null, outcome text not null, primary key(run,id), foreign key(run,task) references tasks(run,id)) strict;
+  status text not null {jobs}, looked text not null, outcome text not null, primary key(run,id), foreign key(run,task) references tasks(run,id)) strict;
 create table handoffs(run text not null references runs(id), no integer not null, session text not null, state text not null, reason text not null, branch text not null, head text not null, dirty text not null, primary key(run,no)) strict;
 create table waits(run text not null references runs(id), id text not null, kind text not null check(kind in('QUESTION','OUTSIDE','BLOCKER')), detail text not null, task text not null, probe text not null,
-  status text not null check(status in('OPEN','CLOSED')), primary key(run,id), foreign key(run,task) references tasks(run,id), check(kind='QUESTION' or probe<>'')) strict;
-create table andon(run text not null, id text not null, task text not null, class text not null, detail text not null, status text not null check(status in('OPEN','CLOSED')), outcome text not null,
+  status text not null {waits}, primary key(run,id), foreign key(run,task) references tasks(run,id), check(kind='QUESTION' or probe<>'')) strict;
+create table andon(run text not null, id text not null, task text not null, class text not null, detail text not null, status text not null {andon}, outcome text not null,
   primary key(run,id), foreign key(run,task) references tasks(run,id)) strict;
 create table compactions(run text not null references runs(id), session text not null, mark text not null, found_by text not null check(found_by in('SessionStart','Stop','open')),
-  status text not null check(status in('OWED','JOINED')), helper text not null, summary text not null, bytes_read integer not null, bytes_returned integer not null, primary key(session,mark)) strict;
+  status text not null {compactions}, helper text not null, summary text not null, bytes_read integer not null, bytes_returned integer not null, primary key(session,mark)) strict;
 create table grants(run text not null references runs(id), id text not null, action text not null check(action in('commit','push','merge','tag','publish','delete')),
   target text not null, allowed integer not null check(allowed in(0,1)), until text not null, place text not null, quote text not null, reader text not null, line integer not null, session text not null, revoked text not null, revoked_line integer not null, revoked_in text not null, limits text not null, primary key(run,id)) strict;
-create table effects(run text not null, id text not null, grant_id text not null, action text not null, target text not null, before text not null, after text not null, status text not null check(status in('INTENT','DONE','FAILED','UNKNOWN','REVERTED')), witness text not null, given text not null, undo text not null, undoes text not null, reader text not null, line integer not null, session text not null,
+create table effects(run text not null, id text not null, grant_id text not null, action text not null, target text not null, before text not null, after text not null, status text not null {effects}, witness text not null, given text not null, undo text not null, undoes text not null, reader text not null, line integer not null, session text not null,
   primary key(run,id), foreign key(run,grant_id) references grants(run,id), check(status not in('DONE','FAILED') or (after<>'' and witness<>''))) strict;
 create trigger events_no_change before update on events begin select raise(abort,'events are append-only'); end;
 create trigger events_no_delete before delete on events begin select raise(abort,'events are append-only'); end;
 """
+for _t in STATES: SCHEMA = SCHEMA.replace('{' + _t + '}', allowed(_t))
 TABLES = ('runs', 'sessions', 'tasks', 'edges', 'attempts', 'evidence', 'waits', 'andon', 'compactions', 'grants', 'helpers', 'writes', 'criteria', 'verdicts', 'items', 'claims', 'rounds', 'jobs', 'handoffs', 'effects')
 
 
@@ -195,7 +197,9 @@ class Store:
             if shape[0] != shape[1]: raise Broken('the tables or their protection were changed')
             for n, e in enumerate(self.all('select * from events order by seq'), 1):
                 if e['seq'] != n or e['prev'] != prev or e['hash'] != _hash(prev, n, e['at'], e['kind'], e['data']): raise Broken(f'event {e["seq"]} was changed or is missing')
-                apply(mem, e['kind'], json.loads(e['data'])); prev = e['hash']
+                try: apply(mem, e['kind'], json.loads(e['data']))
+                except Refused as x: raise Broken(f'event {n} could never have been recorded: {x}') from x
+                prev = e['hash']
             for t in TABLES:
                 a, b = (sorted(tuple(r) for r in c.execute('select * from ' + t)) for c in (self.con, mem))
                 if a != b: raise Broken(f'table {t} was changed without an event')
@@ -280,5 +284,8 @@ def apply(con, kind, d):
     if kind in INSERT: con.execute(f'insert into {INSERT[kind]}({",".join(d)}) values({",".join("?" * len(d))})', tuple(d.values())); return
     if kind not in CHANGE: raise Refused('unknown event ' + kind)
     table, keys = CHANGE[kind]; new = [k for k in d if k not in keys]
+    if 'status' in new:
+        was = con.execute(f'select status from {table} where {" and ".join(k + "=?" for k in keys)}', [d[k] for k in keys]).fetchone()
+        if was and not may_change(table, was[0], d['status']): raise Refused(f'{kind}: {table} do not go from {was[0]} to {d["status"]}')
     n = con.execute(f'update {table} set {",".join(k + "=?" for k in new)} where {" and ".join(k + "=?" for k in keys)}', [d[k] for k in new] + [d[k] for k in keys]).rowcount
     if n != 1: raise Refused(f'{kind}: no such record')

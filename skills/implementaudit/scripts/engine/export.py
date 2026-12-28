@@ -1,5 +1,6 @@
 """Readable copy of a run. Written, never read back as state. A changed copy is reported."""
 import hashlib, json, os, time
+import model
 from store import TABLES, Refused, is_link
 
 
@@ -29,15 +30,21 @@ def swap(tmp, to):
 
 
 def own(d):
-    for p in (d.parent, d, d / 'STATE.md', d / 'state.json'):
+    for p in (d.parent, d, d / 'STATE.md', d / 'state.json', d / 'status.json'):
         if is_link(p): raise Refused(f'{p} is a link. The export is written only into the project itself')
     return d
 
 
-def write(s, run):
+def answer(s, r):
+    """The answer of `status` at this event, for readers such as Obeya. It also rests on the app's log and the clock, so it is not compared later."""
+    v = r.answer(); e = s.one('select seq,hash,at from events order by seq desc limit 1')
+    return json.dumps(dict(run=r.id, events=e['seq'], last=e['hash'], at=e['at'], progress=v['progress'], room=v['room'], log=v['log'], next=v.get('next', ''), taken_over_by=v.get('taken_over_by', ''), entries=model.entries(v)), ensure_ascii=False, indent=1) + '\n'
+
+
+def write(s, run, r):
     d = own(folder(s, run))
     d.mkdir(parents=True, exist_ok=True); md, js = render(s, run)
-    for name, body in (('STATE.md', md), ('state.json', js)):  # a reader never sees half a file
+    for name, body in (('STATE.md', md), ('state.json', js), ('status.json', answer(s, r))):  # a reader never sees half a file
         tmp = d / f'.{name}.{os.getpid()}.tmp'
         try: tmp.write_text(body, encoding='utf-8', newline='\n'); swap(tmp, d / name)
         finally: tmp.unlink(missing_ok=True)

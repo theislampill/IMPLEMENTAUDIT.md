@@ -1,5 +1,5 @@
 # The record of a run
-One database per project, `.IMPLEMENTAUDIT/run.db`, holds what a governed run did, what is open and who said so. Every command appends to it in one transaction. A refused command changes nothing unless it says so. `runs/<run>/STATE.md` and `state.json` are copies for reading: never edit them, never decide from them.
+One database per project, `.IMPLEMENTAUDIT/run.db`, holds what a governed run did, what is open and who said so. Every command appends to it in one transaction. A refused command changes nothing unless it says so. `runs/<run>/STATE.md`, `state.json` and `status.json` (what `status` said after the last command) are copies for reading: never edit them, never decide from them.
 
 Use it only for a governed run. An ordinary question or small fix needs no run, and the hooks stay silent there.
 
@@ -37,7 +37,7 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py --session <session id>
 | The owner writes "pause" | the Stop hook lets go at once; `pause` records it, `continue` goes on when the owner wants to |
 | Copies and care | `export` writes the copies again, `verify` checks the chain, `restore` takes the last good backup |
 
-Every option: `COMMAND --help`.
+Every option: `COMMAND --help`. Every state, what it means and what it may change into: `scripts/engine/model.py`.
 
 ## What the user sees
 Many answers hold `show`: a short ini block and one sentence, made from what was just recorded. Put it into your next message as it stands, once. Do not write such a block yourself and do not change one. `LOAD=UNVERIFIED` means that the app's log does not show the helper reading its skill.

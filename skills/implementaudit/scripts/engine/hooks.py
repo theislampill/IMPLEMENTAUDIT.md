@@ -53,7 +53,7 @@ def start(i):
         if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN': return None
         if r.taken(): return say(f'Run {r.id} was taken over by session {r.taken()}. Change nothing in it from here.')
         with s.write():
-            r.owe('SessionStart'); export.write(s, r.id)
+            r.owe('SessionStart'); export.write(s, r.id, r)
         s.verify(); s.backup(); owed = r.view()['owed']
         RUN = f'{TOOL} --session {i["session_id"]}'
         if not owed and i.get('source') != 'compact': return say(f'Run {r.id} is open. State: {RUN} status')
@@ -108,7 +108,7 @@ def decide(r, said=None):
     with s.write():
         drift = export.drift(s, r.id); r.owe('Stop'); pause = r.pause()
         if pause: r.set_pause()
-        export.write(s, r.id)
+        export.write(s, r.id, r)
     s.backup(); v = r.view(); false = claimed(r, said)
     if pause: return dict(systemMessage='. '.join([f'Run {r.id} is paused by the owner, not finished', *([drift + ' did not match the database and was written again'] if drift else []), *([f'The last message says {false}, that is not true'] if false else [])]))
     why = [f'Your last message says {false}, the store does not. Take that back in your next message'] if false else []

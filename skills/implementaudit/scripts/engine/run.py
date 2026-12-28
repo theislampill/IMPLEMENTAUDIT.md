@@ -3,6 +3,7 @@ Free text is never read for meaning: only empty and placeholder text is refused.
 import argparse, ast, datetime, hashlib, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import blocks, export, hostlog, records, store
+from model import COMMANDS, Line
 from basic import digest, ident, linked, member, one_name, names, now, ordinary, safe, sha, text, when, whole
 from store import Broken, Refused
 
@@ -249,19 +250,19 @@ class Run:
         return f'a fresh helper whose order contains "check {t}" and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word' + (' and a line "' + '", "'.join(f'{k}: PASS what was seen' for k in c) + '"' if c else '')
 
     def view(self):
-        """The one answer: ready, running, waiting, lost, unrecorded, owed, done."""
+        """The one answer to "what now". Each line also knows what it is about (model.Line)."""
         s, i, v = self.s, self.id, dict(ready=[], running=[], waiting=[], blocked=[], open=[], done=[], optional=[], unrecorded=[], owed=[], log='known' if self.log['known'] else 'unverified')
         checking, late = [], []; busy = self.occupied(); room = s.one('select room from runs where id=?', i)['room']; v['room'] = f'{len(busy)} of {room} places taken'
         for o in s.all("select mark from compactions where run=? and session=? and status='OWED'", i, self.bound['session']): v['owed'].append(o['mark'])
         v['owed'] += [m for m in self.log['compactions'] if not s.one('select 1 from compactions where session=? and mark=?', self.bound['session'], m)]  # the app writes its mark after the start hook
-        v['owed'] = [f'audit-state after the compaction or takeover {m}' for m in v['owed']]
+        v['owed'] = [Line('compactions', m, 'OWED', f'audit-state after the compaction or takeover {m}') for m in v['owed']]
         begun = {x['goal'] for x in s.all('select distinct t.goal from tasks t join attempts a on a.run=t.run and a.task=t.id where t.run=?', i)}
         for t in s.all('select * from tasks where run=? order by rowid', i):
-            if t['status'] in ('REPLACED', 'DONE') and self.asked(t['id']): v['waiting'].append(f"{t['id']}: {self.asked(t['id'])}")
+            if t['status'] in ('REPLACED', 'DONE') and self.asked(t['id']): v['waiting'].append(Line('tasks', t['id'], t['status'], f"{t['id']}: {self.asked(t['id'])}"))
             if t['status'] == 'REPLACED': continue
             if t['status'] == 'DONE':
-                v['done'].append(t['id'])
-                if self.again(t['id'])[0]: k, w = self.recheck(t['id'], ''); v[k].append(w); checking += self.busy(self.again(t['id'])[2])
+                v['done'].append(Line('tasks', t['id'], 'DONE', t['id']))
+                if self.again(t['id'])[0]: k, w = self.recheck(t['id'], ''); v[k].append(Line('tasks', t['id'], 'DONE', w)); checking += self.busy(self.again(t['id'])[2])
                 continue
             if t['status'] == 'OUTDATED' and (need := self.unmet(t['id'], 'needs') + self.unmet(t['id'], 'effect') + self.parts(t['id'])): late.append((1, t, 'blocked', f"{t['id']}: {t['reason']}. First {', '.join(need)}")); continue
             if t['status'] == 'OUTDATED': late.append((1, t, *self.recheck(t['id'], t['reason']))); continue
@@ -289,26 +290,40 @@ class Run:
             late.append((order, t, *item))
         must = {t['id'] for n, t, *_ in late if t['required'] or n < 3}  # what was begun has to be finished, optional or not, and so does all that it rests on
         while more := {x for t in must for x in self.unmet(t, 'needs') + self.unmet(t, 'effect') + self.parts(t)} - must: must |= more
-        for n, t, k, w in sorted(late, key=lambda x: x[0]): v[k if t['id'] in must else 'optional'].append(w)
+        for n, t, k, w in sorted(late, key=lambda x: x[0]): v[k if t['id'] in must else 'optional'].append(Line('tasks', t['id'], self.stands(t), w))
         for n in s.all("select * from andon where run=? and status='OPEN'", i):
             if not s.one("select 1 from waits where run=? and task=? and status='OPEN'", i, n['task']): 
                 h = self.busy('audit-andon for ' + n['id']); checking += h; seen = self.s.one("select 1 from helpers where run=? and andon=? and purpose='AUDIT_ANDON'", i, n['id'])
                 if seen and any(x.startswith(n['task'] + ': ') for x in v['running']): continue  # the repair is under way
-                v['running' if h else 'ready'].append(f"{n['task']}: {h[-1]} looks for the cause of Andon {n['id']}" if h else f"{n['task']}: Andon {n['id']} ({n['class']}) is open, " + ('repair or replace the task, then andon-close' if seen else 'find the cause: ' + self.andon_order(n['id'])))
+                v['running' if h else 'ready'].append(Line('andon', n['id'], 'OPEN', f"{n['task']}: {h[-1]} looks for the cause of Andon {n['id']}" if h else f"{n['task']}: Andon {n['id']} ({n['class']}) is open, " + ('repair or replace the task, then andon-close' if seen else 'find the cause: ' + self.andon_order(n['id']))))
         for j in s.all("select * from jobs where run=? and status='RUNNING'", i):
-            w = records.overdue(j); v['ready' if w else 'running'].append(f"job {j['id']}: {w + ', job-look or job-end' if w else 'runs until ' + j['until']}")
-        for x in s.all("select * from items where run=? and status='OPEN'", i): v['waiting' if x['kind'] == 'DECISION' else 'open'].append(f"{x['kind']} {x['id']}: {x['detail']}")
-        v['open'] += [f"claim {x['id']}: {x['detail']}" for x in s.all("select * from claims where run=? and status='OPEN'", i)]
+            w = records.overdue(j); v['ready' if w else 'running'].append(Line('jobs', j['id'], 'RUNNING', f"job {j['id']}: {w + ', job-look or job-end' if w else 'runs until ' + j['until']}"))
+        for x in s.all("select * from items where run=? and status='OPEN'", i): v['waiting' if x['kind'] == 'DECISION' else 'open'].append(Line('items', x['id'], x['kind'], f"{x['kind']} {x['id']}: {x['detail']}"))
+        v['open'] += [Line('claims', x['id'], 'OPEN', f"claim {x['id']}: {x['detail']}") for x in s.all("select * from claims where run=? and status='OPEN'", i)]
         for x in s.all("select * from effects where run=? and status in('INTENT','UNKNOWN')", i):
             h = self.busy('check undo of ' + x['undoes']) if x['undoes'] else []; checking += h
-            v['running' if h else 'ready'].append(f"{h[-1]} looks whether {x['undoes']} is undone, then effect-end {x['id']}" if h else f"effect {x['id']} is {x['status']}: look whether it happened, then effect-end")
-        for h in self.busy('check grant'): checking.append(h); v['running'].append(f'{h} reads the words of the owner for a grant')
+            v['running' if h else 'ready'].append(Line('effects', x['id'], x['status'], f"{h[-1]} looks whether {x['undoes']} is undone, then effect-end {x['id']}" if h else f"effect {x['id']} is {x['status']}: look whether it happened, then effect-end"))
+        for h in self.busy('check grant'): checking.append(h); v['running'].append(Line('helpers', h, 'RUNNING', f'{h} reads the words of the owner for a grant'))
         known = {r[0] for r in s.all('select worker from attempts where run=? union select id from helpers where run=? union select helper from compactions where run=? union select checker from attempts where run=? union select helper from rounds where run=?', i, i, i, i, i)}
         for k in ('plan', 'review', 'audit'):
-            for h in self.busy(k + ' round'): checking.append(h); v['running'].append(f'{h} holds the {k} round')
-        v['unrecorded'] = [k for k, a in self.log['agents'].items() if a['line'] > self.bound['since'] and k not in known and k not in checking]
-        named = ' '.join(v['running']); v['running'] += [f'helper {k} is still running' for k, a in self.log['agents'].items() if a['line'] > self.bound['since'] and k in known and k not in self.log['finished'] and k not in named]
+            for h in self.busy(k + ' round'): checking.append(h); v['running'].append(Line('rounds', h, 'RUNNING', f'{h} holds the {k} round'))
+        v['unrecorded'] = [Line('helpers', k, 'UNRECORDED', k) for k, a in self.log['agents'].items() if a['line'] > self.bound['since'] and k not in known and k not in checking]
+        named = ' '.join(v['running']); v['running'] += [Line('helpers', k, 'RUNNING', f'helper {k} is still running') for k, a in self.log['agents'].items() if a['line'] > self.bound['since'] and k in known and k not in self.log['finished'] and k not in named]
+        need = [t['status'] for t in s.all("select status from tasks where run=? and required=1 and status<>'REPLACED'", i)]; v['progress'] = f'{need.count("DONE")} of {len(need)} required tasks joined'
         return v
+
+    def stands(self, t):
+        """The one word for where a task stands: its own, or that of its last attempt."""
+        a = self.s.one('select status from attempts where run=? and task=? order by no desc limit 1', self.id, t['id'])
+        return a['status'] if a and t['status'] == 'OPEN' else t['status']
+
+    def answer(self):
+        """What `status` says, and what its written copy says."""
+        v = self.view(); st = self.s.one('select status from runs where id=?', self.id)['status']
+        if st == 'OPEN' and v['done'] and not any(v[k] for k in ('ready', 'running', 'waiting', 'blocked', 'open', 'owed', 'unrecorded')): v['next'] = self.finish() or 'close'
+        if self.taken(): v['taken_over_by'] = self.taken()
+        return v
+
 
     def unmet(self, t, kind): return [e['needs'] for e in self.s.all("select e.needs,t.status from edges e join tasks t on t.run=e.run and t.id=e.needs where e.run=? and e.task=? and e.kind=?", self.id, t, kind) if e['status'] in ('OPEN', 'OUTDATED')]
 
@@ -433,19 +448,19 @@ def do(a):
                         s.event('compaction_owed', run=a.run, session=a.session, mark=m, found_by='SessionStart', status='JOINED', helper='', summary='before this run was opened', bytes_read=0, bytes_returned=0)
                 if old and s.one("select 1 from tasks where run=? and status in('OPEN','OUTDATED')", a.run): s.event('compaction_owed', run=a.run, session=a.session, mark=f"handover-{a.session}-{log['lines']}", found_by='open', status='OWED', helper='', summary='', bytes_read=0, bytes_returned=0)
             store.note('linked', a.session, dict(root=str(s.root))); s.backup()
-            with s.write(): export.write(s, a.run)
+            with s.write(): export.write(s, a.run, Run(s, a.session))
             others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
             return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks')
         r = Run(s, a.session)
-        if a.cmd == 'status': v = r.view(); return dict(v, **(dict(next=r.finish() or 'close') if v['done'] and not any(v[k] for k in ('ready', 'running', 'waiting', 'blocked', 'open', 'owed', 'unrecorded')) and r.s.one('select status from runs where id=?', r.id)['status'] == 'OPEN' else {}), **(dict(taken_over_by=r.taken()) if r.taken() else {}))
+        if a.cmd == 'status': return r.answer()
         if a.cmd == 'export':
-            with s.write(): return export.write(s, r.id)
+            with s.write(): return export.write(s, r.id, r)
         if a.cmd == 'plan': return dict(done='plan', **CMD['plan'](r, a))
         if a.cmd == 'return': a.found = check_files(r.root, a.check)  # may read many files, so not while others wait for the lock
         with s.write():
             r.live(a.cmd); drift = export.drift(s, r.id); out = CMD[a.cmd](r, a) or {}; seen = blocks.show(r, a.cmd, a, out)
             if seen: out['show'] = seen
-            try: export.write(s, r.id)  # under the same lock: of two commands the later one also writes last
+            try: export.write(s, r.id, r)  # under the same lock: of two commands the later one also writes last
             except (Refused, OSError) as e: out['export'] = f'NOT WRITTEN: {e}. The change itself is recorded, do not repeat it'
         if a.cmd == 'close': s.backup()
         if r.notes: out['read'] = r.notes
@@ -727,7 +742,7 @@ def parser():
     p = argparse.ArgumentParser(prog='run.py', allow_abbrev=False); p.add_argument('--cwd', default=os.getcwd()); p.add_argument('--session', default=os.environ.get('IA_SESSION') or os.environ.get('CLAUDE_CODE_SESSION_ID'))
     q = p.add_subparsers(dest='cmd', required=True)
     def add(n, *pos, **opt):
-        x = q.add_parser(n, allow_abbrev=False); x.add_argument('--session', default=argparse.SUPPRESS)
+        x = q.add_parser(n, allow_abbrev=False, help=COMMANDS[n], description=COMMANDS[n]); x.add_argument('--session', default=argparse.SUPPRESS)
         for y in pos: x.add_argument(y)
         for k, v in opt.items(): v = dict(dict(dest=k), **v); x.add_argument('--' + v.pop('flag', k.replace('_', '-')), **v)
         return x

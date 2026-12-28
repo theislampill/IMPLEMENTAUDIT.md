@@ -252,6 +252,32 @@ def c126_nonverdict(b):
     p = P(b, 'c126p'); p.open(); p.task('T1'); order = lambda: re.search(r'plan round \d+ of R1 version [0-9a-f]+', p.no('', 'round', 'PLAN', '--by', 'governor'))[0]; p.agent('p1', order(), done=True, says='FAIL: no checker'); p.ok('round', 'PLAN', '--by', 'p1'); p.task('T2'); p.agent('p2', order(), done=True, says='NONVERDICT: too little'); p.ok('round', 'PLAN', '--by', 'p2'); p.agent('w1', 'Do task T1', done=True); p.no('', 'start', 'T1', '--worker', 'w1')
 
 
+def c127_model(b):
+    """one model: every command, state and status line is in it, the database refuses a change that is not, a forged chain with one is broken, and status.json says what status says"""
+    sys.path.insert(0, str(flow.HERE)); import model, run, store
+    q = next(a for a in run.parser()._actions if getattr(a, 'choices', None) and 'open' in a.choices); assert set(q.choices) == set(model.COMMANDS), set(q.choices) ^ set(model.COMMANDS)
+    assert set(re.findall(r'create table (\w+)\([^;]*?check\(status in', store.SCHEMA)) == set(model.STATES) and '{' not in store.SCHEMA
+    for t, x in model.STATES.items():
+        for k, (say, to) in x.items(): assert say and set(to.split()) <= set(x), (t, k)
+    p = P(b, 'c127'); p.open(); p.task('T1'); p.task('T2', '--needs', 'T1'); p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1'); p.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a name is missing', '--source', 'review')
+    v = p.ok('status'); f = next((p.cwd / '.IMPLEMENTAUDIT' / 'runs').rglob('status.json')); j = json.loads(f.read_text('utf8')); at = {(e['bucket'], e['thing'], e['id'], e['state']) for e in j['entries']}
+    assert {('running', 'tasks', 'T1', 'RUNNING'), ('blocked', 'tasks', 'T2', 'OPEN'), ('open', 'items', 'F1', 'FINDING')} <= at and set(model.BUCKETS) <= set(v), at
+    for k in model.BUCKETS: assert v[k] == [e['text'] for e in j['entries'] if e['bucket'] == k], k
+    assert v['progress'] == j['progress'] == '0 of 2 required tasks joined' and j['last'] == json.loads(f.with_name('state.json').read_text('utf8'))['last']
+    s = store.Store(p.cwd)
+    try:
+        for kind, d in (('attempt_changed', dict(run='R1', task='T1', no=1, status='JOINED')), ('task_status', dict(run='R1', id='T1', status='OUTDATED')), ('run_status', dict(id='R1', status='UNFINISHED'))):
+            try:
+                with s.write(): s.event(kind, **d)
+            except store.Refused as e: assert 'do not go from' in str(e), e
+            else: raise AssertionError(kind)
+        s.verify()
+    finally: s.close()
+    con = sqlite3.connect(p.cwd / '.IMPLEMENTAUDIT' / 'run.db'); n, prev = con.execute('select seq,hash from events order by seq desc limit 1').fetchone(); d = json.dumps(dict(run='R1', task='T1', no=1, status='JOINED'))
+    con.execute('insert into events values(?,?,?,?,?,?)', (n + 1, 'x', 'attempt_changed', d, prev, store._hash(prev, n + 1, 'x', 'attempt_changed', d))); con.execute("update attempts set status='JOINED'"); con.commit(); con.close()
+    p.no('could never have been recorded', 'verify', code=2)
+
+
 def c114_text(b):
     """engine.md names every command of the program, no other one, and only options that exist"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run
