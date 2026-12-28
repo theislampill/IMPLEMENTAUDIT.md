@@ -1,0 +1,175 @@
+"""Commands for what stands around the tasks: instructions, findings, claims, reviews, jobs, permissions, outside effects, handover, plan.
+Same rule as run.py: every change is an event, and a refusal says what to do instead."""
+import datetime, hashlib, json, re
+import hostlog
+from basic import ident, member, names, now, text, when
+from store import Refused
+
+BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b', re.I)
+
+
+def quoted(r, q):
+    """The owner's own words, found in the app log. Returns the line."""
+    w = hostlog.plain(text(q, 'quote')).casefold()
+    if len(w) < 8: raise Refused(f'"{q}" is too short to be recognised, quote the whole sentence of the owner')
+    hit = [n for n, said in r.log['said'] if w in said.casefold()]
+    if not hit: raise Refused('the owner did not write that in this session. Quote the exact words')
+    return hit[-1]
+
+
+def c_item(r, a):
+    if a.kind == 'INSTRUCTION': quoted(r, a.source)
+    r.s.event('item_added', run=r.id, id=ident(a.id), kind=a.kind, detail=text(a.detail, 'detail'), source=text(a.source, 'source'), status='OPEN', outcome='', owner='', tracker='')
+
+
+def c_item_close(r, a):
+    x = r.s.one('select * from items where run=? and id=?', r.id, a.id)
+    if not x or x['status'] != 'OPEN': raise Refused(f'there is no open item {a.id}')
+    if a.status == 'DEFERRED' and not (a.owner and a.tracker): raise Refused('what is left for later needs --owner and --tracker')
+    if a.status == 'DECLINED' or x['kind'] == 'DECISION' and a.status == 'DONE':
+        if not a.quote: raise Refused('only the owner decides this: --quote with the owner\'s words')
+        quoted(r, a.quote)
+    if a.status == 'DEFERRED' and x['kind'] == 'INSTRUCTION':
+        if not a.quote: raise Refused('an instruction of the owner is put off only by the owner: --quote')
+        quoted(r, a.quote)
+    if a.status == 'DONE' and x['kind'] in ('INSTRUCTION', 'FINDING', 'RESIDUAL'):
+        if not a.task or r.task(a.task)['status'] != 'DONE': raise Refused('name the finished task that settles it: --task')
+    r.s.event('item_settled', run=r.id, id=a.id, status=a.status, outcome=text(a.outcome, 'outcome') + (f' [task {a.task}]' if a.task else '') + (f' [owner: {a.quote}]' if a.quote else ''), owner=a.owner or '', tracker=a.tracker or '')
+
+
+def c_claim(r, a): r.s.event('claim_added', run=r.id, id=ident(a.id), detail=text(a.detail, 'detail'), status='OPEN', task='', seen=0, total=0, truncated=0, reason='')
+
+
+def c_claim_close(r, a):
+    if not r.s.one("select 1 from claims where run=? and id=? and status='OPEN'", r.id, a.id): raise Refused(f'there is no open claim {a.id}')
+    if min(a.seen, a.total) < 0 or a.seen > a.total: raise Refused(f'{a.seen} of {a.total} is not possible')
+    if a.status in ('VERIFIED', 'PARTIAL') and (not a.task or r.task(a.task)['status'] != 'DONE'): raise Refused('name the finished task that shows it: --task')
+    if a.status == 'VERIFIED' and (a.seen != a.total or not a.total or a.truncated): raise Refused(f'{a.seen} of {a.total} looked at{", output cut off" if a.truncated else ""}: that is PARTIAL, not VERIFIED')
+    r.s.event('claim_settled', run=r.id, id=a.id, status=a.status, task=a.task or '', seen=a.seen, total=a.total, truncated=1 if a.truncated else 0, reason=text(a.reason, 'reason') if a.reason or a.status != 'VERIFIED' else '')
+
+
+def pin(r):
+    """The exact joined work that a review is about."""
+    rows = r.s.all("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", r.id)
+    return hashlib.sha256(json.dumps([tuple(x) for x in rows]).encode()).hexdigest()[:12]
+
+
+def round_order(r, kind):
+    n = r.s.one('select max(no) n from rounds where run=? and kind=?', r.id, kind)['n'] or 0
+    return n + 1, f'{kind.lower()} round {n + 1} of {r.id} version {pin(r)}'
+
+
+def c_round(r, a):
+    no, order = round_order(r, a.kind); p = pin(r)
+    old = r.s.one('select max from rounds where run=? and kind=? order by no desc limit 1', r.id, a.kind); limit = old['max'] if old else a.max or 3
+    if (a.max or 0) > limit:
+        if not a.quote: raise Refused(f'the limit was set to {limit}. Only the owner raises it: --quote')
+        quoted(r, a.quote); limit = a.max
+    if no > limit: raise Refused(f'{limit} rounds are used up. Ask the owner: another approach, or a higher limit with --max and --quote')
+    if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='FAIL'", r.id, a.kind, p): raise Refused('a reviewer said FAIL about exactly this version. Repair first, asking another reviewer does not remove it')
+    if a.by == 'governor': raise Refused(f'a fresh helper reviews. Its order contains: {order}')
+    who, said = r.who(a.by, order, r.bound['since'], '')
+    if who != 'HOST': raise Refused('the app log cannot be read, a review cannot be recorded')
+    v = re.match(r'\W*(PASS|FAIL)\b', said, re.I)
+    if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS or FAIL')
+    if v[1].upper() == 'PASS' and doubt(said) and not a.despite: raise Refused(f'the reviewer said PASS, but also: "{doubt(said)}". Clear it up, or explain it with --despite')
+    r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said + (f'\n[despite: {text(a.despite, "despite")}]' if a.despite else ''))
+    return dict(verdict=v[1].upper(), left=limit - no)
+
+
+def doubt(said):
+    """A sentence behind PASS that takes it back. A hint for the reader, never a verdict of its own."""
+    for line in re.split(r'(?<=[.!?])\s+|\n', re.sub(r'^\W*PASS\b', '', said, flags=re.I)):
+        if re.search(r'\b(no|zero|0|without|not a single) (test |check |case |criterion )?(failed|fails|failures?|errors?)\b', line, re.I): continue
+        if re.search(r'\b(FAIL(ED|S)?|(was|were|is|are|did|could|have|has|can) ?not (be )?(verif\w+|test\w*|check\w*|run|proven?|confirm\w*|look\w*|read|open\w*)|cannot (verify|test|check|run|prove|confirm|read|open)|untested|unverified|unproven|not (tested|verified|checked|proven|run))\b', line, re.I): return line.strip()[:160]
+    return ''
+
+
+def c_job(r, a):
+    r.task(a.task)
+    if BROAD.search(a.stop): raise Refused('that would also stop programs of others. Name the one process: its number or its task id')
+    until = when(a.until, 'until')
+    if until <= now(): raise Refused('--until lies in the past')
+    if a.look < 1: raise Refused('--look is the number of minutes between two looks')
+    if a.scarce and (not a.rehearsal or r.task(a.rehearsal)['status'] != 'DONE'): raise Refused('a job that uses up something scarce needs a finished small rehearsal: --rehearsal <task>')
+    r.s.event('job_started', run=r.id, id=ident(a.id), task=a.task, intent=text(a.intent, 'intent'), stop=text(a.stop, 'stop'), look=a.look, until=until, rehearsal=a.rehearsal or '', status='RUNNING', looked=now(), outcome='')
+
+
+def c_job_look(r, a):
+    if not r.s.one("select 1 from jobs where run=? and id=? and status='RUNNING'", r.id, a.id): raise Refused(f'there is no running job {a.id}')
+    x = dict(looked=now())
+    if a.until:
+        x['until'] = when(a.until, 'until')
+        if x['until'] <= now(): raise Refused('--until lies in the past')
+    r.s.event('job_changed', run=r.id, id=a.id, **x)
+
+
+def c_job_end(r, a):
+    if not r.s.one("select 1 from jobs where run=? and id=? and status='RUNNING'", r.id, a.id): raise Refused(f'there is no running job {a.id}')
+    r.s.event('job_changed', run=r.id, id=a.id, status=a.status, outcome=text(a.outcome, 'outcome'))
+
+
+def overdue(j):
+    t = datetime.datetime.fromisoformat(j['looked'].replace('Z', '+00:00')) + datetime.timedelta(minutes=j['look'])
+    return 'its time is over' if now() >= j['until'] else 'the next look is due' if now() >= t.strftime('%Y-%m-%dT%H:%M:%SZ') else ''
+
+
+def c_grant(r, a):
+    try:
+        if not re.fullmatch(r'\d{4}-\d\d-\d\d', a.until, re.A): raise ValueError
+        datetime.date.fromisoformat(a.until)
+    except ValueError: raise Refused(f'{a.until} is not a real date, use YYYY-MM-DD') from None
+    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=text(a.target, 'target'), place=text(a.place, 'place'), allowed=0 if a.forbid else 1, until=a.until, quote=a.quote, line=quoted(r, a.quote))
+
+
+def permitted(r, action, target, place):
+    today = datetime.date.today().isoformat(); g = r.s.all('select * from grants where run=? and action=? and target=? and place=? and until>=?', r.id, action, target, place, today)
+    if any(not x['allowed'] for x in g): raise Refused(f'{action} to {target} at {place} is forbidden')
+    if not g: raise Refused(f'there is no permission to {action} to {target} at {place}')
+    return [x['id'] for x in g]
+
+
+def c_may(r, a): return dict(allowed=permitted(r, a.action, a.target, a.place))
+
+
+def c_effect(r, a):
+    g = r.s.one('select * from grants where run=? and id=?', r.id, a.grant)
+    if not g: raise Refused(f'there is no grant {a.grant}')
+    permitted(r, g['action'], g['target'], g['place'])
+    open_ = r.s.one("select e.id,e.status from effects e join grants x on x.run=e.run and x.id=e.grant_id where e.run=? and e.action=? and e.target=? and x.place=? and e.status in('INTENT','UNKNOWN')", r.id, g['action'], g['target'], g['place'])
+    if open_: raise Refused(f'{open_["id"]} is still {open_["status"]}: look whether it happened and settle it first, never repeat blindly')
+    r.s.event('effect_intended', run=r.id, id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=text(a.before, 'before'), after='', status='INTENT', witness='')
+
+
+def c_effect_end(r, a):
+    if not r.s.one("select 1 from effects where run=? and id=? and status in('INTENT','UNKNOWN')", r.id, a.id): raise Refused(f'there is no open effect {a.id}')
+    if a.status != 'UNKNOWN':
+        if not (a.after and a.witness): raise Refused('say what is there now (--after) and name the saved proof (--witness file). If you do not know: --status UNKNOWN')
+        p = member(r.root, a.witness); a.witness = f'{a.witness} sha256:{hashlib.sha256(p.read_bytes()).hexdigest()}'
+    r.s.event('effect_settled', run=r.id, id=a.id, status=a.status, after=text(a.after, 'after') if a.after else '', witness=a.witness or '')
+
+
+def c_handoff(r, a):
+    v = r.view()
+    if v['ready'] or v['unrecorded'] or v['owed']: raise Refused('a handover is no way out of work that can go on now: ' + '; '.join(v['ready'] + v['unrecorded'] + v['owed']))
+    n = r.s.one('select max(no) n from handoffs where run=?', r.id)['n'] or 0; state = r.s.one('select hash from events order by seq desc limit 1')['hash']
+    r.s.event('handed_over', run=r.id, no=n + 1, session=r.bound['session'], state=state, reason=text(a.reason, 'reason'))
+    return dict(run=r.id, state=state, open={k: v[k] for k in ('running', 'waiting', 'blocked', 'open') if v[k]}, next=f'in the new session: open {r.id} --title "{r.id}" --state {state}. Its first step is audit-state')
+
+
+def c_plan(r, a):
+    """Shape of the open work. Nothing is guessed: without times the length in minutes is unknown."""
+    T = {t['id']: t for t in r.s.all("select * from tasks where run=? and status in('OPEN','OUTDATED')", r.id)}
+    need = {t: set() for t in T}
+    for e in r.s.all("select task,needs from edges where run=? and kind in('needs','effect')", r.id):
+        if e['task'] in T and e['needs'] in T: need[e['task']].add(e['needs'])
+    for t in T.values():
+        if t['parent'] in T: need[t['parent']].add(t['id'])
+    best = {}
+    def chain(t, w):
+        if (t, w) not in best: best[t, w] = max(([*chain(n, w), t] for n in need[t]), key=lambda c: sum(T[x]['minutes'] if w else 1 for x in c), default=[t])
+        return best[t, w]
+    longest = max((chain(t, False) for t in T), key=len, default=[]); timed = bool(T) and all(t['minutes'] for t in T.values())
+    slow = max((chain(t, True) for t in T), key=lambda c: sum(T[x]['minutes'] for x in c), default=[]) if timed else []
+    total = sum(t['minutes'] for t in T.values()); path = sum(T[x]['minutes'] for x in slow); v = r.view()
+    return dict(open=len(T), longest_chain=longest, minutes=dict(all_work=total, longest_chain=path, chain=slow, at_least=round(path / total, 2)) if timed else 'unknown', room=v['room'], ready=v['ready'], waiting=v['waiting'])

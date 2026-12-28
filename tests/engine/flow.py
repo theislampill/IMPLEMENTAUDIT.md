@@ -1,7 +1,7 @@
 """The conditions of JOINT.md section C with made-up app logs. Real commands and hooks, each as its own process.
 usage: python -X utf8 tests/flow.py SCRATCH [name ...]"""
 import concurrent.futures, json, os, pathlib, shutil, sqlite3, subprocess, sys, time, traceback, uuid
-HERE = pathlib.Path(__file__).resolve().parent.parent
+HERE = pathlib.Path(__file__).resolve().parents[2] / 'skills/implementaudit/scripts/engine'
 
 
 class P:
@@ -55,7 +55,7 @@ class P:
 
     def open(self, run='R1'): return self.ok('open', run, '--title', 'the trial', '--log', str(self.log))
 
-    def task(self, i, *a): return self.ok('task', i, '--title', 'work on ' + i, '--target', i + '.txt', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', *a)
+    def task(self, i, *a): return self.ok('task', i, '--title', 'work on ' + i, '--target', i + '.txt', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', *([] if '--writes' in a or '--reads-only' in a else ['--writes', i + '.txt']), *a)
 
     def work(self, i, aid, check='test -f README', file=None):
         self.agent(aid, f'Do task {i}: write the file'); self.ok('start', i, '--worker', aid); self.end(aid)
@@ -63,15 +63,25 @@ class P:
 
     def finish(self, i, aid, **k): self.work(i, aid, **k); self.ok('accept', i, '--by', 'governor', '--reason', 'read it, the content is right'); self.ok('join', i)
 
+    def review(self, aid, says='PASS, looked at every file', kind='AUDIT', *a):
+        import re; r = self.raw('close') if kind == 'AUDIT' else None
+        order = re.search(r'contains "([^"]+)"', r.stderr)[1] if r and 'contains "' in r.stderr else kind.lower() + ' round'
+        self.agent(aid, order, done=True, says=says); return order
+
     @property
     def db(self): return self.cwd / '.IMPLEMENTAUDIT' / 'run.db'
+
+
+def link(real, name):
+    if os.name == 'nt': subprocess.run(['cmd', '/c', 'mklink', '/J', str(name), str(real)], check=True, capture_output=True)
+    else: name.symlink_to(real, target_is_directory=True)
 
 
 def c01_flow(b):
     """1, 3, 12: three tasks, a rejection, a loss, a replacement, admission, lazy stop, close"""
     p = P(b, 'c01'); p.open()
-    p.no('--checker is missing', 'task', 'T0', '--title', 'a thing', '--target', 'x.txt', '--consumer', 'owner', '--capacity', 'one')
-    p.no('says nothing', 'task', 'T0', '--title', 'a thing', '--target', 'x.txt', '--checker', 'TODO', '--consumer', 'owner', '--capacity', 'one')
+    p.no('--checker is missing', 'task', 'T0', '--title', 'a thing', '--target', 'x.txt', '--consumer', 'owner', '--capacity', 'one', '--goal', 'the trial', '--reads-only')
+    p.no('says nothing', 'task', 'T0', '--title', 'a thing', '--target', 'x.txt', '--checker', 'TODO', '--consumer', 'owner', '--capacity', 'one', '--goal', 'the trial', '--reads-only')
     p.task('T1'); p.task('T2'); p.task('T3', '--needs', 'T1', 'T2'); p.blocked('T1: start')
     p.no('needs T1', 'start', 'T3', '--worker', 'governor')
     p.work('T1', 'a1'); p.no('own work', 'accept', 'T1', '--by', 'a1', '--reason', 'looks right to me'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'the second line is wrong'); p.blocked('T1: try again')
@@ -82,12 +92,12 @@ def c01_flow(b):
     p.ok('replace', 'T2', '--into', 'T4', 'T5', 'T9', '--reason', 'one file per task', '--by', 'k1')
     v = p.ok('status'); assert any('T3: needs' in x and 'T4' in x for x in v['blocked']), v
     p.no('is REPLACED', 'start', 'T2', '--worker', 'governor'); p.no('only out of an open Andon', 'replace', 'T3', '--into', 'T4', '--reason', 'better plan', '--by', 'k1')
-    p.no('was replaced', 'task', 'T6', '--title', 'late one', '--target', 'x.txt', '--checker', 'read it', '--consumer', 'owner', '--capacity', 'one', '--needs', 'T2')
+    p.no('was replaced', 'task', 'T6', '--title', 'late one', '--target', 'x.txt', '--checker', 'read it', '--consumer', 'owner', '--capacity', 'one', '--goal', 'the trial', '--reads-only', '--needs', 'T2')
     p.work('T4', 'a4'); p.agent('n4', 'check T4', done=True, says='FAIL: half of it'); p.no('said FAIL about this attempt', 'accept', 'T4', '--by', 'governor', '--reason', 'I think it is fine'); p.ok('reject', 'T4', '--by', 'n4', '--reason', 'half of it'); p.finish('T4', 'a4b'); p.finish('T9', 'a9'); p.finish('T5', 'a5')
     v = p.ok('status'); assert any('AN1' in x for x in v['ready']), v
     p.ok('andon-close', 'AN1', '--outcome', 'T4 and T5 took over')
     v = p.ok('status'); assert any(x.startswith('T3: start') for x in v['ready']), v
-    p.no('stays open', 'close'); p.finish('T3', 'a6'); p.blocked('close'); p.ok('close'); p.free(); p.ok('verify')
+    p.no('stays open', 'close'); p.finish('T3', 'a6'); p.blocked('close'); p.no('last independent review', 'close'); p.review('rv'); p.ok('round', 'AUDIT', '--by', 'rv'); p.ok('close'); p.free(); p.ok('verify')
 
 
 def c02_compaction(b):
@@ -159,7 +169,7 @@ def c06_broken(b):
 
 def c07_tamper(b):
     """8: direct edits in the database and in the export"""
-    for k, q in enumerate(("update tasks set status='DONE'", "insert into grants values('R1','g','push','origin',1,'2099-01-01')", "drop trigger events_no_change; update events set data='{}' where seq=3", "drop trigger events_no_delete; delete from events where seq=(select max(seq) from events)")):
+    for k, q in enumerate(("update tasks set status='DONE'", "insert into grants values('R1','g','push','origin',1,'2099-01-01','x','x',1)", "drop trigger events_no_change; update events set data='{}' where seq=3", "drop trigger events_no_delete; delete from events where seq=(select max(seq) from events)")):
         p = P(b, f'c07-{k}'); p.open(); p.task('T1'); p.task('T2'); con = sqlite3.connect(p.db); con.executescript(q); con.close(); p.blocked('cannot check'); p.no('', 'verify', code=2)
         r = p.raw('close'); assert r.returncode, r.stdout
     p = P(b, 'c07-d'); p.open(); p.task('T1'); con = sqlite3.connect(p.db); con.execute('drop trigger events_no_change'); con.close(); p.no('protection', 'verify', code=2)
@@ -170,11 +180,12 @@ def c07_tamper(b):
 
 def c08_grants(b):
     """9: closed fields"""
-    p = P(b, 'c08'); p.open(); p.no('no permission', 'may', 'push', '--target', 'origin')
-    p.no('not a real date', 'grant', 'G1', '--action', 'commit', '--target', 'main', '--until', '2026-99-99'); [p.no('not a real date', 'grant', 'G1', '--action', 'commit', '--target', 'main', '--until', d) for d in ('2026-W01-1', '20260101', '2026-1-1')]; p.no('invalid choice', 'grant', 'G1', '--action', 'commit but do not push', '--target', 'main', '--until', '2099-01-01', code=2)
-    p.ok('grant', 'G1', '--action', 'commit', '--target', 'main', '--until', '2099-01-01'); p.ok('may', 'commit', '--target', 'main'); p.no('no permission', 'may', 'push', '--target', 'main'); p.no('no permission', 'may', 'commit', '--target', 'release')
-    p.ok('grant', 'G2', '--action', 'push', '--target', 'main', '--until', '2099-01-01'); p.ok('grant', 'G3', '--action', 'push', '--target', 'main', '--until', '2099-01-01', '--forbid'); p.no('forbidden', 'may', 'push', '--target', 'main')
-    p.ok('grant', 'G4', '--action', 'tag', '--target', 'v1', '--until', '2020-01-01'); p.no('no permission', 'may', 'tag', '--target', 'v1')
+    p = P(b, 'c08'); p.open(); q = ('--place', 'github.com/o/r', '--quote', 'you may do this for me'); p.owner('Yes, you may do this for me.'); at = q[:2]; p.no('no permission', 'may', 'push', '--target', 'origin', *at)
+    p.no('not a real date', 'grant', 'G1', '--action', 'commit', '--target', 'main', '--until', '2026-99-99', *q); [p.no('not a real date', 'grant', 'G1', '--action', 'commit', '--target', 'main', '--until', d, *q) for d in ('2026-W01-1', '20260101', '2026-1-1')]; p.no('invalid choice', 'grant', 'G1', '--action', 'commit but do not push', '--target', 'main', '--until', '2099-01-01', *q, code=2)
+    p.ok('grant', 'G1', '--action', 'commit', '--target', 'main', '--until', '2099-01-01', *q); p.ok('may', 'commit', '--target', 'main', *at); p.no('no permission', 'may', 'push', '--target', 'main', *at); p.no('no permission', 'may', 'commit', '--target', 'release', *at)
+    p.ok('grant', 'G2', '--action', 'push', '--target', 'main', '--until', '2099-01-01', *q); p.ok('grant', 'G3', '--action', 'push', '--target', 'main', '--until', '2099-01-01', *q, '--forbid'); p.no('forbidden', 'may', 'push', '--target', 'main', *at)
+    p.ok('grant', 'G4', '--action', 'tag', '--target', 'v1', '--until', '2020-01-01', *q); p.no('no permission', 'may', 'tag', '--target', 'v1', *at)
+    p.no('no permission', 'may', 'commit', '--target', 'main', '--place', 'gitlab.com/o/r'); p.no('did not write that', 'grant', 'G9', '--action', 'merge', '--target', 'main', '--until', '2099-01-01', *at, '--quote', 'you may merge everything')
 
 
 def c09_changed_check(b):
@@ -208,7 +219,7 @@ def c20_handover(b):
     p = P(b, 'c20'); p.open(); p.task('T1'); q = P(b, 'c20', sid='S9'); q.no('not the log', 'open', 'R1', '--title', 'the trial', '--log', str(p.log)); q.open(); q.blocked('audit-state'); q.agent('s1', 'audit-state for R1', done=True, says='T1 is open, start it'); q.ok('resume', '--helper', 's1'); q.blocked('T1: start')
     q.owner('pause'); q.owner('what is open?'); q.free('paused by the owner'); q.free('not finished'); q.no('paused', 'start', 'T1', '--worker', 'governor'); q.ok('continue'); q.blocked('T1: start'); r = subprocess.run([sys.executable, '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(q.cwd), 'status', '--session', 'S9'], capture_output=True, text=True, env=q.env); assert r.returncode == 0 and '"ready"' in r.stdout, r.stderr
     t = q.hook('SessionStart', source='compact')['hookSpecificOutput']['additionalContext']; cmd = t.split('`')[1]; r = subprocess.run(cmd.replace('python ', f'"{sys.executable}" ', 1), shell=True, cwd=q.cwd, capture_output=True, text=True, env=q.env); assert r.returncode == 0 and '"ready"' in r.stdout, cmd + r.stderr
-    p2 = P(b, 'c20w'); p2.open(); p2.task('T1'); p2.ok('andon', 'A1', '--task', 'T1', '--class', 'no login', '--detail', 'the account is missing'); p2.ok('wait', 'B1', '--kind', 'BLOCKER', '--task', 'T1', '--detail', 'no login'); p2.no('still open', 'andon-close', 'A1', '--outcome', 'gave up on it')
+    p2 = P(b, 'c20w'); p2.open(); p2.task('T1'); p2.ok('andon', 'A1', '--task', 'T1', '--class', 'no login', '--detail', 'the account is missing'); p2.ok('wait', 'B1', '--kind', 'BLOCKER', '--probe', '2099-01-01T00:00:00Z', '--task', 'T1', '--detail', 'no login'); p2.no('still open', 'andon-close', 'A1', '--outcome', 'gave up on it')
 
 
 def c10_ordinary(b):
@@ -235,7 +246,7 @@ def c12_kill(b):
     """7: writers killed while writing, parallel writers"""
     p = P(b, 'c12'); p.open(); p.env['IA_WAIT'] = '20'; done = 0
     for n in range(12):
-        a = [sys.executable, '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(p.cwd), '--session', 'S1', 'task', f'K{n}', '--title', 'work', '--target', 'a file', '--checker', 'read it', '--consumer', 'owner', '--capacity', 'one']
+        a = [sys.executable, '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(p.cwd), '--session', 'S1', 'task', f'K{n}', '--title', 'work', '--target', 'a file', '--checker', 'read it', '--consumer', 'owner', '--capacity', 'one', '--goal', 'the trial', '--reads-only']
         x = subprocess.Popen(a, env=p.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(0.04 + n * 0.02); x.kill(); x.wait()
     p.ok('verify')
     with concurrent.futures.ThreadPoolExecutor(6) as e: list(e.map(lambda n: p.task(f'W{n}'), range(18)))
@@ -248,24 +259,28 @@ def c13_other_system(b):
 
 
 def c14_place(b):
-    """both places for the file"""
-    p = P(b, 'c14'); p.env['IA_PLACE'] = 'outside'; p.open(); p.task('T1'); p.blocked('T1: start'); assert not p.db.exists() and list((p.base / 'data/stores').rglob('run.db'))
+    """the database is a real file in the project, never behind a link"""
+    p = P(b, 'c14'); p.open(); p.task('T1'); assert p.db.is_file(); real = p.base / 'elsewhere'; (p.cwd / '.IMPLEMENTAUDIT').rename(real)
+    link(real, p.cwd / '.IMPLEMENTAUDIT'); p.no('is a link', 'verify', code=2)
 
 
 def c15_waits(b):
     """a question holds one task, not the others; a blocker needs an Andon"""
-    p = P(b, 'c15'); p.open(); p.task('T1'); p.task('T2'); p.ok('wait', 'Q1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); p.blocked('T2: start'); p.no('open Andon', 'wait', 'B1', '--kind', 'BLOCKER', '--task', 'T2', '--detail', 'no login')
+    p = P(b, 'c15'); p.open(); p.task('T1'); p.task('T2'); p.ok('wait', 'Q1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); p.blocked('T2: start'); p.no('open Andon', 'wait', 'B1', '--kind', 'BLOCKER', '--probe', '2099-01-01T00:00:00Z', '--task', 'T2', '--detail', 'no login')
     p.finish('T2', 'a1'); p.free('which colour'); p.no('waiting', 'close'); p.ok('wait-close', 'Q1'); p.blocked('T1: start')
 
 
-def one(name, base):
+def one(f, base):
     t = time.time()
-    try: globals()[name](base); return name, 'PASS', '', time.time() - t
-    except Exception as e: return name, 'FAIL', f'{type(e).__name__}: {e}\n    at line {traceback.extract_tb(e.__traceback__)[1].lineno}', time.time() - t
+    try: f(base); return f, 'PASS', '', time.time() - t
+    except Exception as e: return f, 'FAIL', f'{type(e).__name__}: {e}\n    at line {traceback.extract_tb(e.__traceback__)[1].lineno}', time.time() - t
 
 
-if __name__ == '__main__':
-    base = pathlib.Path(sys.argv[1]).resolve() / f'flow-{os.getpid()}'; base.mkdir(parents=True); names = sys.argv[2:] or [n for n in list(globals()) if n[:1] == 'c' and n[1:3].isdigit()]; bad = 0
+def main(cases):
+    base = pathlib.Path(sys.argv[1]).resolve() / f'engine-{os.getpid()}'; base.mkdir(parents=True); todo = [f for n, f in cases.items() if not sys.argv[2:] or n in sys.argv[2:]]; bad = 0
     with concurrent.futures.ThreadPoolExecutor(6) as e:
-        for n, r, why, sec in e.map(lambda n: one(n, base), names): bad += r != 'PASS'; print(f'{r} {n} {sec:.1f}s {globals()[n].__doc__.strip()}{chr(10) + "    " + why[:900] if why else ""}')
-    shutil.rmtree(base, ignore_errors=True); print(f'{len(names) - bad} of {len(names)} pass on {sys.platform}'); sys.exit(bool(bad))
+        for f, r, why, sec in e.map(lambda f: one(f, base), todo): bad += r != 'PASS'; print(f'{r} {f.__name__} {sec:.1f}s {f.__doc__.strip()}{chr(10) + "    " + why[:900] if why else ""}')
+    shutil.rmtree(base, ignore_errors=True); print(f'{len(todo) - bad} of {len(todo)} pass on {sys.platform}'); sys.exit(bool(bad or not todo))
+
+
+if __name__ == '__main__': main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

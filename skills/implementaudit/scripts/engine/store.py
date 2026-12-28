@@ -22,7 +22,7 @@ create table sessions(session text primary key, host text not null check(host in
 create table helpers(run text not null references runs(id), id text not null, purpose text not null check(purpose in('CHECK','AUDIT_STATE','AUDIT_ASSESS','AUDIT_IMPLEMENT','AUDIT_ANDON','SIDE')), reason text not null, task text not null, andon text not null, primary key(run,id)) strict;
 create table tasks(run text not null references runs(id), id text not null, title text not null, required integer not null check(required in(0,1)),
   target text not null, checker text not null, consumer text not null, capacity text not null,
-  status text not null check(status in('OPEN','DONE','OUTDATED','REPLACED')), reason text not null, parent text, goal text not null, minutes integer not null, budget integer not null check(budget>0),
+  status text not null check(status in('OPEN','DONE','OUTDATED','REPLACED')), reason text not null, parent text, goal text not null, minutes integer not null, budget integer not null check(budget>0), mark integer not null,
   primary key(run,id), foreign key(run,parent) references tasks(run,id)) strict;
 create table writes(run text not null, task text not null, path text not null, primary key(run,task,path), foreign key(run,task) references tasks(run,id)) strict;
 create table criteria(run text not null, task text not null, id text not null, detail text not null, primary key(run,task,id), foreign key(run,task) references tasks(run,id)) strict;

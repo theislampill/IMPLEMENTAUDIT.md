@@ -85,8 +85,9 @@ def decide(r):
     notes = ([f'{drift} did not match the database and was written again'] if drift else []) + (['The app log could not be read: helpers and an owner pause are UNVERIFIED (the owner can interrupt with Esc)'] if v['log'] != 'known' else [])
     if v['owed'] and reading: v['running'].append(f'audit-state helper {reading[-1]} is reading the state; join its answer when it returns'); v['unrecorded'] = [k for k in v['unrecorded'] if k not in reading]
     elif v['owed']: why.append('A compaction or a takeover needs its audit-state: ' + audit(r, RUN))
-    if v['unrecorded']: why.append('Helpers without a record: ' + ', '.join(v['unrecorded']) + f'. Record each: {RUN} start, or {RUN} helper <id> --purpose CHECK|AUDIT_STATE|SIDE --reason ...')
+    if v['unrecorded']: why.append('Helpers without a record: ' + ', '.join(v['unrecorded']) + f'. Record each: {RUN} start, or {RUN} helper <id> --purpose CHECK|AUDIT_ASSESS|AUDIT_IMPLEMENT|AUDIT_ANDON|SIDE --reason ...')
     if v['ready']: why.append('Ready work: ' + ' | '.join(v['ready']))
+    if v['open'] and not v['running'] and not v['waiting'] and not v['blocked']: why.append('Still open: ' + ' | '.join(v['open']))
     if not why and not v['running'] and not v['waiting']:
         why.append('Nothing runs and nothing can start: ' + ' | '.join(v['blocked']) if v['blocked'] else f'All required tasks are done. Finish with {RUN} close' if v['done'] else 'The run has no tasks yet')
     if why: return dict(decision='block', reason=f'Run {r.id} is not finished. ' + ' || '.join(why + notes) + '. If the owner wants a stop now, the owner writes: pause')
