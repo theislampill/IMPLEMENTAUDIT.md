@@ -210,8 +210,8 @@ class Run:
         return bad
 
     def again(self, t):
-        """The one rule for finished work whose ground moved: what moved, whether a fresh check can settle it, the order for that check, and who still works on it."""
-        at = self.s.one("select * from attempts where run=? and task=? and status='JOINED' order by no desc limit 1", self.id, t); m = self.moved(t, at['no']) if at else []
+        """The one rule for returned or finished work whose ground moved: what moved, whether a fresh check can settle it, the order for that check, and who still works on it."""
+        at = self.s.one("select * from attempts where run=? and task=? and status in('RETURNED','JOINED') order by no desc limit 1", self.id, t); m = self.moved(t, at['no']) if at else []
         if not m: return m, False, f'check {t}', []
         see = hashlib.sha256()
         for e, w in m:
@@ -223,12 +223,12 @@ class Run:
 
     def recheck(self, t, why):
         """Where a task stands that has to be checked again: the list it belongs to and the words for it."""
-        m, can, order, hold = self.again(t); why = ', '.join([*([why] if why else []), *(w for _, w in m)])
+        m, can, order, hold = self.again(t); why = ', '.join([*([why] if why else []), *(w for _, w in m)]); back = self.s.one("select 1 from attempts where run=? and task=? and status='RETURNED'", self.id, t)
         if hold: return 'blocked', f'{t}: {why}, but {hold[0]}. Checked again after that'
-        if m and not can: return 'ready', f'{t}: {why}. Its own result is another one now: reopen it'
+        if m and not can: return 'ready', f'{t}: {why}. Its own result is another one now: ' + ('reject it, then a new attempt' if back else 'reopen it')
         b = self.busy(order, 0)
         if b: return 'running', f'{t}: {b[-1]} checks it again'
-        return 'ready', f'{t}: {why}. Have it checked again: a fresh helper whose order contains "{order}", then confirm. Or reopen it'
+        return 'ready', f'{t}: {why}. Have it checked again: a fresh helper whose order contains "{order}", then ' + ('accept' if back else 'confirm. Or reopen it')
 
     def tired(self, t):
         """Two attempts failed since somebody looked for the cause: a helper for the audit-andon of this task has answered."""
@@ -291,6 +291,7 @@ class Run:
             elif st == 'RUNNING' and a['worker'] != 'governor' and self.log['known'] and a['worker'] not in self.log['agents']: item = ('ready', f"{t['id']}: helper {a['worker']} is not in this session, record its return or its loss")
             elif st == 'RUNNING': item = ('running' if a['worker'] != 'governor' else 'ready', f"{t['id']}: attempt {a['no']} by {a['worker']} is under way")
             elif st == 'RETURNED' and self.busy('check ' + t['id'], self.after(a['line'], a['session'])): checking += self.busy('check ' + t['id'], self.after(a['line'], a['session'])); item = ('running', f"{t['id']}: {checking[-1]} is checking attempt {a['no']}")
+            elif st == 'RETURNED' and not wait and self.again(t['id'])[0]: item = self.recheck(t['id'], '')
             elif st == 'RETURNED' and not wait: item = ('ready', f"{t['id']}: check the return of attempt {a['no']}: {self.order(t['id'])}")
             elif st == 'ACCEPTED' and need + last: item = ('blocked', f"{t['id']}: is accepted, its last step waits for {', '.join(need + last)}")
             elif st == 'ACCEPTED' and wait and not (wait['probe'] and now() >= wait['probe']): item = ('waiting', f"{t['id']}: is accepted, then {wait['kind']} {wait['detail']}")
@@ -590,14 +591,15 @@ def c_accept(r, a):
     at = r.attempt(a.id, ('RETURNED',))
     if a.by == at['worker']: raise Refused('nobody accepts their own work')
     if at['exit_code'] not in ('0', 'none'): raise Refused(f'{a.id}: its check ended with {at["exit_code"]}. That is no pass, reject the attempt')
-    who, said = r.who(a.by, 'check ' + a.id, r.after(at['line'], at['session']), 'PASS')
+    moved, can, order, hold = r.again(a.id)
+    if moved and (hold or not can or a.by == 'governor' or order not in r.log['agents'].get(a.by, {}).get('text', '')): raise Refused('CHANGED since the return: ' + r.recheck(a.id, '')[1])
+    who, said = r.who(a.by, order, r.after(at['line'], at['session']), 'PASS')
     if r.noes(a.id): raise Refused('; '.join(r.noes(a.id)))
-    bad = r.stale(a.id, at['no'])
-    if bad: raise Refused('CHANGED since the return: ' + ', '.join(bad))
     if at['asked_model'] and not all(at['asked_model'].casefold() in m.casefold() for m in at['model'].split(', ')):
         begun = r.s.seqs('attempt_started', run=r.id, task=a.id, no=at['no'])[-1]; about = [n['id'] for n in r.s.all('select id,class from andon where run=? and task=?', r.id, a.id) if 'model' in n['class'].casefold()]
         if not any(q > begun for n in about for q in r.s.seqs('andon_opened', run=r.id, id=n)): raise Refused(f'{a.id} was to be done by {at["asked_model"]}, the app says {at["model"]}. Open an Andon with --class model for this attempt first')
     judge(r, a, at, said)
+    for e, _ in moved: r.s.event('evidence_renewed', run=r.id, task=a.id, no=at['no'], path=e['path'], sha256=digest(r.root, e['path']))
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='ACCEPTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason, despite='')
     return dict(checker_identity=who)
 

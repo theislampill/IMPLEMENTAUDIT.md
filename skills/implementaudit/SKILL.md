@@ -249,7 +249,7 @@ Required helper/template anchors:
   or lesson, before you rely on it
 - `scripts/check-release.py`: a push, a package, a commit text, what is public
 - `templates/PROTOCOL.md`: how a phase is worked, Andon and final audit
-- `templates/phase-goal.txt`, `templates/THINKING.md`
+- `templates/phase-goal.txt`, `templates/THINKING.md`, `templates/context.md`
 - `templates/final-report.md`
 - `templates/read-only-plan.md`
 - `.IMPLEMENTAUDIT/runs/<run>/`

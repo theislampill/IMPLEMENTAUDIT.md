@@ -386,6 +386,20 @@ def c137_modules(b):
     p.task('T3'); w = p.work('T3', 'a3', check='python -m later.on out.txt')['watched']; assert w == ['T3.txt', 'later.on', 'out.txt'], w
 
 
+def c138_ground_moved(b):
+    """10: another task changes a file that a returned check runs: status names the order that settles it, that check is taken, no other one; a changed result needs a new attempt"""
+    p = P(b, 'c138'); p.open(); p.file('lib.py', 'A=1\n'); p.task('T1'); p.task('T2', '--writes', 'lib.py'); p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1'); p.agent('a2', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a2'); p.end('a1')
+    p.ok('return', 'T1', '--result', 'written', '--check', 'python lib.py', '--file', p.file('T1.txt')); p.file('lib.py', 'A=2\n')
+    p.agent('k1', 'check T1', done=True); p.no('T2 works on lib.py', 'accept', 'T1', '--by', 'k1', '--reason', 'it passed'); assert any('T2 works on lib.py' in x for x in p.ok('status')['blocked']), p.ok('status')
+    p.end('a2'); p.ok('return', 'T2', '--result', 'written', '--check', 'read it', '--file', 'lib.py'); p.agent('k2', 'check T2', done=True); p.ok('accept', 'T2', '--by', 'k2', '--reason', 'it passed'); p.ok('join', 'T2')
+    line = [x for x in p.ok('status')['ready'] if x.startswith('T1: ')][0]; order = re.search(r'"(check T1 version [0-9a-f]{12})"', line)[1]; assert 'then accept' in line, line
+    for who in ('k1', 'governor'): p.no(order, 'accept', 'T1', '--by', who, '--reason', 'it passed')
+    p.agent('k3', order, done=True); p.file('lib.py', 'A=3\n'); p.no('lib.py changed', 'accept', 'T1', '--by', 'k3', '--reason', 'it passed'); p.file('lib.py', 'A=2\n')
+    p.ok('accept', 'T1', '--by', 'k3', '--reason', 'it passed'); p.ok('join', 'T1')
+    p.task('T3'); p.agent('a3', 'Do task T3'); p.ok('start', 'T3', '--worker', 'a3'); p.end('a3'); p.ok('return', 'T3', '--result', 'written', '--check', 'read it', '--file', p.file('T3.txt')); p.file('T3.txt', 'other'); p.agent('k4', 'check T3', done=True)
+    p.no('reject it, then a new attempt', 'accept', 'T3', '--by', 'k4', '--reason', 'it passed'); assert any('reject it' in x for x in p.ok('status')['ready'])
+
+
 def c136_old_runs(b):
     """unfinished runs of 0.4.0: start, status and open name them and leave every byte alone; finished ones, links and our own runs are not named; with a record of this version the start is silent"""
     p = P(b, 'c136'); d = p.cwd / '.IMPLEMENTAUDIT/runs'; page = lambda st: f'# IMPLEMENTAUDIT State\n\n| Field | Value |\n|---|---|\n| Status | {st} |\n'
