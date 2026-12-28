@@ -42,4 +42,4 @@ Prefer what the app logged over what a helper says of itself. If they differ, cl
 ## Where it lives
 The record is local to the project and one writer at a time appends to it. `.IMPLEMENTAUDIT/host-notes.md` is local context, not authority; rules for everybody go through `AGENTS_UPDATE_DECISION`. The hooks read only the log of their own session that the app names, on this computer, and send nothing anywhere.
 
-A run of version 0.4.0 or older (files `STATE.md` and `ROADMAP.md`, refs under `refs/implementaudit/`) is history. Leave it as it is. Read it as evidence, and carry what is still open into a new run.
+A run of version 0.4.0 or older (files `STATE.md` and `ROADMAP.md`, refs under `refs/implementaudit/`) is history. Leave it as it is. Read it as evidence, and carry what is still open into a new run that names the old one in its title. Finished parts get a fresh look at their evidence before they are recorded as done; open ones become tasks. The start of a session, `status` and `open` name such runs as long as this version has no record of its own here.

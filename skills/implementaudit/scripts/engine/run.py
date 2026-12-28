@@ -490,7 +490,7 @@ def do(a):
             store.note('linked', a.session, dict(root=str(s.root))); s.backup()
             with s.write(): export.write(s, a.run, Run(s, a.session))
             others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
-            return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks')
+            return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', next='a taken over run needs its audit-state first, see status' if old else 'add tasks', **({'older_runs': o} if not old and (o := store.older(a.cwd or os.getcwd())) else {}))
         r = Run(s, a.session)
         if a.cmd == 'status': v = r.answer(); del v['tasks']; n = len(v['done']) - 20; v['done'] = [*([f'{n} earlier ones, see state.json'] if n > 0 else []), *v['done'][-20:]]; b = store.board(s.root); return dict(v, board=b) if b else v  # what is read at every step stays small, however long the history
         if a.cmd == 'export':
@@ -822,7 +822,7 @@ def main(argv=None):
         if out.get('refused'): print('REFUSED:', out['refused'], file=sys.stderr); return 1  # recorded as a rejected attempt, and no success
         return 0
     except Refused as e: print('REFUSED:', e, file=sys.stderr); return 1
-    except FileNotFoundError: print('REFUSED: this project has no run. First: run.py open', file=sys.stderr); return 1
+    except FileNotFoundError: print(' '.join(filter(None, ('REFUSED: this project has no run. First: run.py open.', store.older(a.cwd or os.getcwd())))), file=sys.stderr); return 1
     except Broken as e: print('CANNOT CHECK:', e, file=sys.stderr); return 2
 
 

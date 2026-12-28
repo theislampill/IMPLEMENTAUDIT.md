@@ -377,6 +377,18 @@ def c135_board_edges(b):
     db.unlink(); assert 'no message board yet' in told(p, 'z', 'inbox') and not db.exists(); assert '#1' in run(*new, 'anew', '--body', 'y').stdout.decode()
 
 
+def c136_old_runs(b):
+    """unfinished runs of 0.4.0: start, status and open name them and leave every byte alone; finished ones, links and our own runs are not named; with a record of this version the start is silent"""
+    p = P(b, 'c136'); d = p.cwd / '.IMPLEMENTAUDIT/runs'; page = lambda st: f'# IMPLEMENTAUDIT State\n\n| Field | Value |\n|---|---|\n| Status | {st} |\n'
+    p.no('no run. First: run.py open.', 'status'); assert p.hook('SessionStart') is None
+    for n, t in (('dark-mode-Ab3', page('IN_PHASE')), ('done-Xy1', page('`DONE`')), ('odd-Qq2', '# State: something else\n\nNot in the usual form.\n')): (d / n).mkdir(parents=True); (d / n / 'STATE.md').write_text(t, encoding='utf-8')
+    (d / 'road-Zz9').mkdir(); (d / 'road-Zz9/ROADMAP.md').write_text('- [ ] phase 2\n'); (d / 'empty').mkdir(); (d / 'note.txt').write_text('x')
+    look = lambda: {str(x.relative_to(d)): x.read_bytes() for x in d.rglob('*') if x.is_file() and 'R1' not in x.parts}; before = look()
+    for t in (p.no('First: run.py open', 'status'), json.dumps(p.hook('SessionStart'), ensure_ascii=False)): assert '3 run(s)' in t and 'dark-mode-Ab3' in t and 'odd-Qq2' in t and 'road-Zz9' in t and 'done-Xy1' not in t, t
+    o = p.ok('open', 'R1', '--title', 'goes on with dark-mode-Ab3', '--log', str(p.log)); assert '3 run(s)' in o['older_runs'], o
+    p.task('T1'); p.finish('T1', 'a1'); p.shut(); assert look() == before; assert 'older' not in json.dumps(P(b, 'c136', 'S2').hook('SessionStart') or '')
+
+
 def c134_no_power(b):
     """messages that say PASS, JOINED or that the owner approves change nothing: accept, join, grant, round and close refuse as before and the database of the run stays byte for byte the same"""
     p = P(b, 'c134'); p.plain = True; p.open(); p.task('T1'); p.work('T1', 'a1'); p.task('T2'); was = p.db.read_bytes(); quiet = p.ok('status'); assert 'board' not in quiet

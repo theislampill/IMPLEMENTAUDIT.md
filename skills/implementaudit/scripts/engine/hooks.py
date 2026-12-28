@@ -47,7 +47,7 @@ def start(i):
     if i.get('transcript_path'): store.note('sessions', i['session_id'], dict(log=i['transcript_path']))
     try: r = linked(i)
     except Broken as e: return say(f'IMPLEMENTAUDIT CANNOT CHECK its run: {e}')
-    if not r: return None
+    if not r: return old_runs(i)
     s = r.s
     try:
         if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN': return None
@@ -61,6 +61,13 @@ def start(i):
                    f'Do this first: {audit(r, RUN)}')
     except Broken as e: return say(f'IMPLEMENTAUDIT CANNOT CHECK its run: {e}')
     finally: s.close()
+
+
+def old_runs(i):
+    """Only where this version has no record yet, so that nobody is told "no run" beside an unfinished one."""
+    cwd = i.get('cwd') or os.getcwd(); here = store.root_of(cwd) / '.IMPLEMENTAUDIT'
+    if (here / 'run.db').exists(): return None
+    o = store.older(cwd); return say('IMPLEMENTAUDIT: ' + o) if o else None
 
 
 def audit(r, RUN):

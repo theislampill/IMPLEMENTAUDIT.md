@@ -1,6 +1,6 @@
 """The store: one SQLite file is the only home of control state. The only module that opens it.
 Detects careless edits (hash chain, replay). It does not stop somebody who rewrites the whole chain."""
-import contextlib, datetime, hashlib, json, os, pathlib, sqlite3, stat, sys
+import contextlib, datetime, hashlib, json, os, pathlib, re, sqlite3, stat, sys
 from model import STATES, allowed, may_change
 
 SYSTEM = 'windows' if os.name == 'nt' else 'macos' if sys.platform == 'darwin' else 'linux'
@@ -97,6 +97,23 @@ def unseen(folder, *lines):
 def board(root):
     """One line if this project has a message board. It is never opened here: what stands on it decides nothing."""
     return 'This project has a message board: scripts/board.py --help. Look there before you choose the next goal and before you close, never as a checker or reviewer.' if (root / '.IMPLEMENTAUDIT' / 'board.db').is_file() else ''
+
+
+def older(cwd):
+    """One line about runs of version 0.4.0 or before, or ''. They are only looked at: their files have no common form, so none is counted, judged or changed here."""
+    names = {}
+    for top in {root_of(cwd), pathlib.Path(cwd).resolve()}:
+        d = top / '.IMPLEMENTAUDIT' / 'runs'
+        try:
+            for x in () if is_link(d) or not d.is_dir() else d.iterdir():
+                f = [x / n for n in ('STATE.md', 'ROADMAP.md') if (x / n).is_file()]
+                if not f or is_link(x) or (x / 'state.json').exists(): continue
+                with f[0].open(encoding='utf-8', errors='replace') as h: head = h.read(20000)
+                if not re.search(r'(?mi)^\|\s*status\s*\|\s*`?done`?\s*\|', head): names[x.name] = max(p.stat().st_mtime for p in f)
+        except OSError: continue
+    if not names: return ''
+    last = sorted(names, key=names.get, reverse=True); shown = ', '.join(json.dumps(n, ensure_ascii=False)[:80] for n in last[:3])
+    return f'{len(names)} run(s) of an older version lie in .IMPLEMENTAUDIT/runs and are not marked as done, the newest: {shown}. They stay as they are. To go on with one: open a new run, name the old one in its title, have its finished parts looked at afresh and make its open ones tasks.'
 
 
 def data_dir():
