@@ -70,6 +70,7 @@ def c_round(r, a):
         quoted(r, a.quote); limit = a.max
     if no > limit: raise Refused(f'{limit} rounds are used up. Ask the owner: another approach, or a higher limit with --max and --quote')
     if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='FAIL'", r.id, a.kind, p): raise Refused('a reviewer said FAIL about exactly this version. Repair first, asking another reviewer does not remove it')
+    if r.twice(a.kind): raise Refused(r.twice(a.kind))
     if a.by == 'governor': raise Refused(f'a fresh helper reviews. Its order contains: {order}')
     who, said = r.who(a.by, order, r.bound['since'], '')
     no_ = [x for x in r.said_no(a.kind.lower() + ' round', r.bound['since'], (p,)) if x != a.by]
@@ -157,12 +158,19 @@ def c_grant(r, a):
     line, said = quoted(r, a.quote); lim = limits(a.limit)
     if a.forbid and lim: raise Refused('what is forbidden has no limits, it is forbidden')
     for g in r.s.all('select * from grants where run=? and action=? and target=? and place=? and allowed=1', r.id, a.action, a.target.strip(), a.place.strip()) if not a.forbid else []:
-        if g['revoked'] and line <= r.after(g['revoked_line'], g['revoked_in']): raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
-    words = hostlog.plain(a.quote); whole = next(x for n, x in r.log['said'] if n == line).casefold(); at = whole.index(words.casefold())
-    for g in r.s.all('select * from grants where run=? and line=? and session=?', r.id, line, r.bound['session']) if not a.forbid else []:
-        b = whole.find(g['words'].casefold())
-        if b < at + len(words) and at < b + len(g['words']): raise Refused(f'these words of the owner already stood behind {g["id"]}. One place in a message gives one permission: quote the words for this one')
-    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=a.target, place=a.place, allowed=0 if a.forbid else 1, until=a.until, quote=said, words=words, line=line, session=r.bound['session'], revoked='', revoked_line=0, revoked_in='', limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
+        if (g['line'], g['session']) == (line, r.bound['session']) or g['revoked'] and line <= r.after(g['revoked_line'], g['revoked_in']): raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
+    reader = ''
+    if not a.forbid:  # what the words mean is no question for a program: somebody who did not ask for the permission reads them
+        head = f'check grant {ident(a.id)}: {a.action} {a.target} at {a.place} until {a.until}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
+        if len(whole) > 3000: whole = whole[max(0, at - 1000):at + 2000]
+        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow exactly this, and nothing in them forbids it? PASS or FAIL as the first word.')
+        reader, _ = r.who(a.by, head, r.after(line, r.bound['session']), 'PASS')
+        if reader != 'HOST': raise Refused('the app log cannot be read, a permission cannot be recorded')
+        if whole.casefold() not in hostlog.plain(r.log['agents'][a.by]['text']).casefold(): raise Refused(f'the order of helper {a.by} did not hold the whole message of the owner. Start a fresh one with the order as it was given')
+        no = [x for x in r.said_no(head, r.after(line, r.bound['session'])) if x != a.by]
+        if no: raise Refused(f'helper {no[0]} read the same words and said FAIL. That stands: ask the owner')
+        reader = a.by; r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the words for ' + a.id, task='', andon='')
+    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=a.target, place=a.place, allowed=0 if a.forbid else 1, until=a.until, quote=said, reader=reader, line=line, session=r.bound['session'], revoked='', revoked_line=0, revoked_in='', limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
 
 
 def c_revoke(r, a):
@@ -197,15 +205,28 @@ def c_effect(r, a):
     if a.grant not in permitted(r, g['action'], g['target'], g['place'], a.given): raise Refused(f'grant {a.grant} is not in force or does not cover this')
     open_ = r.s.one("select e.id,e.status from effects e join grants x on x.run=e.run and x.id=e.grant_id where e.run=? and e.action=? and e.target=? and x.place=? and e.status in('INTENT','UNKNOWN')", r.id, g['action'], g['target'], g['place'])
     if open_: raise Refused(f'{open_["id"]} is still {open_["status"]}: look whether it happened and settle it first, never repeat blindly')
-    r.s.event('effect_intended', run=r.id, id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=a.before, after='', status='INTENT', witness='', given=json.dumps(pairs(a.given, 'with'), sort_keys=True, ensure_ascii=False), undo=a.undo)
+    if a.undoes:
+        u = r.s.one('select * from effects where run=? and id=?', r.id, a.undoes)
+        if not u or u['status'] not in ('DONE', 'FAILED'): raise Refused(f'{a.undoes} is {u["status"] if u else "unknown here"}. Only a settled effect is undone: look first what is there')
+    r.s.event('effect_intended', run=r.id, undoes=a.undoes or '', reader='', line=r.log['lines'], session=r.bound['session'], id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=a.before, after='', status='INTENT', witness='', given=json.dumps(pairs(a.given, 'with'), sort_keys=True, ensure_ascii=False), undo=a.undo)
 
 
 def c_effect_end(r, a):
-    if not r.s.one("select 1 from effects where run=? and id=? and status in('INTENT','UNKNOWN')", r.id, a.id): raise Refused(f'there is no open effect {a.id}')
+    e = r.s.one("select * from effects where run=? and id=? and status in('INTENT','UNKNOWN')", r.id, a.id)
+    if not e: raise Refused(f'there is no open effect {a.id}')
     if a.status != 'UNKNOWN':
         if not (a.after and a.witness): raise Refused('say what is there now (--after) and name the saved proof (--witness file). If you do not know: --status UNKNOWN')
         p = member(r.root, a.witness); a.witness = f'{a.witness} sha256:{hashlib.sha256(p.read_bytes()).hexdigest()}'
-    r.s.event('effect_settled', run=r.id, id=a.id, status=a.status, after=a.after or '', witness=a.witness or '')
+    if e['undoes'] and a.status == 'DONE':  # an undo procedure is no undo: somebody else compares what is there now with what was there before
+        u = r.s.one('select * from effects where run=? and id=?', r.id, e['undoes']); order = f'check undo of {u["id"]}'; since = r.after(e['line'], e['session'])
+        if not a.by: raise Refused(f'a fresh helper looks first whether the old state is really back, then the same command with --by <agent id>. Its order:\n{order}\nBefore it was: "{u["before"]}"\nLook for yourself what is there now. Is that state back? PASS or FAIL as the first word, and what you saw.')
+        if r.who(a.by, order, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, an undo cannot be confirmed')
+        if hostlog.plain(u['before']).casefold() not in hostlog.plain(r.log['agents'][a.by]['text']).casefold(): raise Refused(f'the order of helper {a.by} did not say what was there before. Start a fresh one with the order as it was given')
+        no = [x for x in r.said_no(order, since) if x != a.by]
+        if no: raise Refused(f'helper {no[0]} looked and said FAIL. That stands: effect-end {a.id} --status FAILED, then another undo')
+        r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the undo of ' + u['id'], task='', andon=''); r.s.event('effect_reverted', run=r.id, id=u['id'], status='REVERTED')
+    if e['undoes'] and a.status == 'FAILED': r.s.event('item_added', run=r.id, id=f'undo-{a.id}', kind='FINDING', detail=f'{e["undoes"]} is not undone: {a.after}', source=f'effect {a.id}', status='OPEN', outcome='', task='', owner='', tracker='')
+    r.s.event('effect_settled', run=r.id, id=a.id, reader=a.by or '', status=a.status, after=a.after or '', witness=a.witness or '')
 
 
 def contents(top, status):

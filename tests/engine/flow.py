@@ -16,7 +16,7 @@ class P:
 
     def owner(self, t): self.rec(type='user', message=dict(role='user', content=t), origin=dict(kind='human'))
 
-    def queued(self, t, **o): self.rec(type='attachment', attachment=dict(type='queued_command', prompt=t, commandMode='prompt', **o))
+    def queued(self, t, **o): self.rec(type='attachment', attachment=dict(type='queued_command', prompt=t, commandMode='prompt', **{'origin': dict(kind='human'), **o}))
 
     def compact(self): self.rec(type='system', subtype='compact_boundary', content='Conversation compacted')
 
@@ -34,6 +34,13 @@ class P:
 
     def raw(self, *a, **env):
         if a[0] == 'return' and '--exit' not in a: a += ('--exit', 'none')
+        r = self.run(*a, **env); self.more = getattr(self, 'more', 0) + 1; h = f'auto{self.sid}{self.more}'  # what the engine asks for before it says yes is done here, unless a test looks at just that
+        if getattr(self, 'plain', False) or not r.returncode: return r
+        if a[0] == 'grant' and 'a fresh helper reads the words' in r.stderr: self.agent(h, r.stderr.split('Its order:\n')[1], done=True); return self.run(*a, '--by', h, **env)
+        if a[0] == 'andon-close' and 'nobody has looked for the cause' in r.stderr: self.agent(h, f'audit-andon for {a[1]}: what happened', done=True, says='The cause is the order'); x = self.run('helper', h, '--purpose', 'AUDIT_ANDON', '--andon', a[1], '--reason', 'looked for the cause'); assert not x.returncode, x.stderr; return self.run(*a, **env)
+        return r
+
+    def run(self, *a, **env):
         return subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(self.cwd), '--session', self.sid, *a], capture_output=True, text=True, encoding='utf-8', env=dict(self.env, **env), timeout=50)
 
     def ok(self, *a):
@@ -194,7 +201,7 @@ def c08_grants(b):
     p = P(b, 'c08'); p.open(); q = ('--place', 'github.com/o/r', '--quote', 'you may do this for me'); p.owner('Yes, you may do this for me. Also push it to main. Tag it as v1 too.'); at = q[:2]; p.no('no permission', 'may', 'push', '--target', 'origin', *at)
     p.no('not a real date', 'grant', 'G1', '--action', 'commit', '--target', 'main', '--until', '2026-99-99', *q); [p.no('not a real date', 'grant', 'G1', '--action', 'commit', '--target', 'main', '--until', d, *q) for d in ('2026-W01-1', '20260101', '2026-1-1')]; p.no('invalid choice', 'grant', 'G1', '--action', 'commit but do not push', '--target', 'main', '--until', '2099-01-01', *q, code=2)
     p.ok('grant', 'G1', '--action', 'commit', '--target', 'main', '--until', '2099-01-01', *q); p.ok('may', 'commit', '--target', 'main', *at); p.no('no permission', 'may', 'push', '--target', 'main', *at); p.no('no permission', 'may', 'commit', '--target', 'release', *at)
-    p.no('already stood behind G1', 'grant', 'G2', '--action', 'push', '--target', 'main', '--until', '2099-01-01', *q); p.no('already stood behind G1', 'grant', 'G2', '--action', 'push', '--target', 'main', '--until', '2099-01-01', *at, '--quote', 'this for me. Also push'); p.ok('grant', 'G2', '--action', 'push', '--target', 'main', '--until', '2099-01-01', *at, '--quote', 'Also push it to main'); assert 'you may do this for me. Also push' in p.ok('may', 'push', '--target', 'main', *at)['the_owner_wrote'][0]; p.ok('grant', 'G3', '--action', 'push', '--target', 'main', '--until', '2099-01-01', *q, '--forbid'); p.no('forbidden', 'may', 'push', '--target', 'main', *at)
+    p.plain = True; push = ('grant', 'G2', '--action', 'push', '--target', 'main', '--until', '2099-01-01', *at, '--quote', 'you may do this for me'); o = p.no('fresh helper reads the words', *push).split('Its order:\n')[1]; assert 'Yes, you may do this for me. Also push it to main. Tag it as v1 too.' in o; p.agent('g0', o.split('\n')[0] + ' The owner said yes', done=True); p.no('did not hold the whole message', *push, '--by', 'g0'); p.agent('g1', o, done=True, says='FAIL: "this" may be anything'); p.no('does not begin with PASS', *push, '--by', 'g1'); p.agent('g2', o, done=True); p.no('g1 read the same words', *push, '--by', 'g2'); p.no('no permission', 'may', 'push', '--target', 'main', *at); p.plain = False; p.ok('grant', 'G5', '--action', 'push', '--target', 'main', '--until', '2099-01-01', *at, '--quote', 'Also push it to main'); assert 'you may do this for me. Also push' in p.ok('may', 'push', '--target', 'main', *at)['the_owner_wrote'][0]; p.ok('grant', 'G3', '--action', 'push', '--target', 'main', '--until', '2099-01-01', *q, '--forbid'); p.no('forbidden', 'may', 'push', '--target', 'main', *at)
     p.ok('grant', 'G4', '--action', 'tag', '--target', 'v1', '--until', '2020-01-01', *at, '--quote', 'Tag it as v1'); p.no('no permission', 'may', 'tag', '--target', 'v1', *at)
     p.no('no permission', 'may', 'commit', '--target', 'main', '--place', 'gitlab.com/o/r'); p.no('did not write that', 'grant', 'G9', '--action', 'merge', '--target', 'main', '--until', '2099-01-01', *at, '--quote', 'you may merge everything')
 

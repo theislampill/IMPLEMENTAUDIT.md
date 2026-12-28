@@ -51,8 +51,8 @@ create table andon(run text not null, id text not null, task text not null, clas
 create table compactions(run text not null references runs(id), session text not null, mark text not null, found_by text not null check(found_by in('SessionStart','Stop','open')),
   status text not null check(status in('OWED','JOINED')), helper text not null, summary text not null, bytes_read integer not null, bytes_returned integer not null, primary key(session,mark)) strict;
 create table grants(run text not null references runs(id), id text not null, action text not null check(action in('commit','push','merge','tag','publish','delete')),
-  target text not null, allowed integer not null check(allowed in(0,1)), until text not null, place text not null, quote text not null, words text not null, line integer not null, session text not null, revoked text not null, revoked_line integer not null, revoked_in text not null, limits text not null, primary key(run,id)) strict;
-create table effects(run text not null, id text not null, grant_id text not null, action text not null, target text not null, before text not null, after text not null, status text not null check(status in('INTENT','DONE','FAILED','UNKNOWN')), witness text not null, given text not null, undo text not null,
+  target text not null, allowed integer not null check(allowed in(0,1)), until text not null, place text not null, quote text not null, reader text not null, line integer not null, session text not null, revoked text not null, revoked_line integer not null, revoked_in text not null, limits text not null, primary key(run,id)) strict;
+create table effects(run text not null, id text not null, grant_id text not null, action text not null, target text not null, before text not null, after text not null, status text not null check(status in('INTENT','DONE','FAILED','UNKNOWN','REVERTED')), witness text not null, given text not null, undo text not null, undoes text not null, reader text not null, line integer not null, session text not null,
   primary key(run,id), foreign key(run,grant_id) references grants(run,id), check(status not in('DONE','FAILED') or (after<>'' and witness<>''))) strict;
 create trigger events_no_change before update on events begin select raise(abort,'events are append-only'); end;
 create trigger events_no_delete before delete on events begin select raise(abort,'events are append-only'); end;
@@ -272,7 +272,7 @@ INSERT = dict(run_opened='runs', session_bound='sessions', task_added='tasks', e
               item_added='items', claim_added='claims', round_held='rounds', job_started='jobs', handed_over='handoffs', effect_intended='effects')
 CHANGE = dict(run_status=('runs', ('id',)), session_handled=('sessions', ('session',)), session_moved=('sessions', ('session',)), task_status=('tasks', ('run', 'id')), attempt_changed=('attempts', ('run', 'task', 'no')),
               wait_closed=('waits', ('run', 'id')), andon_closed=('andon', ('run', 'id')), compaction_joined=('compactions', ('session', 'mark')), item_settled=('items', ('run', 'id')), claim_settled=('claims', ('run', 'id')),
-              job_changed=('jobs', ('run', 'id')), effect_settled=('effects', ('run', 'id')), evidence_superseded=('evidence', ('run', 'task', 'no', 'path')), evidence_renewed=('evidence', ('run', 'task', 'no', 'path')), wait_probed=('waits', ('run', 'id')), grant_revoked=('grants', ('run', 'id')))
+              job_changed=('jobs', ('run', 'id')), effect_settled=('effects', ('run', 'id')), effect_reverted=('effects', ('run', 'id')), evidence_superseded=('evidence', ('run', 'task', 'no', 'path')), evidence_renewed=('evidence', ('run', 'task', 'no', 'path')), wait_probed=('waits', ('run', 'id')), grant_revoked=('grants', ('run', 'id')))
 
 
 def apply(con, kind, d):

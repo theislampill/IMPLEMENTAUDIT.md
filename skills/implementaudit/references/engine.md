@@ -19,7 +19,7 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py --session <session id>
 |---|---|
 | Finished work must be done again; what was built on it becomes outdated | `reopen`, then `confirm` for each outdated task that still holds, checked by a fresh helper |
 | A later task changed a file that a finished check rests on | `status` says so at once and gives the order for a fresh check of exactly this version, then `confirm` |
-| Something is odd, or two attempts failed (the third start waits for the Andon) | `andon N1 --task T1 --class .. --detail ..`, helper with `helper <id> --purpose AUDIT_ANDON --andon N1`, then `andon-close N1 --outcome ..`; the third of one class also needs `--mechanism` |
+| Something is odd, or two attempts or two reviews failed | `andon N1 --task T1 --class .. --detail ..`, then a fresh helper whose order contains `audit-andon for N1` looks for the cause, `helper <id> --purpose AUDIT_ANDON --andon N1 --reason ..` records its answer, repair, `andon-close N1 --outcome ..`. The third attempt and the end of the Andon wait for that answer; the third Andon of one class also needs `--mechanism` |
 | The task was the wrong one | `replace T1 --into T2 T3 --by <checker> --reason ..`, only out of an open Andon |
 | A question, an outside wait, a blocker | `wait W1 --kind QUESTION --task T1 --detail ..`, `wait-probe`, `wait-close`. It holds this task only |
 | After a compaction, a takeover or a new session | a helper whose order contains `audit-state for R1`, then `resume --helper <agent id>`. Running work goes on meanwhile |
@@ -28,13 +28,20 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py --session <session id>
 | A claim such as "all files were read" | `claim`, `claim-close --seen <n> --total <n>` |
 | Review of the plan or of a part | `round PLAN` or `round REVIEW`. After a PLAN that failed nothing new starts until the plan changed and passed |
 | A long job outside | `job J1 --intent .. --stop .. --look <minutes> --until ..`, `job-look`, `job-end` |
-| Permission of the owner | `grant G1 --action push --target .. --place .. --until .. --quote "<exact words>"`, with `--limit` for conditions; `may` asks, `revoke` ends it |
+| Permission of the owner | `grant G1 --action push --target .. --place .. --until .. --quote "<exact words>"`, with `--limit` for conditions. It answers with the order for a fresh helper that reads the whole message; then the same command with `--by <agent id>`. A ban (`--forbid`) needs no helper. `may` asks, `revoke` ends it |
 | An outside effect | `effect E1 --grant G1 --before .. --undo ..` first, then do it, then `effect-end E1 --status DONE --after .. --witness <file>`. If you do not know whether it happened: `UNKNOWN`, look, never repeat blindly |
+| Take an outside effect back | An undo plan is no undo. `effect E2 --grant G2 --undoes E1 --before .. --undo ..` (the undo needs its own permission), undo it, then `effect-end E2 --status DONE --after .. --witness <file>`: it answers with the order for a fresh helper that looks whether the old state is back; repeat it with `--by <agent id>`. Only then E1 is `REVERTED`. A failed undo stays open as a finding |
 | Hand over | `handoff --reason ..`. Refused while work can go on here |
 | The owner writes "pause" | the Stop hook lets go at once; `pause` records it, `continue` goes on when the owner wants to |
 | Copies and care | `export` writes the copies again, `verify` checks the chain, `restore` takes the last good backup |
 
 Every option: `COMMAND --help`.
+
+## Before, during, after
+Three different things. Do not take one for the other.
+- **Before: admission.** You ask first. `task` admits only work with a result, a checker, a consumer and room; `status` says what is ready; decide by it and only then start the helper. `start` refuses what is not ready, is held by another writer or exceeds the room. This is the way to work, and nobody enforces it from outside: the engine does not block the app from launching a helper.
+- **After: detection.** `start`, `helper` and `status` compare the record with the app's log and name a helper that was launched without admission, for the wrong thing or too early.
+- **At the end: reconciliation.** Stop, `handoff` and `close` wait until each such helper is recorded for what it was. That puts the record right. It does not turn a wrong start into an admitted one.
 
 ## What the hooks do
 - **SessionStart** says which run is open, what is ready and whether an audit-state is owed.
@@ -44,7 +51,7 @@ Every option: `COMMAND --help`.
 ## What it cannot do
 Say these openly, do not promise around them.
 - It protects against a forgetful, lazy or over-eager agent, against accidents and against broken input. It does not protect against a hostile program of the same user.
-- Whether the owner's words really mean the action is a judgement. One place in a message gives one permission, and `may` shows the whole passage.
+- Whether the owner's words mean the action is read by a fresh helper, not by the program. `may` shows the passage again.
 - It records what the worker says about a check and what the checker saw. It does not start checks, and leftover programs of a check are not seen.
 - Whether a proof is good is the judgement of the independent checker.
 - Facts about helpers come from the app's own log. An unknown or shortened log makes them "unverified", and then the run does not close as complete.

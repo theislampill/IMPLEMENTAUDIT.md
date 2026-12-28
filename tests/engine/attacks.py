@@ -27,7 +27,7 @@ def c81_helpers(b):
     """M02: a helper of an earlier run is recorded for no purpose in the next"""
     p = P(b, 'c81'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.shut(); p.open('R2'); p.task('T2'); p.ok('andon', 'N1', '--task', 'T2', '--class', 'bug', '--detail', 'odd result')
     for w in ('CHECK', 'AUDIT_ANDON', 'AUDIT_ASSESS', 'SIDE'): p.no('before this run was opened', 'helper', 'a1', '--purpose', w, '--andon', 'N1', '--reason', 'used again')
-    p.agent('a2', 'audit-andon for T2'); p.ok('helper', 'a2', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'its cause')
+    p.agent('a2', 'audit-andon for N1', done=True); p.ok('helper', 'a2', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'its cause')
 
 
 def c82_model(b):

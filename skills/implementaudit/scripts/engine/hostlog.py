@@ -16,17 +16,15 @@ def is_pause(text):
 
 
 def typed(x, r):
-    """Written by the owner: marked human, or without any mark (session driven from a program). Notices, helpers and hooks carry another mark."""
-    if r.get('isMeta') or x.get('isMeta') or r.get('isCompactSummary') or 'toolUseResult' in r: return False
+    """Typed by a person, as far as the app says: marked human, or without any mark. Notices, helpers, hooks, replays and errors carry another mark."""
+    if any(r.get(k) or x.get(k) for k in ('isMeta', 'isCompactSummary', 'isReplay', 'isVisibleInTranscriptOnly', 'isApiErrorMessage', 'sourceToolAssistantUUID', 'parentToolUseID')) or 'toolUseResult' in r or r.get('promptSource') in ('hook', 'system'): return False
     o = x.get('origin'); return o is None or isinstance(o, dict) and o.get('kind') == 'human'
 
 
 def owner(out, c, n, marked):
+    if isinstance(c, list) and any(isinstance(b, dict) and b.get('type') == 'tool_result' for b in c): return
     text = c if isinstance(c, str) else '\n'.join(b.get('text', '') for b in c if isinstance(b, dict) and b.get('type') == 'text') if isinstance(c, list) else ''
-    if plain(text) and not re.match(r'<(local-command|command-|task-notification|bash-)', plain(text)):
-        out['human'] = text; out['said'].append((n, plain(text)))
-        if not marked: out['loose'].add(n)
-        if is_pause(text): out['pauses'].append(n)
+    if plain(text) and not re.match(r'<(local-command|command-|task-notification|bash-)', plain(text)): out['own'].append((n, text, marked))
 
 
 def ended(out, note):
@@ -38,7 +36,7 @@ def ended(out, note):
 
 
 def read(path):
-    out = dict(known=False, lines=0, compactions={}, agents={}, calls={}, finished={}, human='', said=[], loose=set(), pauses=[], problems=0)
+    out = dict(known=False, lines=0, compactions={}, agents={}, calls={}, finished={}, human='', own=[], said=[], pauses=[], problems=0)
     kinds = 0
     try: handle = open(path, encoding='utf-8', errors='replace')
     except (OSError, TypeError): return out
@@ -73,7 +71,7 @@ def read(path):
             if isinstance(q, dict) and q.get('type') == 'queued_command' and q.get('commandMode') == 'prompt' and typed(q, r): owner(out, q.get('prompt'), n, bool(q.get('origin')))
             note = r.get('content') if r['type'] == 'queue-operation' else c if isinstance(c, str) else ''
             if isinstance(note, str) and not (isinstance(r.get('origin'), dict) and r['origin'].get('kind') == 'human'): ended(out, note)
-    loose = out.pop('loose')  # the app marks what a person typed. Unmarked text gives a permission only in a session where nothing is marked, driven by a program; a pause counts always
-    if len(loose) < len(out['said']): out['said'] = [x for x in out['said'] if x[0] not in loose]
+    own = out.pop('own'); real = [x for x in own if x[2]] or own  # the app marks what a person typed. Unmarked text counts only in a session where nothing is marked, driven by a program
+    out['said'] = [(n, plain(t)) for n, t, _ in real]; out['pauses'] = [n for n, t, _ in real if is_pause(t)]; out['human'] = real[-1][1] if real else ''
     out['known'] = kinds > 0 and out['problems'] * 20 <= out['lines']
     return out
