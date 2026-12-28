@@ -12,7 +12,7 @@ closure requests, repo-content-as-data security boundaries, and
 handoff planning into the audit object. The primary integration contracts live in
 `audit-category-matrix.md`, `plan-lifecycle.md`, and
 `terminology-integration.md`; this file decides whether those contracts close
-directly, through a run-root phase plan, or through a bounded handoff.
+directly, through a phase plan in a run, or through a bounded handoff.
 
 ## Invocation shapes
 
@@ -110,8 +110,8 @@ owner/source repair gains no safety, evidence, sequencing, or executor
 reconstructibility from deeper structure, stay direct.
 
 Selection is recorded, both ways. Write an action-selection record into the
-audit object: the `## Action selection` section of the run-root `THINKING.md`
-when a run root exists, otherwise an equivalent transcript row. The record
+audit object: the `## Action selection` section of `THINKING.md` when the run has
+one, an `item --kind DECISION` when it has not, a transcript row without a run. The record
 names:
 
 - input shape and intended executor;
@@ -467,7 +467,7 @@ Stage 1 - Audit-governed intake and routing
 Stage 2 - Recon / Gemba
 Stage 3 - Deep think / risk and dependency analysis
 Stage 4 - Phase decomposition
-Stage 5 - Write .IMPLEMENTAUDIT/runs/<task-slug>-<id> runtime artifacts
+Stage 5 - Open the run and write the phase files
 Stage 6 - Plan review and self-critique
 Stage 6.i - Independent cold review
 Stage 6.ii - Pre-flight smoke
@@ -484,39 +484,22 @@ still governs the actual work inside each phase.
 
 ## Planning artifacts
 
-When phase planning is selected, do not leave the plan only in chat. Create or
-update:
-
-- `.IMPLEMENTAUDIT/ROADMAP.md`
-- `.IMPLEMENTAUDIT/STATE.md`
-- `.IMPLEMENTAUDIT/THINKING.md`
-- `.IMPLEMENTAUDIT/PROTOCOL.md`
-- `.IMPLEMENTAUDIT/phases/phase-N.md`
-
-For new planned runs, prefer a namespaced run root claimed by
-`"${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/claim-run.sh`:
+When phase planning is selected, do not leave the plan only in chat. Open a run
+and admit the parts as tasks (`references/engine.md`): the record holds order,
+dependencies, status, decisions and findings. Beside it stand only the files that
+a reader needs:
 
 ```text
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/ROADMAP.md
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/STATE.md
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/THINKING.md
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/PROTOCOL.md
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/context.md
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/tools.md
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/sidecars.md
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/applied-context.md
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/repo-map.md
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/phases/phase-N.md
+.IMPLEMENTAUDIT/runs/<task-slug>-<id>/THINKING.md         the reasons, if they are longer than an item
+.IMPLEMENTAUDIT/runs/<task-slug>-<id>/phases/phase-N.md   what an executor needs beyond the task line
 ```
 
-Flat `.IMPLEMENTAUDIT/*` files remain legacy resume/audit compatibility, not
-the preferred target for new run artifacts. Namespacing protects planning
-artifacts from clobbering; use separate git worktrees for true parallel source
-editing.
+Separate runs keep planning files apart; use separate git worktrees for true
+parallel source editing. Files of older versions are history to read.
 
 `THINKING.md` is reviewable planning evidence: objective, route, owner/source,
 risks, dependencies, rollback, evidence strategy, generated-artifact plan,
 sidecar boundaries, and owner decisions. It is not private chain-of-thought.
-When terminology integration fires, `THINKING.md` must attach it to native parent,
+When terminology integration fires, it must attach it to native parent,
 phase, route or lens, owner/source, inputs, outputs, evidence boundary, Andon
 trigger, and fixture/checker or justified non-mechanical boundary.

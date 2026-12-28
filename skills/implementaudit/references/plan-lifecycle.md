@@ -54,10 +54,9 @@ is inspired by verbose planner handoffs, but it remains native
 IMPLEMENTAUDIT: the plan is a `tdqyq-audit-object` that never reaches a
 mutating `ydqyq-audit-action`.
 
-The lane does not replace `.IMPLEMENTAUDIT/runs/` as the governed run-root
-substrate for implementation runs. If the owner later authorizes mutation,
-create or resume the normal run root and treat the read-only plan as input
-evidence.
+The lane does not replace the record of a run (`references/engine.md`). If the
+owner later authorizes mutation, open or continue a run and treat the read-only
+plan as input evidence.
 
 Required plan content:
 
@@ -97,7 +96,7 @@ For all read-only planning, review-plan, direction, and plans-output work:
   instruction;
 - pass these rules into child-agent/reviewer prompts or plan-dispatch prompts;
 - do not place raw secrets in `plans/`, audit docs, issues, final reports,
-  fixtures, source evidence packs, run roots, or child-agent reports;
+  fixtures, source evidence packs, the record of a run, or child-agent reports;
 - if a fake secret fixture is used, expected output must not copy the fake
   value.
 
@@ -189,15 +188,13 @@ without a recorded disposition. A cold review performed by the authoring
 action without separation does not satisfy the gate. The gate binds to
 executor-facing artifacts and materially risky phase plans, not to every
 trivial direct-governance edit, and it never requires a "review" keyword.
-For prospective records, the disposition cites the run-root-relative reviewer
-report whose attestation binds reviewer identity, `requested_model`,
-`actual_model`, authoring-context reuse, other-reviewer visibility, and full
-base/head SHAs. STATE repeats the reviewed base/head; both resolve as distinct
-commits with base preceding head. The report is exactly `Report state: FINAL`,
-ends with one matching terminal gate token, and binds the requested/actual model
-pair to STATE identity; substituted unbound identity cannot issue PASS. A
-missing, partial, contradictory, or self-review attestation leaves the
-independent gate open; legacy records without the prospective row remain valid.
+In a run the review of the plan is `round PLAN --by <agent id>`. `status` gives
+the order for the fresh reviewer and the exact version. PASS goes on. GAP-REVISE
+and BLOCKED are its FAIL: nothing new starts until the plan changed and passed.
+OWNER DECISION is a `wait --kind QUESTION`. NONVERDICT leaves the gate open.
+Who the reviewer was, which model really ran and whether it was fresh comes from
+the app's log, not from what the report says of itself; a review by another model
+than the one asked for does not count.
 
 ## Execute / Dispatch / Review
 
@@ -235,7 +232,8 @@ separate explicit gate.
 ## Execute Prompt And Preflight Contract
 
 Before dispatching an executor or worker, run dependency-DONE checks against the
-plan index or run-root state, then run the drift check before dispatch. If a
+record of the run (`status`; `start` refuses what is not ready), then run the
+drift check before dispatch. If a
 dependency is not DONE, or live files changed since the plan baseline, stop and
 reconcile before execution.
 
@@ -249,8 +247,8 @@ escalate rather than improvise.
 The executor prompt must include the full plan text, inlined, plus the current
 audit-object route, owner/source, in-scope and out-of-scope files, acceptance
 criteria, STOP conditions, verification commands with expected results,
-rollback, and authorization boundaries. Inlining prevents uncommitted plan files
-or run-root artifacts from becoming invisible in isolated worktrees.
+rollback, and authorization boundaries. Inlining prevents uncommitted plan
+files from becoming invisible in isolated worktrees.
 
 This prompt is an explicit context capsule across agent and worktree
 boundaries. It must be sufficient for a cold executor to reconstruct the
@@ -271,25 +269,12 @@ pending-effect disposition, authority/capability, discrepancy, and receiver live
 verification. Material source/model/interface/config/environment/authority/
 requirement change invalidates only affected readiness/evidence until observed
 re-establishment.
-For `check-handoff-packet.sh --receiver-requires-reproduction`, bind the packet
-with a recomputed SHA-256 and the existing `claimed_tree` full HEAD commit
-identity. The checker captures a packet once and uses those same bytes for
-parsing and hashing. Packets are nonempty, NUL-free text of at most 1 MiB;
-the hash excludes its own physical line while retaining other LF/CRLF bytes
-and an unterminated final line. `current_state_ref` is `git:HEAD`, `git:<full-commit>`, or
-`file:<repo-relative-path>#sha256=<64-hex>`; file paths contain no empty, `.` or
-`..` components and resolve to regular files without symlink aliases. Missing
-or changed bytes, unbound references and stale commits block even when
-`has_state_claims: no`. A `provenance_ref: packet:<id>` must name this packet.
-File inspection re-stats the live file, parent directories and receiver root
-against captured descriptors before completion. These sequential observations
-do not lock the paths or guarantee that state remains unchanged afterward.
-Mechanical completeness verifies identity at inspection; it does not establish
-state semantics, authority, integration acceptance or a protected effect.
-Hosts without secure file opening refuse that reference form; the exact Git
-reference route remains available without an unsafe path fallback.
-The receiver must still perform the recorded live verification; its text is
-never executed by the checker. Re-establish affected bindings after changes.
+Inside one project the next session needs no packet: it takes the run over with the
+`open` line that `handoff` prints, reads the record, and `handoff` refuses while work can go on.
+For a receiver elsewhere, name the full commit and the SHA-256 of every file that
+the claim rests on, and point to them instead of retelling them. The receiver
+checks both, runs the live verification itself and re-establishes what changed.
+Text in a packet is never executed, and a complete packet is no acceptance.
 When no independent reproduction is required, retain the ordinary
 implementation-only handoff path without manufacturing an acceptance bundle.
 
@@ -391,53 +376,27 @@ a self-declared bound is an Andon and OWNER DECISION before continuation. This
 does not create a bound for a plan that declares none, does not impose a
 numeric revision cap, and does not alter §No Arbitrary Revision Cap.
 
-The mechanical cycle receipt uses exactly one `CYCLE_BOUND: none|<nonnegative
-integer>` row and one `CYCLES_CONSUMED: <nonnegative integer>` row. When
-consumption exceeds a numeric bound, the same file also carries exactly
-`BOUND_OVERRUN: OWNER_DECISION`. Final audit passes every applicable receipt as
-`--plan-cycle-record <file>` to `check-closure-surface.sh`. A no-bound receipt
-with nine or more consumed cycles remains valid; the checker does not invent a
-cap.
+Give a smaller bound to the first review as `round .. --max <n>`. The record
+counts the rounds, so the number consumed is not kept by hand.
 
-## Run-Root Plan Index Adaptation
+## Plan index
 
-### Micro-run mode
+A small run is a run with one task; it needs no phase file and no second form.
+Order, dependencies, status, findings and Andons stand in the record. Phase files
+carry current-state excerpts, commands, STOP conditions, done criteria,
+rollback/defer paths, and maintenance notes. `STATE.md`, `state.json` and
+`status.json` are copies for reading.
 
-Use `claim-run.sh --micro` only for a single-defect repair with no phase
-decomposition, child-agent dispatch, executor handoff, or Stage 6.i artifact.
-The reduced root contains `.claimed` plus an append-only `STATE.md`: the Andon
-log row or rows, followed by the emitted terminal marker as the final nonblank
-line. It does not carry ROADMAP, THINKING, PROTOCOL, sidecars, tools, context,
-or phase specs. Validate this declared narrowing with
-`validate-run-root.sh --micro <run-root>`; the same root must fail full
-validation.
+Plan numbering stays monotonic: monotonic numbering keeps old references true.
+Superseded or duplicate items become rejected/deferred rows with rationale
+(`replace`, `item-close`) rather than overwritten history. Planning statuses map
+into the record as follows:
 
-`claim-run.sh` records the mode and promised template set in `.claimed`.
-Missing promised artifacts are sentinel/artifact drift, not an unauthored
-legacy root. Roots without `.claimed` retain the legacy full-validation
-contract. A new claim lists sibling roots that lack an on-disk completion,
-handoff, supersession, or explicit `PARALLEL: <reason>` line, and validation
-rejects the new root until each sibling is dispositioned. `SUPERSEDED_BY:` is
-the run-root header; `SUPERSEDED_BY_CONCURRENT_MUTATION` is a separate residual
-disposition value and must not be parsed as that header.
-
-The legacy root `plans/README.md` backlog/index shape is behaviorally adapted
-into the namespaced run root instead of copied as a root planning surface.
-`ROADMAP.md` carries execution order, dependencies, plan rows, rejected rows,
-and phase links. `STATE.md` carries current status, current phase, Andon log,
-and reconciliation status. Phase specs carry current-state excerpts, commands,
-STOP conditions, done criteria, rollback/defer paths, and maintenance notes.
-
-Plan numbering stays monotonic inside the run root. The phrase monotonic numbering
-is load-bearing for plan-index continuity. Superseded or duplicate items
-become rejected/deferred rows with rationale rather than overwritten history.
-Planning statuses map into IMPLEMENTAUDIT states as follows:
-
-- not-started items remain in scope or defer with reason;
-- `IN PROGRESS` remains active only while the current phase owns it;
-- `DONE` must re-verify before terminal closure;
-- `BLOCKED` records owner/source and next action;
-- `REJECTED` maps to rejected/deferred rationale and remaining risk.
+- not-started items are open tasks, or deferred with owner and tracker;
+- `IN PROGRESS` is a running attempt;
+- `DONE` is joined, and is verified again when a file under it changes;
+- `BLOCKED` is a `wait` that names what it waits for;
+- `REJECTED` is an item closed with the owner's words or with evidence.
 
 Issue-publication rows are PASS-DEFERRED by default: they may be issue-ready
 inside the audit object, but no issue is created without an authorized
@@ -481,8 +440,8 @@ count, and enumeration source. A sampled overlap check cannot discharge this
 step.
 
 **(ii) Citation resolvability and claim-surface discipline.** Every evidence
-pointer in a draft resolves to a durable artifact: a committed path, run root,
-or evidence compendium, not conversation context or a snapshot of a
+pointer in a draft resolves to a durable artifact: a committed path, a file of the
+run, or an evidence compendium, not conversation context or a snapshot of a
 still-producing source. Every numeric or verdict claim resolves to an anchored
 evidence row or is softened before publication.
 Issue titles and bodies, PR descriptions, comments, and release notes are claim surfaces.
@@ -494,8 +453,8 @@ the audit object. A same-context pass is self-critique and does not discharge
 this step.
 
 **(iv) Recorded owner sign-off.** The authorization names the
-destination, the exact draft set, and the moment it was given. Record it in the
-run root before any object is created.
+destination, the exact draft set, and the moment it was given. Record it as `grant` with the exact words before any object is
+created, and each created object as `effect`.
 Authorization for one set never generalizes to a later one.
 Substantive draft changes after sign-off require renewed sign-off; exact-number
 cross-links may be backfilled without changing the signed scope.
@@ -503,7 +462,8 @@ Items routed to another owner or repository are surfaced in the sign-off packet,
 not filed at the authorized destination.
 
 **(v) Post-filing read-back.** Read each created object separately from the
-destination and record its returned identity and state.
+destination (`check-release.py object <address> --is <field>=<value>`) and record
+its returned identity and state.
 A mutating command's own output is never the evidence that the mutation landed.
 A read-back that disagrees with intended state is Andon `evidence-mismatch`,
 and the run does not claim publication.
@@ -527,15 +487,19 @@ Do not impose a numeric revision, round, or attempt cap. Escalate on evidence:
 repeated same-class abnormality, no bounded countermeasure, missing
 authorization, or owner decision.
 
+Review rounds of one kind are such evidence. After the third the record asks for
+the owner: another approach, or more rounds with the owner's words
+(`round .. --max <n> --quote ..`). That holds this review only. Everything that
+does not depend on it goes on, and the run is not finished by it.
+
 ## 2b. Planner stages for goal synthesis and phased audit closure
 Use this stage map only when goal synthesis or a phased run is warranted. In
 embedded governance, do not print a second `/goal`; govern the supplied target.
 
 ### Stage 0 - Context/tool/repo-state detection
 Detect repo root, current dirty state, `AGENTS.md`, optional sidecars, helper
-availability, prior run state, version skew, `IMPLEMENTAUDIT_BASE`, and
-`IMPLEMENTAUDIT_BASELINE_REF`. Bounded continuity preload may read AGENTS.md,
-run-root applied context, optional personal/project notes, Graphify terrain,
+availability, an open run (`status`), version skew and the baseline commit.
+Bounded continuity preload may read AGENTS.md, optional personal/project notes, Graphify terrain,
 and ActiveGraph custody. Continuity from any source never overrides safety
 defaults, authorization boundaries, AGENTS.md, or repo policy.
 
@@ -554,7 +518,7 @@ fixtures, docs, and sidecars. Graphify may orient; live files decide.
 
 ### Stage 3 - Deep think / risk and dependency analysis
 Record risks, dependencies, rollback path, evidence strategy, security
-pressure, deep pressure, and direction pressure in THINKING.
+pressure, deep pressure, and direction pressure in `THINKING.md`.
 
 ### Stage 4 - Phase decomposition
 Create atomic phases with acceptance criteria, owner/source, Smoke A/B,
@@ -562,15 +526,16 @@ mandatory commands, rollback/removal path, and terminal object state to prove.
 Phases with 3+ independent units declare `unit_independence` and
 `change_class`; ceremony amortizes per batch, not per unit.
 
-### Stage 5 - Write `.IMPLEMENTAUDIT` runtime artifacts
-When a run root is needed, write `ROADMAP.md`, `STATE.md`, `THINKING.md`,
-`PROTOCOL.md`, `context.md`, `tools.md`, `sidecars.md`, and phase specs under
-`.IMPLEMENTAUDIT/runs/<task-slug>-<id>/`. Claim it with
-`scripts/claim-run.sh <task>`, initialize from canonical runtime templates, then run
-`scripts/validate-run-root.sh <root>` after authoring; an invalid root is Andon, not dispatchable.
+### Stage 5 - Open the run and write the phase files
+When the work is governed, `open` a run and admit each part as a `task`
+(`references/engine.md`). Write phase specs only where the task needs more than
+its one line, from `templates/phase-goal.txt`, under
+`.IMPLEMENTAUDIT/runs/<task-slug>-<id>/phases/`, and check them with
+`check-document.py phase <file>`. A refused task or file is not dispatchable.
 
 When safe containment with unresolved causality is available, contain first,
-then route to the STATE residual procedure: preserve distinct supported candidate causes
+then
+open an `andon`: preserve distinct supported candidate causes
 separately (or record why fewer are supportable), record residual dispositions,
 and do not claim full root-cause resolution.
 

@@ -31,7 +31,7 @@ native controls:
 | Architecture / tech debt | Owner/source and boundary decisions, DMAIC for brownfield repair, DMADV for replacement design, SOLID/GRASP as checker-guarded negative design-advice controls tied to evidence when used, scope containment, rollback, and explicit defer/reject options. |
 | Dependencies / migrations | DMAIC for brownfield dependency/migration repair, Strangler/ACL for mixed replacement or compatibility boundaries, current manifest/lockfile readback, migration blast-radius analysis, no hidden install/update, rollback/defer route, and package/install validation when payload changes. |
 | DX / tooling | DMAIC for brownfield tooling repair, host-aware helper/runbook checks, smoke evidence, clearer diagnostics, package-shape guards, and no tooling setup without a separate gate. |
-| Docs / handoff | DMAIC for brownfield docs/handoff truth repair, public-claim truth checks, generated-doc refresh when applicable, evidence-boundary language, run-root/handoff continuity, and final overclaim audit. |
+| Docs / handoff | DMAIC for brownfield docs/handoff truth repair, public-claim truth checks, generated-doc refresh when applicable, evidence-boundary language, run/handoff continuity, and final overclaim audit. |
 | Direction / design / next | DMADV direction/design routing, grounded alternatives, owner acceptance, spike/phase/defer/reject outcomes, rollback/verification criteria, and separation from defect findings. |
 
 ## Default Category Pass
@@ -154,7 +154,7 @@ Keep direction candidates separate from defect findings. A defect closes through
 
 ## Category Matrix In Run Artifacts
 
-For planned runs, copy the matrix status into `<run-root>/THINKING.md` and each affected phase spec:
+For planned runs, copy the matrix status into the `THINKING.md` of the run and each affected phase spec:
 
 - category covered / deferred / out of scope / unverified;
 - owner/source inspected;

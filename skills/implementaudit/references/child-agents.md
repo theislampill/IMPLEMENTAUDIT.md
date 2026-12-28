@@ -229,7 +229,7 @@ or unknown. An undeclared resource is not silently inferred from process state.
 ## Coverage-lane records
 
 Every warranted specialist lane is recorded in the audit object (the
-`Coverage lanes` field of the run-root `THINKING.md`, or an equivalent
+`Coverage lanes` field of the `THINKING.md` of the run, or an equivalent
 transcript row), with:
 
 - category and owner/source or scope;
