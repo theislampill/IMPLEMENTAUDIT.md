@@ -13,7 +13,9 @@ helpers, depth and parallel parts. It never saves the record or that look.
 A question, or one small fix that nobody asked to be governed, needs no run.
 
 The record of a run is a small database with one command, `scripts/engine/run.py`.
-Read `references/engine.md` before the first command of a run.
+Read `references/engine.md` before the first command of a run. What an answer holds
+under `show_in_chat_now` goes into your next message as it stands: the user follows
+the run by these blocks.
 After a compaction or takeover read `references/continuity.md` and run audit-state first.
 Read the spine once. Before dispatch or skill use, read visible events in
 `references/transcript-contract.md`. Use progressive disclosure for the current owner only.

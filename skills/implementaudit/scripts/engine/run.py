@@ -28,11 +28,14 @@ def check_files(root, command):
     """Files and folders named by the check, files named inside those files, and names that are not there yet. Returns them and what could not be followed."""
     todo, seen, dark = re.findall(r'[\w./\\-]+', command), {}, []; top = root.resolve()
     words = {x.replace('\\', '/') for x in re.findall(r'''(?<![^\s'"=<>])[\w./\\-]+(?![^\s'";|&<>)])''', re.sub(r'''"[^"]*[\s(;][^"]*"|'[^']*[\s(;][^']*\'''', ' ', command))}  # a file that is not there yet counts only as a word of its own, not inside quoted code
+    for w in {*re.findall(r'(?<!\S)-m\s+([\w.]+)', command), *(x for x in words if '.' in x and '/' not in x and not (top / x).exists())}:  # a Python module by its dotted name, also with a class or test behind it
+        parts = w.strip('.').split('.'); found = [f for k in range(1, len(parts) + 1) for f in ('/'.join(parts[:k]) + '.py', *('/'.join([*parts[:k], x]) for x in ('__init__.py', '__main__.py'))) if (top / f).is_file()]
+        if found: todo += found; words.discard(w)
     for w in todo:
         w = w.replace('\\', '/').rstrip('.'); p = pathlib.Path(os.path.abspath(top / w)) if w else top
         if p == top or not p.is_relative_to(top) or {'.git', '.IMPLEMENTAUDIT'} & set(p.relative_to(top).parts): continue
         if p.is_dir(): seen[p.relative_to(top).as_posix() + '/'] = p
-        elif w in words and not p.exists() and re.search(r'\w\.\w+$', w): seen[p.relative_to(top).as_posix()] = p
+        elif w in words and not p.exists() and re.search(r'\w\.(?=\w*[^\W\d])\w+$', w): seen[p.relative_to(top).as_posix()] = p
     while todo:
         w = todo.pop().replace('\\', '/').rstrip('.')
         for base in (root, *{f.parent for f in [*seen.values()] if f.is_file()}):
@@ -456,7 +459,7 @@ def do(a):
         if a.cmd == 'verify': return dict(chain=chain, events=s.one('select count(*) n from events')['n'])
         if a.cmd == 'open':
             path = a.log or (store.note('sessions', a.session) or {}).get('log')
-            if not path: raise Refused('the app log of this session is not known, give --log')
+            if not path: raise Refused(f'session {a.session} is not known to the app. Leave --session out, in Claude Code the command knows it by itself. Elsewhere name the log of the session with --log')
             if pathlib.Path(path).stem != a.session: raise Refused(f'{path} is not the log of session {a.session}')
             log = hostlog.read(path)
             with s.write():
@@ -499,7 +502,7 @@ def do(a):
         if a.cmd == 'return': a.found = check_files(r.root, a.check)  # may read many files, so not while others wait for the lock
         with s.write():
             r.live(a.cmd); drift = export.drift(s, r.id); out = CMD[a.cmd](r, a) or {}; seen = blocks.show(r, a.cmd, a, out)
-            if seen: out['show'] = seen
+            if seen: out['show_in_chat_now'] = seen
             try: export.write(s, r.id, r)  # under the same lock: of two commands the later one also writes last
             except (Refused, OSError) as e: out['export'] = f'NOT WRITTEN: {e}. The change itself is recorded, do not repeat it'
         if a.cmd == 'close': s.backup()

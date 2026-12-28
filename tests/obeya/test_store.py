@@ -32,7 +32,7 @@ def c57_printed(b):
     """What the engine prints, Obeya understands: every printed block goes into the chat as it is; joined work, a second try, an Andon helper and a replaced task are read without a skipped or odd step"""
     p = make(b, 'a')
     def do(*a):
-        out = p.ok(*a); show = out['show']; assert show, a
+        out = p.ok(*a); show = out['show_in_chat_now']; assert show, a
         with open(p.log, 'a', encoding='utf-8', newline='') as h: h.write(json.dumps(dict(type='assistant', uuid=f'b{time.time_ns()}', isSidechain=False, timestamp=time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime()), message=dict(role='assistant', content=[dict(type='text', text=show)])), separators=(',', ':')) + '\n')
     def task(t): do('task', t, '--title', 'make ' + t, '--target', f'the file {t}.txt', '--checker', 'read it', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes', t + '.txt')
     def work(t, w): p.agent(w, 'Do task ' + t, done=True); do('start', t, '--worker', w); p.file(t + '.txt', w); do('return', t, '--result', 'made it', '--check', 'looked', '--file', t + '.txt')

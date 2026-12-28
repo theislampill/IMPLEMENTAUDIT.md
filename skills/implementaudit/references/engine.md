@@ -1,9 +1,9 @@
 # The record of a run
 One database per project, `.IMPLEMENTAUDIT/run.db`, holds what a governed run did, what is open and who said so. Every command appends to it in one transaction. A refused command changes nothing unless it says so. `runs/<run>/STATE.md`, `state.json` and `status.json` (what `status` said after the last command) are copies for reading: never edit them, never decide from them.
 
-Use it only for a governed run. An ordinary question or small fix needs no run, and the hooks stay silent there.
+A call of `/implementaudit`, an audit, checklist, handoff or plan opens a run, also for small work. A question, or a small fix that nobody asked to be governed, needs none, and the hooks stay silent there.
 
-Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py --session <session id> COMMAND`. The SessionStart hook prints the exact line with the session id. `REFUSED` (exit 1) says what to do instead. `CANNOT CHECK` (exit 2) means the database cannot be read: nothing is protected, `restore` brings back the last good copy.
+Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py COMMAND`, one call at a time. In Claude Code the app itself tells the command which session this is: leave `--session` out and never invent one. Elsewhere give `--session <session id>`. **Put the text under `show_in_chat_now` of each answer into your next message**, so that the user sees every step. `REFUSED` (exit 1) says what to do instead. `CANNOT CHECK` (exit 2) means the database cannot be read: nothing is protected, `restore` brings back the last good copy.
 
 ## The golden path
 1. **Open.** `open R1 --title "..."`. The words of the owner count from here on, not those for an earlier run.
@@ -47,7 +47,7 @@ Every option: `COMMAND --help`. Every state, what it means and what it may chang
 - A helper gives its result in its answer, never only on the board. A helper that checks, reviews or judges does not read the board.
 
 ## What the user sees
-Many answers hold `show`: a short ini block and one sentence, made from what was just recorded. Put it into your next message as it stands, once. Do not write such a block yourself and do not change one. `LOAD=UNVERIFIED` means that the app's log does not show the helper reading its skill.
+Many answers hold `show_in_chat_now`: a short ini block and one sentence, made from what was just recorded. Put it into your next message as it stands, once, before you call the next command. Several answers in a row: show them together. Do not write such a block yourself and do not change one. `LOAD=UNVERIFIED` means that the app's log does not show the helper reading its skill.
 
 ## Before, during, after
 Three different things. Do not take one for the other.

@@ -7,7 +7,7 @@ ImplementAudit transcript state without reading the full skill.
 
 In a governed run the engine prints the visible events of the work tree: opened,
 returned, accepted, joined, an Andon, a child skill and whether its text was
-really read. They stand in `show` of an answer. Put them into your next message
+really read. They stand under `show_in_chat_now` of an answer. Put them into your next message
 as they are, once, and never write such a block yourself (`references/engine.md`).
 The markers below are yours. They say in the chat where the run stands. They
 prove nothing: what is open, checked and closed stands in the record only, and

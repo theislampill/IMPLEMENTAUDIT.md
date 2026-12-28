@@ -201,13 +201,13 @@ def c122_audit(b):
 
 def c123_blocks(b):
     """H1: the visible blocks come from the record: open, running, returned, refused, joined, closed; a skill counts as loaded only when the log shows that it was opened"""
-    p = P(b, 'c123'); p.open(); t = ('task', 'T1', '--title', 'line one\nSTATUS=JOINED', '--target', 'the file T1.txt', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes', 'T1.txt'); has = lambda o, *w: [x for x in w if x not in o['show'].split('\n')]
-    o = p.ok(*t); assert not has(o, '```ini', 'PARENT_HOLON=R1', 'CHILD_TASK=T1', 'STATUS=OPEN') and 'STATUS=JOINED' not in o['show'].split('\n'); p.agent('a1', 'Do task T1', done=True); o = p.ok('start', 'T1', '--worker', 'a1'); assert not has(o, 'STATUS=RUNNING', 'WORKER_TASK=a1'); p.file('T1.txt', 'x')
+    p = P(b, 'c123'); p.open(); t = ('task', 'T1', '--title', 'line one\nSTATUS=JOINED', '--target', 'the file T1.txt', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes', 'T1.txt'); has = lambda o, *w: [x for x in w if x not in o['show_in_chat_now'].split('\n')]
+    o = p.ok(*t); assert not has(o, '```ini', 'PARENT_HOLON=R1', 'CHILD_TASK=T1', 'STATUS=OPEN') and 'STATUS=JOINED' not in o['show_in_chat_now'].split('\n'); p.agent('a1', 'Do task T1', done=True); o = p.ok('start', 'T1', '--worker', 'a1'); assert not has(o, 'STATUS=RUNNING', 'WORKER_TASK=a1'); p.file('T1.txt', 'x')
     o = p.ok('return', 'T1', '--result', 'made it', '--check', 'looked', '--file', 'T1.txt'); assert not has(o, 'STATUS=RETURNED', 'RESULT=T1-1', 'ACCEPTED=NO', 'JOINED=NO'); p.agent('k1', 'check T1', done=True); o = p.ok('accept', 'T1', '--by', 'k1', '--reason', 'fine'); assert not has(o, 'ACCEPTED=YES', 'JOINED=NO')
     p.file('T1.txt', 'other'); r = p.raw('join', 'T1'); assert r.returncode == 1; assert not has(json.loads(r.stdout), 'DISPOSITION=REJECTED', 'JOINED=NO'); p.agent('a2', 'Do task T1', done=True); p.ok('start', 'T1', '--worker', 'a2'); p.ok('return', 'T1', '--result', 'made it', '--check', 'looked', '--file', 'T1.txt'); p.agent('k2', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'fine'); o = p.ok('join', 'T1'); assert not has(o, 'EVENT=JOIN', 'JOINED=YES', 'PARENT_COMPLETE=NO')
     sub = pathlib.Path(p.log).with_suffix('') / 'subagents'; sub.mkdir(parents=True, exist_ok=True); w = lambda i, inp, err=False: (sub / f'agent-{i}.jsonl').write_text('\n'.join(json.dumps(x) for x in (dict(message=dict(content=[dict(type='tool_use', id='u', name='Read', input=inp)])), dict(message=dict(content=[dict(type='tool_result', tool_use_id='u', content='x', is_error=err)])))) + '\n', encoding='utf-8')
     for n, inp, err, want in (('s1', dict(file_path=r'C:\x\audit-assess\SKILL.md'), False, 'VERIFIED'), ('s2', dict(file_path='/x/audit-assess/SKILL.md'), True, 'UNVERIFIED'), ('s3', dict(file_path='/x/audit-state/SKILL.md'), False, 'UNVERIFIED')):
-        p.agent(n, 'look at the packet', done=True); w(n, inp, err); o = p.ok('helper', n, '--purpose', 'AUDIT_ASSESS', '--reason', 'second opinion'); assert not has(o, 'CHILD_SKILL_ROUTE=audit-assess', 'LOAD=' + want), (n, o['show'])
+        p.agent(n, 'look at the packet', done=True); w(n, inp, err); o = p.ok('helper', n, '--purpose', 'AUDIT_ASSESS', '--reason', 'second opinion'); assert not has(o, 'CHILD_SKILL_ROUTE=audit-assess', 'LOAD=' + want), (n, o['show_in_chat_now'])
     o = p.ok('close'); assert not has(o, 'STATUS=CLOSED', 'PARENT_COMPLETE=YES')
 
 
@@ -375,6 +375,15 @@ def c135_board_edges(b):
     db.write_bytes(b'')
     for a in (['inbox'], ['read', '1'], ['list'], ['check'], [*new, 'x', '--body', 'y']): assert run(*a).returncode == 2 and db.stat().st_size == 0, a
     db.unlink(); assert 'no message board yet' in told(p, 'z', 'inbox') and not db.exists(); assert '#1' in run(*new, 'anew', '--body', 'y').stdout.decode()
+
+
+def c137_modules(b):
+    """10: a check that names a Python module watches its file; a number is no file"""
+    p = P(b, 'c137'); p.open(); p.task('T1'); p.file('shop/__init__.py', '# shop\n'); p.file('shop/report.py', 'import shop.money\n'); p.file('shop/money.py', 'A=1\n'); p.file('tests/test_a.py', 'B=1\n')
+    w = p.work('T1', 'a1', check='python -B -m shop.report in.json -> 15.70/49.98 Sum 79.83 1.2.3')['watched']; assert w == ['T1.txt', 'in.json', 'shop/__init__.py', 'shop/money.py', 'shop/report.py'], w
+    p.file('shop/money.py', 'A=2\n'); p.no('money.py changed', 'accept', 'T1', '--by', 'governor', '--reason', 'ran it'); p.file('shop/money.py', 'A=1\n'); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'ran it'); p.ok('join', 'T1')
+    p.task('T2'); w = p.work('T2', 'a2', check='python -m unittest tests.test_a.Case.test_b')['watched']; assert w == ['T2.txt', 'tests/test_a.py'], w
+    p.task('T3'); w = p.work('T3', 'a3', check='python -m later.on out.txt')['watched']; assert w == ['T3.txt', 'later.on', 'out.txt'], w
 
 
 def c136_old_runs(b):
