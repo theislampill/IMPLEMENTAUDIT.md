@@ -9,17 +9,17 @@ BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-na
 
 
 def quoted(r, q):
-    """The owner's own words, found in the app log. Returns the line."""
+    """The owner's own words, found in the app log. Returns the line and what stands around them, so that a cut-off quote shows."""
     w = hostlog.plain(text(q, 'quote')).casefold()
     if len(w) < 8: raise Refused(f'"{q}" is too short to be recognised, quote the whole sentence of the owner')
-    hit = [n for n, said in r.log['said'] if w in said.casefold()]
+    hit = [(n, said) for n, said in r.log['said'] if w in said.casefold()]
     if not hit: raise Refused('the owner did not write that in this session. Quote the exact words')
-    return hit[-1]
+    n, said = hit[-1]; at = said.casefold().index(w); return n, said[max(0, at - 200):at + len(w) + 200]
 
 
 def c_item(r, a):
-    if a.kind == 'INSTRUCTION': quoted(r, a.source)
-    r.s.event('item_added', run=r.id, id=ident(a.id), kind=a.kind, detail=text(a.detail, 'detail'), source=text(a.source, 'source'), status='OPEN', outcome='', owner='', tracker='')
+    if a.kind == 'INSTRUCTION': a.source = 'owner, log line {}: {}'.format(*quoted(r, a.source))
+    r.s.event('item_added', run=r.id, id=ident(a.id), kind=a.kind, detail=text(a.detail, 'detail'), source=text(a.source, 'source'), status='OPEN', outcome='', task='', owner='', tracker='')
 
 
 def c_item_close(r, a):
@@ -34,7 +34,7 @@ def c_item_close(r, a):
         quoted(r, a.quote)
     if a.status == 'DONE' and x['kind'] in ('INSTRUCTION', 'FINDING', 'RESIDUAL'):
         if not a.task or r.task(a.task)['status'] != 'DONE': raise Refused('name the finished task that settles it: --task')
-    r.s.event('item_settled', run=r.id, id=a.id, status=a.status, outcome=text(a.outcome, 'outcome') + (f' [task {a.task}]' if a.task else '') + (f' [owner: {a.quote}]' if a.quote else ''), owner=a.owner or '', tracker=a.tracker or '')
+    r.s.event('item_settled', run=r.id, id=a.id, status=a.status, outcome=text(a.outcome, 'outcome') + (' [owner, log line {}: {}]'.format(*quoted(r, a.quote)) if a.quote else ''), task=a.task or '', owner=a.owner or '', tracker=a.tracker or '')
 
 
 def c_claim(r, a): r.s.event('claim_added', run=r.id, id=ident(a.id), detail=text(a.detail, 'detail'), status='OPEN', task='', seen=0, total=0, truncated=0, reason='')
@@ -69,6 +69,8 @@ def c_round(r, a):
     if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='FAIL'", r.id, a.kind, p): raise Refused('a reviewer said FAIL about exactly this version. Repair first, asking another reviewer does not remove it')
     if a.by == 'governor': raise Refused(f'a fresh helper reviews. Its order contains: {order}')
     who, said = r.who(a.by, order, r.bound['since'], '')
+    no_ = [x for x in r.said_no(a.kind.lower() + ' round', r.bound['since'], (p,)) if x != a.by]
+    if no_: raise Refused(f'helper {no_[0]} said FAIL about exactly this version. That stands: record it with round {a.kind} --by {no_[0]}, repair, and have the new version reviewed')
     if who != 'HOST': raise Refused('the app log cannot be read, a review cannot be recorded')
     v = re.match(r'\W*(PASS|FAIL)\b', said, re.I)
     if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS or FAIL')
@@ -119,7 +121,8 @@ def c_grant(r, a):
         if not re.fullmatch(r'\d{4}-\d\d-\d\d', a.until, re.A): raise ValueError
         datetime.date.fromisoformat(a.until)
     except ValueError: raise Refused(f'{a.until} is not a real date, use YYYY-MM-DD') from None
-    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=text(a.target, 'target'), place=text(a.place, 'place'), allowed=0 if a.forbid else 1, until=a.until, quote=a.quote, line=quoted(r, a.quote))
+    line, said = quoted(r, a.quote)
+    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=text(a.target, 'target'), place=text(a.place, 'place'), allowed=0 if a.forbid else 1, until=a.until, quote=said, line=line)
 
 
 def permitted(r, action, target, place):

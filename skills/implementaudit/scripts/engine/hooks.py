@@ -1,5 +1,5 @@
 """SessionStart and Stop. Input: the app's JSON on stdin. Never blocks a tool, never stops a helper."""
-import json, os, pathlib, sys
+import json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import export, hostlog, run, store
 from store import Broken, Refused
@@ -57,7 +57,7 @@ def stop(i):
     try:
         r = linked(i)
         if not r: return None
-        try: out = decide(r)
+        try: out = decide(r, i.get('last_assistant_message'))
         finally: r.s.close()
         store.note('refused', sid, False); return out
     except Exception as e:  # nothing here may turn into a silent pass
@@ -69,7 +69,15 @@ def stop(i):
         return dict(decision='block', reason=f'IMPLEMENTAUDIT cannot check its run: {e}. Try the repair (`{TOOL} --session {sid} restore`), then stop again. Do not claim that the run is finished.')
 
 
-def decide(r):
+def claimed(r, said):
+    """Closing words, alone on a line, that the store does not confirm. They can only make a stop fail, never help it."""
+    if not isinstance(said, str): return ''
+    said = re.sub(r'(?ms)^ {0,3}(```|~~~).*?^ {0,3}\1', '', said); w = set(re.findall(r'(?m)^[ \t*`]*(AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)[ \t*`]*$', said))
+    if r.s.one('select 1 from handoffs where run=? and session=?', r.id, r.bound['session']): w -= {'AUDIT_HANDOFF', 'ANDON_HANDOFF'}
+    return ', '.join(sorted(w))
+
+
+def decide(r, said=None):
     RUN = f'{TOOL} --session {r.bound["session"]}'
     s = r.s; s.verify(); st = s.one('select status from runs where id=?', r.id)['status']
     if st == 'CLOSED': return None
@@ -78,9 +86,9 @@ def decide(r):
         drift = export.drift(s, r.id); r.owe('Stop'); pause = r.pause()
         if pause: r.set_pause()
         export.write(s, r.id)
-    s.backup(); v = r.view()
-    if pause: return dict(systemMessage='. '.join([f'Run {r.id} is paused by the owner, not finished', *([drift + ' did not match the database and was written again'] if drift else [])]))
-    why = []
+    s.backup(); v = r.view(); false = claimed(r, said)
+    if pause: return dict(systemMessage='. '.join([f'Run {r.id} is paused by the owner, not finished', *([drift + ' did not match the database and was written again'] if drift else []), *([f'The last message says {false}, that is not true'] if false else [])]))
+    why = [f'Your last message says {false}, the store does not. Take that back in your next message'] if false else []
     reading = r.busy('audit-state for ' + r.id, r.owed_line())
     notes = ([f'{drift} did not match the database and was written again'] if drift else []) + (['The app log could not be read: helpers and an owner pause are UNVERIFIED (the owner can interrupt with Esc)'] if v['log'] != 'known' else [])
     if v['owed'] and reading: v['running'].append(f'audit-state helper {reading[-1]} is reading the state; join its answer when it returns'); v['unrecorded'] = [k for k in v['unrecorded'] if k not in reading]

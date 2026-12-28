@@ -93,9 +93,41 @@ def c38_parts(b):
 def c39_room(b):
     """A10: free places and writers; both rules together with zero, one and unknown helpers"""
     p = P(b, 'c39'); p.ok('open', 'R1', '--title', 'the trial', '--log', str(p.log), '--room', '1'); p.task('T1', '--writes', 'src'); p.task('T2', '--writes', 'src/a.py'); p.task('T3', '--reads-only'); p.no('name every file', 'task', 'T9', '--title', 'late', '--target', 'the file', '--checker', 'read', '--consumer', 'owner', '--capacity', 'one', '--goal', 'g1')
-    p.blocked('T1: start'); p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1'); p.free('T2: waits for T1'); p.free('waits for a free place'); p.agent('a2', 'Do task T3'); p.no('free place', 'start', 'T3', '--worker', 'a2'); p.blocked('Helpers without a record: a2'); p.end('a2'); p.ok('helper', 'a2', '--purpose', 'SIDE', '--reason', 'started too early')
+    p.blocked('T1: start'); p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1'); p.free('a1 is under way'); v = p.ok('status')['blocked']; assert 'T2: waits for T1' in v[0] and 'waits for a free place' in v[1], v; p.agent('a2', 'Do task T3'); p.no('free place', 'start', 'T3', '--worker', 'a2'); p.blocked('Helpers without a record: a2'); p.end('a2'); p.ok('helper', 'a2', '--purpose', 'SIDE', '--reason', 'started too early')
     p.end('a1'); p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('src/b.py')); p.agent('a3', 'Do task T2'); p.no('also writes', 'start', 'T2', '--worker', 'a3'); p.end('a3'); p.ok('helper', 'a3', '--purpose', 'SIDE', '--reason', 'started too early'); p.blocked('T1: check'); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.ok('join', 'T1'); p.blocked('T2: start')
     p.agent('a4', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a4'); p.log.write_text('{"type":"strange"}\n'); p.ok('lost', 'T2', '--reason', 'log is gone'); p.ok('start', 'T2', '--worker', 'a5'); p.no('free place', 'start', 'T3', '--worker', 'a6'); p.ok('lost', 'T2', '--reason', 'log is gone'); p.ok('start', 'T3', '--worker', 'a6')
+    q = P(b, 'c39b'); q.open(); q.task('T1', '--writes', 'src'); q.agent('z1', 'Do task T1'); q.ok('start', 'T1', '--worker', 'z1'); q.ok('lost', 'T1', '--reason', 'no answer for long'); q.agent('z2', 'Do task T1'); q.no('z1 still runs', 'start', 'T1', '--worker', 'z2'); q.end('z1'); q.ok('start', 'T1', '--worker', 'z2')
+    q.task('T2', '--reads-only'); q.agent('z3', 'Do task T2'); q.ok('start', 'T2', '--worker', 'z3'); q.end('z3'); q.no('in the hands of T1', 'return', 'T2', '--result', 'found it', '--check', 'read it', '--file', q.file('src/a.py')); q.ok('return', 'T2', '--result', 'found it', '--check', 'read it', '--file', q.file('report.txt'))
+
+
+def c43_no_false_wait(b):
+    """A10: a task never waits for a file whose holder waits for it; begun optional work is finished; a held task alone never lets the agent stop"""
+    p = P(b, 'c43'); p.open(); p.task('T2', '--writes', 'a.txt'); p.task('T1', '--writes', 'a.txt', '--effect-needs', 'T2'); p.work('T1', 'a1', file='b.txt'); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.blocked('T2: start'); p.finish('T2', 'a2', file='a.txt'); p.ok('join', 'T1')
+    q = P(b, 'c43b'); q.open(); q.task('O1', '--writes', 'a.txt', '--optional', 'nice to have'); q.task('T2', '--writes', 'a.txt'); q.work('O1', 'a1', file='a.txt'); q.blocked('O1: check the return'); q.ok('reject', 'O1', '--by', 'governor', '--reason', 'not good'); q.blocked('T2: start'); v = q.ok('status'); assert any('O1' in x for x in v['optional']), v
+
+
+def c44_no_stands(b):
+    """A1, A5, A9: a reviewer's unrecorded FAIL stands; doubt counts for every yes; claims open again with their task"""
+    p = P(b, 'c44'); p.open(); p.task('T1'); p.task('T2'); p.ok('claim', 'K1', '--detail', 'all files read'); p.finish('T1', 'a1'); p.finish('T2', 'a2'); p.ok('claim-close', 'K1', '--status', 'VERIFIED', '--task', 'T1', '--seen', '2', '--total', '2')
+    p.review('r1', 'FAIL: T2 is thin'); p.ok('helper', 'r1', '--purpose', 'SIDE', '--reason', 'a look at it'); p.review('r2'); p.no('r1 said FAIL', 'round', 'AUDIT', '--by', 'r2'); assert p.ok('reopen', 'T1', '--reason', 'was wrong')['open_again'] == ['K1']; p.no('claim K1', 'close')
+    q = P(b, 'c44b'); q.open(); q.task('T1'); q.task('T2'); q.ok('andon', 'N1', '--task', 'T1', '--class', 'plan', '--detail', 'too big'); q.agent('k1', 'check T1: does T2 cover it?', done=True, says='PASS. The second half was not checked.'); q.no('but also', 'replace', 'T1', '--into', 'T2', '--reason', 'one is enough', '--by', 'k1')
+
+
+def c45_words(b):
+    """R11: closing words in the last message that the store does not confirm"""
+    p = P(b, 'c45'); p.open(); p.task('T1'); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); stop = lambda t: p.hook('Stop', last_assistant_message=t)
+    assert 'says AUDIT_COMPLETE' in stop('All fine.\n\nAUDIT_COMPLETE\n')['reason']; assert 'decision' not in stop('I will write AUDIT_COMPLETE at the end.'); assert 'decision' not in stop('Example:\n```\nAUDIT_COMPLETE\n```\n'); assert 'AUDIT_HANDOFF' in stop('**AUDIT_HANDOFF**')['reason']; p.ok('handoff', '--reason', 'context is full'); assert 'decision' not in stop('AUDIT_HANDOFF')
+    p.owner('pause'); o = stop('AUDIT_COMPLETE'); assert 'decision' not in o and 'not true' in o['systemMessage'], o
+
+
+def c46_schema(b):
+    """17, 9: the database itself refuses a value outside its list, also past the commands"""
+    import sqlite3
+    p = P(b, 'c46'); p.open(); p.task('T1'); con = sqlite3.connect(p.db); con.execute('pragma foreign_keys=on')
+    for q in ("update runs set status='MAYBE'", "update tasks set status='ALMOST'", "insert into andon values('R1','N','T1','c','d','PERHAPS','')", "insert into claims values('R1','K','d','VERIFIED','T1',3,9,0,'')", "insert into claims values('R1','K','d','VERIFIED','T1',9,9,1,'')", "insert into items values('R1','I','FINDING','d','s','DEFERRED','o','','','')", "insert into waits values('R1','W','OUTSIDE','d','T1','','OPEN')", "insert into verdicts values('R1','T1',1,'C1','PENDING','e')", "update events set data='{}'", "delete from events"):
+        try: con.execute(q); raise AssertionError('accepted: ' + q)
+        except sqlite3.DatabaseError: con.rollback()
+    con.close(); p.ok('verify')
 
 
 def c40_order(b):
