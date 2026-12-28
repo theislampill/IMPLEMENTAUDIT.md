@@ -135,6 +135,8 @@ class Store:
                         self.con.execute("insert into meta values('owner_os',?),('schema','1')", (SYSTEM,))
             own = self.con.execute("select value from meta where key='owner_os'").fetchone()
             if not own or own[0] != SYSTEM: raise Broken('the database has no valid owner entry')
+            v = self.con.execute("select value from meta where key='schema'").fetchone()
+            if not v or v[0] != '1': raise Broken(f'the database has schema version {v[0] if v else "none"}, this engine knows only 1. Nothing was changed. Use the matching version of the plugin')
         except (sqlite3.Error, OSError) as e:
             self.close(); raise Broken(f'the database cannot be read: {e}. Repair: run.py restore') from e
         except Broken:

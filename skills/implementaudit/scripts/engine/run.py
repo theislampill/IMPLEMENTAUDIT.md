@@ -273,7 +273,8 @@ def do(a):
     if a.cmd == 'restore': return store.restore(a.cwd)
     s = store.Store(a.cwd, create=a.cmd == 'open')
     try:
-        if a.cmd == 'verify': return dict(chain=s.verify(), events=s.one('select count(*) n from events')['n'])
+        chain = s.verify()  # every command: an emptied or edited table must never read as nothing open
+        if a.cmd == 'verify': return dict(chain=chain, events=s.one('select count(*) n from events')['n'])
         if a.cmd == 'open':
             path = a.log or (store.note('sessions', a.session) or {}).get('log')
             if not path: raise Refused('the app log of this session is not known, give --log')
@@ -303,6 +304,7 @@ def do(a):
         r = Run(s, a.session)
         if a.cmd == 'status': return dict(r.view(), **(dict(taken_over_by=r.taken()) if r.taken() else {}))
         if a.cmd == 'export': return export.write(s, r.id)
+        if a.cmd == 'plan': return dict(done='plan', **CMD['plan'](r, a))
         with s.write():
             r.live(a.cmd); drift = export.drift(s, r.id); out = CMD[a.cmd](r, a) or {}; export.write(s, r.id)
         if a.cmd == 'close': s.backup()
