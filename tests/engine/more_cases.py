@@ -129,4 +129,15 @@ def c113_places(b):
     x = P(b, 'c113g'); [subprocess.run(['git', '-C', str(x.cwd), *a], check=True, capture_output=True) for a in (('init', '-q'), ('-c', 'user.name=x', '-c', 'user.email=x@example.invalid', 'commit', '-q', '--allow-empty', '-m', 'x'))]; x.env.update(GIT_DIR=str(p.cwd / 'none'), GIT_WORK_TREE=str(p.base)); x.open(); x.task('T1'); x.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); x.ok('handoff', '--reason', 'context is full'); import sqlite3; c = sqlite3.connect(x.db); assert len(c.execute('select head from handoffs').fetchone()[0]) == 40; c.close()
 
 
+def c114_text(b):
+    """engine.md names every command of the program, no other one, and only options that exist"""
+    import argparse, re; sys.path.insert(0, str(flow.HERE)); import run
+    t = (flow.HERE.parents[1] / 'references/engine.md').read_text(encoding='utf-8'); q = next(x for x in run.parser()._actions if isinstance(x, argparse._SubParsersAction)).choices
+    code = re.findall(r'`([^`]+)`', t); assert not [c for c in q if not any(re.match(re.escape(c) + r'( |$)', x) for x in code)], 'not in the text'
+    known = {o for p in q.values() for o in p._option_string_actions}; assert not (set(re.findall(r'--[a-z][a-z-]*', ' '.join(code))) - known), 'no such option'
+    for x in code:
+        w = x.split()[0]
+        if w in q: assert not set(re.findall(r'--[a-z][a-z-]*', x)) - set(q[w]._option_string_actions), x
+
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})
