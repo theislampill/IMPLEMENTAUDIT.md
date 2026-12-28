@@ -261,7 +261,9 @@ decisions. What a rule or a check settles uniquely needs no child: do the check.
 
 1. Make the envelope below and check it before any load, Agent or Task. Without
    `VALID` nothing is loaded, and a later `VALID` does not cure an earlier load.
-   Copy digests exactly. If a fact or digest is missing, name it and stop.
+   Copy digests exactly and say
+   for each mechanical fact which check showed it. If a fact or digest is missing,
+   name it and stop.
 2. Send the envelope and its question to a fresh helper. Do not propose the
    answer for it to echo and do not use it to find files.
 3. Pass its original JSON unchanged to the return check, with a fresh current
