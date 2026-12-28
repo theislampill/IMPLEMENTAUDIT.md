@@ -317,8 +317,29 @@ def negative(v):
     return bool(re.match(NO + r'\b(?!-\w)', v) or re.fullmatch(r'(?:failures?|failing|fails|incomplete|inconclusive)', v.strip(' .!')))
 
 
+def absent(row, bad):
+    """Who says that something is impossible or missing has looked in two really different ways and tried to prove the opposite."""
+    f = {}
+    for part in row.split('|'):
+        k, _, v = part.partition(':'); k = k.strip().casefold()
+        if k in f: bad(f'blocker: {k}: comes twice')
+        f[k] = v.strip()
+    name = f['blocker']; need = lambda k, why: filled(f.get(k)) and f[k].casefold() != 'none' or bad(f'blocker {name}: {why} needs {k}:')
+    need('blocked_scope', 'it'); need('unblocked_work', 'it') if f.get('unblocked_work', '').casefold() != 'none' else need('justification', 'unblocked_work: none')
+    if f.get('terminal', '').casefold() == 'blocked-non-verdict': need('next_probe_or_abandon', 'blocked-non-verdict')
+    if (says := f.get('negative-capability', 'false').casefold()) not in ('true', 'false'): bad(f'blocker {name}: negative-capability: is true or false')
+    if says != 'true': return
+    need('falsification_attempted', 'negative-capability'); ways = [x.strip().casefold() for x in f.get('probe_methods', '').split(',')]
+    proof = [re.fullmatch(r'([^:;=]+)::([a-z0-9][a-z0-9-]*)=>(.+)', x.strip(), re.I) for x in f.get('probe_evidence', '').split(';')]
+    if len(ways) < 2 or not all(map(filled, ways)) or not all(proof) or [m[1].strip().casefold() for m in proof] != ways or not all(filled(m[3]) and m[3].strip().casefold() != 'none' for m in proof): return bad(f'blocker {name}: negative-capability needs two or more probe_methods: and for each one `method::kind=>evidence` in probe_evidence:')
+    for i, what in ((1, 'methods'), (2, 'kinds of method'), (3, 'evidence')):
+        if len({clean(m[i]).strip().casefold() for m in proof}) < len(proof): bad(f'blocker {name}: the {what} are the same, that is one look and not two')
+
+
 def report(d, bad):
     """The first line below "## Verdict" that says something is the verdict."""
+    for x in d.lines:
+        if re.match(r'\s*(?:[-*]\s+)?blocker:', x, re.I): absent(re.sub(r'^\s*[-*]\s+', '', clean(x)), bad)
     if sum(bool(re.match(r'##\s+Verdict\s*$', clean(x), re.I)) for x in d.lines) != 1: return bad('a closing report has exactly one heading "## Verdict"')
     lines = [y for x in d.section('Verdict', '') for y in re.split(r'<br\s*/?>', x, flags=re.I)]; good = False
     for raw in lines:

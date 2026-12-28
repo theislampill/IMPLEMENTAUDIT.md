@@ -144,12 +144,9 @@ done
 printf '\nhost-session:\n'
 printf 'codex_home=%s\n' "${CODEX_HOME:-unset}"
 printf 'claude_config_dir=%s\n' "${CLAUDE_CONFIG_DIR:-unset}"
-printf 'implementaudit_base=%s\n' "${IMPLEMENTAUDIT_BASE:-.IMPLEMENTAUDIT/runs}"
 printf 'implementaudit_skill_dir=%s\n' "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit (default; set to the installed skill directory)}"
 resolved_package_version="$(resolve_package_version "${IMPLEMENTAUDIT_SKILL_DIR:-}")"
 printf 'implementaudit_package_version=%s\n' "$resolved_package_version"
-printf 'implementaudit_run_root=%s\n' "${IMPLEMENTAUDIT_RUN_ROOT:-unset}"
-printf 'implementaudit_baseline_ref=%s\n' "${IMPLEMENTAUDIT_BASELINE_REF:-unset}"
 if command -v bash >/dev/null 2>&1; then
   printf 'helper_layer=available (bash present)\n'
 else
@@ -172,8 +169,7 @@ for cand in \
   "${CODEX_HOME:-$HOME/.codex}/memories" \
   "$HOME/.codex/memories" \
   "$HOME/.claude/memory" \
-  "$PWD/.claude/memory" \
-  "${IMPLEMENTAUDIT_RUN_ROOT:-.IMPLEMENTAUDIT/runs/unclaimed}/memory"
+  "$PWD/.claude/memory"
 do
   if [ -d "$cand" ]; then
     printf 'present: %s\n' "$cand"
@@ -182,16 +178,12 @@ do
   fi
 done
 
-printf '\nrun-roots:\n'
+printf '\nruns:\n'
+if [ -f "${git_root:-.}/.IMPLEMENTAUDIT/run.db" ]; then printf 'run_store=present (ask scripts/engine/run.py status)\n'; else printf 'run_store=absent\n'; fi
 if [ -d .IMPLEMENTAUDIT/runs ]; then
   find .IMPLEMENTAUDIT/runs -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort | sed -n '1,40p'
 else
   printf 'none\n'
-fi
-if [ -f .IMPLEMENTAUDIT/STATE.md ] || [ -f .IMPLEMENTAUDIT/ROADMAP.md ]; then
-  printf 'legacy_flat_state=present\n'
-else
-  printf 'legacy_flat_state=absent\n'
 fi
 
 for cmd in graphify activegraph; do

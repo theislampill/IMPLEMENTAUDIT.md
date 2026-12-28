@@ -94,6 +94,13 @@ def c07_report(b):
     at = time.time(); yes(page('failure' + '*' * 200000 + 'handling proven'), 'report'); assert faults('report', page('failure' + '*' * 200000)) and faults('report', page('*' * 200000 + 'failed')) and time.time() - at < 5
 
 
+def c12_absent(b):
+    """a report that calls something impossible names two really different looks with their evidence and the try to prove the opposite; every blocker says what is held and what can go on"""
+    page = lambda row: f'## Verdict\n\nProven with deferrals.\n\n## Open\n\n{row}\n'; good = 'blocker: B1 | blocked_scope: publish | unblocked_work: docs | negative-capability: true | probe_methods: cli, api | probe_evidence: cli::command=>a.log; api::http=>b.log | falsification_attempted: tried the older version'
+    yes(page(good), 'report'); yes(page('- ' + good), 'report'); yes(page('```\nblocker: x\n```'), 'report'); yes(page('blocker: B2 | blocked_scope: x | unblocked_work: none | justification: one file only'), 'report')
+    for a, c, w in (('blocked_scope: publish | ', '', 'blocked_scope'), ('docs', 'none', 'justification'), ('docs', 'tbd', 'unblocked_work'), ('cli, api', 'cli', 'two or more'), ('cli, api', 'cli, web', 'two or more'), ('; api::http=>b.log', '', 'two or more'), ('=>b.log', '=>none', 'two or more'), ('api::http', 'api::command', 'kinds of method'), ('b.log', 'A.log', 'evidence are the same'), ('cli, api | probe_evidence: cli::command=>a.log; api', 'cli, CLI | probe_evidence: cli::command=>a.log; cli', 'methods are the same'), ('tried the older version', 'none', 'falsification'), ('capability: true', 'capability: maybe', 'true or false'), (' | falsif', ' | terminal: blocked-non-verdict | falsif', 'next_probe_or_abandon')): no(w, page(change(a, c, good)), 'report')
+
+
 def c08_impact(b):
     """a changed requirement: both ways of searching together give exactly the listed places, each with an end and a proof; a replacement really holds what it must keep"""
     def doc(rows, lit, stem='none', rep='no', path='none', inv='', size=None):
