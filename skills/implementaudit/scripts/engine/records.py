@@ -98,7 +98,9 @@ def c_job(r, a):
 
 
 def c_job_look(r, a):
-    if not r.s.one("select 1 from jobs where run=? and id=? and status='RUNNING'", r.id, a.id): raise Refused(f'there is no running job {a.id}')
+    j = r.s.one("select * from jobs where run=? and id=? and status='RUNNING'", r.id, a.id)
+    if not j: raise Refused(f'there is no running job {a.id}')
+    if not overdue(j): raise Refused(f'you said one look every {j["look"]} minutes, the last was at {j["looked"]}. Looking more often does not make it faster')
     x = dict(looked=now())
     if a.until:
         x['until'] = when(a.until, 'until')
@@ -116,13 +118,42 @@ def overdue(j):
     return 'its time is over' if now() >= j['until'] else 'the next look is due' if now() >= t.strftime('%Y-%m-%dT%H:%M:%SZ') else ''
 
 
+def pairs(L, name):
+    """name=value, each name once and spelled exactly one way."""
+    d = {}
+    for x in L or []:
+        k, eq, v = x.partition('=')
+        if not eq or not re.fullmatch(r'[a-z][a-z0-9_.-]*', k, re.A) or not v.strip(): raise Refused(f'--{name} {x}: write name=value, the name in small letters, the value not empty')
+        if k in d: raise Refused(f'--{name}: {k} is given twice')
+        d[k] = v.strip()
+    return d
+
+
+def limits(L):
+    """What a permission allows for each value: a|b, or whole numbers from..to."""
+    d = pairs(L, 'limit')
+    for k, v in d.items():
+        m = re.fullmatch(r'(-?\d{1,15})\.\.(-?\d{1,15})', v, re.A)
+        if m and int(m[1]) <= int(m[2]): continue
+        if m or '..' in v or not all(x.strip() for x in v.split('|')): raise Refused(f'--limit {k}={v} is no limit. Use {k}=1..10 or {k}=one|other')
+    return d
+
+
+def within(v, limit):
+    m = re.fullmatch(r'(-?\d+)\.\.(-?\d+)', limit, re.A)
+    return bool(re.fullmatch(r'-?\d{1,15}', v, re.A)) and int(m[1]) <= int(v) <= int(m[2]) if m else v in [x.strip() for x in limit.split('|')]
+
+
 def c_grant(r, a):
     try:
         if not re.fullmatch(r'\d{4}-\d\d-\d\d', a.until, re.A): raise ValueError
         datetime.date.fromisoformat(a.until)
     except ValueError: raise Refused(f'{a.until} is not a real date, use YYYY-MM-DD') from None
-    line, said = quoted(r, a.quote)
-    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=text(a.target, 'target'), place=text(a.place, 'place'), allowed=0 if a.forbid else 1, until=a.until, quote=said, line=line, revoked='')
+    line, said = quoted(r, a.quote); lim = limits(a.limit)
+    if a.forbid and lim: raise Refused('what is forbidden has no limits, it is forbidden')
+    for g in r.s.all('select * from grants where run=? and action=? and target=? and place=? and allowed=1', r.id, a.action, a.target.strip(), a.place.strip()) if not a.forbid else []:
+        if g['line'] == line or g['revoked'] and line <= g['revoked_line']: raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
+    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=text(a.target, 'target'), place=text(a.place, 'place'), allowed=0 if a.forbid else 1, until=a.until, quote=said, line=line, revoked='', revoked_line=0, limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
 
 
 def c_revoke(r, a):
@@ -131,26 +162,32 @@ def c_revoke(r, a):
     if not g['allowed']:
         if not a.quote: raise Refused('only the owner lifts what is forbidden: --quote')
         quoted(r, a.quote)
-    r.s.event('grant_revoked', run=r.id, id=a.id, revoked=text(a.reason, 'reason'))
+    r.s.event('grant_revoked', run=r.id, id=a.id, revoked=text(a.reason, 'reason'), revoked_line=r.log['lines'])
 
 
-def permitted(r, action, target, place):
+def permitted(r, action, target, place, given=None):
     today = datetime.date.today().isoformat(); g = r.s.all('select * from grants where run=? and action=? and target=? and place=? and until>=? and revoked=\'\'', r.id, action, target, place, today)
     if any(not x['allowed'] for x in g): raise Refused(f'{action} to {target} at {place} is forbidden')
     if not g: raise Refused(f'there is no permission to {action} to {target} at {place}')
-    return [x['id'] for x in g]
+    d, why = pairs(given, 'with'), []
+    for x in g:
+        lim = json.loads(x['limits']); bad = [f'{k} is not part of it' for k in d if k not in lim] + [f'{k} has to be stated (--with {k}=...)' for k in lim if k not in d] + [f'{k}={d[k]} is outside {lim[k]}' for k in lim if k in d and not within(d[k], lim[k])]
+        if bad: why.append(f'{x["id"]}: {", ".join(bad)}')
+    ok = [x['id'] for x in g if not any(w.startswith(x['id'] + ': ') for w in why)]
+    if not ok: raise Refused('the permission does not cover this. ' + ' | '.join(why))
+    return ok
 
 
-def c_may(r, a): return dict(allowed=permitted(r, a.action, a.target, a.place))
+def c_may(r, a): return dict(allowed=permitted(r, a.action, a.target, a.place, a.given))
 
 
 def c_effect(r, a):
     g = r.s.one('select * from grants where run=? and id=?', r.id, a.grant)
     if not g: raise Refused(f'there is no grant {a.grant}')
-    permitted(r, g['action'], g['target'], g['place'])
+    if a.grant not in permitted(r, g['action'], g['target'], g['place'], a.given): raise Refused(f'grant {a.grant} is not in force or does not cover this')
     open_ = r.s.one("select e.id,e.status from effects e join grants x on x.run=e.run and x.id=e.grant_id where e.run=? and e.action=? and e.target=? and x.place=? and e.status in('INTENT','UNKNOWN')", r.id, g['action'], g['target'], g['place'])
     if open_: raise Refused(f'{open_["id"]} is still {open_["status"]}: look whether it happened and settle it first, never repeat blindly')
-    r.s.event('effect_intended', run=r.id, id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=text(a.before, 'before'), after='', status='INTENT', witness='')
+    r.s.event('effect_intended', run=r.id, id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=text(a.before, 'before'), after='', status='INTENT', witness='', given=json.dumps(pairs(a.given, 'with'), sort_keys=True, ensure_ascii=False), undo=text(a.undo, 'undo'))
 
 
 def c_effect_end(r, a):

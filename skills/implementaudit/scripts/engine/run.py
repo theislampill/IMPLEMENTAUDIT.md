@@ -73,7 +73,11 @@ class Run:
 
     @property
     def log(self):
-        if self._log is None: self._log = hostlog.read(self.bound['log'])
+        if self._log is None:
+            self._log = hostlog.read(self.bound['log'])
+            # the app only appends. Shorter than it already was: something was taken out, so nothing in it proves anything
+            seen = max(self.bound['since'], self.bound['handled'], self.s.one("select coalesce(max(line),0) n from attempts where run=? and identity='HOST' and worker<>'governor'", self.id)['n'] if self.s.one('select count(*) n from sessions where run=?', self.id)['n'] == 1 else 0)
+            if self._log['lines'] < seen: self._log['known'] = False
         return self._log
 
     def live(self, cmd):
@@ -166,6 +170,7 @@ class Run:
         v['owed'] = [f'audit-state after the compaction or takeover {m}' for m in v['owed']]
         begun = {x['goal'] for x in s.all('select distinct t.goal from tasks t join attempts a on a.run=t.run and a.task=t.id where t.run=?', i)}
         for t in s.all('select * from tasks where run=? order by rowid', i):
+            if t['status'] in ('REPLACED', 'DONE') and self.asked(t['id']): v['waiting'].append(f"{t['id']}: {self.asked(t['id'])}")
             if t['status'] == 'REPLACED': continue
             if t['status'] == 'DONE': v['done'].append(t['id']); continue
             if t['status'] == 'OUTDATED' and (need := self.unmet(t['id'], 'needs') + self.unmet(t['id'], 'effect') + self.parts(t['id'])): late.append((1, t, 'blocked', f"{t['id']}: {t['reason']}. First {', '.join(need)}")); continue
@@ -180,7 +185,8 @@ class Run:
             elif st == 'RETURNED' and self.busy('check ' + t['id'], a['line']): checking += self.busy('check ' + t['id'], a['line']); item = ('running', f"{t['id']}: {checking[-1]} is checking attempt {a['no']}")
             elif st == 'RETURNED': item = ('ready', f"{t['id']}: check the return of attempt {a['no']}")
             elif st == 'ACCEPTED' and last: item = ('blocked', f"{t['id']}: is accepted, its last step waits for {', '.join(last)}")
-            elif st == 'ACCEPTED': item = ('ready', f"{t['id']}: join the accepted attempt {a['no']}")
+            elif st == 'ACCEPTED' and wait and not (wait['probe'] and now() >= wait['probe']): item = ('waiting', f"{t['id']}: is accepted, then {wait['kind']} {wait['detail']}")
+            elif st == 'ACCEPTED' and not wait: item = ('ready', f"{t['id']}: join the accepted attempt {a['no']}")
             elif wait and wait['probe'] and now() >= wait['probe']: item = ('ready', f"{t['id']}: look again at {wait['id']} ({wait['detail']}): wait-close, or wait-probe with a new time")
             elif wait: item = ('waiting', f"{t['id']}: {wait['kind']} {wait['detail']}")
             elif need: item = ('blocked', f"{t['id']}: needs {', '.join(need)}")
@@ -207,6 +213,8 @@ class Run:
     def unmet(self, t, kind): return [e['needs'] for e in self.s.all("select e.needs,t.status from edges e join tasks t on t.run=e.run and t.id=e.needs where e.run=? and e.task=? and e.kind=?", self.id, t, kind) if e['status'] in ('OPEN', 'OUTDATED')]
 
     def parts(self, t): return [x['id'] for x in self.s.all("select id from tasks where run=? and parent=? and required=1 and status in('OPEN','OUTDATED')", self.id, t)]
+
+    def asked(self, t): return ', '.join(f"{x['kind']} {x['id']} ({x['detail']})" for x in self.s.all("select * from waits where run=? and task=? and status='OPEN'", self.id, t))
 
     def tries(self, t): return self.s.one('select count(*) n from attempts where run=? and task=?', self.id, t)['n']
 
@@ -348,6 +356,8 @@ def c_task(r, a):
 def c_start(r, a):
     t = r.task(a.id)
     if t['status'] != 'OPEN': raise Refused(f'{a.id} is {t["status"]}')
+    w = r.asked(a.id)
+    if w: raise Refused(f'{a.id} waits for {w}: wait-close first')
     last = r.s.one('select * from attempts where run=? and task=? order by no desc limit 1', r.id, a.id)
     if last and last['status'] not in ('REJECTED', 'LOST'): raise Refused(f'{a.id}: attempt {last["no"]} is {last["status"]}')
     open_ = r.unmet(a.id, 'needs')  # REPLACED: its successors were added as needs
@@ -429,6 +439,7 @@ def c_join(r, a):
     if wait: raise Refused(f'{a.id} cannot be joined before {", ".join(wait)}')
     n = r.s.one("select id from andon where run=? and task=? and status='OPEN'", r.id, a.id)
     if n: raise Refused(f'Andon {n["id"]} of {a.id} is still open. Say first how it was settled: andon-close')
+    if r.asked(a.id): raise Refused(f'{a.id} waits for {r.asked(a.id)}: wait-close first')
     old = r.older(a.id, at['no'])
     if old: r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', reason='built on an older version of ' + ', '.join(old)); return dict(refused='built on an older version of ' + ', '.join(old), next='start the next attempt')
     bad = r.stale(a.id, at['no'])
@@ -598,7 +609,7 @@ def parser():
     def add(n, *pos, **opt):
         x = q.add_parser(n, allow_abbrev=False); x.add_argument('--session', default=argparse.SUPPRESS)
         for y in pos: x.add_argument(y)
-        for k, v in opt.items(): x.add_argument('--' + k.replace('_', '-'), **v)
+        for k, v in opt.items(): v = dict(dict(dest=k), **v); x.add_argument('--' + v.pop('flag', k.replace('_', '-')), **v)
         return x
     R = dict(required=True)
     N = dict(type=whole(0), default=0); many = dict(action='append'); yes = dict(action='store_true')
@@ -608,13 +619,13 @@ def parser():
     add('lost', 'id', reason=R); add('join', 'id', over={}); add('confirm', 'id', by=R, reason=R, despite={}); add('reopen', 'id', reason=R); add('andon', 'id', task=R, detail=R, **{'class': dict(required=True, dest='cls')}); add('andon-close', 'id', outcome=R, mechanism={})
     add('replace', 'id', into=dict(nargs='+', required=True), reason=R, by=R, despite={}); add('wait', 'id', kind=dict(required=True, choices=['QUESTION', 'OUTSIDE', 'BLOCKER']), task=R, detail=R, probe={}); add('wait-probe', 'id', probe=R); add('wait-close', 'id')
     add('helper', 'id', purpose=dict(required=True, choices=['CHECK', 'AUDIT_STATE', 'AUDIT_ASSESS', 'AUDIT_IMPLEMENT', 'AUDIT_ANDON', 'SIDE']), reason=R, task={}, andon={}); add('resume', helper=R, summary={})
-    add('grant', 'id', action=dict(required=True, choices=['commit', 'push', 'merge', 'tag', 'publish', 'delete']), target=R, place=R, until=R, quote=R, forbid=yes); add('may', 'action', target=R, place=R); add('revoke', 'id', reason=R, quote={})
+    add('grant', 'id', action=dict(required=True, choices=['commit', 'push', 'merge', 'tag', 'publish', 'delete']), target=R, place=R, until=R, quote=R, forbid=yes, limit=many); add('may', 'action', target=R, place=R, given=dict(action='append', flag='with')); add('revoke', 'id', reason=R, quote={})
     pick = lambda *c: dict(required=True, choices=c)
     add('item', 'id', kind=pick('INSTRUCTION', 'DECISION', 'FINDING', 'RESIDUAL'), detail=R, source=R); add('item-close', 'id', status=pick('DONE', 'DEFERRED', 'DECLINED'), outcome=R, task={}, owner={}, tracker={}, quote={})
     add('claim', 'id', detail=R); add('claim-close', 'id', status=pick('VERIFIED', 'PARTIAL', 'NOT_APPLICABLE'), task={}, seen=N, total=N, truncated=yes, reason={})
     x = add('round', by=R, max=dict(type=whole(1)), quote={}, despite={}); x.add_argument('kind', choices=['PLAN', 'REVIEW', 'AUDIT'])
     add('job', 'id', task=R, intent=R, stop=R, look=dict(type=whole(1), required=True), until=R, scarce=yes, rehearsal={}); add('job-look', 'id', until={}); add('job-end', 'id', status=pick('ENDED', 'STOPPED'), outcome=R)
-    add('effect', 'id', grant=R, before=R); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), after={}, witness={}); add('handoff', reason=R); add('plan')
+    add('effect', 'id', grant=R, before=R, undo=R, given=dict(action='append', flag='with')); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), after={}, witness={}); add('handoff', reason=R); add('plan')
     for n in ('pause', 'continue', 'close', 'status', 'export', 'verify', 'restore'): add(n)
     return p
 

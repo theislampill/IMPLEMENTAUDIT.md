@@ -51,8 +51,8 @@ create table andon(run text not null, id text not null, task text not null, clas
 create table compactions(run text not null references runs(id), session text not null, mark text not null, found_by text not null check(found_by in('SessionStart','Stop','open')),
   status text not null check(status in('OWED','JOINED')), helper text not null, summary text not null, bytes_read integer not null, bytes_returned integer not null, primary key(session,mark)) strict;
 create table grants(run text not null references runs(id), id text not null, action text not null check(action in('commit','push','merge','tag','publish','delete')),
-  target text not null, allowed integer not null check(allowed in(0,1)), until text not null, place text not null, quote text not null, line integer not null, revoked text not null, primary key(run,id)) strict;
-create table effects(run text not null, id text not null, grant_id text not null, action text not null, target text not null, before text not null, after text not null, status text not null check(status in('INTENT','DONE','FAILED','UNKNOWN')), witness text not null,
+  target text not null, allowed integer not null check(allowed in(0,1)), until text not null, place text not null, quote text not null, line integer not null, revoked text not null, revoked_line integer not null, limits text not null, primary key(run,id)) strict;
+create table effects(run text not null, id text not null, grant_id text not null, action text not null, target text not null, before text not null, after text not null, status text not null check(status in('INTENT','DONE','FAILED','UNKNOWN')), witness text not null, given text not null, undo text not null,
   primary key(run,id), foreign key(run,grant_id) references grants(run,id), check(status not in('DONE','FAILED') or (after<>'' and witness<>''))) strict;
 create trigger events_no_change before update on events begin select raise(abort,'events are append-only'); end;
 create trigger events_no_delete before delete on events begin select raise(abort,'events are append-only'); end;

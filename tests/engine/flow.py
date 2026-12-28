@@ -172,7 +172,7 @@ def c06_broken(b):
 
 def c07_tamper(b):
     """8: direct edits in the database and in the export"""
-    for k, q in enumerate(("update tasks set status='DONE'", "insert into grants values('R1','g','push','origin',1,'2099-01-01','x','x',1,'')", "drop trigger events_no_change; update events set data='{}' where seq=3", "drop trigger events_no_delete; delete from events where seq=(select max(seq) from events)")):
+    for k, q in enumerate(("update tasks set status='DONE'", "insert into grants values('R1','g','push','origin',1,'2099-01-01','x','x',1,'',0,'{}')", "drop trigger events_no_change; update events set data='{}' where seq=3", "drop trigger events_no_delete; delete from events where seq=(select max(seq) from events)")):
         p = P(b, f'c07-{k}'); p.open(); p.task('T1'); p.task('T2'); con = sqlite3.connect(p.db); con.executescript(q); con.close(); p.blocked('cannot check'); p.no('', 'verify', code=2)
         r = p.raw('close'); assert r.returncode, r.stdout
     p = P(b, 'c07-d'); p.open(); p.task('T1'); con = sqlite3.connect(p.db); con.execute('drop trigger events_no_change'); con.close(); p.no('protection', 'verify', code=2)
