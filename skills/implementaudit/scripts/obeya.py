@@ -964,6 +964,11 @@ class Store:
     def tries(s, t):
         return sorted((a for a in s.run['attempts'] if a['task'] == t), key=lambda a: a['no'])
 
+    def word(s, t):
+        """The one word for where a task stands."""
+        a = s.tries(t['id'])
+        return t['status'] if t['status'] in ('OUTDATED', 'REPLACED') or not a else a[-1]['status']
+
     def odd(s):
         """Where a block and the store say different things. Both sides, no judgement."""
         out = []
@@ -975,11 +980,10 @@ class Store:
                 cards[ids[k.name.upper()]] = k
         for t, k in cards.items():
             a = s.tries(t)
-            now = next(x['status'] for x in s.run['tasks'] if x['id'] == t)
-            here = now if now in ('OUTDATED', 'REPLACED') else a[-1]['status'] if a else 'no attempt'
+            here = s.word(next(x for x in s.run['tasks'] if x['id'] == t)) if a else 'no attempt'
             got = k.now
             says = 'JOINED' if got.get('JOINED') == 'YES' else 'ACCEPTED' if got.get('ACCEPTED') == 'YES' else (broke(got) or '').upper() or ('RETURNED' if got.get('STATUS') == 'RETURNED' else 'RUNNING')
-            if now in ('OUTDATED', 'REPLACED') and says != 'JOINED':
+            if here in ('OUTDATED', 'REPLACED') and says != 'JOINED':
                 continue
             if says == here or RANK.get(says, 0) and RANK.get(says, 0) < RANK.get(here, 0):
                 continue
@@ -1015,9 +1019,8 @@ class Store:
         st = r['runs'][0]['status']
         n = {}
         for t in r['tasks']:
-            a = s.tries(t['id'])
             if t['status'] != 'REPLACED':
-                w = t['status'] if t['status'] == 'OUTDATED' or not a else a[-1]['status']
+                w = s.word(t)
                 n[w] = n.get(w, 0) + 1
         c = dict(OPEN=G, PAUSED=Y).get(st, D)
         odd = sum(not late for late, _ in s.odd())
@@ -1054,7 +1057,7 @@ class Store:
                     continue
                 end = n == len(kids) - 1
                 a = s.tries(t['id'])
-                w = t['status'] if t['status'] in ('OUTDATED', 'REPLACED') or not a else a[-1]['status']
+                w = s.word(t)
                 word = 'NOT STARTED' if w == 'OPEN' else w
                 more = ''.join((f" try {a[-1]['no']}" if a and a[-1]['no'] > 1 else '', f" by {a[-1]['worker']}" if a else '', '' if t['required'] else ', optional'))
                 out.append(f" {D}{pre + ('└─' if end else '├─') if up else ''}{color.get(w, D)}{clean(word):<11}{X} {W}{clean(t['id'])}{D}{clean(more)}  {clean(t['title'])}")

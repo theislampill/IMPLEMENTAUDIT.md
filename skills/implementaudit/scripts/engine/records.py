@@ -2,7 +2,7 @@
 Same rule as run.py: every change is an event, and a refusal says what to do instead."""
 import datetime, hashlib, json, os, pathlib, re, subprocess
 import hostlog
-from basic import ident, is_link, member, names, now, sha, text, when
+from basic import ident, member, names, now, now_at, text, when
 from store import Refused
 
 BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b', re.I)
@@ -210,14 +210,9 @@ def contents(top, status):
         if not x: continue
         if x[:1] in b'RC' or x[1:2] in b'RC': out.append(next(parts, b''))
         p = top / os.fsdecode(x[3:])
-        if not os.path.lexists(p): d = 'gone'
-        elif is_link(p): d = 'link ' + os.readlink(p)
-        elif p.is_file():
-            size += p.stat().st_size
-            if size > 1 << 31: raise Refused('more than 2 GiB is not committed')
-            d = sha(p)
-        else: d = 'folder' if p.is_dir() else 'special'
-        out += [x, os.fsencode(d)]
+        size += os.lstat(p).st_size if os.path.lexists(p) else 0
+        if size > 1 << 31: raise Refused('more than 2 GiB is not committed')
+        out += [x, os.fsencode(now_at(p))]
     return b'\0'.join(out)
 
 

@@ -44,6 +44,13 @@ def sha(p):
 SKIP = {'.git', '.IMPLEMENTAUDIT', '__pycache__'}
 
 
+def now_at(p):
+    """What lies at a path, in one word that changes when it changes. Links are named, not followed; a pipe or device is never opened."""
+    if not os.path.lexists(p): return 'ABSENT'
+    if is_link(p): return 'link ' + os.readlink(p)
+    return sha(p) if p.is_file() else 'folder' if p.is_dir() else 'special'
+
+
 def tree(p):
     """One digest for all names and contents below a folder, hidden files too."""
     h, n = hashlib.sha256(), 0
@@ -54,14 +61,14 @@ def tree(p):
             if f in SKIP or q.is_dir() and not is_link(q): continue
             n += 1
             if n > 20000: raise Refused(f'{p.name} holds more than 20000 files, name a smaller folder in the check')
-            h.update(f'{q.relative_to(p).as_posix()}\0{"link " + os.readlink(q) if is_link(q) else sha(q) if q.is_file() else "special"}\n'.encode('utf-8', 'surrogatepass'))
+            h.update(f'{q.relative_to(p).as_posix()}\0{now_at(q)}\n'.encode('utf-8', 'surrogatepass'))
         h.update(('\0'.join(sub) + '\n').encode('utf-8', 'surrogatepass'))
     return h.hexdigest()
 
 
 def digest(root, k):
     """What a watched path holds now: a folder ends with a slash, ABSENT is an answer too."""
-    p = root / k; d = tree(p) if k.endswith('/') and p.is_dir() else sha(p) if p.is_file() else 'ABSENT' if not os.path.lexists(p) else 'folder ' + tree(p) if p.is_dir() else 'special'
+    p = root / k; d = tree(p) if k.endswith('/') and p.is_dir() else 'folder ' + tree(p) if p.is_dir() else sha(p) if p.is_file() else now_at(p)
     return hashlib.sha256(f'link {p.resolve()} {d}'.encode('utf-8', 'surrogatepass')).hexdigest() if linked(root, p) else d  # the same bytes behind a link are not the same file
 
 
