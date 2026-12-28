@@ -241,7 +241,9 @@ class Run:
     def twice(self, kind):
         """The same for reviews of one kind."""
         last = max([0, *self.s.seqs('helper_noted', run=self.id, purpose='AUDIT_ANDON')])
-        return f'two {kind} rounds failed. Another round alone does not help: open an Andon and find the cause first' if sum(q > last for q in self.s.seqs('round_held', run=self.id, kind=kind, verdict='FAIL')) > 1 else ''
+        for v, said in (('FAIL', 'failed'), ('NONVERDICT', 'ended without a verdict')):
+            if sum(q > last for q in self.s.seqs('round_held', run=self.id, kind=kind, verdict=v)) > 1: return f'two {kind} rounds {said}. Another round alone does not help: open an Andon and find the cause first'
+        return ''
 
     def andon_order(self, n):
         skill = blocks.source('audit-andon')
@@ -252,8 +254,9 @@ class Run:
         own = self.s.one("select 1 from attempts where run=? and status='JOINED' and checker='governor'", self.id); many = self.s.one("select count(*) n from tasks where run=? and status='DONE'", self.id)['n'] > 1
         if not own and not many or self.s.one("select 1 from rounds where run=? and kind='AUDIT' and verdict='PASS' and pin=?", self.id, records.pin(self)): return ''
         if (why := records.standing(self, 'AUDIT', records.pin(self))) and 'afresh' not in why[:60]: return why
+        if self.twice('AUDIT'): return self.twice('AUDIT')
         last = self.s.one("select no,max from rounds where run=? and kind='AUDIT' order by no desc limit 1", self.id)
-        if last and last['no'] >= last['max']: return f'the {last["max"]} AUDIT rounds are used up without a PASS. Ask the owner (item <id> --kind DECISION): another approach, or more rounds (round AUDIT --max <n> --quote "<the words of the owner>")'
+        if last and last['max'] and last['no'] >= last['max']: return f'the {last["max"]} AUDIT rounds that the plan gave itself are used up without a PASS. Ask the owner (item <id> --kind DECISION): another approach, or more rounds (round AUDIT --max <n> --quote "<the words of the owner>")'
         return f'the finished work needs a last independent review. Start a fresh helper whose order contains "{records.round_order(self, "AUDIT")[1]}" and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word, then: round AUDIT --by <agent id>'
 
     def order(self, t):

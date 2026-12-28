@@ -35,6 +35,8 @@ def c01_push(b):
     def eff(t, branch='main'): f.write_text(t); return yes(m, 'push', b, branch).split('effects: ')[1].split(' |')[0]
     both = 'deployment:github-pages,workflow-run:.github/workflows/x.yml'; run = 'workflow-run:.github/workflows/x.yml'
     assert eff(FLOW) == both and eff(FLOW, 'refs/heads/release/1/x') == both and eff(FLOW, 'other') == 'none'
+    for pat, name, hit in (('release/*', 'release/v1/hotfix', 0), ('release/*', 'release/v1', 1), ('release/**', 'release/v1/hotfix', 1), ('*', 'a/b', 0), ('**', 'a/b', 1), ('v[12].[0-9]+', 'v1.25', 1), ('v[12].[0-9]+', 'v3.2', 0), ('mains?', 'main', 1), ('mains?', 'mainx', 0), ('a.b', 'axb', 0)):
+        for key, want in (('branches', hit), ('branches-ignore', not hit)): assert eff(FLOW.replace('branches: [main, "release/**"]', f'{key}: ["{pat}"]'), name) == (both if want else 'none'), (key, pat, name)
     for on in ('on: push', 'on: [pull_request, push]', "'on':\n  push:", 'on:\n- push', 'on:\n  - push', 'on:\n  push: {}', 'on:\n  push:\n    branches:\n    - main', 'on:\n  push:\n    branches-ignore: [dev]', "on:\n  push:\n    branches: ['**', '!dev']", 'on:\n  push:\n    tags: [v1]\n    branches: [main] # both'): assert eff(on + '\njobs:\n  a:\n    steps:\n    - run: echo "uses: actions/deploy-pages@v4"\n') == run, on
     for on in ('on: workflow_dispatch', 'on:\n  workflow_call:\n    inputs:\n      push:\n        type: string', 'on:\n  push:\n    tags: [v1]', 'on:\n  push:\n    branches-ignore: [main]', "on:\n  push:\n    branches: ['**', '!main']"): assert eff(on + '\njobs:\n  a:\n    steps:\n    - run: x\n') == 'none', on
     assert eff('on: push\njobs:\n  a:\n    steps:\n    - run: |\n        uses: actions/deploy-pages@v4\n        odd line\n    - uses: actions/checkout@v4 # deploy-pages\n') == run
@@ -43,7 +45,7 @@ def c01_push(b):
 def c02_unclear(b):
     """what cannot be read for certain is never taken as no effect: another workflow called by a job, aliases, tags, text blocks, tabs, double keys, links"""
     m = tool(); d = b / '.github/workflows'; d.mkdir(parents=True); f = d / 'x.yml'
-    for t, w in ((FLOW.replace('    runs-on: ubuntu-latest\n    steps:', '    uses: ./.github/workflows/y.yml\n    needs:'), 'calls another workflow'), (FLOW.replace('[main, "release/**"]', '*names'), 'not supported'), (FLOW.replace('[main, "release/**"]', '[*names]'), 'not supported'), (FLOW.replace('[main, "release/**"]', '!!str main'), 'not supported'), (FLOW.replace('[main, "release/**"]', '>-\n      main'), 'not supported'), (FLOW.replace('[main, ', '[main, ').replace('"]', '"'), 'not closed'),
+    for t, w in ((FLOW.replace('    runs-on: ubuntu-latest\n    steps:', '    uses: ./.github/workflows/y.yml\n    needs:'), 'calls another workflow'), (FLOW.replace('[main, "release/**"]', '*names'), 'not supported'), (FLOW.replace('[main, "release/**"]', '[*names]'), 'not supported'), (FLOW.replace('release/**', 'v[1'), 'not supported'), (FLOW.replace('release/**', '+x'), 'not supported'), (FLOW.replace('[main, "release/**"]', '!!str main'), 'not supported'), (FLOW.replace('[main, "release/**"]', '>-\n      main'), 'not supported'), (FLOW.replace('[main, ', '[main, ').replace('"]', '"'), 'not closed'),
                  (FLOW.replace('"actions/deploy-pages@v4"', '*pages'), 'not supported'), (FLOW.replace('  push:', '  push: main, dev'), 'not supported'), (FLOW.replace('  push:', '\tpush:'), 'tab'), (FLOW + '  a:\n    steps:\n', 'comes twice'), (FLOW.replace('on:\n', 'when:\n'), 'no "on:"'), ('on: {push: {}}\n', 'not supported'), ('on: push\njobs: {a: {}}\n', 'one line'), ('on: push\njobs:\n  a:\n    steps: [{uses: x}]\n', 'one line')): f.write_text(t); cannot(w, m, 'push', b, 'main')
     f.unlink(); f.mkdir(); cannot('plain file', m, 'push', b, 'main'); f.rmdir()
     if os.name != 'nt': f.symlink_to(b / 'gone.yml'); cannot('plain file', m, 'push', b, 'main'); f.unlink(); d.rmdir(); (b / 'out').mkdir(); d.symlink_to(b / 'out'); cannot('plain folder', m, 'push', b, 'main')
@@ -66,6 +68,7 @@ def c04_ready(b):
     rows = sorted((x['task'], x['no'], x['path'], x['sha256']) for x in s['evidence']); pin = hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:12]
     ok = dict(kind='REVIEW', pin=pin, verdict='PASS'); no('no REVIEW', *go()); yes(*go(rounds=[ok])); no('said FAIL', *go(rounds=[ok, dict(ok, verdict='FAIL')])); no('no REVIEW', *go(rounds=[dict(ok, pin='0' * 12), dict(ok, kind='PLAN')]))
     no('still OPEN', *go(rounds=[ok], tasks=s['tasks'] + [dict(s['tasks'][0], id='T2', status='OPEN')])); yes(*go(rounds=[ok], tasks=s['tasks'] + [dict(s['tasks'][0], id='T2', status='OPEN')]), '--open-task', 'T2')
+    chk = next((x for x in s['evidence'] if x['role'] == 'result'), None); no('no accepted', *go(rounds=[ok], evidence=[dict(x, role='check') if x is chk else x for x in s['evidence']]))  # what only checked the work is no delivery
     f.write_text('other'); no('no accepted', *go(rounds=[ok])); st.write_text('{}'); cannot('no state.json', m, 'ready', st, f)
 
 
@@ -73,19 +76,19 @@ def c05_message(b):
     """a commit text with a number or a result names a claim that the run has verified"""
     m = tool(); f, st = b / 'msg', b / 'state.json'; st.write_text(json.dumps(dict(attempts=[], evidence=[], rounds=[], claims=[dict(id='C1', status='VERIFIED'), dict(id='C2', status='OPEN')])))
     def go(t): f.write_text(t, encoding='utf-8'); return m, 'message', f, st
-    yes(*go('Explain the plan\n\nWords only.\n\nCo-Authored-By: Opus 5 <x@y>\n')); yes(*go('Tests pass\n\nEvidence anchor: claim:C1\n'))
+    yes(*go('Explain the plan\n\nWords only.\n\nCo-Authored-By: Opus 5 <x@y>\n')); [yes(*go(f'Tests pass\n\nEvidence anchor:{x}\n')) for x in (' claim:C1', ' claim:C1 ', '  claim:C1')]
     for t in ('Tests pass\n', '12 files\n', 'Bug fixed\n', 'Tests pa\u200bss\n'): no('names no', *go(t))
     no('not verified', *go('Fixed\n\nEvidence anchor: claim:C2\n')); no('unknown to the run', *go('Fixed\n\nEvidence anchor: claim:C9\n')); no('is written', *go('Fixed\n\nEvidence anchor: C1\n'))
 
 
 def c06_anchored(b):
     """evidence is about one full commit; examples, quotations, numbered examples and links are no anchor; after a change it holds only when none of its paths changed, a rename counts"""
-    g = lambda *a: subprocess.run(['git', '-C', str(b), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True).stdout.strip(); g('init', '-q'); (b / 'src').mkdir(); (b / 'src/a').write_text('1' * 200); (b / 'doc').write_text('1'); g('add', '.'); g('commit', '-qm', 'x'); one = g('rev-parse', 'HEAD'); (b / 'doc').write_text('2'); g('commit', '-qam', 'y'); two = g('rev-parse', 'HEAD'); g('mv', 'src/a', 'b'); g('commit', '-qm', 'z'); three = g('rev-parse', 'HEAD')
+    g = lambda *a: subprocess.run(['git', '-C', str(b), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True).stdout.strip(); g('init', '-q'); (b / 'src').mkdir(); (b / 'src/a').write_text('1' * 200); (b / 'doc').write_text('1'); (b / 'foo[1].py').write_text('1'); g('add', '.'); g('commit', '-qm', 'x'); one = g('rev-parse', 'HEAD'); (b / 'doc').write_text('2'); (b / 'foo[1].py').write_text('2'); g('commit', '-qam', 'y'); two = g('rev-parse', 'HEAD'); g('mv', 'src/a', 'b'); g('commit', '-qm', 'z'); three = g('rev-parse', 'HEAD')
     m = tool(); f, p = b / 'e.md', b / 'paths'; p.write_text('# mine\nsrc\n')
     def go(t, c=one, *k): f.write_text(t); return m, 'anchored', f, c, '--repo', b, *k
     for t in (f'Anchor: {one}\n', f'- Anchor: `{one}`\n', f'checked at @{one} twice, @{one}\n'): yes(*go(t))
     for t in (f'```\nAnchor: {one}\n```\n', f'1. ```\n   Anchor: {one}\n   ```\n', f'> Anchor: {one}\n', f'<!-- Anchor: {one} -->\n', f'see https://x.org/@{one}\n', f'x@{one}\n', 'nothing\n', f'Anchor: {one}\nAnchor: {two}\n'): no('exactly one is needed', *go(t))
-    no('full commit', *go(f'Anchor: {one[:12]}\n')); no('full commit', *go(f'Anchor: {one}ab\n')); no('full id', *go(f'Anchor: {one}\n', one[:12])); no('gather it again', *go(f'Anchor: {one}\n', two)); yes(*go(f'Anchor: {one}\n', two, '--paths', p)); no('src/a', *go(f'Anchor: {one}\n', three, '--paths', p)); cannot('git', *go(f'Anchor: {one}\n', 'a' * 40, '--paths', p)); p.write_text('../x\n'); no('outside', *go(f'Anchor: {one}\n', two, '--paths', p))
+    no('full commit', *go(f'Anchor: {one[:12]}\n')); no('full commit', *go(f'Anchor: {one}ab\n')); no('full id', *go(f'Anchor: {one}\n', one[:12])); no('gather it again', *go(f'Anchor: {one}\n', two)); yes(*go(f'Anchor: {one}\n', two, '--paths', p)); no('src/a', *go(f'Anchor: {one}\n', three, '--paths', p)); cannot('git', *go(f'Anchor: {one}\n', 'a' * 40, '--paths', p)); p.write_text('foo[1].py\n'); no('foo[1].py', *go(f'Anchor: {one}\n', two, '--paths', p)); p.write_text('../x\n'); no('outside', *go(f'Anchor: {one}\n', two, '--paths', p))
 
 
 API = 'https://api.github.com/repos/o/r/'; WEB = 'https://github.com/o/r/'

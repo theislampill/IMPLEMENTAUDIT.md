@@ -20,9 +20,9 @@ def c01_evidence(b):
 def c02_release(b):
     """a claim that something is out or in place cannot be passed off as a claim of another kind, also with invisible signs in it"""
     for where in ('subject', 'claim'):
-        for t in ('Version 0.4.1.0 is released.', 'The plugin has been published to the marketplace.', 'The fix is now live.', 'It was successfully deployed.', 'The skill is in\u200bstalled on both hosts.', 'The release succeeded.', 'The hook works in production.', 'All rows are already implemented.'):
+        for t in ('Version 0.4.1.0 is released.', 'The plugin has been published to the marketplace.', 'The fix is now live.', 'It was successfully deployed.', 'The skill is in\u200bstalled on both hosts.', 'The release succeeded.', 'The hook works in production.', 'All rows are already implemented.', 'We released v0.4.1.0 to production.', 'v0.4.1.0 shipped to users.', 'Deployment succeeded on main.', 'The package published cleanly.', 'The team has already merged it.', 'The site went live.'):
             p = old.envelope(); (p['subject'] if where == 'subject' else p['claims'][0])['proposition'] = t; a = ask(b, p); assert a['status'] == 'INVALID' and 'realised' in a['error'], (t, a)
-        for t in ('The release notes name every changed file.', 'The plan says how the package will be installed.', 'The package is not published.', 'The release script stops at the first error.', 'The installed copy was read.'):
+        for t in ('The release notes name every changed file.', 'The plan says how the package will be installed.', 'The package is not published.', 'The release script stops at the first error.', 'The installed copy was read.', 'We have not released it.', 'The shipped hooks are read only.', 'The package installed by the test is removed.', 'We will publish it after the review.', 'Version 0.4.1.0 can be released.'):
             p = old.envelope(); (p['subject'] if where == 'subject' else p['claims'][0])['proposition'] = t; assert ask(b, p)['status'] == 'VALID', t
     p = old.envelope(old.RELEASE); p['claims'][0]['proposition'] = 'Version 0.4.1.0 is released.'; assert ask(b, p)['status'] == 'VALID'
 

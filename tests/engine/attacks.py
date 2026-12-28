@@ -83,8 +83,8 @@ def c88_links(b):
 
 
 def c89_rounds(b):
-    """M10: the first round may lower the limit of three, only the owner raises it"""
-    p = P(b, 'c89'); p.owner('Take five rounds if you need them'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.review('r1'); p.no('only the owner raises it', 'round', 'AUDIT', '--by', 'r1', '--max', '99'); p.no('did not write that', 'round', 'AUDIT', '--by', 'r1', '--max', '5', '--quote', 'Take fifty rounds'); assert p.ok('round', 'AUDIT', '--by', 'r1', '--max', '5', '--quote', 'Take five rounds')['left'] == 4
+    """M10: there is no limit of its own. One that the plan gave itself holds, and only the owner raises it"""
+    p = P(b, 'c89'); p.owner('Take five rounds if you need them'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.review('r1'); assert p.ok('round', 'AUDIT', '--by', 'r1', '--max', '2')['left'] == 1; p.review('r2'); p.no('only the owner raises it', 'round', 'AUDIT', '--by', 'r2', '--max', '99'); p.no('did not write that', 'round', 'AUDIT', '--by', 'r2', '--max', '5', '--quote', 'Take fifty rounds'); assert p.ok('round', 'AUDIT', '--by', 'r2', '--max', '5', '--quote', 'Take five rounds')['left'] == 3
 
 
 def c90_confirm(b):

@@ -27,7 +27,7 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py --session <session id>
 | Instructions, decisions, findings, what remains | `item`, `item-close`. Putting off needs `--owner` and `--tracker`, declining needs the owner's words |
 | A claim such as "all files were read" | `claim`, `claim-close --seen <n> --total <n>` |
 | Review of the plan or of a part | `round PLAN` or `round REVIEW`. After a PLAN that failed nothing new starts until the plan changed and passed |
-| A checker or reviewer says NONVERDICT | neither yes nor no. Nothing is accepted and nothing is held against the work. A review round is used up; give a fresh helper what was missing |
+| A checker or reviewer says NONVERDICT | neither yes nor no. Nothing is accepted and nothing is held against the work. Give a fresh helper what was missing. After two rounds in a row like that the cause comes first: an Andon |
 | A reviewer said FAIL and was plainly wrong | not a second opinion. `round` says what to do: an Andon, a fresh helper that judges the objection (`UNFOUNDED` or `FOUNDED`), then a new review. Once for each version |
 | A long job outside | `job J1 --intent .. --stop .. --look <minutes> --until ..`, `job-look`, `job-end` |
 | Permission of the owner | `grant G1 --action push --target .. --place .. --until .. --quote "<exact words>"`, with `--limit` for conditions. It answers with the order for a fresh helper that reads the whole message; then the same command with `--by <agent id>`. A ban (`--forbid`) needs no helper. `may` asks, `revoke` ends it |

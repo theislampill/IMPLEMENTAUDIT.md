@@ -89,11 +89,12 @@ def standing(r, kind, p):
 
 def c_round(r, a):
     no, order = round_order(r, a.kind); p = pin(r, a.kind)
-    old = r.s.one('select max from rounds where run=? and kind=? order by no desc limit 1', r.id, a.kind); limit = old['max'] if old else min(a.max or 3, 3)
-    if (a.max or 0) > limit:
-        if not a.quote: raise Refused(f'the limit is {limit}. Only the owner raises it: --quote')
+    old = r.s.one('select max from rounds where run=? and kind=? order by no desc limit 1', r.id, a.kind); limit = old['max'] if old else 0  # 0: no limit. A limit is what the plan gave itself
+    if a.max and not limit: limit = a.max
+    elif a.max and a.max > limit:
+        if not a.quote: raise Refused(f'the plan gave itself a limit of {limit}. Only the owner raises it: --quote')
         quoted(r, a.quote); limit = a.max
-    if no > limit: raise Refused(f'{limit} rounds are used up. Ask the owner: another approach, or a higher limit with --max and --quote')
+    if limit and no > limit: raise Refused(f'the {limit} rounds that the plan gave itself are used up. Ask the owner: another approach, or a higher limit with --max and --quote')
     against = failed(r, a.kind, p)
     if why := appeal(r, against): raise Refused(why)
     if r.twice(a.kind): raise Refused(r.twice(a.kind))
@@ -108,8 +109,8 @@ def c_round(r, a):
     if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT')
     if v[1].upper() == 'PASS' and doubt(said): r.notes.append(f'the reviewer said PASS, but also: "{doubt(said)}". Read the whole answer before you build on it')
     r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
-    if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail, but it used a round: give the next one what was missing')
-    return dict(verdict=v[1].upper(), left=limit - no, model=m)
+    if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail: give the next one what was missing')
+    return dict(verdict=v[1].upper(), left=limit - no if limit else 'no limit', model=m)
 
 
 def doubt(said):

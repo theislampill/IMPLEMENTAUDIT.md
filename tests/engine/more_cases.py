@@ -244,9 +244,9 @@ def c125_real3(b):
 
 
 def c126_nonverdict(b):
-    """three outcomes stay three: NONVERDICT accepts nothing, holds nothing against the work, stays in the record and uses a round; after a FAIL it does not free the plan, and it does not take the FAIL away"""
+    """three outcomes stay three: NONVERDICT accepts nothing, holds nothing against the work, stays in the record; after a FAIL it does not free the plan, and it does not take the FAIL away"""
     p = P(b, 'c126'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'audit round \d+ of R1 version ([0-9a-f]+)', json.dumps(p.ok('status')))[1]; ask = lambda h, n, w: p.agent(h, f'audit round {n} of R1 version {v}', done=True, says=w)
-    ask('r1', 1, 'NONVERDICT: the file was not in the packet'); o = p.ok('round', 'AUDIT', '--by', 'r1'); assert o['verdict'] == 'NONVERDICT' and o['left'] == 2; p.blocked('audit round'); p.no('', 'close'); ask('r2', 2, 'PASS all right'); p.ok('round', 'AUDIT', '--by', 'r2'); p.ok('close')
+    ask('r1', 1, 'NONVERDICT: the file was not in the packet'); o = p.ok('round', 'AUDIT', '--by', 'r1'); assert o['verdict'] == 'NONVERDICT' and o['left'] == 'no limit'; p.blocked('audit round'); p.no('', 'close'); ask('r2', 2, 'PASS all right'); p.ok('round', 'AUDIT', '--by', 'r2'); p.ok('close')
     p = P(b, 'c126f'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'audit round \d+ of R1 version ([0-9a-f]+)', json.dumps(p.ok('status')))[1]; ask('r1', 1, 'FAIL: a name is missing'); p.ok('round', 'AUDIT', '--by', 'r1'); ask('r2', 2, 'NONVERDICT: cannot say'); p.no('does not remove it', 'round', 'AUDIT', '--by', 'r2'); p.no('', 'close')
     p = P(b, 'c126t'); p.open(); p.task('T1'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True, says='NONVERDICT: I cannot open it'); p.no('neither yes nor no', 'accept', 'T1', '--by', 'k1', '--reason', 'could not judge it'); p.no('neither yes nor no', 'reject', 'T1', '--by', 'k1', '--reason', 'could not judge it'); p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'could not judge'); p.agent('k2', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'fine')
     p = P(b, 'c126p'); p.open(); p.task('T1'); order = lambda: re.search(r'plan round \d+ of R1 version [0-9a-f]+', p.no('', 'round', 'PLAN', '--by', 'governor'))[0]; p.agent('p1', order(), done=True, says='FAIL: no checker'); p.ok('round', 'PLAN', '--by', 'p1'); p.task('T2'); p.agent('p2', order(), done=True, says='NONVERDICT: too little'); p.ok('round', 'PLAN', '--by', 'p2'); p.agent('w1', 'Do task T1', done=True); p.no('', 'start', 'T1', '--worker', 'w1')
@@ -297,9 +297,14 @@ def c129_drain(b):
 
 
 def c130_spent(b):
-    """three AUDIT rounds without a PASS: status and Stop do not ask for a fourth that would be refused, they send it to the owner; with the question recorded Stop lets go; done work in status stays short; a small-letter Founded counts"""
+    """two AUDIT rounds without a verdict or with a FAIL: status and Stop ask for the cause and not for a third that would be refused; then it goes on without the owner, as often as it takes; only a limit of the plan itself leads to the owner; done work in status stays short; a small-letter Founded counts"""
     p = P(b, 'c130'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'version ([0-9a-f]+)', p.ok('status')['next'])[1]
-    for n in (1, 2, 3): p.agent(f'r{n}', f'audit round {n} of R1 version {v}', done=True, says='NONVERDICT: cannot open it'); p.ok('round', 'AUDIT', '--by', f'r{n}')
+    def ask(n, w='NONVERDICT: cannot open it'): p.agent(f'r{n}', f'audit round {n} of R1 version {v}', done=True, says=w)
+    def cause(k): p.ok('andon', k, '--task', 'T1', '--class', 'review', '--detail', 'nobody can open it'); p.agent('j' + k, f'audit-andon for {k}', done=True, says='the order names no file'); p.ok('helper', 'j' + k, '--purpose', 'AUDIT_ANDON', '--andon', k, '--reason', 'find the cause'); p.ok('andon-close', k, '--outcome', 'the order names the file now')
+    for n in (1, 2): ask(n); p.ok('round', 'AUDIT', '--by', f'r{n}')
+    x = p.ok('status')['next']; assert 'open an Andon' in x and 'audit round 3' not in x, x; p.blocked('open an Andon'); ask(3); p.no('without a verdict', 'round', 'AUDIT', '--by', 'r3'); cause('N1'); assert 'audit round 3' in p.ok('status')['next']
+    p.ok('round', 'AUDIT', '--by', 'r3'); ask(4); p.ok('round', 'AUDIT', '--by', 'r4'); cause('N2'); ask(5, 'PASS all right'); p.ok('round', 'AUDIT', '--by', 'r5'); p.ok('close')
+    p = P(b, 'c130m'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'version ([0-9a-f]+)', p.ok('status')['next'])[1]; ask(1); p.ok('round', 'AUDIT', '--by', 'r1', '--max', '1')
     x = p.ok('status')['next']; assert 'used up' in x and 'Ask the owner' in x and 'audit round 4' not in x, x; p.blocked('used up'); p.ok('item', 'Q1', '--kind', 'DECISION', '--detail', 'more rounds or another way', '--source', 'three rounds without a verdict'); p.free('Q1'); p.no('', 'close')
     p = P(b, 'c130f'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2'); p.finish('T2', 'a2'); v = re.search(r'version ([0-9a-f]+)', p.ok('status')['next'])[1]; p.agent('r1', f'audit round 1 of R1 version {v}', done=True, says='FAIL: a name is missing'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'review', '--detail', 'odd FAIL')
     for h, w in (('j1', 'Founded: the reviewer was right'), ('j2', 'UNFOUNDED: it is there')): p.agent(h, 'audit-andon for N1, audit-andon on the FAIL of r1: FAIL: a name is missing', done=True, says=w); p.ok('helper', h, '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judge the FAIL')

@@ -92,10 +92,20 @@ class Yaml:
         return out
 
 
-def fits(patterns, branch):
+def glob(p, y):
+    """A branch filter as GitHub reads it: * stops at a slash and ** does not, ? and + repeat the sign before them, [] is one sign."""
+    out = ''
+    for x in re.findall(r'\*\*|\\.|\[[^\[\]]+\]|.', p):
+        if x in '?+' and not out or x in '[]': y.stop(1, f'the branch filter "{p}" is not supported')
+        out += {'**': '.*', '*': '[^/]*'}.get(x) or (x if x in '?+' or x[0] == '[' else re.escape(x[-1]))
+    try: return re.compile(out)
+    except re.error: y.stop(1, f'the branch filter "{p}" is not supported')
+
+
+def fits(patterns, branch, y):
     hit = False
     for p in patterns:
-        if fnmatch.fnmatchcase(branch, p.lstrip('!')): hit = not p.startswith('!')
+        if glob(p.removeprefix('!'), y).fullmatch(branch): hit = not p.startswith('!')
     return hit
 
 
@@ -111,7 +121,7 @@ def starts(y, branch):
     if v not in ('', '{}', 'null', '~'): y.stop(n, f'"{v}" is not supported')
     f = y.map(nodes)
     if {'tags', 'tags-ignore'} & set(f) and not {'branches', 'branches-ignore'} & set(f): return False
-    return not ('branches' in f and not fits(y.list(f['branches']), branch) or 'branches-ignore' in f and fits(y.list(f['branches-ignore']), branch))
+    return not ('branches' in f and not fits(y.list(f['branches']), branch, y) or 'branches-ignore' in f and fits(y.list(f['branches-ignore']), branch, y))
 
 
 def uses(y):
@@ -175,7 +185,7 @@ def run_state(path):
 def c_ready(a, bad):
     s = run_state(a.state); joined = {(x['task'], x['no']) for x in s['attempts'] if x['status'] == 'JOINED'}
     rows = sorted((x['task'], x['no'], x['path'], x['sha256']) for x in s['evidence'] if (x['task'], x['no']) in joined); pin = digest(json.dumps(rows).encode())[:12]
-    old = {(x['task'], x['no'], x['path']) for x in s['evidence'] if x['superseded']}; have = {r[3] for r in rows if r[:3] not in old}
+    old = {(x['task'], x['no'], x['path']) for x in s['evidence'] if x['superseded']}; have = {x['sha256'] for x in s['evidence'] if x['role'] == 'result' and (x['task'], x['no']) in joined and (x['task'], x['no'], x['path']) not in old}
     for f in a.file:
         p = pathlib.Path(f)
         if p.is_symlink() or not p.is_file(): raise Unknown(f'{f} is no plain file')
@@ -191,7 +201,7 @@ def c_message(a, bad):
     raw = text(a.file); state = {x['id']: x['status'] for x in run_state(a.state)['claims']}
     marks = re.findall(r'(?m)^Evidence anchor:(.*)$', raw); rest = re.sub(r'(?m)^(Evidence anchor:|[A-Z][\w-]*-[Bb]y:).*$', '', document.clean(raw)); names = []
     for m in marks:
-        if x := re.fullmatch(r' claim:([\w.-]+)', m): names.append(x[1])
+        if x := re.fullmatch(r'claim:([\w.-]+)', m.strip()): names.append(x[1])
         else: bad('an anchor is written "Evidence anchor: claim:ID": ' + m.strip())
     if not names and re.search(r'\d|\b(pass(es|ed)?|fail(s|ed)?|fixed|fixes|verified|closed|closes|refuted|proven|tested|machine-checked)\b', rest, re.I): bad('the text claims something, a number or a result, and names no "Evidence anchor: claim:ID"')
     for n in names:
@@ -217,7 +227,7 @@ def c_anchored(a, bad):
     if not paths or any(p.startswith('/') or '..' in p.split('/') or p[1:2] == ':' for p in paths): return bad('--paths names no path, or one outside the project')
     for c in (found[0], a.commit): git(a.repo, 'cat-file', '-e', c + '^{commit}')
     changed = [x.decode('utf-8', 'surrogateescape') for x in git(a.repo, 'diff', '--no-renames', '--name-only', '-z', found[0], a.commit).split(b'\0') if x]
-    if hit := [c for c in changed if any(fnmatch.fnmatchcase(c, p) or c.startswith(p.rstrip('/') + '/') for p in paths)]: bad('changed since the evidence was gathered: ' + ', '.join(hit[:20]))
+    if hit := [c for c in changed if any(c == p or fnmatch.fnmatchcase(c, p) or c.startswith(p.rstrip('/') + '/') for p in paths)]: bad('changed since the evidence was gathered: ' + ', '.join(hit[:20]))
 
 
 # --- reading back from the host

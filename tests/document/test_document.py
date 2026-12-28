@@ -123,6 +123,23 @@ def c13_no_way_round(b):
     good = (ROOT / 'fixtures/audit-spec/valid-mixed.md').read_text(encoding='utf-8'); yes(good, 'spec'); assert faults('spec', re.sub(r'(?m):[ \t]+\S.*$', ': TBD', good)), 'a spec of TBD passed'
 
 
+def slow(b, ch):
+    """A long line is judged within seconds and never hangs the check."""
+    f = b / 'long.md'; f.write_text(ch * 20000 + '\n', encoding='utf-8'); subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(TOOL), 'report', str(f)], capture_output=True, timeout=20)
+
+
+def c14_dressed(b):
+    """a blocker in bold, in a table or in a numbered list is a blocker; the target of a lesson lies inside the project and is no link"""
+    page = lambda row: f'## Verdict\n\nProven with deferrals.\n\n## Open\n\n{row}\n'; rest = 'B1 | negative-capability: true | blocked_scope: auth | unblocked_work: docs'
+    for row in ('- **Blocker:** ' + rest, '**Blocker**: ' + rest, '| Blocker: ' + rest + ' |', '1. _blocker_: ' + rest, '* `blocker:` ' + rest, '- <b>Blocker:</b> ' + rest): no('negative-capability', page(row), 'report')
+    yes(page('- **Blocker:** B1 | **blocked_scope:** auth | unblocked_work: docs'), 'report')
+    for ch in ('_', '*', '`', 'a', 'a ', '| '): slow(b, ch)
+    (b / 'p').mkdir(); (b / 'out.sh').write_text('x'); (b / 'p/in.sh').write_text('x'); f = b / 'p/l.md'
+    for target, want in (('in.sh', 0), ('../out.sh', 1), (str(b / 'out.sh'), 1), ('gone.sh', 1)):
+        f.write_text(f'Lesson-lift: observed: x; decision: lift, reason: it came twice; destination: checker; target: {target}; enforcement state: ACTIVE; active: yes; red exercise: bad input exit 1\n', encoding='utf-8')
+        r = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(TOOL), 'lesson', str(f), '--repo-root', str(b / 'p')], capture_output=True, text=True, encoding='utf-8'); assert r.returncode == want, (target, r.stderr)
+
+
 def c08_impact(b):
     """a changed requirement: both ways of searching together give exactly the listed places, each with an end and a proof; a replacement really holds what it must keep"""
     def doc(rows, lit, stem='none', rep='no', path='none', inv='', size=None):

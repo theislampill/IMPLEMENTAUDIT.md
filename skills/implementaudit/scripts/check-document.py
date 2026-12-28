@@ -361,7 +361,8 @@ def absent(row, bad):
 def report(d, bad):
     """The first line below "## Verdict" that says something is the verdict."""
     for x in d.lines:
-        if re.match(r'\s*(?:[-*]\s+)?blocker:', x, re.I): absent(re.sub(r'^\s*[-*]\s+', '', clean(x)), bad)
+        x = re.sub(r'[*`]|(?<![A-Za-z0-9])_|_(?![A-Za-z0-9])', '', re.sub(r'^[\s|]*(?:(?:[-*+]|\d+[.)])\s+)?', '', TAG.sub('', clean(x))))  # bold names are the same names
+        if re.match('blocker:', x, re.I): absent(x, bad)
     if sum(bool(re.match(r'##\s+Verdict\s*$', clean(x), re.I)) for x in d.lines) != 1: return bad('a closing report has exactly one heading "## Verdict"')
     lines = [y for x in d.section('Verdict') for y in re.split(r'<br\s*/?>', x, flags=re.I)]; good = False
     for raw in lines:
@@ -396,7 +397,8 @@ def lesson(d, bad):
             target = (has(r'\btarget: *([^ ;,]+)') or ['', ''])[1].strip('`')
             if not has('enforcement state: *ACTIVE'): bad('checker destination claims active without enforcement state ACTIVE')
             if not filled(target): bad('checker destination claims active but names no target file')
-            elif not (p := d.root / target).is_file() or not p.stat().st_size: bad(f"claimed-vs-active mismatch: destination is a checker/test claimed active, but target '{target}' is missing/empty")
+            elif not (p := (d.root / target).resolve()).is_relative_to(d.root.resolve()) or (d.root / target).is_symlink(): bad(f"target '{target}' lies outside the project or is a link")
+            elif not p.is_file() or not p.stat().st_size: bad(f"claimed-vs-active mismatch: destination is a checker/test claimed active, but target '{target}' is missing/empty")
             if not has(r'red exercise: *[^;]+exit[ =:]+[1-9]'): bad('checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)')
     quirks(d, bad)
 
@@ -410,7 +412,7 @@ def signature(v):
 
 def occurrences(d):
     """[(id, class, what happened, what was done)] from a run's state.json or from the Andon table of a ledger."""
-    if d.state.suffix == '.json': return [(x['id'], x['class'], x['detail'], x['outcome']) for x in json.loads(d.state.read_text(encoding='utf-8'))['andon']]
+    if d.state.suffix == '.json': return [(x['id'], x['class'], x['detail'], x['outcome']) for x in json.loads(read(d.state))['andon']]
     rows = [[c.strip() for c in x.strip().strip('|').split('|')] for x in (d if d.state == d.path else Doc(read(d.state), d.bad)).section('Andon log') or [] if x.lstrip().startswith('|')]
     return [(c[1], c[3], c[4], c[5]) for c in rows if len(c) >= 8]
 

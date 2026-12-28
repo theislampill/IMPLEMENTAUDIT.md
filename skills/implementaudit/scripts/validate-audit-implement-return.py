@@ -22,7 +22,11 @@ LEGACY = {"established": "SUPPORTED", "contradicted": "NOT_SUPPORTED",
 # Says that something is already out or in place. Such a claim needs the release branch, whatever class it names.
 REALISED = re.compile(r"\b(?:is|are|was|were|been|got|now|already)\s+(?:(?:now|already|live|successfully|publicly|fully|correctly|been)\s+)*"
                       r"(?:released|published|deployed|installed|shipped|implemented|merged|live|in production|publicly available|generally available)\b"
-                      r"|\brelease\s+(?:(?:is|was)\s+)?(?:complete|completed|done|succeeded|successful)\b|\b(?:works|runs|running|working)\s+in\s+production\b", re.I)
+                      r"|\brelease\s+(?:(?:is|was)\s+)?(?:complete|completed|done|succeeded|successful)\b|\b(?:works|runs|running|working)\s+in\s+production\b"
+                      r"|\b(?:we|i|they|team|owner|maintainers?)\s+(?:(?:have|has|just|now|already|successfully|finally)\s+)*(?:released|published|deployed|installed|shipped|implemented|merged|launched)\b"
+                      r"|(?:\bv?\d+(?:\.\d+)+|\b(?:package|plugin|skill|version|fix|hook|feature|update|release|change))\s+(?:(?:has|have|just|now|already|successfully)\s+)*(?:released|published|deployed|installed|shipped|merged|launched|landed)"
+                      r"(?=\s+(?:to|cleanly|successfully|publicly|today|yesterday|without)\b|\s*(?:[.!;,]|$))"
+                      r"|\b(?:deployment|publication|installation|rollout|merge|launch|release)\s+(?:(?:has|just|already)\s+)*(?:succeeded|completed|finished|landed)\b|\b(?:went|gone)\s+live\b", re.I)
 REFUSALS = ("stale", "identity mismatch")
 MAX_BYTES = 131072
 PROOF_LIMIT = ("Validates supplied values only; does not authenticate host currentness, "

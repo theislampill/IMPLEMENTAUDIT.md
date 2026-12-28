@@ -487,10 +487,12 @@ Do not impose a numeric revision, round, or attempt cap. Escalate on evidence:
 repeated same-class abnormality, no bounded countermeasure, missing
 authorization, or owner decision.
 
-Review rounds of one kind are such evidence. After the third the record asks for
-the owner: another approach, or more rounds with the owner's words
-(`round .. --max <n> --quote ..`). That holds this review only. Everything that
-does not depend on it goes on, and the run is not finished by it.
+Review rounds of one kind are such evidence. After two that failed, or two that
+ended without a verdict, the record takes no further one until an Andon with a
+fresh `audit-andon` has found the cause. Then it goes on, as often as it takes and
+without asking the owner. Only a plan that gave itself a limit
+(`round .. --max <n>`) is held to it, and only the owner's words raise it. That
+holds this review only. Everything that does not depend on it goes on.
 
 ## 2b. Planner stages for goal synthesis and phased audit closure
 Use this stage map only when goal synthesis or a phased run is warranted. In
