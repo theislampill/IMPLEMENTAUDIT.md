@@ -711,6 +711,32 @@ def c176_second_answer(b):
     w = P(b, 'c176w'); w.open(); w.task('T1'); w.agent('a1', 'Do task T1'); w.ok('start', 'T1', '--worker', 'a1'); w.end('a1', 'FAIL: tests red'); w.end('a1', 'done, tests green'); w.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', w.file('T1.txt')); w.agent('k1', 'check T1', done=True); w.ok('accept', 'T1', '--by', 'k1', '--reason', 'read'); w.ok('join', 'T1')
 
 
+def c178_two_words(b):
+    """a criterion that gets PASS and FAIL in one answer is no pass, in either order; the same criterion given twice is refused; one PASS line is enough"""
+    p = P(b, 'c178'); p.open(); p.task('T1', '--criterion', 'c1=the file is right'); p.work('T1', 'a1'); said = lambda k, *x: p.agent(k, 'check T1', done=True, says='\n'.join(('PASS', *x))); acc = ('accept', 'T1', '--reason', 'read', '--by')
+    said('k1', 'c1: PASS saw the log', 'c1: FAIL wrong file'); p.no('criterion c1 is FAIL', *acc, 'k1'); said('k2', 'c1: FAIL wrong file', 'c1: PASS saw the log'); p.no('criterion c1 is FAIL', *acc, 'k2')
+    said('k3', 'c1: PASS saw the log', 'c10: FAIL is another one'); p.ok(*acc, 'k3'); p.ok('join', 'T1')
+    p.task('T2', '--criterion', 'c1=the file is right'); p.agent('a2', 'Do task T2', done=True, says='done'); p.ok('start', 'T2', '--worker', 'a2'); p.ok('return', 'T2', '--result', 'written', '--check', 'read it', '--file', p.file('T2.txt'))
+    p.no('given twice', 'accept', 'T2', '--by', 'governor', '--reason', 'read', '--criterion', 'c1=FAIL wrong', '--criterion', 'c1=PASS saw it')
+
+
+def c179_stop_reaches_on(b):
+    """an open Andon on finished work holds what builds on it until its cause is answered, nothing else, and not the repair after that"""
+    p = P(b, 'c179'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2', '--needs', 'T1'); p.task('T3'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'regression', '--detail', 'the result breaks the build')
+    s = p.ok('status'); assert any('T2' in x and 'N1 on T1' in x for x in s['blocked']) and any('T3' in x for x in s['ready']), s
+    p.agent('a2', 'Do task T2'); p.no('stopped by Andon N1 on T1', 'start', 'T2', '--worker', 'a2'); p.agent('a3', 'Do task T3'); p.ok('start', 'T3', '--worker', 'a3')
+    p.agent('d1', 'audit-andon for N1', done=True, says='The cause is the order'); p.ok('helper', 'd1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'its cause'); p.ok('start', 'T2', '--worker', 'a2')
+
+
+def c180_older_put_back(b):
+    """an older state of the database put back is noticed and repaired from the copy; the newest state, a missing copy and a copy of another history hold nobody up"""
+    p = P(b, 'c180'); p.open(); p.task('T1'); p.hook('Stop'); old = p.db.read_bytes(); p.task('T2'); p.hook('Stop'); p.ok('status'); new = p.db.read_bytes()
+    p.db.write_bytes(old); r = p.raw('status'); assert r.returncode == 2 and 'older state was put back' in r.stderr, r; assert p.raw('task', 'T3', '--title', 'more work').returncode == 2
+    p.blocked('restore'); p.ok('restore'); assert any('T2' in x for x in p.ok('status')['ready']); p.no('in order', 'restore'); p.task('T3'); p.ok('status')
+    copy = next((p.base / 'data' / 'copies').rglob('run.db')); copy.unlink(); p.ok('status'); q = P(b, 'c180q'); q.open('Q1'); [q.task(f'T{i}') for i in range(9)]; q.hook('Stop'); shutil.copy(next((q.base / 'data' / 'copies').rglob('run.db')), copy); p.ok('status')
+
+
+
 def c177_check_ends(b):
     """a check that names a text file is recorded at once: names inside texts are not followed, names inside scripts are, and nothing outside the project is looked up, also no computer on the network"""
     import time; sys.path.insert(0, str(flow.HERE)); import run

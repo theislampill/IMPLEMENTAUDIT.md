@@ -154,6 +154,16 @@ def _steps(path):
     except sqlite3.Error: return -1
 
 
+def _last(path, seq=None):
+    """Number and hash of the last step of a copy, or of this one. None if it cannot be read."""
+    if not there(path, 'is_file'): return None
+    try:
+        con = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)
+        try: return con.execute('select seq,hash from events where ?1 is null or seq=?1 order by seq desc limit 1', (seq,)).fetchone()
+        finally: con.close()
+    except sqlite3.Error: return None
+
+
 def _known(con):
     own = con.execute("select value from meta where key='owner_os'").fetchone()
     if not own or own[0] != SYSTEM: raise Broken('the database has no valid owner entry')
@@ -186,6 +196,7 @@ class Store:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             if self.path.parent.name == '.IMPLEMENTAUDIT':
                 unseen(self.path.parent, 'run.db*')
+        ahead = _last(self.copy)  # before the database is opened: another command may be writing, and the copy never runs ahead of it
         try:
             if self.path.exists():
                 who = owner_of(self.path)  # before SQLite touches it: another system must not even repair it
@@ -199,6 +210,9 @@ class Store:
                         self.con.execute(f'pragma application_id={MARK[SYSTEM]}')
                         self.con.execute("insert into meta values('owner_os',?),('schema','1')", (SYSTEM,))
             _known(self.con)
+            if ahead:
+                mine = self.con.execute('select seq,hash from events order by seq desc limit 1').fetchone()
+                if mine and mine['seq'] < ahead[0] and _last(self.copy, mine['seq']) == tuple(mine): raise Broken(f'the database ends at step {mine["seq"]}, its copy knows {ahead[0]}: an older state was put back. Repair: run.py restore')
         except (sqlite3.Error, OSError) as e:
             self.close(); raise Broken(f'the database cannot be read: {e}. Repair: run.py restore') from e
         except Broken:

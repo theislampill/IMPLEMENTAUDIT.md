@@ -267,9 +267,9 @@ class Run:
         return sum(q > last for st in ('REJECTED', 'LOST') for q in self.s.seqs('attempt_changed', run=self.id, task=t, status=st)) > 1
 
     def stopped(self, t):
-        """An open Andon stops its task until a helper has answered what the cause is."""
-        x = self.s.one("select id from andon n where run=? and task=? and status='OPEN' and not exists(select 1 from helpers h where h.run=n.run and h.andon=n.id and h.purpose='AUDIT_ANDON')", self.id, t)
-        return f'is stopped by Andon {x["id"]} until its audit-andon helper has answered' if x else ''
+        """An open Andon stops its task, and what builds on it, until a helper has answered what the cause is. Not longer: the repair may be a task that builds on it."""
+        x = self.s.one("select id,task from andon n where run=?1 and (task=?2 or task in (select needs from edges where run=?1 and task=?2 and kind='needs')) and status='OPEN' and not exists(select 1 from helpers h where h.run=n.run and h.andon=n.id and h.purpose='AUDIT_ANDON')", self.id, t)
+        return f'is stopped by Andon {x["id"]}{"" if x["task"] == t else " on " + x["task"]} until its audit-andon helper has answered' if x else ''
 
     def twice(self, kind):
         """The same for reviews of one kind."""
@@ -659,9 +659,12 @@ def c_return(r, a):
 def judge(r, a, at, said):
     """Every named criterion needs its own PASS with evidence, in the checker's own words."""
     own = {}
-    for c in a.criterion or []: k, _, d = c.partition('='); own[k.strip()] = d.strip()
+    for c in a.criterion or []:
+        k, _, d = c.partition('=')
+        if k.strip() in own: raise Refused(f'criterion {k.strip()} is given twice')
+        own[k.strip()] = d.strip()
     for c in r.s.all('select * from criteria where run=? and task=?', r.id, a.id):
-        m = re.search(rf'(?im)^\W*{re.escape(c["id"])}\W+(PASS|FAIL)\b[ \t:,.–-]*(.*)$', said) if said else re.fullmatch(r'(PASS|FAIL)\b[ :,.-]*(.*)', own.get(c['id'], ''), re.I | re.S)
+        lines = list(re.finditer(rf'(?im)^\W*{re.escape(c["id"])}\W+(PASS|FAIL)\b[ \t:,.–-]*(.*)$', said)); m = next((x for x in lines if x[1].upper() == 'FAIL'), lines[0] if lines else None) if said else re.fullmatch(r'(PASS|FAIL)\b[ :,.-]*(.*)', own.get(c['id'], ''), re.I | re.S)
         if not m: raise Refused(f'{a.id}: nothing about criterion {c["id"]} ({c["detail"]}). ' + (f'The checker has to write a line "{c["id"]}: PASS" with what it saw' if said else f'Give --criterion "{c["id"]}=PASS what you saw"'))
         if m[1].upper() == 'FAIL': raise Refused(f'{a.id}: criterion {c["id"]} is FAIL ({m[2].strip()[:100]}). Reject the attempt')
         r.s.event('verdict_given', run=r.id, task=a.id, no=at['no'], criterion=c['id'], verdict='PASS', evidence=text(m[2], f'evidence for {c["id"]}'))
