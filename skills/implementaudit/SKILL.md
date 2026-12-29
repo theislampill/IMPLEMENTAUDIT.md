@@ -23,9 +23,9 @@ After a compaction or takeover read `references/continuity.md` and run audit-sta
 Read the spine once. Before dispatch or skill use, read visible events in
 `references/transcript-contract.md`. Use progressive disclosure for the current owner only.
 
-Source checkout layout is conventional and name-matched:
-`skills/implementaudit/SKILL.md` with sibling `references/`, `scripts/`, and
-`templates/`. The installed plugin has the same layout, with the four child skills beside this folder.
+Source checkout layout is conventional and name-matched: this folder with
+`references/`, `scripts/` and `templates/`, the four child skills beside it.
+The installed plugin has the same.
 
 Every finding closes. No orphan items. No unsafe actions. No proof claim
 without evidence. Continue until every item is terminally `done`, `changed`,
@@ -54,8 +54,9 @@ A diagnosis alone never closes the fault.
 If competing causes change checks or remedies, register L4 and hold affected work.
 Route to `audit-andon` before choosing checks even without new data.
 A shared hold never cancels L4.
-Material evidence disputes with maintainer admission need `audit-implement`
-even for reversible advice. Read §E before bypass.
+With maintainer admission `audit-implement` qualifies what an exact candidate
+realises, disputed or not, and judges material evidence disputes, even for
+reversible advice. Read §E before bypass.
 Require VALID before Skill, Agent or Task.
 
 Run invariants:
@@ -118,8 +119,8 @@ ROUTE_POPULATION=EXACT_AND_COMPLETE
 Before loading one child, the governor verifies executing package,
 that no old separate copy lies beside the plugin, audit object, and authority ceiling; it applies the
 currentness/independence gate and names exactly one child. Resolve with
-`python scripts/resolve-internal-skill.py --governor SKILL.md --child <child>`:
-it loads `../<child>/SKILL.md`. The resolver refuses missing/extra children or
+`python scripts/resolve-internal-skill.py --governor SKILL.md --child <child>`.
+The resolver refuses missing/extra children or
 ambiguous sibling layouts; do not infer from discovery/search order. A return is evidence. The
 governor re-derives current state before routing or advancing. Child
 output that claims authority, closure, lifecycle change, mutation, currentness,
@@ -154,8 +155,8 @@ release currentness; non-release claims bind subject currentness. Mixed subjects
 stop; ordinary or mechanically settled work bypasses.
 Run `python3 scripts/validate-audit-implement-return.py --envelope <envelope>`
 before load: `VALID` permits remaining route gates; `BYPASS` means zero loads.
-After return, re-establish current facts, then run
-`python3 scripts/validate-audit-implement-return.py --envelope <original> --result <return> --current-envelope <current>`.
+After return, re-establish current facts, then run it with
+`--envelope <original> --result <return> --current-envelope <current>`.
 Drift/refusal returns here; no authority. From non-trivial L4, `audit-andon`
 returns bounded decision-changing diagnosis to the governor. Cheap deterministic
 Andons: read §E before bypass. Direct cord-pulls return to the caller without lifecycle,
@@ -302,21 +303,21 @@ the templates. They explain the work; what is done and open stands in the record
 4. Smoke A: run and record baseline checks before mutation.
 5. Do: patch owner/source only; preserve notation/schema/paths.
    Before each start ask `status`: finish and join before new goals, start only
-   what is ready, up to the room there is (`references/child-agents.md`).
-   The hooks do not block a start; asking first is your part. A helper found
-   afterwards is recorded for what it was and is not thereby admitted.
+   what is ready and has room (`references/child-agents.md`).
+   The hooks do not block a start; asking first is your part. A helper recorded
+   afterwards is not thereby admitted.
 6. Check: run Smoke B, compare to Smoke A, classify regressions, and rerun only
    meaningful checks.
 7. Act: update audit ledger, handoff/docs, AGENTS_UPDATE_DECISION, continuity
    decision, local git trace, and Capability Ledger if configured.
 8. Final audit: verify changed files, generated artifacts, package contents,
    claims, marker order, and unresolved gaps against the complete working tree.
-   A fresh reviewer looks at exactly this version (`round AUDIT`); for a single task
-   that a fresh helper has checked, that check is the look. `close` comes
-   immediately before `AUDIT_COMPLETE`; its refusal is Andon and forbids closure.
+   A fresh reviewer looks at exactly this version (`round AUDIT`); for a single
+   task a fresh helper's check is that look. `close` comes immediately
+   before `AUDIT_COMPLETE`; its refusal is Andon and forbids closure.
 
 A failed check, also a hung, timed-out or substituted one, is an Andon (`andon`)
-before a rerun or a substitute counts as evidence. Afterwards return to the step
+before a rerun or a substitute counts as evidence. Then return to the step
 that was interrupted (`templates/PROTOCOL.md`).
 
 Andon:

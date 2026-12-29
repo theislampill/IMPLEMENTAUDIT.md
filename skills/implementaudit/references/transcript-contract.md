@@ -253,7 +253,16 @@ where the run stands.
 
 ## Evidential-support contract
 
-`audit-implement` judges one claim: does this evidence support exactly this
+`audit-implement` has two branches, both only for an admitted maintainer and
+only after the mechanical checks. `REALISED_IMPLEMENTATION_OR_RELEASE` asks which
+implementation the evidence establishes for an exact candidate, and keeps
+source, generated, packaged, installed, hosted, exact-main, released and
+public-readback states apart. The claim need not be disputed: a finished,
+tested and packaged feature is not yet shown to work where it is installed.
+Consider it before such a claim about a candidate is relied on in a handoff,
+an acceptance or a release. `NON_RELEASE_PROPOSITION` is every other material claim.
+
+In both it judges each claim: does this evidence support exactly this
 statement, for this use, now? It is for a judgement that is no mechanical fact,
 that an admitted maintainer needs, and that changes the decision. A read-only
 answer, a provisional label and a reversible recommendation all count as
