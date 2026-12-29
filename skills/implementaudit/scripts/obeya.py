@@ -855,6 +855,8 @@ class Store:
             g = d / '.git'
             if g.is_file():
                 gd = (d / g.read_text(encoding='utf-8').strip().removeprefix('gitdir:').strip()).resolve()
+                if not (gd / 'commondir').is_file():  # a submodule
+                    return []
                 c = (gd / (gd / 'commondir').read_text(encoding='utf-8').strip()).resolve()
                 return [c.parent] if c.name == '.git' else []
             if g.is_dir():

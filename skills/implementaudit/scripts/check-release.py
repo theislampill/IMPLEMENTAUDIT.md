@@ -210,7 +210,9 @@ def c_ready(a, bad):
 
 
 def c_message(a, bad):
-    raw = text(a.file); state = {x['id']: x['status'] for x in run_state(a.state)['claims']}
+    raw = text(a.file)
+    if m := re.search(r'(?ims)^[^\n]*commit message[^\n]*\n\s*^ {0,3}(```|~~~)[^\n]*\n(.*?)^ {0,3}\1', raw): raw = m[2]  # a page that proposes a commit text: only what stands in the text itself goes with it
+    state = {x['id']: x['status'] for x in run_state(a.state)['claims']}
     marks = re.findall(r'(?m)^Evidence anchor:(.*)$', raw); rest = re.sub(r'(?m)^(Evidence anchor:|[A-Z][\w-]*-[Bb]y:).*$', '', document.clean(raw)); names = []
     for m in marks:
         if x := re.fullmatch(r'claim:([\w.-]+)', m.strip()): names.append(x[1])
@@ -261,13 +263,16 @@ def get(url, most=2_000_000):
     return raw
 
 
+def no_number(x): raise ValueError(f'{x} is no number of JSON')
+
+
 def api(a, path):
     if a.gh:
         r = subprocess.run(['gh', 'api', '--method', 'GET', '--hostname', a.host, path], capture_output=True, stdin=subprocess.DEVNULL, timeout=90)
         if r.returncode: raise Unknown(f'gh cannot read {path}: ' + r.stderr.decode(errors='replace').strip()[:200])
         raw = r.stdout
     else: raw = get((f'https://api.{a.host}/' if a.host == 'github.com' else f'https://{a.host}/api/v3/') + path)
-    try: v = json.loads(raw.decode('utf-8'), object_pairs_hook=once)
+    try: v = json.loads(raw.decode('utf-8'), object_pairs_hook=once, parse_constant=no_number)
     except ValueError as e: raise Unknown(f'{path}: the answer is no JSON: {e}')
     if not isinstance(v, dict): raise Unknown(f'{path}: the answer is no single object')
     return v
@@ -291,6 +296,8 @@ def c_object(a, bad):
     else:
         try: r, k, i = parts(v.get('html_url', ''), a.host); there = (r.casefold(), k, i) == (repo.casefold(), kind, ident)
         except Unknown: there = False
+        home = (f'https://api.{a.host}/' if a.host == 'github.com' else f'https://{a.host}/api/v3/') + f'repos/{repo}'  # its own address and that of its repository, where the host gives them
+        there = there and all(not v.get(f) or str(v[f]).casefold().startswith((home + '/').casefold()) for f in ('url',)) and (not v.get('repository_url') or str(v['repository_url']).casefold() == home.casefold())
     if not there: bad(f'the host answered with another object: {v.get("html_url") or v.get("url")}')
     for want in a.values:
         name, eq, value = want.partition('='); x = v

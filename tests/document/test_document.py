@@ -191,4 +191,12 @@ def c40_cited(b):
     (b / 'reports').mkdir(exist_ok=True); far = b / 'reports/report.md'; far.write_text(page('coverage: full; capture: ok.txt'), encoding='utf-8'); assert not m.main(['report', str(far), '--repo-root', str(b)]); far.write_text(page('coverage: full; capture: cut.txt'), encoding='utf-8'); assert m.main(['report', str(far), '--repo-root', str(b)]) == 1
 
 
+def c41_outside(b):
+    """a cited log outside the project proves nothing; the names of environment keys carry no values and the hash of a rehearsed command is one"""
+    (b / 'in').mkdir(parents=True, exist_ok=True); (b / 'secret.log').write_text('all 7 pass'); at = b / 'in/report.md'; at.write_text('# Final report\n\n## Verdict\n\nProven.\n\n| claim: x; coverage: full; capture: ../secret.log |\n', encoding='utf-8')
+    assert m.main(['report', str(at), '--repo-root', str(b / 'in')]) == 1 and not m.main(['report', str(at), '--repo-root', str(b)])
+    row = lambda keys, h: GOOD.replace('Markdown fallback:', 'Scarce resource budget: one run\nRehearsal receipt: r.json\nRehearsal launch: launch.sh\nRehearsal producer stub: stub.sh\nRehearsal command hash: ' + h + '\nRehearsal terminal artifact: out.txt\nRehearsal environment keys: ' + keys + '\nMarkdown fallback:', 1)
+    no('never a value', row('API_KEY=sk-abc', 'a' * 64)); no('no digest', row('API_KEY, HOME', 'yes it was run')); assert not any('environment keys' in x or 'digest' in x for x in faults('phase', row('API_KEY, HOME', 'a' * 64)))
+
+
 if __name__ == '__main__': flow.main({k: own(v) for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

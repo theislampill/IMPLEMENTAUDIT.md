@@ -161,6 +161,7 @@ def c60_worktree(b):
     q = P(b, 'c58', cwd=p.base / 'wt'); q.open(); q.task('T1'); shutil.rmtree(pathlib.Path(q.env['IA_DATA']) / 'linked'); q.rec(type='user', cwd=str(q.cwd / 'sub'), message=dict(role='user', content='go on'))
     (p.base / '.IMPLEMENTAUDIT/runs').mkdir(parents=True)  # a foreign one higher up
     th, page = look(q); assert th.store.root and pathlib.Path(th.store.root).resolve() == p.cwd.resolve(), th.store.root; assert 'T1' in page, page
+    s = p.cwd / 'sub'; s.mkdir(); (s / '.git').write_text('gitdir: ../.git/modules/sub\n'); q.rec(type='user', cwd=str(s), message=dict(role='user', content='go on')); th, page = look(q); assert pathlib.Path(th.store.root).resolve() == p.cwd.resolve(), th.store.root  # a submodule
 
 
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

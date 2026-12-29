@@ -36,7 +36,11 @@ def linked(i):
         if n: raise
         return None
     try: r = run.Run(s, i['session_id'])
-    except Refused: s.close(); return None
+    except Refused:
+        try:
+            if n: s.verify(); raise Broken('the database does not know this session any more, though a run was opened in it') from None
+        finally: s.close()
+        return None
     except BaseException: s.close(); raise
     if i.get('transcript_path'): r.bound = dict(r.bound, log=i['transcript_path'])
     if not n: store.note('linked', i['session_id'], dict(root=str(s.root)))

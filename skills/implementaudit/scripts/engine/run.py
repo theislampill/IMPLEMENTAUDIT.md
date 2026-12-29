@@ -126,6 +126,7 @@ class Run:
         if not f: raise Refused(f'helper {name} has not returned yet, wait for its answer')
         if f['status'] != 'completed' or not f['answer']: raise Refused(f'helper {name} ended without an answer ({f["status"] or "no status"}), start a fresh one')
         if verdict and not re.match(rf'\W*{verdict}\b', f['answer'], re.I): raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if re.match(r'\W*NONVERDICT\b', f['answer'], re.I) else ''))
+        if verdict == 'PASS' and records.partial(f['answer']): raise Refused(f'helper {name} says itself that its report is only partial. That is no PASS, start a fresh one')
         if verdict == 'PASS' and records.doubt(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
 
@@ -196,7 +197,9 @@ class Run:
 
     def moved(self, t, no):
         """What an attempt rests on and what is no longer as it was: the evidence, and what happened to it."""
-        bad = []
+        seq = self.s.one('select max(seq) n from events')['n']; self.seen_ = self.seen_ if getattr(self, 'seen_', {}).get('') == seq else {'': seq}  # within one command and one state of the record a file is read once
+        if (t, no) in self.seen_: return self.seen_[t, no]
+        bad = self.seen_[t, no] = []
         for e in self.s.all("select * from evidence where run=? and task=? and no=? and superseded=''", self.id, t, no):
             try:
                 if e['role'] == 'result': member(self.root, e['path'])
@@ -353,9 +356,14 @@ class Run:
         return dict(v, works_in=self.tree + ('' if self.root.is_dir() else GONE)) if self.tree else v
 
 
-    def unmet(self, t, kind): return [e['needs'] for e in self.s.all("select e.needs,t.status from edges e join tasks t on t.run=e.run and t.id=e.needs where e.run=? and e.task=? and e.kind=?", self.id, t, kind) if e['status'] in ('OPEN', 'OUTDATED')]
+    def ground(self, n, t):
+        """Finished work holds the next task only while it is as it was joined. What the next task itself writes does not count against it."""
+        at = self.s.one("select no from attempts where run=? and task=? and status='JOINED' order by no desc limit 1", self.id, n); mine = [x['path'] for x in self.s.all('select path from writes where run=? and task=?', self.id, t)]
+        return bool(at) and any(not any(same(e['path'], m) for m in mine) for e, _ in self.moved(n, at['no']))
 
-    def parts(self, t): return [x['id'] for x in self.s.all("select id from tasks where run=? and parent=? and required=1 and status in('OPEN','OUTDATED')", self.id, t)]
+    def unmet(self, t, kind): return [e['needs'] for e in self.s.all("select e.needs,t.status from edges e join tasks t on t.run=e.run and t.id=e.needs where e.run=? and e.task=? and e.kind=?", self.id, t, kind) if e['status'] in ('OPEN', 'OUTDATED') or e['status'] == 'DONE' and self.ground(e['needs'], t)]
+
+    def parts(self, t): return [x['id'] for x in self.s.all("select id,status from tasks where run=? and parent=? and required=1 and status<>'REPLACED'", self.id, t) if x['status'] != 'DONE' or self.ground(x['id'], t)]
 
     def asked(self, t): return ', '.join(f"{x['kind']} {x['id']} ({x['detail']})" for x in self.s.all("select * from waits where run=? and task=? and status='OPEN'", self.id, t))
 
@@ -453,6 +461,15 @@ class Run:
         return new
 
 
+def its_log(a):
+    """The log of the session that wants to open a run. Looked at before anything is made."""
+    path = a.log or (store.note('sessions', a.session) or {}).get('log') or hostlog.codex_log(a.session)
+    if not path: raise Refused(f'session {a.session} is not known to the app. Leave --session out, in Claude Code the command knows it by itself. Elsewhere name the log of the session with --log')
+    if pathlib.Path(path).stem != a.session and hostlog.meta(path).get('id') != a.session: raise Refused(f'{path} is not the log of session {a.session}')
+    log = hostlog.read(path); a.codex = log['codex']
+    return path, log
+
+
 GONE = ': this folder is gone. Is its work in the folder you are in now? Then: run.py here --reason ..'
 
 
@@ -461,16 +478,18 @@ def do(a):
     store.BASE = a.cwd or ''; n = store.note('linked', a.session) if a.session and a.cmd != 'open' else None
     if n and os.path.isdir(n['root']): a.cwd = store.BASE = n['root']  # the agent may have changed its folder
     if a.cmd == 'restore': return store.restore(a.cwd)
+    if a.cmd == 'open':
+        try: path, log = its_log(a)
+        except Refused:
+            try: store.Store(a.cwd).close()  # a damaged database is said first
+            except FileNotFoundError: pass
+            raise
     s = store.Store(a.cwd, create=a.cmd == 'open')
     try:
         chain = s.verify()  # every command: an emptied or edited table must never read as nothing open
         if a.cmd == 'verify': return dict(chain=chain, events=s.one('select count(*) n from events')['n'])
         if a.cmd == 'open':
-            path = a.log or (store.note('sessions', a.session) or {}).get('log') or hostlog.codex_log(a.session)
-            if not path: raise Refused(f'session {a.session} is not known to the app. Leave --session out, in Claude Code the command knows it by itself. Elsewhere name the log of the session with --log')
-            if pathlib.Path(path).stem != a.session and hostlog.meta(path).get('id') != a.session: raise Refused(f'{path} is not the log of session {a.session}')
-            log = hostlog.read(path); a.codex = log['codex']
-            if a.codex and not all(re.fullmatch('[A-Za-z0-9]{1,20}', x) for x in (a.run, *(t['id'] for t in s.all("select id from tasks where run=? and status<>'REPLACED' union select id from andon where run=? and status='OPEN' union select id from grants where run=? union select id from effects where run=? and status<>'REVERTED'", a.run, a.run, a.run, a.run)))): raise Refused(f'{a.run} and what is open in it: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
+            if a.codex and not all(re.fullmatch('[A-Za-z0-9]{1,20}', x) for x in (a.run, *(t['id'] for t in s.all("select id from tasks where run=? and status<>'REPLACED' union select id from andon where run=? and status='OPEN' union select id from grants where run=? union select id from effects where run=? and status<>'REVERTED' union select id from items where run=? and status='OPEN' and id not like 'takeover-%'", a.run, a.run, a.run, a.run, a.run)))): raise Refused(f'{a.run} and what is open in it: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
             with s.write():
                 if s.one('select 1 from sessions where session=?', a.session) and s.one("select 1 from sessions x join runs r on r.id=x.run where x.session=? and r.session=x.session and r.status='OPEN'", a.session): raise Refused('this session already has an open run. Work in it, or close it')
                 ident(a.run)
@@ -480,6 +499,7 @@ def do(a):
                 if not old and any(p.exists() for p in (export.folder(s, a.run),)): raise Refused(f'there are already records under the name {a.run}, choose another id')
                 if old and a.state and not s.one('select 1 from handoffs where run=? and state=?', a.run, a.state): raise Refused('no handover with this state belongs to the run')
                 known = s.one('select x.*,r.status,r.session owner from sessions x join runs r on r.id=x.run where x.session=?', a.session)
+                if known and known['host'] != ('codex' if log['codex'] else 'claude-code'): raise Refused(f'session {a.session} is known here as one of {known["host"]}, this log is of another app')
                 # what the owner said for an earlier run of this session gives no permission in this one
                 left = {}
                 if known and known['run'] != a.run and known['status'] == 'PAUSED' and known['owner'] == a.session: left[known['run']] = Run(s, a.session).leave()
@@ -507,7 +527,7 @@ def do(a):
             others = [x['id'] for x in s.all("select id from runs where id<>? and status<>'CLOSED'", a.run)]
             return dict(run=a.run, other_open_runs=others, **(dict(differences=diff) if diff else {}), log='known' if log['known'] else 'unverified', **(dict(warning=far) if far else {}), **show, next='a taken over run needs its audit-state first, see status' if old else 'add tasks', **({'older_runs': o} if not old and (o := store.older(a.cwd or os.getcwd())) else {}))
         r = Run(s, a.session); a.codex = r.bound['host'] == 'codex'
-        if a.codex and a.cmd in ('task', 'andon', 'grant', 'effect') and not re.fullmatch('[A-Za-z0-9]{1,20}', a.id): raise Refused(f'{a.id}: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
+        if a.codex and a.cmd in ('task', 'andon', 'grant', 'effect', 'item') and not re.fullmatch('[A-Za-z0-9]{1,20}', a.id): raise Refused(f'{a.id}: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
         if a.cmd == 'status': v = r.answer(); del v['tasks']; n = len(v['done']) - 20; v['done'] = [*([f'{n} earlier ones, see state.json'] if n > 0 else []), *v['done'][-20:]]; b = store.board(s.root); return dict(v, board=b) if b else v  # what is read at every step stays small, however long the history
         tree = '' if here == home else str(here)
         if a.cmd == 'here': a.tree = tree if home == s.root else None
@@ -538,6 +558,8 @@ def c_task(r, a):
     if a.parent and r.task(a.parent)['status'] != 'OPEN': raise Refused(f'{a.parent} is {r.task(a.parent)["status"]}, it takes no new parts')
     r.s.event('task_added', run=r.id, id=a.id, parent=a.parent, goal=a.goal, minutes=max(a.minutes, 0), budget=a.budget, mark=0, mark_in='', title=a.title, required=0 if a.optional else 1, target=a.target, checker=a.checker,
               consumer=a.consumer, capacity=a.capacity, status='OPEN', reason=a.optional or '')
+    for p in {path_name(x) for x in a.writes or []}:
+        if p[0] != '@' and linked(r.root, r.root / p): raise Refused(f'{p} goes through a link. Name the real place, so that two tasks on one file are seen')
     for p in sorted({path_name(x) for x in a.writes or []}): r.s.event('write_named', run=r.id, task=a.id, path=p)
     for c in a.criterion or []:
         k, _, d = c.partition('='); r.s.event('criterion_added', run=r.id, task=a.id, id=ident(k.strip()), detail=text(d, 'criterion'))
@@ -576,6 +598,7 @@ def c_return(r, a):
         f = r.log['finished'].get(at['worker'])
         if not f: raise Refused(f'helper {at["worker"]} has not returned yet')
         if f['status'] in ('failed', 'killed'): raise Refused(f'helper {at["worker"]} ended as {f["status"]}: record it as lost')
+        if a.exit == '0' and records.NO.match(f['answer'] or ''): raise Refused(f'helper {at["worker"]} says itself that it did not work: "{f["answer"][:120]}". Return it with the real --exit, or record it as lost')
     for f in a.file or []: p = member(r.root, f); files[p.relative_to(r.root.resolve()).as_posix()] = (p, 'result')
     if not files: raise Refused('a return needs at least one --file that exists')
     mine = [x['path'] for x in r.s.all('select path from writes where run=? and task=?', r.id, a.id)]
@@ -614,6 +637,7 @@ def c_accept(r, a):
     if at['asked_model'] and not all(at['asked_model'].casefold() in m.casefold() for m in at['model'].split(', ')):
         begun = r.s.seqs('attempt_started', run=r.id, task=a.id, no=at['no'])[-1]; about = [n['id'] for n in r.s.all('select id,class from andon where run=? and task=?', r.id, a.id) if 'model' in n['class'].casefold()]
         if not any(q > begun for n in about for q in r.s.seqs('andon_opened', run=r.id, id=n)): raise Refused(f'{a.id} was to be done by {at["asked_model"]}, the app says {at["model"]}. Open an Andon with --class model for this attempt first')
+    if a.by == 'governor' and at['worker'] != 'governor' and records.NO.match(r.log['finished'].get(at['worker'], {}).get('answer') or ''): raise Refused(f'the worker itself said "{r.log["finished"][at["worker"]]["answer"][:120]}". Only a fresh helper can say otherwise')
     judge(r, a, at, said)
     for e, _ in moved: r.s.event('evidence_renewed', run=r.id, task=a.id, no=at['no'], path=e['path'], sha256=digest(r.root, e['path']))
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='ACCEPTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason, despite='')
@@ -794,7 +818,7 @@ def c_here(r, a):
     if x := r.s.all("select task from attempts where run=? and status='RUNNING'", r.id): raise Refused('still at work in the other folder: ' + ', '.join(y['task'] for y in x))
     r.s.event('run_status', id=r.id, tree=a.tree); r.tree, r.root = a.tree, pathlib.Path(a.tree) if a.tree else r.s.root
     r.s.event('item_added', run=r.id, id=f"here-{r.s.one('select count(*) n from events')['n']}", kind='RESIDUAL', detail=f'the run went on in {r.root}: {a.reason}', source='here', status='DONE', outcome='recorded', task='', owner='', tracker='')
-    return dict(works_in=str(r.root), differences=[f'{t["task"]}: {f}' for t in r.s.all("select task,no from attempts where run=? and status in('RETURNED','JOINED')", r.id) for f in r.stale(t['task'], t['no'])])
+    return dict(works_in=str(r.root), differences=[f'{t["task"]}: {f}' for t in r.s.all("select task,no from attempts where run=? and status in('RETURNED','ACCEPTED','JOINED')", r.id) for f in r.stale(t['task'], t['no'])])
 
 
 def c_continue(r, a):

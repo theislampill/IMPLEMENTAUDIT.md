@@ -53,7 +53,7 @@ Many answers hold `show_in_chat_now`: a short ini block and one sentence, made f
 
 ## On Codex
 The same commands, records and rules. Different is only what the app's log lets the engine see:
-- **The name of a helper carries its order**, because Codex stores the order itself unreadably. Each answer of the engine says which `task_name` a helper needs, such as `do_task_t1` or `check_t1`; a further one for the same thing gets `_2`, `_3`. The id of a helper in all commands is that name. Ids of tasks, runs, Andons, permissions and effects have letters and digits only, 20 at most.
+- **The name of a helper carries its order**, because Codex stores the order itself unreadably. Each answer of the engine says which `task_name` a helper needs, such as `do_task_t1` or `check_t1`; a further one for the same thing gets `_2`, `_3`. The id of a helper in all commands is that name. Ids of tasks, runs, Andons, permissions, effects and items have letters and digits only, 20 at most.
 - What an order had to hold word for word, such as the owner's message and the action for a permission, or an objection that is judged, the helper repeats in its answer. That is weaker than on Claude Code: nobody can see from the log how a question was put to a helper.
 - Give `--session <thread id>` if the command does not know it by itself.
 - A sandbox may lock your home folder. Then the second copy of the database lies inside the project and the answer to `open` and `close` warns of it: whoever deletes `.IMPLEMENTAUDIT` deletes both. The work goes on as usual.

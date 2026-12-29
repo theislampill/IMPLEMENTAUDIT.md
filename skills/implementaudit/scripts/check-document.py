@@ -139,6 +139,8 @@ def phase(d, bad):
         for f in ('Rehearsal receipt', 'Rehearsal launch', 'Rehearsal producer stub', 'Rehearsal command hash', 'Rehearsal terminal artifact', 'Rehearsal environment keys'):
             v = d.field(f)
             if not filled(v) or clean(v).casefold() == 'none': bad(f'a budget that is not none requires {f}:')
+        if x := [y for y in re.split(r'[\s,;]+', clean(d.field('Rehearsal environment keys') or '')) if y and not re.fullmatch(r'[A-Za-z_]\w*', y)]: bad('Rehearsal environment keys: names only, never a value' + ('' if any('=' in y for y in x) else ': ' + ' '.join(x)))
+        if filled(v := d.field('Rehearsal command hash')) and not re.search(r'\b[0-9a-f]{40,64}\b', clean(v), re.I): bad('Rehearsal command hash: no digest of the command')
 
 
 def units(d, new, bad):
@@ -366,7 +368,7 @@ def cited(d, bad):
             f = f.strip().strip('`'); there = cut = False
             for p in (pathlib.Path(d.path or '.').parent / f, getattr(d, 'root', pathlib.Path('.')) / f):  # beside the report, or from the top of the project
                 try:
-                    if '://' in f or not p.is_file(): continue
+                    if '://' in f or not p.is_file() or p.is_symlink() or not any(p.resolve().is_relative_to(x.resolve()) for x in (pathlib.Path(d.path or '.').parent, getattr(d, 'root', pathlib.Path('.')))): continue
                     with open(p, 'rb') as h: there, cut = True, any(re.search(rb'warning:\s*truncated output', x, re.I) for x in h)
                     break
                 except (OSError, ValueError): continue

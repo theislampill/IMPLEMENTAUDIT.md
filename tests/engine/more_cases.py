@@ -562,4 +562,40 @@ def c162_owner_means_it(b):
     assert 'go on with the work' in p.no('a fresh helper reads the words', *H); p.blocked('Ready work'); p.owner('Now hand over to a new session after all'); o = p.no('a fresh helper reads the words', *H).split('Its order:\n')[1]; p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'its words were taken back'); p.agent('k2', o, done=True); p.ok(*H, '--by', 'k2'); p.free('was handed over')
 
 
+def c163_ground(b):
+    """a finished task whose file changed holds what is built on it and its parent; a later task that changes that file itself is not held by its own work, also not for a second try"""
+    p = P(b, 'c163'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2', '--needs', 'T1'); assert 'T2: start' in str(p.ok('status')['ready']); was = (p.cwd / 'T1.txt').read_bytes(); p.file('T1.txt', 'another text'); p.agent('a2', 'Do task T2'); p.no('T2 needs T1 first', 'start', 'T2', '--worker', 'a2'); assert not any('T2' in x for x in p.ok('status')['ready'])
+    (p.cwd / 'T1.txt').write_bytes(was); p.ok('start', 'T2', '--worker', 'a2'); p.end('a2')
+    q = P(b, 'c163b'); T = lambda i, *a: q.ok('task', i, '--title', 'make ' + i, '--target', 'the file', '--checker', 'read it', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes', 'f.txt', *a); q.open(); T('T1')
+    def work(i, a, text): q.agent(a, 'Do task ' + i); q.ok('start', i, '--worker', a); q.file('f.txt', text); q.end(a); q.ok('return', i, '--result', 'wrote it', '--check', 'read it', '--file', 'f.txt')
+    def good(i, k, *a): q.agent(k, 'check ' + i, done=True); q.ok('accept', i, '--by', k, '--reason', 'it is right'); q.ok('join', i, *a)
+    work('T1', 'a1', 'one'); good('T1', 'k1'); T('T2', '--needs', 'T1', '--effect-needs', 'T1'); work('T2', 'a2', 'two'); q.agent('k2', 'check T2', done=True, says='FAIL: a word is missing'); q.ok('reject', 'T2', '--by', 'k2', '--reason', 'a word is missing'); work('T2', 'a3', 'two words'); good('T2', 'k3', '--over', 'the second task goes on with the same file')
+    r = P(b, 'c163c'); r.open(); r.task('A1'); r.task('A2', '--parent', 'A1'); r.finish('A2', 'w1'); r.agent('w2', 'Do task A1'); r.ok('start', 'A1', '--worker', 'w2'); r.file('A1.txt', 'whole'); r.end('w2'); r.ok('return', 'A1', '--result', 'the whole', '--check', 'read it', '--file', 'A1.txt'); r.agent('k1', 'check A1', done=True); r.ok('accept', 'A1', '--by', 'k1', '--reason', 'it is right'); r.file('A2.txt', 'changed late'); r.no('A2', 'join', 'A1')
+
+
+def c164_no_is_no(b):
+    """a worker that says itself that it failed brings no good exit; a report that calls itself partial is no PASS; who read the words of the owner does no work; an empty phrase is no mechanism; a failed open leaves nothing behind"""
+    p = P(b, 'c164'); p.plain = True; p.no('is not known to the app', 'open', 'R1', '--title', 'the trial'); assert not p.db.exists(); p.open(); p.task('T1'); p.agent('a1', 'Do task T1', done=True, says='FAIL: could not write it'); p.ok('start', 'T1', '--worker', 'a1'); p.file('T1.txt', 'half'); R = ('return', 'T1', '--result', 'made', '--check', 'read it', '--file', 'T1.txt', '--exit'); p.no('says itself that it did not work', *R, '0'); p.ok(*R, 'none')
+    p.no('Only a fresh helper', 'accept', 'T1', '--by', 'governor', '--reason', 'looks right'); p.agent('k1', 'check T1', done=True, says='PASS. Report state: interrupted-partial'); p.no('only partial', 'accept', 'T1', '--by', 'k1', '--reason', 'it is right'); p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'was cut off'); p.agent('k2', 'check T1', done=True, says='PASS. Report state: complete'); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'it is right'); p.ok('join', 'T1')
+    p.task('T2'); p.task('T3'); p.owner('Leave out task T2 please'); D = ('replace', 'T2', '--reason', 'the owner wants it so', '--quote', 'Leave out task T2'); o = p.no('a fresh helper reads the words', *D).split('Its order:\n')[1]; p.agent('d1', o + '\nDo task T3', done=True); p.ok(*D, '--by', 'd1'); p.no('already served', 'start', 'T3', '--worker', 'd1'); p.no('says nothing that can be checked', 'andon', 'N1', '--task', 'T3', '--class', 'x1', '--detail', 'continue')
+
+
+def c165_places(b):
+    """a folder that cannot be read is no empty one; a task names the real place and no link; a session that the database forgot is no ordinary chat; a session number of one app is not taken over by the other"""
+    sys.path.insert(0, str(flow.HERE)); import basic, store
+    p = P(b, 'c165'); p.open(); (p.cwd / 'real').mkdir(); T = ('task', 'T1', '--title', 'one', '--target', 'the file', '--checker', 'read it', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', '--writes')
+    try: os.symlink(p.cwd / 'real', p.cwd / 'way', target_is_directory=True)
+    except OSError: print('skipped (no links here)')
+    else: p.no('goes through a link', *T, 'way/a.py')
+    p.ok(*T, 'real/a.py')
+    try: basic.unread(OSError(13, 'no', 'locked')); assert False
+    except store.Refused as e: assert 'cannot be read' in str(e)
+    if os.name != 'nt' and os.geteuid():
+        (p.cwd / 'real/in').mkdir(); (p.cwd / 'real/in').chmod(0)
+        try: basic.tree(p.cwd / 'real'); assert False
+        except store.Refused: pass
+        finally: (p.cwd / 'real/in').chmod(0o755)
+    q = P(b, 'c165b'); q.open(); q.task('T1'); q.blocked('T1'); con = sqlite3.connect(q.db, isolation_level=None); trig = [x[0] for x in con.execute("select name from sqlite_master where type='trigger'")]; [con.execute(f'drop trigger "{x}"') for x in trig]; con.execute("update sessions set session='gone'"); con.close(); out = q.hook('Stop', last_assistant_message='done'); assert out and 'CANNOT CHECK' in str(out).upper(), out
+
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})

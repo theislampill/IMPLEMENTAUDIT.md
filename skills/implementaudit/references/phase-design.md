@@ -49,8 +49,8 @@ executable specs.
 - Separate runs and separate planning files do not make simultaneous source
   edits safe; use separate git worktrees for true
   parallel implementation, nor do they make source edits safe while a
-  verification is reading the same tree; see the verification-window rule in
-  `templates/PROTOCOL.md`.
+  verification is reading the same tree. The record sees changes from `return`
+  on; keeping the tree still before that is your own duty (`templates/PROTOCOL.md`).
 
 ## Owner/source discipline
 

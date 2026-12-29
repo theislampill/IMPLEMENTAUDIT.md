@@ -2,7 +2,7 @@
 import datetime, hashlib, os, pathlib, re, stat
 from store import Refused, is_link
 
-EMPTY = set('tbd todo na none nil pending unknown evidence xxx fixme placeholder later reason detail test asdf same'.split()) | {'n a', 'not run', 'to do', 'good place to pause', 'long session', 'needs more time', 'taking a break'}
+EMPTY = set('tbd todo na none nil pending unknown evidence xxx fixme placeholder later reason detail test asdf same'.split()) | {'n a', 'not run', 'to do', 'continue', 'go on', 'good place to pause', 'long session', 'needs more time', 'taking a break'}
 
 
 def text(v, name):
@@ -51,10 +51,13 @@ def now_at(p):
     return sha(p) if p.is_file() else 'folder' if p.is_dir() else 'special'
 
 
+def unread(e): raise Refused(f'{e.filename} cannot be read, so nobody can say what is in it')
+
+
 def tree(p):
     """One digest for all names and contents below a folder, hidden files too."""
     h, n = hashlib.sha256(), 0
-    for d, sub, files in os.walk(p):
+    for d, sub, files in os.walk(p, onerror=unread):
         sub[:] = sorted(x for x in sub if x not in SKIP and not is_link(os.path.join(d, x)))
         for f in sorted(os.listdir(d)):
             q = pathlib.Path(d, f)

@@ -5,7 +5,11 @@ import blocks, export, hostlog
 from basic import ident, linked, member, names, now, now_at, text, when
 from store import Refused, is_link, there
 
-BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b', re.I)
+BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b|\|\s*(stop-process|kill|spps)\b|win32_process\b.*\bname\b.*\b(terminate|invoke-cimmethod|remove-ciminstance|remove-wmiobject|delete)\b', re.I)
+NO = re.compile(r'\W*(FAIL|NONVERDICT)\b', re.I)  # how an answer begins that says no
+
+
+def partial(said): return re.search(r'\breport state\b\W*(interrupted|partial)', said, re.I)
 
 
 def quoted(r, q):
@@ -27,7 +31,7 @@ def wants(r, a, head, what):
     told = hostlog.plain(r.log['agents'][a.by]['told']).casefold()
     if whole.casefold() not in told or what.casefold() not in told: raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not hold all that the owner wrote and "{what}". Start a fresh one with the order as it is given now')
     if no := [x for x in r.said_no(head, since) if x != a.by]: raise Refused(f'helper {no[0]} read the same words and said FAIL. That stands: ask the owner')
-    r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason=head, task='', andon=''); return line, said
+    r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the words for ' + head, task='', andon=''); return line, said
 
 
 def c_item(r, a):
@@ -127,6 +131,7 @@ def c_round(r, a):
     if a.model and not all(a.model.casefold() in x.casefold() for x in m.split(', ')): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
     v = re.match(r'\W*(PASS|FAIL|NONVERDICT)\b', said, re.I)
     if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT')
+    if v[1].upper() == 'PASS' and partial(said): raise Refused(f'helper {a.by} says itself that its report is only partial. That is no PASS: record it (helper {a.by} --purpose SIDE) and ask a new one')
     if v[1].upper() == 'PASS' and doubt(said): r.notes.append(f'the reviewer said PASS, but also: "{doubt(said)}". Read the whole answer before you build on it')
     r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
     if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail: give the next one what was missing')

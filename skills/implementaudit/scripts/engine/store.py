@@ -120,7 +120,7 @@ def older(cwd):
                 f = [x / n for n in ('STATE.md', 'ROADMAP.md') if (x / n).is_file() and not is_link(x / n)]
                 if not f or is_link(x) or (x / 'state.json').exists(): continue
                 with f[0].open(encoding='utf-8', errors='replace') as h: head = h.read(20000)
-                head = re.split(r'(?m)^##\s', re.sub(r'(?s)<!--.*?(-->|\Z)|^ {0,3}(```|~~~).*?(^ {0,3}\2|\Z)', '', head, flags=re.M)); head = ''.join(head[:2])  # its own status stands in the first table, later ones are about something else
+                head = re.split(r'(?m)^##\s', re.sub(r'(?s)<!--.*?(-->|\Z)|^ {0,3}(```|~~~).*?(^ {0,3}\2|\Z)', '', head, flags=re.M)); head = head[0] if re.search(r'(?mi)^\|\s*status\s*\|', head[0]) else ''.join(head[:2])  # its own status stands in the first table, later ones are about something else
                 if not re.search(r'(?mi)^\|\s*status\s*\|\s*`?done`?\s*\|', head): names['(the folder .IMPLEMENTAUDIT itself)' if x == d.parent else x.name] = max(p.stat().st_mtime for p in f)
             except OSError: continue
     if not names: return ''
