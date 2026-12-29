@@ -1,6 +1,7 @@
 """Reads the session log of Claude Code or Codex by the shape of its records, never by app version. Facts only, no permission.
 known=False means the shape was not recognised: the answer is then "unverified", never "nothing there"."""
 import json, os, pathlib, re
+import basic
 
 PAUSE = {a + b for a in ('pause', 'stop', 'please pause', 'please stop', 'pause the run', 'stop the run', 'pause work', 'stop work') for b in ('', ' now', ' please', ' for now', ' here')}
 
@@ -144,7 +145,7 @@ def codex(path, me):
         for full, fs in kids.items():
             names = [k for k, a in out['agents'].items() if a['full'] == full]; ends = [ending(f) for _, f in fs]
             if len(fs) != len(names) or len({i for i, _ in fs}) < len(fs):  # a log too many or too few, or one helper twice: nobody can say whose it is. A FAIL in any of them stands
-                no = next((e for e in ends if e and re.match(r'\W*FAIL\b', e['answer'], re.I)), dict(status='unclear, its logs do not match the helpers of this name', answer=''))
+                no = next((e for e in ends if e and basic.first(e['answer']) == 'FAIL'), dict(status='unclear, its logs do not match the helpers of this name', answer=''))
                 for k in names: out['finished'][k] = no; out['agents'][k]['told'] = no['answer']
                 continue
             for k, (_, f), e in zip(names, fs, ends):

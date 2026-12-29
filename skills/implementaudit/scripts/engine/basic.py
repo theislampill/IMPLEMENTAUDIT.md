@@ -5,6 +5,16 @@ from store import Refused, is_link
 EMPTY = set('tbd todo na none nil pending unknown evidence xxx fixme placeholder later reason detail test asdf same'.split()) | {'n a', 'not run', 'to do', 'continue', 'go on', 'good place to pause', 'long session', 'needs more time', 'taking a break'}
 
 
+VERDICTS = ('PASS', 'FAIL', 'NONVERDICT')
+
+
+def first(answer, words=VERDICTS):
+    """The closed part of an answer: its first word, standing alone. The one place that turns an answer into a closed value. No program reads what comes behind it.
+    A yes counts in capitals only; a no counts however it is written (c30)."""
+    m = re.match(r'[\s*_`#>]*([A-Za-z]+)(?![\w/|-])', answer or '', re.A); w = m[1] if m else ''
+    return w if w in words else w.upper() if w.upper() in words and w.upper() not in ('PASS', 'UNFOUNDED') else ''
+
+
 def text(v, name):
     bare = ' '.join(re.findall(r'\w+', (v or '').casefold()))
     if len(bare.replace(' ', '')) < 2 or bare in EMPTY or re.fullmatch(r'\s*<[^>]*>\s*', v): raise Refused(f'{name}: "{v}" says nothing that can be checked')

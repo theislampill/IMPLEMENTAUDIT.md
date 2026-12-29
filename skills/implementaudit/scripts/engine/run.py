@@ -4,7 +4,7 @@ import argparse, ast, datetime, hashlib, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import blocks, export, hostlog, records, store
 from model import COMMANDS, Line
-from basic import digest, ident, linked, member, one_name, names, now, ordinary, safe, sha, text, when, whole
+from basic import digest, first, ident, linked, member, one_name, names, now, ordinary, safe, sha, text, when, whole
 from store import Broken, Refused
 
 def imports(rel, body):
@@ -125,8 +125,7 @@ class Run:
         f = self.log['finished'].get(name)
         if not f: raise Refused(f'helper {name} has not returned yet, wait for its answer')
         if f['status'] != 'completed' or not f['answer']: raise Refused(f'helper {name} ended without an answer ({f["status"] or "no status"}), start a fresh one')
-        if verdict and not re.match(rf'\W*{verdict}\b', f['answer'], re.I): raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if re.match(r'\W*NONVERDICT\b', f['answer'], re.I) else ''))
-        if verdict == 'PASS' and records.partial(f['answer']): raise Refused(f'helper {name} says itself that its report is only partial. That is no PASS, start a fresh one')
+        if verdict and first(f['answer']) != verdict: raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if first(f['answer']) == 'NONVERDICT' else ''))
         if verdict == 'PASS' and records.doubt(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
 
@@ -179,7 +178,7 @@ class Run:
     def said_no(self, order, after, names=()):
         """Helpers whose answer to this check began with FAIL. A no stands: another helper or another question does not remove it."""
         o, *x = [re.compile(rf'(?<![\w.-]){re.escape(w)}(?![\w-]|\.\w)', re.I) for w in (order, *names)]
-        return [k for k, a in self.log['agents'].items() if a['line'] > after and re.match(r'\W*FAIL\b', self.log['finished'].get(k, {}).get('answer', ''), re.I) and o.search(a['text']) and all(p.search(a['text'] + '\n' + a['told']) for p in x)]
+        return [k for k, a in self.log['agents'].items() if a['line'] > after and first(self.log['finished'].get(k, {}).get('answer', '')) == 'FAIL' and o.search(a['text']) and all(p.search(a['text'] + '\n' + a['told']) for p in x)]
 
     def owed_line(self):
         """Log line of the newest owed compaction. Only a helper started after it can answer for it."""
@@ -611,7 +610,7 @@ def c_return(r, a):
         f = r.log['finished'].get(at['worker'])
         if not f: raise Refused(f'helper {at["worker"]} has not returned yet')
         if f['status'] in ('failed', 'killed'): raise Refused(f'helper {at["worker"]} ended as {f["status"]}: record it as lost')
-        if a.exit == '0' and records.NO.match(f['answer'] or ''): raise Refused(f'helper {at["worker"]} says itself that it did not work: "{f["answer"][:120]}". Return it with the real --exit, or record it as lost')
+        if a.exit == '0' and records.no(f['answer']): raise Refused(f'helper {at["worker"]} says itself that it did not work: "{f["answer"][:120]}". Return it with the real --exit, or record it as lost')
     for f in a.file or []: p = member(r.root, f); files[p.relative_to(r.root.resolve()).as_posix()] = (p, 'result')
     if not files: raise Refused('a return needs at least one --file that exists')
     mine = [x['path'] for x in r.s.all('select path from writes where run=? and task=?', r.id, a.id)]
@@ -650,7 +649,7 @@ def c_accept(r, a):
     if at['asked_model'] and not all(at['asked_model'].casefold() in m.casefold() for m in at['model'].split(', ')):
         begun = r.s.seqs('attempt_started', run=r.id, task=a.id, no=at['no'])[-1]; about = [n['id'] for n in r.s.all('select id,class from andon where run=? and task=?', r.id, a.id) if 'model' in n['class'].casefold()]
         if not any(q > begun for n in about for q in r.s.seqs('andon_opened', run=r.id, id=n)): raise Refused(f'{a.id} was to be done by {at["asked_model"]}, the app says {at["model"]}. Open an Andon with --class model for this attempt first')
-    if a.by == 'governor' and at['worker'] != 'governor' and records.NO.match(r.log['finished'].get(at['worker'], {}).get('answer') or ''): raise Refused(f'the worker itself said "{r.log["finished"][at["worker"]]["answer"][:120]}". Only a fresh helper can say otherwise')
+    if a.by == 'governor' and at['worker'] != 'governor' and records.no(r.log['finished'].get(at['worker'], {}).get('answer')): raise Refused(f'the worker itself said "{r.log["finished"][at["worker"]]["answer"][:120]}". Only a fresh helper can say otherwise')
     judge(r, a, at, said)
     for e, _ in moved: r.s.event('evidence_renewed', run=r.id, task=a.id, no=at['no'], path=e['path'], sha256=digest(r.root, e['path']))
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='ACCEPTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason, despite='')
@@ -807,7 +806,7 @@ def c_helper(r, a):
     if a.andon and not r.s.one('select 1 from andon where run=? and id=?', r.id, a.andon): raise Refused(f'there is no Andon {a.andon}')
     if a.purpose == 'AUDIT_ANDON' and a.andon and r.s.one('select status from andon where run=? and id=?', r.id, a.andon)['status'] != 'OPEN': raise Refused(f'Andon {a.andon} is closed. Open a new one for a new fault')
     if a.purpose == 'AUDIT_ANDON' and not a.andon: raise Refused('name the Andon it works on: --andon')
-    if a.purpose == 'AUDIT_ANDON' and re.match(r'\W*NONVERDICT\b', r.who(a.id, 'audit-andon for ' + a.andon, 0, '')[1], re.I): raise Refused(f'helper {a.id} could not say what the cause is. Record it as SIDE and give a fresh one what was missing')
+    if a.purpose == 'AUDIT_ANDON' and first(r.who(a.id, 'audit-andon for ' + a.andon, 0, '')[1]) == 'NONVERDICT': raise Refused(f'helper {a.id} could not say what the cause is. Record it as SIDE and give a fresh one what was missing')
     if a.purpose in blocks.CHILD and a.id not in r.log['finished']: raise Refused(f'helper {a.id} has not returned yet, there is nothing to record')
     r.s.event('helper_noted', run=r.id, id=a.id, purpose=a.purpose, reason=a.reason, task=a.task or '', andon=a.andon or '')
     if a.purpose == 'SIDE' and (m := re.search(r'\bDo task ([\w.-]*\w)', r.log['agents'][a.id].get('text', ''))) and r.s.one('select 1 from tasks where run=? and id=?', r.id, m[1]): r.s.event('item_added', run=r.id, id='side-' + a.id, kind='RESIDUAL', detail=f'helper {a.id} was sent to do task {m[1]} and is called a side matter: {a.reason}', source='helper ' + a.id, status='DONE', outcome='recorded', task='', owner='', tracker='')

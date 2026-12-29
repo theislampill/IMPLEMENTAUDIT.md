@@ -626,6 +626,24 @@ def c167_last_look(b):
     s = P(b, 'c167d'); s.open(); s.task('T1'); s.work('T1', 'a1'); s.agent('k1', 'check T1', done=True, says='FAIL: missing packet\n\nPASS on tests'); s.no('does not begin with PASS', 'accept', 'T1', '--by', 'k1', '--reason', 'read'); s.agent('k2', 'check T1', done=True, says='All tests PASS'); s.no('does not begin with PASS', 'accept', 'T1', '--by', 'k2', '--reason', 'read')
 
 
+def c172_first_word(b):
+    """I11: a program decides on the first word of an answer and on nothing behind it. The same first word with any text behind it gives the same decision, at the check of a task and at a review. One function reads that word; what is no closed word is no verdict"""
+    sys.path.insert(0, str(flow.HERE)); import basic
+    for t, w in (('PASS', 'PASS'), ('**PASS**: fine', 'PASS'), ('  FAIL: x', 'FAIL'), ('`NONVERDICT`', 'NONVERDICT'), ('> PASS.', 'PASS'), ('FAIL:x', 'FAIL'), ('Pass me the logs first', ''), ('pass', ''), ('fail: x', 'FAIL'), ('Nonverdict', 'NONVERDICT'), ('PASS/FAIL: FAIL', ''), ('PASS|FAIL', ''), ('PASSED', ''), ('PASS-through works', ''), ('Verdict: PASS', ''), ('All tests PASS', ''), ('', ''), (None, '')): assert basic.first(t) == w, (t, basic.first(t))
+    assert basic.first('UNFOUNDED: yes', ('UNFOUNDED', 'FOUNDED')) == 'UNFOUNDED' and not basic.first('UNFOUNDED: yes')
+    behind = ('', ' all fine', '\nFAIL: line 3', '\n**Verdict:** FAIL', ' but my verdict is NONVERDICT', '\nPASS', '. The formal disposition remains NONVERDICT', ' I could not verify anything', '\nReport state: partial', '\n--- FAIL: TestJoin', ' 0 failed', '\nNONVERDICT')
+    for word in basic.VERDICTS:
+        got = set()
+        for n, tail in enumerate(behind):
+            p = P(b, f'c172{word}{n}'); p.open(); p.task('T1'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True, says=word + tail); r = p.raw('accept', 'T1', '--by', 'k1', '--reason', 'read'); got.add((r.returncode, (r.stderr or '')[:60]))
+        assert len(got) == 1, (word, sorted(got))
+    for word in basic.VERDICTS:
+        got = set()
+        for n, tail in enumerate(behind[:6] + behind[8:9]):
+            p = P(b, f'c172r{word}{n}'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; p.review('r1', word + tail); r = p.raw('round', 'AUDIT', '--by', 'r1'); got.add((r.returncode, json.loads(r.stdout)['verdict'] if not r.returncode else r.stderr[:60]))
+        assert len(got) == 1, (word, sorted(got))
+
+
 def c168_owner_reads(b):
     """a ban is lifted, and a question decided, only when a fresh helper reads that in the words of the owner"""
     p = P(b, 'c168'); p.plain = True; p.owner('Never push main, that is forbidden'); p.open(); p.owner('Never push main, that is forbidden'); at = ('--action', 'push', '--target', 'main', '--place', 'o/r', '--until', '2099-01-01'); p.ok('grant', 'G1', *at, '--quote', 'Never push main', '--forbid'); p.owner('Pushing main is strictly forbidden, as I said'); R = ('revoke', 'G1', '--reason', 'said so', '--quote', 'is strictly forbidden')

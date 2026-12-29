@@ -2,14 +2,11 @@
 Same rule as run.py: every change is an event, and a refusal says what to do instead."""
 import datetime, hashlib, json, os, pathlib, re, subprocess
 import blocks, export, hostlog
-from basic import ident, linked, member, names, now, now_at, text, when
+from basic import first, ident, linked, member, names, now, now_at, text, when
 from store import Refused, is_link, there
 
 BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b|\|\s*(stop-process|kill|spps)\b|win32_process\b.*\bname\b.*\b(terminate|invoke-cimmethod|remove-ciminstance|remove-wmiobject|delete)\b', re.I)
-NO = re.compile(r'\W*(FAIL|NONVERDICT)\b', re.I)  # how an answer begins that says no
-
-
-def partial(said): return re.search(r'\breport state\b\W*(interrupted|partial)', said, re.I)
+def no(answer): return first(answer) in ('FAIL', 'NONVERDICT')  # an answer that says no
 
 
 def quoted(r, q):
@@ -99,7 +96,7 @@ def appeal(r, against):
     if r.log['codex']: n = r.s.one('select no,pin from rounds where run=? and helper=?', r.id, against[0]); order = f'fail {n["no"]} {n["pin"]}'  # the name of a helper has to stay short there
     answer = hostlog.plain(r.log['finished'].get(against[0], {}).get('answer', '')).casefold()
     if not answer: return no + 'Its answer is not in the log of this session, so its objection cannot be judged here: repair, or ask the owner'
-    judged = {k: m[1].upper() for k, x in r.log['agents'].items() if order.casefold() in x['text'].casefold() for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''), re.I)] if m}
+    judged = {k: m for k, x in r.log['agents'].items() if order.casefold() in x['text'].casefold() for m in [first(r.log['finished'].get(k, {}).get('answer', ''), ('UNFOUNDED', 'FOUNDED'))] if m}
     if 'FOUNDED' in judged.values(): return no + 'A helper judged the objection and found it right. That stands'
     if any(answer in hostlog.plain(r.log['agents'][k]['told']).casefold() and r.s.one("select 1 from helpers h join andon n on n.run=h.run and n.id=h.andon where h.run=? and h.id=? and h.purpose='AUDIT_ANDON' and n.status='CLOSED'", r.id, k) for k in judged): return ''  # one and the same helper saw the whole answer, judged it, and stands in the record
     return no + f'If the reviewer was plainly wrong: open an Andon, and a fresh helper judges the objection, not the work. Its order contains "audit-andon for <Andon>", "{order}" and the whole answer of the reviewer; UNFOUNDED or FOUNDED is its first word.' + (' After it the helper repeats the whole answer of the reviewer word for word.' if r.log['codex'] else '') + f' After UNFOUNDED close the Andon and have the version reviewed afresh. This is possible once'
@@ -131,9 +128,8 @@ def c_round(r, a):
     if who != 'HOST': raise Refused('the app log cannot be read, a review cannot be recorded')
     m = r.model(a.by)
     if a.model and not all(a.model.casefold() in x.casefold() for x in m.split(', ')): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
-    v = re.match(r'\W*(PASS|FAIL|NONVERDICT)\b', said, re.I)
-    if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT')
-    if v[1].upper() == 'PASS' and partial(said): raise Refused(f'helper {a.by} says itself that its report is only partial. That is no PASS: record it (helper {a.by} --purpose SIDE) and ask a new one')
+    v = (said, first(said))
+    if not v[1]: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT, in capitals and alone')
     if v[1].upper() == 'PASS' and doubt(said): r.notes.append(f'the reviewer said PASS, but also: "{doubt(said)}". Read the whole answer before you build on it')
     r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
     if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail: give the next one what was missing')
