@@ -338,7 +338,7 @@ class Run:
         for x in s.all("select * from effects where run=? and status in('INTENT','UNKNOWN')", i):
             h = self.busy('check undo of ' + x['undoes']) if x['undoes'] else []; checking += h
             v['running' if h else 'ready'].append(Line('effects', x['id'], x['status'], f"{h[-1]} looks whether {x['undoes']} is undone, then effect-end {x['id']}" if h else f"effect {x['id']} is {x['status']}: look whether it happened, then effect-end"))
-        for h in [h for k in ('grant', 'handoff', 'drop', 'decline', 'later') for h in self.busy('check ' + k)]: checking.append(h); v['running'].append(Line('helpers', h, 'RUNNING', f'{h} reads the words of the owner'))
+        for h in [h for k in ('grant', 'handoff', 'drop', 'decline', 'later', 'lift', 'decision') for h in self.busy('check ' + k)]: checking.append(h); v['running'].append(Line('helpers', h, 'RUNNING', f'{h} reads the words of the owner'))
         known = {r[0] for r in s.all('select worker from attempts where run=? union select id from helpers where run=? union select helper from compactions where run=? union select checker from attempts where run=? union select helper from rounds where run=?', i, i, i, i, i)}
         for k in ('plan', 'review', 'audit'):
             for h in self.busy(k + ' round'): checking.append(h); v['running'].append(Line('rounds', h, 'RUNNING', f'{h} holds the {k} round'))
