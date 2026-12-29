@@ -180,7 +180,7 @@ def c_push(a, bad):
 def run_state(path):
     """The file only names the run. What counts is the database beside it, and both have to say the same."""
     p = pathlib.Path(path).absolute(); said = text(path)
-    if p.name != 'state.json' or p.parents[1].name != 'runs' or p.parents[2].name != '.IMPLEMENTAUDIT': raise Unknown(f'{path} is no state.json of a run in its project')
+    if p.name != 'state.json' or len(p.parts) < 6 or p.parents[1].name != 'runs' or p.parents[2].name != '.IMPLEMENTAUDIT': raise Unknown(f'{path} is no state.json of a run in its project')
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / 'engine'))
     import export, store
     try:

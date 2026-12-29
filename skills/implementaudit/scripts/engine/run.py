@@ -440,8 +440,8 @@ class Run:
 
 
 def do(a):
-    n = store.note('linked', a.session) if a.session and a.cmd != 'open' else None
-    if n and os.path.isdir(n['root']): a.cwd = n['root']  # the agent may have changed its folder
+    store.BASE = a.cwd or ''; n = store.note('linked', a.session) if a.session and a.cmd != 'open' else None
+    if n and os.path.isdir(n['root']): a.cwd = store.BASE = n['root']  # the agent may have changed its folder
     if a.cmd == 'restore': return store.restore(a.cwd)
     s = store.Store(a.cwd, create=a.cmd == 'open')
     try:
@@ -452,7 +452,7 @@ def do(a):
             if not path: raise Refused(f'session {a.session} is not known to the app. Leave --session out, in Claude Code the command knows it by itself. Elsewhere name the log of the session with --log')
             if pathlib.Path(path).stem != a.session and hostlog.meta(path).get('id') != a.session: raise Refused(f'{path} is not the log of session {a.session}')
             log = hostlog.read(path); a.codex = log['codex']
-            if a.codex and not all(re.fullmatch('[A-Za-z0-9]{1,20}', x) for x in (a.run, *(t['id'] for t in s.all("select id from tasks where run=? and status<>'REPLACED' union select id from andon where run=? and status='OPEN' union select id from grants where run=? union select id from effects where run=? and status='OPEN'", a.run, a.run, a.run, a.run)))): raise Refused(f'{a.run} and what is open in it: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
+            if a.codex and not all(re.fullmatch('[A-Za-z0-9]{1,20}', x) for x in (a.run, *(t['id'] for t in s.all("select id from tasks where run=? and status<>'REPLACED' union select id from andon where run=? and status='OPEN' union select id from grants where run=? union select id from effects where run=? and status<>'REVERTED'", a.run, a.run, a.run, a.run)))): raise Refused(f'{a.run} and what is open in it: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
             with s.write():
                 if s.one('select 1 from sessions where session=?', a.session) and s.one("select 1 from sessions x join runs r on r.id=x.run where x.session=? and r.session=x.session and r.status='OPEN'", a.session): raise Refused('this session already has an open run. Work in it, or close it')
                 ident(a.run)

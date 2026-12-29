@@ -10,6 +10,8 @@ handoff or plan that has to be closed, opens a run before the first change, also
 when the work is small or serial: `open`, one `task` for each finding or part, and
 at the end a look by a fresh helper that did none of the work. Small work saves
 helpers, depth and parallel parts. It never saves the record or that look.
+If you may start no helper here, open the run and record the work all the same.
+Then the last look stays open: say so, and ask the owner for leave to start that one helper.
 One finding in an audit file is an audit to close. Only a question, or a small fix
 that no audit, checklist, handoff or plan asks for, needs no run.
 

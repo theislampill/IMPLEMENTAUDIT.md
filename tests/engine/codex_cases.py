@@ -102,6 +102,7 @@ def c147_codex_takeover(b):
     p = C(b, 'c147'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'scope', '--detail', 'too big')
     con = sqlite3.connect(p.db); s = con.execute("select 1 from andon where run='R1' and status='OPEN' and id='N1'").fetchone(); con.close(); assert s
     q = P(b, 'c147b'); q.open(); q.task('T1'); q.ok('andon', 'N-1', '--task', 'T1', '--class', 'scope', '--detail', 'too big'); r = C(b, 'c147c'); r.cwd = q.cwd; r.env['IA_DATA'] = q.env['IA_DATA']; r.plain = True; r.no('what is open in it', 'open', 'R1', '--title', 'the trial')
+    q = P(b, 'c147d'); q.owner('Please push main now'); q.open(); q.owner('You may push main now'); q.ok('grant', 'G1', '--action', 'push', '--target', 'main', '--place', 'o/r', '--until', '2099-01-01', '--quote', 'You may push main now'); q.ok('effect', 'E-1', '--grant', 'G1', '--undo', 'put the old commit back', '--before', 'main is abc'); r.cwd = q.cwd; r.env['IA_DATA'] = q.env['IA_DATA']; r.no('what is open in it', 'open', 'R1', '--title', 'the trial')
 
 
 def c144_codex_heads(b):

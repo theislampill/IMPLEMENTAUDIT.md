@@ -417,6 +417,7 @@ def c146_locked_home(b):
     p.ok('restore'); assert 'T1' in p.ok('status')['done'][0]
     lock.unlink(); p.hook('Stop'); far = next((lock / 'copies').rglob('run.db')); old = near.stat().st_mtime_ns; assert far.stat().st_mtime_ns >= old
     p.task('T2'); p.hook('Stop'); p.db.write_bytes(b'nonsense' * 500); p.ok('restore'); assert any('T2' in x for x in p.ok('status')['ready'])
+    q = P(b, 'c146b'); (q.base / 'data').write_text('locked'); r = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE / 'run.py'), '--session', 'S1', '--cwd', str(q.cwd), 'open', 'R1', '--title', 'the trial', '--log', str(q.log)], cwd=b, env=q.env, capture_output=True, text=True, encoding='utf-8'); assert not r.returncode and any((q.db.parent / 'copy/linked').iterdir()) and not (b / '.IMPLEMENTAUDIT').exists(), r  # called from another folder
     shutil.rmtree(lock); lock.write_text('locked again'); p.task('T3'); p.hook('Stop'); p.db.unlink(); r = p.run('status'); assert r.returncode == 2 and 'a copy exists' in r.stderr, r; p.ok('restore'); assert any('T3' in x for x in p.ok('status')['ready'])
 
 

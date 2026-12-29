@@ -259,9 +259,12 @@ class Store:
         self.copy = copy
 
 
+BASE = ''  # the project folder of this call, where it is not the current one
+
+
 def note(kind, session, value=None):
     """Small notes outside the database: which log and which project belong to a session, and whether an unreadable database was already refused once. In a sandbox that locks the home folder they lie beside the database. False: written nowhere."""
-    name = pathlib.Path(kind, hashlib.sha256(session.encode()).hexdigest()[:24] + '.json'); near = root_of(os.getcwd()) / '.IMPLEMENTAUDIT'
+    name = pathlib.Path(kind, hashlib.sha256(session.encode()).hexdigest()[:24] + '.json'); near = root_of(BASE or os.getcwd()) / '.IMPLEMENTAUDIT'
     at = [data_dir() / name, *([near / 'copy' / name] if near.is_dir() and not is_link(near) and not is_link(near / 'copy') else [])]
     if value is None:
         for p in sorted((p for p in at if p.is_file()), key=lambda p: -p.stat().st_mtime_ns):

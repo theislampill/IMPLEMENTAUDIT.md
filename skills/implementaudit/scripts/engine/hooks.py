@@ -139,6 +139,6 @@ if __name__ == '__main__':
     try: data = given(sys.stdin.buffer.read(LIMIT + 1))
     except Exception as e: out = dict(systemMessage=f'IMPLEMENTAUDIT: UNPROTECTED, NOTHING CHECKED. The input of the app could not be read: {e}')
     else:
-        if os.path.isdir(data.get('cwd') or ''): os.chdir(data['cwd'])  # a note beside the database belongs to this project
+        if os.path.isdir(data.get('cwd') or ''): store.BASE = data['cwd']
         out = (stop if data.get('hook_event_name') == 'Stop' else start)(data)
     if out: print(json.dumps(out, ensure_ascii=False))
