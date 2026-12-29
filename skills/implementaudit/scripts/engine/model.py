@@ -14,7 +14,7 @@ STATES = dict(
     andon=dict(OPEN=('something is wrong, the cause is wanted', 'CLOSED'), CLOSED=('cause found and repaired', '')),
     compactions=dict(OWED=('an audit-state is still owed', 'JOINED'), JOINED=('a helper compared the record with what is there', '')),
     effects=dict(INTENT=('announced, not known to have happened', 'DONE FAILED UNKNOWN'), UNKNOWN=('may have happened: look, never repeat blindly', 'DONE FAILED UNKNOWN'), DONE=('happened, with proof', 'REVERTED'),
-                 FAILED=('did not happen as meant, with proof', 'REVERTED'), REVERTED=('taken back, a fresh helper saw the old state', '')))
+                 FAILED=('did not happen as meant, with proof. Once more FAILED when a fresh helper saw that nothing happened', 'REVERTED FAILED'), REVERTED=('taken back, a fresh helper saw the old state', '')))
 
 # what a judgement can be. NONVERDICT (could not judge) accepts nothing, holds nothing against the work and takes no FAIL away
 VERDICTS = dict(PASS='shown good', FAIL='shown bad', NONVERDICT='not judged')

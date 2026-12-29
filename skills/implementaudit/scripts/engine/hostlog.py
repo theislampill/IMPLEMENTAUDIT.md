@@ -212,7 +212,7 @@ def read(path):
                     if isinstance(b, dict) and b.get('type') == 'text' and '```ini' in str(b.get('text')): out['chat'] += ' ' + ' '.join(words([b]).split())
                     if isinstance(b, dict) and b.get('type') == 'tool_use' and b.get('name') in ('Agent', 'Task'):
                         i = b.get('input') if isinstance(b.get('input'), dict) else {}
-                        out['calls'][b.get('id')] = dict(line=n, text=f"{i.get('description', '')}\n{i.get('prompt', '')}")
+                        out['calls'][b.get('id')] = dict(line=n, text=f"{i.get('description', '')}\n{i.get('prompt', '')}", model=str(i.get('model') or ''))
             if r['type'] == 'user':
                 t = r.get('toolUseResult')
                 if isinstance(t, dict) and isinstance(t.get('agentId'), str) and isinstance(c, list):

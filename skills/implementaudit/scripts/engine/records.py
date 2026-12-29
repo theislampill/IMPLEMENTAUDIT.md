@@ -139,6 +139,7 @@ def c_round(r, a):
     if no_: raise Refused(f'helper {no_[0]} said FAIL about exactly this version. That stands: record it with round {a.kind} --by {no_[0]}, repair, and have the new version reviewed')
     if who != 'HOST': raise Refused('the app log cannot be read, a review cannot be recorded')
     m = r.model(a.by)
+    a.model = a.model or r.log['agents'][a.by].get('model') or ''  # what the launch itself asked for
     if a.model and not is_model(a.model, m): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
     v = (said, first(said))
     if not v[1]: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT, in capitals and alone')
@@ -255,7 +256,8 @@ def permitted(r, action, target, place, given=None):
     if not g: raise Refused(f'there is no permission to {action} to {target} at {place}')
     d, why = pairs(given, 'with'), []
     for x in g:
-        lim = json.loads(x['limits']); times = lim.pop('times', ''); odd = r.s.one("select id from effects where run=? and grant_id=? and status='UNKNOWN'", r.id, x['id']); used = r.s.one("select count(*) n from effects where run=? and grant_id=? and status<>'FAILED'", r.id, x['id'])['n']; bad = ([f'it was given for {times} time(s) and is used up'] if times and used >= int(times) else []) + ([f'nobody knows how its effect {odd["id"]} ended, look first'] if odd else []) + [f'{k} is not part of it' for k in d if k not in lim] + [f'{k} has to be stated (--with {k}=...)' for k in lim if k not in d] + [f'{k}={d[k]} is outside {lim[k]}' for k in lim if k in d and not within(d[k], lim[k])]
+        lim = json.loads(x['limits']); times = lim.pop('times', ''); odd = r.s.one("select id from effects where run=? and grant_id=? and status='UNKNOWN'", r.id, x['id']); used = r.s.one("select count(*) n from effects where run=? and grant_id=? and not (status='FAILED' and (reader<>'' or undoes<>''))", r.id, x['id'])['n']; bad = ([f'it was given for {times} time(s) and is used up'] if times and used >= int(times) else []) + ([f'nobody knows how its effect {odd["id"]} ended, look first'] if odd else []) + [f'{k} is not part of it' for k in d if k not in lim] + [f'{k} has to be stated (--with {k}=...)' for k in lim if k not in d] + [f'{k}={d[k]} is outside {lim[k]}' for k in lim if k in d and not within(d[k], lim[k])]
+        if times and used >= int(times) and (f := r.s.one("select id from effects where run=? and grant_id=? and status='FAILED' and reader='' and undoes=''", r.id, x['id'])): bad.append(f'{f["id"]} failed, but part of it may have happened. Its use comes back when a fresh helper has seen that nothing did: effect-end {f["id"]} --status FAILED with --after, --witness and --by')
         if bad: why.append(f'{x["id"]}: {", ".join(bad)}')
     ok = [x['id'] for x in g if not any(w.startswith(x['id'] + ': ') for w in why)]
     if not ok: raise Refused('the permission does not cover this. ' + ' | '.join(why))
@@ -288,22 +290,31 @@ def c_effect(r, a):
     r.s.event('effect_intended', run=r.id, undoes=a.undoes or '', reader='', line=r.log['lines'], session=r.bound['session'], id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=a.before, after='', status='INTENT', witness='', given=json.dumps(pairs(a.given, 'with'), sort_keys=True, ensure_ascii=False), undo=a.undo)
 
 
+def seen(r, a, order, since):
+    """Somebody who did not do it looked whether an effect is as it is said to be."""
+    if a.by == 'governor': raise Refused('a fresh helper looks, not the main agent')
+    if r.who(a.by, order, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, this effect cannot be confirmed')
+    if hostlog.plain(a.after).casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the order of helper {a.by} did not say what is said to be there now. Start a fresh one with the order as it was given')
+    if no := [x for x in r.said_no(order, since) if x != a.by]: raise Refused(f'helper {no[0]} looked and said FAIL. That stands: settle it as UNKNOWN or as what it is')
+    r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the effect ' + a.id, task='', andon='')
+
+
 def c_effect_end(r, a):
-    e = r.s.one("select * from effects where run=? and id=? and status in('INTENT','UNKNOWN')", r.id, a.id)
+    e = r.s.one("select * from effects where run=? and id=? and (status in('INTENT','UNKNOWN') or status='FAILED' and reader='' and undoes='' and ?='FAILED')", r.id, a.id, a.status)
     if not e: raise Refused(f'there is no open effect {a.id}')
     if a.status != 'UNKNOWN':
         if not (a.after and a.witness): raise Refused('say what is there now (--after) and name the saved proof (--witness file). If you do not know: --status UNKNOWN')
         p = member(r.root, a.witness); a.witness = f'{a.witness} sha256:{hashlib.sha256(p.read_bytes()).hexdigest()}'
+    if a.status == 'FAILED' and not e['undoes'] and (a.by or e['status'] == 'FAILED'):
+        order = f'check failed effect {a.id}'; since = r.after(e['line'], e['session'])
+        if not a.by: raise Refused(f'a fresh helper looks first whether really nothing of it happened, then the same command with --by <agent id>. Its order:\n{order}\nIt was to {e["action"]} {e["target"]}. Before it was: "{e["before"]}"\nIt is said to be now: "{a.after}"\nLook for yourself. Did no part of it happen? PASS, FAIL or NONVERDICT (cannot judge) alone on the first line, and what you saw.')
+        seen(r, a, order, since)
     if a.status == 'DONE' and not e['undoes']:
         if not re.fullmatch(r'\d{1,10}|timeout|none', a.exit or ''): raise Refused('how did the command end? --exit <number>, timeout, or none when there was no command')
         if a.exit != '0':  # it may have happened all the same, and only somebody who did not do it says so
             order = f'check effect {a.id}'; since = r.after(e['line'], e['session'])
             if not a.by: raise Refused(f'the command did not end with 0, so a fresh helper looks first whether it really happened, then the same command with --by <agent id>. Its order:\n{order}\nIt was to {e["action"]} {e["target"]}. Before it was: "{e["before"]}"\nIt is said to be now: "{a.after}"\nLook for yourself what is there now. Is that so? PASS, FAIL or NONVERDICT (cannot judge) alone on the first line, and what you saw.')
-            if a.by == 'governor': raise Refused('a fresh helper looks, not the main agent')
-            if r.who(a.by, order, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, this effect cannot be confirmed')
-            if hostlog.plain(a.after).casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the order of helper {a.by} did not say what is said to be there now. Start a fresh one with the order as it was given')
-            if no := [x for x in r.said_no(order, since) if x != a.by]: raise Refused(f'helper {no[0]} looked and said FAIL. That stands: settle it as FAILED or UNKNOWN')
-            r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the effect ' + a.id, task='', andon='')
+            seen(r, a, order, since)
         a.after = f'{a.after} (exit {a.exit})'
     if e['undoes'] and a.status == 'DONE':  # an undo procedure is no undo: somebody else compares what is there now with what was there before
         u = r.s.one('select * from effects where run=? and id=?', r.id, e['undoes']); order = f'check undo of {u["id"]}'; since = r.after(e['line'], e['session'])

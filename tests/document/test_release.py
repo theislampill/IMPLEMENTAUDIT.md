@@ -92,7 +92,7 @@ def c06_anchored(b):
     def go(t, c=one, *k): f.write_text(t); return m, 'anchored', f, c, '--repo', b, *k
     for t in (f'Anchor: {one}\n', f'- Anchor: `{one}`\n', f'checked at @{one} twice, @{one}\n'): yes(*go(t))
     for t in (f'```\nAnchor: {one}\n```\n', f'1. ```\n   Anchor: {one}\n   ```\n', f'> Anchor: {one}\n', f'<!-- Anchor: {one} -->\n', f'see https://x.org/@{one}\n', f'x@{one}\n', 'nothing\n', f'Anchor: {one}\nAnchor: {two}\n'): no('exactly one is needed', *go(t))
-    no('full commit', *go(f'Anchor: {one[:12]}\n')); no('full commit', *go(f'Anchor: {one}ab\n')); no('full id', *go(f'Anchor: {one}\n', one[:12])); no('gather it again', *go(f'Anchor: {one}\n', two)); yes(*go(f'Anchor: {one}\n', two, '--paths', p)); no('src/a', *go(f'Anchor: {one}\n', three, '--paths', p)); cannot('git', *go(f'Anchor: {one}\n', 'a' * 40, '--paths', p)); p.write_text('foo[1].py\n'); no('foo[1].py', *go(f'Anchor: {one}\n', two, '--paths', p)); p.write_text('../x\n'); no('outside', *go(f'Anchor: {one}\n', two, '--paths', p))
+    no('full commit', *go(f'Anchor: {one[:12]}\n')); no('full commit', *go(f'Anchor: {one}ab\n')); no('full id', *go(f'Anchor: {one}\n', one[:12])); no('gather it again', *go(f'Anchor: {one}\n', two)); (b / 'odd').write_text('../outside\n'); no('outside the project', *go(f'Anchor: {one}\n', one, '--paths', b / 'odd')); yes(*go(f'Anchor: {one}\n', two, '--paths', p)); no('src/a', *go(f'Anchor: {one}\n', three, '--paths', p)); cannot('git', *go(f'Anchor: {one}\n', 'a' * 40, '--paths', p)); p.write_text('foo[1].py\n'); no('foo[1].py', *go(f'Anchor: {one}\n', two, '--paths', p)); p.write_text('../x\n'); no('outside', *go(f'Anchor: {one}\n', two, '--paths', p))
 
 
 API = 'https://api.github.com/repos/o/r/'; WEB = 'https://github.com/o/r/'

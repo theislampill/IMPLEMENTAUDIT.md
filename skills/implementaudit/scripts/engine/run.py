@@ -425,6 +425,7 @@ class Run:
     def held(self, t, busy, room):
         """Why a ready task has to wait for something that is under way. Empty: it may start."""
         mine = [x['path'] for x in self.s.all('select path from writes where run=? and task=?', self.id, t)]
+        if way := [m for m in mine if m[0] != '@' and linked(self.root, self.root / m)]: return f'goes through a link now: {way[0]}. Two tasks could write one file under two names. Take the link away, or replace the task by one that names the real place'
         for task, path, who in self.writers(t):
             if any(same(m, path) for m in mine): return f'waits for {task}{who}, which also writes {path}'
         if len(busy) >= room: return f'waits for a free place, {len(busy)} of {room} are taken'
@@ -656,7 +657,7 @@ def c_start(r, a):
     if why: raise Refused(f'{a.id} {why}')
     who = r.who(a.worker, 'task ' + a.id)[0]
     rest = [x['id'] for x in r.s.all("select t.id from tasks t join attempts x on x.run=t.run and x.task=t.id where t.run=? and t.goal<>? and x.status in('RETURNED','ACCEPTED')", r.id, t['goal'])]
-    r.s.event('attempt_started', run=r.id, task=a.id, no=last['no'] + 1 if last else 1, worker=a.worker, identity=who, status='RUNNING', result='', check_text='', line=r.log['lines'], session=r.bound['session'], answer='', checker='', checker_identity='', reason='', model='unknown', asked_model=a.model or '', despite='', exit_code='')
+    r.s.event('attempt_started', run=r.id, task=a.id, no=last['no'] + 1 if last else 1, worker=a.worker, identity=who, status='RUNNING', result='', check_text='', line=r.log['lines'], session=r.bound['session'], answer='', checker='', checker_identity='', reason='', model='unknown', asked_model=a.model or r.log['agents'].get(a.worker, {}).get('model') or '', despite='', exit_code='')
     if bad: r.s.event('item_added', run=r.id, id=f'cause-{a.id}-{bad["no"]}', kind='RESIDUAL', detail=f'{sort(a.cls)}: {a.because}', source=f'attempt {a.id}-{bad["no"]}', status='DONE', outcome='recorded', task='', owner='', tracker='')
     return dict(identity=who, **(dict(warning=f'finish first: {", ".join(rest)} of another goal is not joined yet') if rest else {}))
 

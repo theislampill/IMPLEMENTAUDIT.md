@@ -235,10 +235,10 @@ def c_anchored(a, bad):
         if not re.fullmatch(FULL, x): bad(f'{x} is no full commit id')
     if bad: return
     if len(set(found)) != 1: return bad(f'the evidence names {len(set(found))} commits, exactly one is needed. Examples, quotations and links do not count')
+    paths = [x.strip().replace('\\', '/') for x in text(a.paths).splitlines() if x.strip() and not x.lstrip().startswith('#')] if a.paths else []
+    if a.paths and (not paths or any(p.startswith('/') or '..' in p.split('/') or p[1:2] == ':' for p in paths)): return bad('--paths names no path, or one outside the project')
     if found[0] == a.commit: return
     if not a.paths: return bad(f'the evidence is about {found[0]}, not about {a.commit}: gather it again, or name the paths it depends on with --paths')
-    paths = [x.strip().replace('\\', '/') for x in text(a.paths).splitlines() if x.strip() and not x.lstrip().startswith('#')]
-    if not paths or any(p.startswith('/') or '..' in p.split('/') or p[1:2] == ':' for p in paths): return bad('--paths names no path, or one outside the project')
     for c in (found[0], a.commit): git(a.repo, 'cat-file', '-e', c + '^{commit}')
     changed = [x.decode('utf-8', 'surrogateescape') for x in git(a.repo, 'diff', '--no-renames', '--name-only', '-z', found[0], a.commit).split(b'\0') if x]
     if hit := [c for c in changed if any(c == p or fnmatch.fnmatchcase(c, p) or c.startswith(p.rstrip('/') + '/') for p in paths)]: bad('changed since the evidence was gathered: ' + ', '.join(hit[:20]))

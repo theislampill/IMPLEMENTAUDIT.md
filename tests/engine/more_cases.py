@@ -22,7 +22,7 @@ def c100_limits(b):
     p.no('has to be stated', *MAY, *w('n=5', 'to=alpha', None)); p.no('does not cover', *MAY); p.no('not part of it', *MAY, *w('n=5', 'to=alpha', 'k=-1'), '--with', 'force=yes'); p.no('small letters', *MAY, *w('N=5', 'to=alpha', 'k=-1')); p.no('given twice', *MAY, *w('n=5', 'to=alpha', 'k=-1'), '--with', 'n=6')
     p.no('has to be stated', 'effect', 'E1', '--grant', 'G1', '--undo', 'push the old commit', '--before', 'main is abc'); p.ok(*G('G2', q='And also push the tag please')); p.ok(*MAY); p.no('does not cover', *MAY, '--with', 'n=5'); p.no('does not cover this', 'effect', 'E1', '--grant', 'G1', '--undo', 'push the old commit', '--before', 'main is abc'); p.ok('effect', 'E1', '--grant', 'G1', '--undo', 'push the old commit', '--before', 'main is abc', *w('n=5', 'to=alpha', 'k=-1'))
     q = P(b, 'c100b'); q.owner('You may push main once'); q.open(); g = lambda i, *a: ('grant', i, '--action', 'push', '--target', 'main', '--place', 'demo', '--until', '2099-01-01', '--quote', 'You may push main once', *a); q.no('is no limit', *g('G1', '--limit', 'times=0')); q.ok(*g('G1', '--limit', 'times=1')); E = ('--grant', 'G1', '--before', 'old head', '--undo', 'restore head')
-    q.ok('effect', 'E1', *E); q.ok('effect-end', 'E1', '--status', 'FAILED', '--after', 'old head', '--witness', q.file('w1.txt')); q.ok('effect', 'E2', *E); q.ok('effect-end', 'E2', '--status', 'DONE', '--after', 'new head', '--witness', q.file('w2.txt')); q.no('used up', 'effect', 'E3', *E); q.no('used up', 'may', 'push', '--target', 'main', '--place', 'demo')
+    q.ok('effect', 'E1', *E); q.ok('effect-end', 'E1', '--status', 'FAILED', '--after', 'old head', '--witness', q.file('w1.txt')); q.no('part of it may have happened', 'effect', 'E2', *E); F = ('effect-end', 'E1', '--status', 'FAILED', '--after', 'old head', '--witness', 'w1.txt'); o = q.no('a fresh helper looks first', *F); q.no('not the main agent', *F, '--by', 'governor'); q.agent('f1', o, done=True); q.ok(*F, '--by', 'f1'); q.ok('effect', 'E2', *E); q.ok('effect-end', 'E2', '--status', 'DONE', '--after', 'new head', '--witness', q.file('w2.txt')); q.no('used up', 'effect', 'E3', *E); q.no('used up', 'may', 'push', '--target', 'main', '--place', 'demo')
     p.task('T9'); p.agent('a9', 'Do task T9', done=True); p.ok('start', 'T9', '--worker', 'a9'); p.file('T9.txt', '112 passed, 9 failed'); R = ('return', 'T9', '--result', 'made', '--check', 'read it', '--file', 'T9.txt', '--expect'); p.no('does not stand', *R, 'T9.txt=12 passed'); p.ok(*R, 'T9.txt=112 passed')
 
 
@@ -821,6 +821,25 @@ def c193_room_at_takeover(b):
     room = lambda: sqlite3.connect(p.db).execute('select room from runs').fetchone()[0]
     def over(n, *more): old = p.sid; p.sid = f'S{n}'; new = p.log.with_name(p.sid + '.jsonl'); new.write_text(p.log.read_text(encoding='utf-8').replace(f'"{old}"', f'"{p.sid}"'), encoding='utf-8'); p.log = new; p.ok('open', 'R1', '--title', 'the trial', '--log', str(p.log), *more)
     assert room() == 4; over(2, '--room', '2'); assert room() == 2, room(); assert p.ok('status')['room'].startswith('0 of 2'); over(3); assert room() == 2, room(); p.ok('verify')
+
+
+def c194_asked_model(b):
+    """the model that a helper was started with is the one that has to answer, also when nobody repeats it to the engine; no model asked for, no question"""
+    p = P(b, 'c194'); p.open(); p.task('T1'); order = lambda: re.search(r'plan round \d+ of R1 version [0-9a-f]+', p.no('', 'round', 'PLAN', '--by', 'governor'))[0]
+    def helper(k, asked, real, o):
+        p.agent(k, o, done=True); x = p.log.read_text(encoding='utf-8'); m = f'"id": "toolu_{k}", "name": "Agent", "input": {{'; assert x.count(m) == 1; p.log.write_text(x.replace(m, m + (f'"model": "{asked}", ' if asked else '')), encoding='utf-8')
+        f = p.log.with_suffix('') / 'subagents' / f'agent-{k}.jsonl'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(type='assistant', message=dict(role='assistant', model=real, content=[]))) + '\n', encoding='utf-8')
+    helper('m1', 'opus', 'claude-sonnet-4-5', order()); p.no('the review was asked of opus', 'round', 'PLAN', '--by', 'm1'); p.ok('helper', 'm1', '--purpose', 'SIDE', '--reason', 'another model answered')
+    helper('m2', 'opus', 'claude-opus-5-6', order()); p.ok('round', 'PLAN', '--by', 'm2'); helper('m3', '', 'claude-sonnet-4-5', order()); p.ok('round', 'PLAN', '--by', 'm3')
+    helper('w1', 'opus', 'claude-sonnet-4-5', 'Do task T1'); p.ok('start', 'T1', '--worker', 'w1'); p.ok('return', 'T1', '--result', 'made', '--check', 'read it', '--file', p.file('T1.txt')); p.agent('k1', 'check T1', done=True); p.no('was to be done by opus', 'accept', 'T1', '--by', 'k1', '--reason', 'fine')
+
+
+def c195_late_link(b):
+    """a folder that becomes a link after the plan was made holds the task that would write through it"""
+    p = P(b, 'c195'); p.open(); (p.cwd / 'real').mkdir(); p.task('T1', '--writes', 'real/a.txt'); p.task('T2', '--writes', 'way/a.txt'); p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1')
+    if os.name == 'nt': __import__('subprocess').run(['cmd', '/c', 'mklink', '/J', 'way', 'real'], cwd=p.cwd, check=True, capture_output=True)
+    else: (p.cwd / 'way').symlink_to('real')
+    p.agent('a2', 'Do task T2'); p.no('goes through a link now', 'start', 'T2', '--worker', 'a2'); assert any('goes through a link now' in x for x in p.ok('status')['blocked']); os.rmdir(p.cwd / 'way') if os.name == 'nt' else (p.cwd / 'way').unlink(); p.ok('start', 'T2', '--worker', 'a2')
 
 
 def c182_state_of_nobody(b):
