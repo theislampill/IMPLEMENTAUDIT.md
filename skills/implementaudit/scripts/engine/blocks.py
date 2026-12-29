@@ -29,12 +29,13 @@ def block(say, *steps, **k):
 
 def keep(r, seen):
     """What was printed and may not have reached the user yet. The Stop hook shows what is missing."""
-    store.note('blocks', r.bound['session'], [*(store.note('blocks', r.bound['session']) or []), seen][-60:])
+    store.note('blocks', r.bound['session'], [*(store.note('blocks', r.bound['session']) or []), seen][-400:])
 
 
 def unseen(sid, log):
     """The kept blocks that no message of the agent held. They are shown once."""
     flat = lambda t: ' '.join(t.split()); out = [b for t in store.note('blocks', sid) or [] for b in re.findall(r'```ini\n.*?\n```', t, re.S) if flat(b) not in log['chat']]
+    if len(store.note('blocks', sid) or []) == 400: out.insert(0, 'There were more steps than fit here, the earlier ones are only in the record.')
     store.note('blocks', sid, False)
     return '\n\n'.join(dict.fromkeys(out))
 

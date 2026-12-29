@@ -121,13 +121,32 @@ def data_dir():
     return pathlib.Path(v) if v else pathlib.Path.home() / '.implementaudit'
 
 
+def _far(root): return data_dir() / 'copies' / hashlib.sha256(os.path.normcase(str(root)).encode()).hexdigest()[:20] / 'run.db'
+
+
 def place(cwd):
     """The one function that decides where the file lives."""
-    root = root_of(cwd); key = hashlib.sha256(os.path.normcase(str(root)).encode()).hexdigest()[:20]
-    far = data_dir() / 'copies' / key / 'run.db'; near = root / '.IMPLEMENTAUDIT' / 'copy' / 'run.db'  # near: only for a host that locks the home folder
-    age = lambda p: p.stat().st_mtime_ns if p.is_file() else -1
-    copy = near if not is_link(near.parent) and age(near) > age(far) else far  # the newest one, else a restore would lose steps
+    root = root_of(cwd)
+    far = _far(root); near = root / '.IMPLEMENTAUDIT' / 'copy' / 'run.db'  # near: only for a host that locks the home folder
+    copy = near if near.is_file() and not is_link(near) and not is_link(near.parent) and _steps(near) > _steps(far) else far  # the one with more steps, whatever the clock says
     return root, root / '.IMPLEMENTAUDIT' / 'run.db', copy
+
+
+def _steps(path):
+    """How many steps a copy holds, -1 if it cannot be read."""
+    if not path.is_file(): return -1
+    try:
+        con = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)
+        try: return con.execute('select count(*) from events').fetchone()[0]
+        finally: con.close()
+    except sqlite3.Error: return -1
+
+
+def _known(con):
+    own = con.execute("select value from meta where key='owner_os'").fetchone()
+    if not own or own[0] != SYSTEM: raise Broken('the database has no valid owner entry')
+    v = con.execute("select value from meta where key='schema'").fetchone()
+    if not v or v[0] != '1': raise Broken(f'the database has schema version {v[0] if v else "none"}, this engine knows only 1. Nothing was changed. Use the matching version of the plugin')
 
 
 def _raw(path):
@@ -148,8 +167,9 @@ class Store:
         self.root, self.path, self.copy = place(cwd); self.con = None
         for p in (self.path.parent, self.path):
             if is_link(p): raise Broken(f'{p} is a link. The database must be a real file inside the project')
-        if not self.path.exists():
-            if self.copy.exists(): raise Broken(f'the database {self.path} is gone, a copy exists. Repair: run.py restore')
+        gone = not self.path.exists()
+        if (gone or not self.path.stat().st_size) and self.copy.exists(): raise Broken(f'the database {self.path} is {"gone" if gone else "empty"}, a copy exists. Repair: run.py restore')
+        if gone:
             if not create: raise FileNotFoundError(self.path)
             self.path.parent.mkdir(parents=True, exist_ok=True)
             if self.path.parent.name == '.IMPLEMENTAUDIT':
@@ -166,10 +186,7 @@ class Store:
                         for s in _statements(SCHEMA): self.con.execute(s)
                         self.con.execute(f'pragma application_id={MARK[SYSTEM]}')
                         self.con.execute("insert into meta values('owner_os',?),('schema','1')", (SYSTEM,))
-            own = self.con.execute("select value from meta where key='owner_os'").fetchone()
-            if not own or own[0] != SYSTEM: raise Broken('the database has no valid owner entry')
-            v = self.con.execute("select value from meta where key='schema'").fetchone()
-            if not v or v[0] != '1': raise Broken(f'the database has schema version {v[0] if v else "none"}, this engine knows only 1. Nothing was changed. Use the matching version of the plugin')
+            _known(self.con)
         except (sqlite3.Error, OSError) as e:
             self.close(); raise Broken(f'the database cannot be read: {e}. Repair: run.py restore') from e
         except Broken:
@@ -240,7 +257,7 @@ class Store:
 
     def backup(self):
         """Returns a warning when the copy could not go where it is safe."""
-        home = data_dir() / 'copies' / hashlib.sha256(os.path.normcase(str(self.root)).encode()).hexdigest()[:20] / 'run.db'
+        home = _far(self.root)
         try: self._copy_to(home); return ''
         except (OSError, sqlite3.Error) as e: why = e
         near = self.path.parent / 'copy' / 'run.db'
@@ -288,11 +305,11 @@ def owner_of(path):
 
 def restore(cwd):
     """Checks everything first and only then moves the damaged file aside."""
-    root, path, copy = place(cwd)
-    for p in (path.parent, path, copy.parent, copy):
+    root, path, copy = place(cwd); near = path.parent / 'copy' / 'run.db'; far = _far(root); copies = [copy, *(p for p in (far, near) if p != copy and p.is_file())]
+    for p in (path.parent, path, *(x for c in copies for x in (c.parent, c))):
         if is_link(p): raise Broken(f'{p} is a link. Nothing was changed')
     if not copy.exists(): raise Refused('there is no copy to restore')
-    for f in (path, copy):
+    for f in (path, *copies):
         if f.exists() and owner_of(f) not in (None, SYSTEM): raise Broken(f'{f} belongs to {owner_of(f)}, this is {SYSTEM}. Nothing was changed')
     if path.exists():
         try:
@@ -302,22 +319,26 @@ def restore(cwd):
         except Broken as e:
             if 'locked' in str(e): raise Refused('the database is only locked by another command. Wait and try again') from e
         else: raise Refused('the database is in order, there is nothing to restore')
-    path.parent.mkdir(parents=True, exist_ok=True); tmp = path.with_name(f'run.db.new-{os.getpid()}')
+    path.parent.mkdir(parents=True, exist_ok=True); tmp = path.with_name(f'run.db.new-{os.getpid()}'); bad = []
     try:
-        try:
-            src, dst = sqlite3.connect(copy.as_uri() + '?mode=ro', uri=True), sqlite3.connect(tmp)
-            try: src.backup(dst)
-            finally: src.close(); dst.close()
-            s = Store.__new__(Store); s.con = _raw(tmp)
-            try: s.verify(); n = s.one('select count(*) n from events')['n']
-            finally: s.close()
-        except (Broken, sqlite3.Error) as e: raise Broken(f'the copy is damaged too ({e}). Nothing was changed') from e
+        for c in copies:
+            tmp.unlink(missing_ok=True)
+            try:
+                src, dst = sqlite3.connect(c.as_uri() + '?mode=ro', uri=True), sqlite3.connect(tmp)
+                try: src.backup(dst)
+                finally: src.close(); dst.close()
+                s = Store.__new__(Store); s.con = _raw(tmp)
+                try: _known(s.con); s.verify(); n = s.one('select count(*) n from events')['n']
+                finally: s.close()
+                break
+            except (Broken, sqlite3.Error) as e: bad.append(f'{c}: {e}')
+        else: raise Broken(f'the copy is damaged too ({"; ".join(bad)}). Nothing was changed')
         stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'); kept = []
         for old in (path, path.with_name('run.db-journal')):
             if old.exists(): new = old.with_name(f'{old.name}.damaged-{stamp}'); os.replace(old, new); kept.append(str(new))
         os.replace(tmp, path)
     finally: tmp.unlink(missing_ok=True)
-    return dict(restored=str(path), events=n, kept=kept)
+    return dict(restored=str(path), events=n, kept=kept, **(dict(warning=f'a damaged copy was left out, later steps may be missing: {"; ".join(bad)}') if bad else {}))
 
 
 def _statements(text):

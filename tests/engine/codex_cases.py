@@ -97,6 +97,13 @@ def c143_codex_no_stands(b):
     n = r.name(r.no('last independent review', 'close')); r.spawn(n + '_3', done=True); r.ok('round', 'AUDIT', '--by', n + '_3')
 
 
+def c150_codex_chat(b):
+    """Codex: a block that the agent wrote is not shown a second time by the Stop hook, one it left out is; a message without readable text makes the log unverified and stops nothing"""
+    p = C(b, 'c150'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.task('T2'); said = [x for x in json.loads(next((p.base / 'data/blocks').iterdir()).read_text(encoding='utf-8')) if 'CHILD_TASK=T1' in x][0]
+    p.put(p.top, 'response_item', type='message', role='assistant', content=[dict(type='output_text', text=said)]); o = p.hook('Stop')['systemMessage']; assert 'CHILD_TASK=T2' in o and 'CHILD_TASK=T1' not in o, o
+    p.put(p.top, 'response_item', type='message', role='user', content=[dict(type='input_text', text=None)], internal_chat_message_metadata_passthrough=dict(content_item_metadata=[dict(provenance=dict(type='user'))])); assert p.ok('status')['log'] == 'unverified'
+
+
 def c147_codex_takeover(b):
     """Codex takes no run over whose open work, Andon, permission or effect has a name that no helper there can carry"""
     p = C(b, 'c147'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'scope', '--detail', 'too big')

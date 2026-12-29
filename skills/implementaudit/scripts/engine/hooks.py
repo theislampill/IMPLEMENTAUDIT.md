@@ -54,9 +54,9 @@ def start(i):
         if r.taken(): return say(f'Run {r.id} was taken over by session {r.taken()}. Change nothing in it from here.')
         with s.write():
             r.owe('SessionStart'); export.write(s, r.id, r)
-        s.verify(); s.backup(); owed = r.view()['owed']
+        s.verify(); s.backup(); v = r.view(); owed = v['owed']; ready = v['ready'] and 'Ready: ' + ' | '.join(v['ready'][:5]) + (f' | and {len(v["ready"]) - 5} more' if len(v['ready']) > 5 else '') + '.'
         RUN = f'{TOOL} --session {i["session_id"]}'
-        if not owed and i.get('source') != 'compact': return say(' '.join(filter(None, (f'Run {r.id} is open. State: {RUN} status', store.board(s.root)))))
+        if not owed and i.get('source') != 'compact': return say(' '.join(filter(None, (f'Run {r.id} is open.', ready, f'State: {RUN} status', store.board(s.root)))), r.bound['host'] == 'codex')
         return say(f'Run {r.id} is open and the conversation was compacted. Nothing is on hold: running helpers go on, do not stop or restart them. '
                    f'Do this first: {audit(r, RUN)}', r.bound['host'] == 'codex')
     except Broken as e: return say(f'IMPLEMENTAUDIT CANNOT CHECK its run: {e}')

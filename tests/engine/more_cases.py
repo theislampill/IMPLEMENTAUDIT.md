@@ -423,7 +423,17 @@ def c146_locked_home(b):
 
 def c148_no_hooks(b):
     """hooks that the app never started are reported when a run is opened, and not when they did start"""
-    p = P(b, 'c148'); assert 'UNPROTECTED' in p.open()['warning']; q = P(b, 'c148b'); q.hook('SessionStart', source='startup'); assert 'warning' not in q.open()
+    p = P(b, 'c148'); assert 'UNPROTECTED' in p.open()['warning']; t = P(b, 'c148c'); t.open(); t.task('T1'); assert 'Ready: T1: start' in t.hook('SessionStart', source='startup')['hookSpecificOutput']['additionalContext']; q = P(b, 'c148b'); q.hook('SessionStart', source='startup'); assert 'warning' not in q.open()
+
+
+def c149_copies(b):
+    """An emptied database never replaces its good copy; of two copies the one with more steps counts, whatever the clock says; a damaged one is passed over with a warning; a copy without its owner entry is no copy"""
+    p = P(b, 'c149'); p.open(); p.task('T1'); p.hook('Stop'); far = next((p.base / 'data/copies').rglob('run.db')); near = p.db.parent / 'copy/run.db'; names = lambda: [x['id'] for x in json.loads((p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json').read_text(encoding='utf-8'))['tasks']]
+    p.db.write_bytes(b''); r = p.run('open', 'R2', '--title', 'the trial'); assert r.returncode == 2 and 'is empty, a copy exists' in r.stderr, r; p.ok('restore'); assert len(p.ok('status')['ready']) == 1
+    p.task('T2'); near.parent.mkdir(); shutil.copy(p.db, near); os.utime(near, (1, 1)); p.db.write_bytes(b''); p.ok('restore'); assert len(p.ok('status')['ready']) == 2
+    raw = bytearray(near.read_bytes()); near.write_bytes(raw); con = sqlite3.connect(near); con.execute('pragma writable_schema=on'); con.execute("delete from meta where key='owner_os'") if not con.execute("select 1 from sqlite_master where type='trigger' and tbl_name='meta'").fetchone() else None; con.commit(); left = con.execute("select 1 from meta where key='owner_os'").fetchone(); con.close()
+    if left: near.write_bytes(raw[:len(raw) // 2])
+    p.db.write_bytes(b''); assert 'left out' in p.ok('restore')['warning']; assert len(p.ok('status')['ready']) == 1
 
 
 def c136_old_runs(b):

@@ -104,9 +104,10 @@ def codex(path, me):
                     name = leaf = full.split('/')[-1]; k = 1
                     while name in out['agents']: k += 1; name = f'{leaf}.{k}'  # the same name again is another helper. It never takes the place of the first
                     out['agents'][name] = dict(line=c['line'], text=re.sub(r'\baudit (state|andon|assess|implement)\b', r'audit-\1', full.split('/')[-1].replace('_', ' ')), told='', full=full)
+            if k == 'message' and p.get('role') == 'assistant' and '```ini' in line: out['chat'] += ' ' + ' '.join(' '.join(str(b.get('text')) for b in p.get('content') or [] if isinstance(b, dict)).split())
             if k == 'message' and p.get('role') == 'user':
                 m = (p.get('internal_chat_message_metadata_passthrough') or {}).get('content_item_metadata'); c = p.get('content') if isinstance(p.get('content'), list) else []
-                if not isinstance(m, list) or len(m) != len(c): unmarked += 1; continue
+                if not isinstance(m, list) or len(m) != len(c) or any(isinstance(b, dict) and not isinstance(b.get('text', ''), str) for b in c): unmarked += 1; continue
                 t = '\n'.join(b.get('text', '') for b, x in zip(c, m) if isinstance(b, dict) and isinstance(x, dict) and (x.get('provenance') or {}).get('type') == 'user')
                 if plain(t): own.append((n, t))
     if out['agents']:
