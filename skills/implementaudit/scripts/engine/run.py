@@ -148,8 +148,8 @@ class Run:
         if not f: raise Refused(f'helper {name} has not returned yet, wait for its answer')
         if f['status'] != 'completed' or not f['answer']: raise Refused(f'helper {name} ended without an answer ({f["status"] or "no status"}), start a fresh one')
         if verdict in ('FAIL', '') and f.get('no'): return 'HOST', f['no']
-        if verdict == 'PASS' and f.get('no'): raise Refused(f'helper {name} said FAIL first: {f["no"][:120]}. That stands, whatever it said later. Repair, then ask a fresh one')
         if verdict and first(f['answer']) != verdict: raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if first(f['answer']) == 'NONVERDICT' else ''))
+        if verdict == 'PASS' and f.get('no'): raise Refused(f'helper {name} said FAIL first: {f["no"][:120]}. That stands, whatever it said later. Repair, then ask a fresh one')
         if verdict == 'PASS' and records.doubt(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
 
@@ -162,7 +162,6 @@ class Run:
         """Helpers that said FAIL about what stands now, and nobody recorded it as that."""
         p, q = records.pin(self), records.pin(self, 'PLAN')
         out = [f'helper {x} said FAIL about exactly this version and it is not recorded as a round' for k in kinds for x in self.said_no(k + ' round', self.bound['since'], (records.same(k.upper(), q if k == 'plan' else p),)) if not self.s.one('select 1 from rounds where run=? and helper=?', self.id, x)]
-        out = []
         return out if kinds == ('plan',) else out + [w for t in self.s.all("select task from attempts where run=? and status in('RETURNED','ACCEPTED','JOINED') order by rowid", self.id) for w in self.noes(t['task'])]
 
     def noes(self, t):

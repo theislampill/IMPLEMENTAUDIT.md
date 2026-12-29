@@ -363,6 +363,7 @@ def restore(cwd):
         for old in (path, path.with_name('run.db-journal')):
             if old.exists(): new = old.with_name(f'{old.name}.damaged-{stamp}'); os.replace(old, new); kept.append(str(new))
         os.replace(tmp, path)
+        for c in copies[:len(bad)]: new = c.with_name(f'{c.name}.damaged-{stamp}'); os.replace(c, new); kept.append(str(new))  # a damaged copy with more steps would call the restored state too old
     finally: tmp.unlink(missing_ok=True)
     return dict(restored=str(path), events=n, kept=kept, **(dict(warning=f'a damaged copy was left out, later steps may be missing: {"; ".join(bad)}') if bad else {}))
 
