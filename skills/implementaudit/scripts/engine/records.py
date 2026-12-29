@@ -9,6 +9,12 @@ BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-na
 NO = re.compile(r'\W*(FAIL|NONVERDICT)\b', re.I)  # how an answer begins that says no
 
 
+def torn(said):
+    """The line with which an answer that begins with PASS gives another verdict after all."""
+    m = re.search(r'^.*\b(?:[Dd]isposition|[Vv]erdict)\b\W*(?:(?:remains|stays|is|are)\b)?[\s:*`"]*(?:still\s+|a\s+)?(?:FAIL|NONVERDICT)\b.*$|^\W*(?:NONVERDICT|FAIL(?!\W*0\b))\s*(?:[:.\u2013\u2014-].*)?$', said, re.M)
+    return m[0].strip()[:200] if m else ''
+
+
 def partial(said): return re.search(r'\breport state\b\W*(interrupted|partial)', said, re.I)
 
 
@@ -21,11 +27,11 @@ def quoted(r, q):
     n, said = hit[-1]; at = said.casefold().index(w); return n, said[max(0, at - 200):at + len(w) + 200]
 
 
-def wants(r, a, head, what):
+def wants(r, a, head, what, ask='An order to do the work is no such wish.'):
     """The owner's words let work go undone. What they mean is no question for a program: a fresh helper reads them, with all that the owner wrote since."""
     line, said = quoted(r, a.quote); since = r.after(line, r.bound['session']); whole = ' / '.join(x for n, x in r.log['said'] if n >= line)
     if len(whole) > 6000: whole = whole[:4000] + ' [...] ' + whole[-2000:]
-    if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote, oldest first: "{whole}"\nDoes the owner ask for exactly this ("{what}"), and does nothing written later take it back? An order to do the work is no such wish. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
+    if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote, oldest first: "{whole}"\nDoes the owner ask for exactly this ("{what}"), and does nothing written later take it back? {ask} PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
     if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
     if r.who(a.by, head, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, so nobody can see what the owner wants')
     told = hostlog.plain(r.log['agents'][a.by]['told']).casefold()
@@ -46,6 +52,7 @@ def c_item_close(r, a):
     if a.status == 'DECLINED' or x['kind'] == 'DECISION' and a.status == 'DONE':
         if not a.quote: raise Refused('only the owner decides this: --quote with the owner\'s words')
         if a.status == 'DECLINED': wants(r, a, f'check decline {a.id}', f'{a.id} is not to be done')
+        else: wants(r, a, f'check decision {a.id}', f'{x["detail"]}: {a.outcome}', 'Words about something else, or that leave the question open, are no such decision.')
     if a.status == 'DEFERRED' and x['kind'] == 'INSTRUCTION':
         if not a.quote: raise Refused('an instruction of the owner is put off only by the owner: --quote')
         wants(r, a, f'check later {a.id}', f'{a.id} is to be done later')
@@ -72,7 +79,8 @@ def pin(r, kind='AUDIT'):
         top = export.folder(r.s, r.id); near = lambda p: p.relative_to(top).as_posix(); written = sorted(p for p in (top / 'THINKING.md', *(top / 'phases').rglob('*')) if there(p, 'is_file') and not linked(top, p))  # the written part of the plan is reviewed with it
         return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q] + [[near(p), hashlib.sha256(p.read_bytes()).hexdigest()] for p in written]).encode()).hexdigest()[:12]
     rows = r.s.all("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", r.id)
-    return hashlib.sha256(json.dumps([tuple(x) for x in rows]).encode()).hexdigest()[:12]
+    q = ("select id,status,required from tasks where run=? and status in('DONE','REPLACED') order by 1", "select * from claims where run=? and status<>'OPEN' order by id", "select * from items where run=? and status<>'OPEN' order by id", "select id,grant_id,status,after,witness from effects where run=? and status not in('INTENT','UNKNOWN') order by id")  # only what is settled: a finding that is written down changes nothing yet
+    return hashlib.sha256(json.dumps([[tuple(x) for x in y] for y in (rows, *(r.s.all(z, r.id) for z in q))]).encode()).hexdigest()[:12]
 
 
 def round_order(r, kind):
@@ -132,6 +140,7 @@ def c_round(r, a):
     v = re.match(r'\W*(PASS|FAIL|NONVERDICT)\b', said, re.I)
     if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT')
     if v[1].upper() == 'PASS' and partial(said): raise Refused(f'helper {a.by} says itself that its report is only partial. That is no PASS: record it (helper {a.by} --purpose SIDE) and ask a new one')
+    if v[1].upper() == 'PASS' and torn(said): raise Refused(f'helper {a.by} says PASS first, but then: "{torn(said)}". Two verdicts are none: record it (helper {a.by} --purpose SIDE), give a fresh one what was missing, and ask for one verdict')
     if v[1].upper() == 'PASS' and doubt(said): r.notes.append(f'the reviewer said PASS, but also: "{doubt(said)}". Read the whole answer before you build on it')
     r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
     if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail: give the next one what was missing')
@@ -236,6 +245,7 @@ def c_revoke(r, a):
     if not g['allowed']:
         if not a.quote: raise Refused('only the owner lifts what is forbidden: --quote')
         if quoted(r, a.quote)[0] <= r.after(g['line'], g['session']): raise Refused('these words are not newer than the ban itself. Only new words of the owner lift it')
+        wants(r, a, f'check lift {a.id}', f'{g["action"]} {g["target"]} at {g["place"]} is no longer forbidden', 'Repeating the ban, or allowing something else, is no such wish.')
     r.s.event('grant_revoked', run=r.id, id=a.id, revoked=a.reason, revoked_line=r.log['lines'], revoked_in=r.bound['session'])
 
 

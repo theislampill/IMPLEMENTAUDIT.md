@@ -138,7 +138,7 @@ def codex(path, me):
             if plain(t): own.append((n, t))
     if out['agents']:
         kids = {}
-        for f in sorted((f for f in top.rglob('*.jsonl') if not f.is_symlink()), key=lambda f: f.name):  # the name begins with the time
+        for f in sorted((f for f in top.rglob('*.jsonl') if f.name[:18] >= parts[0].name[:18] and not f.is_symlink()), key=lambda f: f.name):  # the name begins with the day. No helper is older than its session, so older logs stay unopened
             m = meta(f)
             if m.get('parent_thread_id') == me['id']: kids.setdefault(m.get('agent_path'), []).append((m['id'], str(f)))
         for full, fs in kids.items():

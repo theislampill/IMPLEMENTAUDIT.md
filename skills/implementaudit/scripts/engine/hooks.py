@@ -1,5 +1,6 @@
 """SessionStart and Stop. Input: the app's JSON on stdin. Never blocks a tool, never stops a helper."""
 import json, os, pathlib, re, sys
+if sys.version_info < (3, 11): sys.exit('Python 3.11 is needed')  # the line that starts this file then tries the next one
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import blocks, export, hostlog, run, store
 from store import Broken, Refused

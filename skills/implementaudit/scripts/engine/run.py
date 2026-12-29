@@ -127,6 +127,7 @@ class Run:
         if f['status'] != 'completed' or not f['answer']: raise Refused(f'helper {name} ended without an answer ({f["status"] or "no status"}), start a fresh one')
         if verdict and not re.match(rf'\W*{verdict}\b', f['answer'], re.I): raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if re.match(r'\W*NONVERDICT\b', f['answer'], re.I) else ''))
         if verdict == 'PASS' and records.partial(f['answer']): raise Refused(f'helper {name} says itself that its report is only partial. That is no PASS, start a fresh one')
+        if verdict == 'PASS' and records.torn(f['answer']): raise Refused(f'helper {name} says PASS first, but then: "{records.torn(f["answer"])}". Two verdicts are none: record it (helper {name} --purpose SIDE) and start a fresh one that gives one verdict')
         if verdict == 'PASS' and records.doubt(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
 
@@ -594,14 +595,14 @@ def c_start(r, a):
     bad = r.fault(a.id); andon = f'open an Andon: andon <id> --task {a.id}, its audit-andon helper looks for the cause'
     if bad and not (a.cls and a.because): raise Refused(f'attempt {bad["no"]} of {a.id} failed: {bad["reason"]}. If the cause is clear, say it: start with --class <kind of fault> --because "<the cause, and what is different now>". If it is not clear, {andon}')
     if bad:
-        text(a.cls, 'class'); text(a.because, 'because'); seen = [x['id'] for x in r.s.all('select id,class c from andon where run=?', r.id) if x['c'].casefold() == a.cls.casefold()] + [x['source'] for x in r.s.all("select source,detail from items where run=? and id like 'cause-%'", r.id) if x['detail'].casefold().startswith(a.cls.casefold() + ': ')]
+        text(a.cls, 'class'); text(a.because, 'because'); seen = [x['id'] for x in r.s.all('select id,class c from andon where run=?', r.id) if sort(x['c']) == sort(a.cls)] + [x['source'] for x in r.s.all("select source,detail from items where run=? and id like 'cause-%'", r.id) if x['detail'].startswith(sort(a.cls) + ': ')]
         if seen: raise Refused(f'"{a.cls}" happened before in this run ({", ".join(seen[:3])}). The same fault again has a deeper cause: {andon}')
     why = r.abroad(a.id) or r.held(a.id, r.occupied(a.worker), r.s.one('select room from runs where id=?', r.id)['room'])
     if why: raise Refused(f'{a.id} {why}')
     who = r.who(a.worker, 'task ' + a.id)[0]
     rest = [x['id'] for x in r.s.all("select t.id from tasks t join attempts x on x.run=t.run and x.task=t.id where t.run=? and t.goal<>? and x.status in('RETURNED','ACCEPTED')", r.id, t['goal'])]
     r.s.event('attempt_started', run=r.id, task=a.id, no=last['no'] + 1 if last else 1, worker=a.worker, identity=who, status='RUNNING', result='', check_text='', line=r.log['lines'], session=r.bound['session'], answer='', checker='', checker_identity='', reason='', model='unknown', asked_model=a.model or '', despite='', exit_code='')
-    if bad: r.s.event('item_added', run=r.id, id=f'cause-{a.id}-{bad["no"]}', kind='RESIDUAL', detail=f'{a.cls}: {a.because}', source=f'attempt {a.id}-{bad["no"]}', status='DONE', outcome='recorded', task='', owner='', tracker='')
+    if bad: r.s.event('item_added', run=r.id, id=f'cause-{a.id}-{bad["no"]}', kind='RESIDUAL', detail=f'{sort(a.cls)}: {a.because}', source=f'attempt {a.id}-{bad["no"]}', status='DONE', outcome='recorded', task='', owner='', tracker='')
     return dict(identity=who, **(dict(warning=f'finish first: {", ".join(rest)} of another goal is not joined yet') if rest else {}))
 
 
@@ -709,7 +710,15 @@ def c_confirm(r, a):
     r.s.event('task_status', run=r.id, id=a.id, status='DONE', mark=r.log['lines'], mark_in=r.bound['session'], reason=a.reason)
 
 
+def sort(cls):
+    """One kind of fault, however it is written: left-out word, Left_Out Word."""
+    k = re.sub(r'[\W_]+', ' ', cls.casefold()).strip()
+    if not k: raise Refused('--class names the kind of fault in words')
+    return k
+
+
 def c_andon(r, a):
+    sort(a.cls)
     r.task(a.task); r.s.event('andon_opened', run=r.id, id=ident(a.id), task=a.task, **{'class': a.cls}, detail=a.detail, status='OPEN', outcome='')
     return dict(next=r.andon_order(a.id))
 
@@ -719,7 +728,7 @@ def c_andon_close(r, a):
     if not n: raise Refused(f'there is no open Andon {a.id}')
     if r.s.one("select 1 from waits where run=? and task=? and kind='BLOCKER' and status='OPEN'", r.id, n['task']): raise Refused(f'a blocker of {n["task"]} is still open: wait-close first')
     if not r.s.one("select 1 from helpers where run=? and andon=? and purpose='AUDIT_ANDON'", r.id, a.id): raise Refused(f'nobody has looked for the cause of {a.id} yet: {r.andon_order(a.id)}')
-    c = r.s.one('select class from andon where run=? and id=?', r.id, a.id)['class']; k = sum(x['class'].casefold() == c.casefold() for x in r.s.all('select class from andon where run=?', r.id))
+    c = r.s.one('select class from andon where run=? and id=?', r.id, a.id)['class']; k = sum(sort(x['class']) == sort(c) for x in r.s.all('select class from andon where run=?', r.id))
     if k > 2 and not a.mechanism: raise Refused(f'"{c}" happened {k} times in this run. Another patch is not enough: --mechanism with what is replaced so that it cannot come back')
     r.s.event('andon_closed', run=r.id, id=a.id, status='CLOSED', outcome=a.outcome + (f' [mechanism: {a.mechanism}]' if a.mechanism else ''))
 
@@ -884,7 +893,7 @@ def parser():
     add('lost', 'id', reason=R); add('join', 'id', over={}); add('confirm', 'id', by=R, reason=R); add('reopen', 'id', reason=R); add('andon', 'id', task=R, detail=R, **{'class': dict(required=True, dest='cls')}); add('andon-close', 'id', outcome=R, mechanism={})
     add('replace', 'id', into=dict(nargs='+'), reason=R, by={}, quote={}); add('wait', 'id', kind=dict(required=True, choices=['QUESTION', 'OUTSIDE', 'BLOCKER']), task=R, detail=R, probe={}); add('wait-probe', 'id', probe=R); add('wait-close', 'id')
     add('helper', 'id', purpose=dict(required=True, choices=['CHECK', 'AUDIT_STATE', 'AUDIT_ASSESS', 'AUDIT_IMPLEMENT', 'AUDIT_ANDON', 'SIDE']), reason=R, task={}, andon={}); add('resume', helper=R, summary={})
-    add('grant', 'id', by={}, action=dict(required=True, choices=['commit', 'push', 'merge', 'tag', 'publish', 'delete', 'change']), target=R, place=R, until=R, quote=R, forbid=yes, limit=many); add('may', 'action', target=R, place=R, given=dict(action='append', flag='with')); add('revoke', 'id', reason=R, quote={})
+    add('grant', 'id', by={}, action=dict(required=True, choices=['commit', 'push', 'merge', 'tag', 'publish', 'delete', 'change']), target=R, place=R, until=R, quote=R, forbid=yes, limit=many); add('may', 'action', target=R, place=R, given=dict(action='append', flag='with')); add('revoke', 'id', reason=R, quote={}, by={})
     pick = lambda *c: dict(required=True, choices=c)
     add('item', 'id', kind=pick('INSTRUCTION', 'DECISION', 'FINDING', 'RESIDUAL'), detail=R, source=R); add('item-close', 'id', status=pick('DONE', 'DEFERRED', 'DECLINED'), outcome=R, task={}, owner={}, tracker={}, quote={}, by={})
     add('claim', 'id', detail=R); add('claim-close', 'id', status=pick('VERIFIED', 'PARTIAL', 'NOT_APPLICABLE'), task={}, seen=N, total=N, truncated=yes, reason={})

@@ -36,7 +36,7 @@ class P:
         if a[0] == 'return' and '--exit' not in a: a += ('--exit', 'none')
         r = self.run(*a, **env); self.more = getattr(self, 'more', 0) + 1; h = f'auto{self.sid}{self.more}'  # what the engine asks for before it says yes is done here, unless a test looks at just that
         if getattr(self, 'plain', False) or not r.returncode: return r
-        if a[0] in ('grant', 'replace', 'handoff', 'item-close') and 'a fresh helper reads the words' in r.stderr: self.agent(h, r.stderr.split('Its order:\n')[1], done=True); return self.run(*a, '--by', h, **env)
+        if a[0] in ('grant', 'replace', 'handoff', 'item-close', 'revoke') and 'a fresh helper reads the words' in r.stderr: self.agent(h, r.stderr.split('Its order:\n')[1], done=True); return self.run(*a, '--by', h, **env)
         if a[0] == 'start' and 'If the cause is clear, say it' in r.stderr: return self.run(*a, '--class', 'slip ' + h, '--because', 'a slip, done again with care', **env)
         if a[0] == 'andon-close' and 'nobody has looked for the cause' in r.stderr: self.agent(h, f'audit-andon for {a[1]}: what happened', done=True, says='The cause is the order'); x = self.run('helper', h, '--purpose', 'AUDIT_ANDON', '--andon', a[1], '--reason', 'looked for the cause'); assert not x.returncode, x.stderr; return self.run(*a, **env)
         return r
@@ -75,10 +75,7 @@ class P:
 
     def review(self, aid, says='PASS, looked at every file', kind='AUDIT', *a):
         c = sqlite3.connect(self.db); run = c.execute('select run from sessions where session=?', (self.sid,)).fetchone()[0]; n = c.execute('select count(*) from rounds where run=? and kind=?', (run, kind.upper())).fetchone()[0]
-        if kind.upper() == 'PLAN': sys.path.insert(0, str(HERE)); import records, types; q = types.SimpleNamespace(id=run, s=types.SimpleNamespace(root=self.cwd, all=lambda s, *a: c.execute(s, a).fetchall())); order = f'plan round {n + 1} of {run} version {records.pin(q, "PLAN")}'; c.close(); self.agent(aid, order, done=True, says=says); return order
-        rows = c.execute("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", (run,)).fetchall(); c.close()
-        order = f'{kind.lower()} round {n + 1} of {run} version {hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:12]}'
-        self.agent(aid, order, done=True, says=says); return order
+        sys.path.insert(0, str(HERE)); import records, types; q = types.SimpleNamespace(id=run, s=types.SimpleNamespace(root=self.cwd, all=lambda s, *a: c.execute(s, a).fetchall())); c.row_factory = sqlite3.Row; order = f'{kind.lower()} round {n + 1} of {run} version {records.pin(q, "PLAN" if kind.upper() == "PLAN" else "AUDIT")}'; c.close(); self.agent(aid, order, done=True, says=says); return order
 
     def shut(self):
         """Closes, with the last review where the engine asks for one."""

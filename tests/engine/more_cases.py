@@ -1,7 +1,7 @@
 """More promises of the retired tests, found while every case got its own line.
 usage: python -X utf8 tests/engine/more_cases.py SCRATCH [name ...]"""
 import re
-import concurrent.futures, hashlib, json, os, pathlib, shutil, sqlite3, subprocess, sys, threading, time
+import base64, concurrent.futures, hashlib, json, os, pathlib, shutil, sqlite3, subprocess, sys, threading, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flow
 from flow import HERE, P
@@ -591,7 +591,7 @@ def c166_first_fault(b):
     def fails(i, k, says='FAIL: a word is missing'): p.agent(f'w{i}{k}', f'Do task T{i}'); p.file(f'T{i}.txt', f'text {k}'); p.end(f'w{i}{k}'); return ('start', f'T{i}', '--worker', f'w{i}{k}')
     def no(i, k): p.ok('return', f'T{i}', '--result', 'made', '--check', 'read it', '--file', f'T{i}.txt', '--exit', 'none'); p.agent(f'k{i}{k}', f'check T{i}', done=True, says='FAIL: a word is missing'); return p.ok('reject', f'T{i}', '--by', f'k{i}{k}', '--reason', 'a word is missing')
     p.ok(*fails(1, 1)); assert '--because' in no(1, 1)['next']; s = fails(1, 2); p.no('If the cause is clear, say it', *s); p.no('If the cause is clear', *s, '--class', 'left-out word'); p.no('says nothing', *s, '--class', 'left-out word', '--because', 'todo'); o = p.ok(*s, '--class', 'left-out word', '--because', 'the order did not name the word, now it does'); assert 'did not name the word' in str(o); assert 'cause-T1-1' in (p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json').read_text(encoding='utf-8')
-    p.ok(*fails(2, 1)); no(2, 1); s = fails(2, 2); B = ('--because', 'the order was short again'); p.no('happened before in this run (attempt T1-1)', *s, '--class', 'Left-out Word', *B); p.ok('andon', 'N1', '--task', 'T2', '--class', 'left-out word', '--detail', 'a word is missing again'); p.no('is stopped by Andon N1', *s); p.agent('d1', 'audit-andon for N1', done=True, says='The orders are written by hand'); p.ok('helper', 'd1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'found the cause'); p.ok(*s)
+    p.ok(*fails(2, 1)); no(2, 1); s = fails(2, 2); B = ('--because', 'the order was short again'); p.no('happened before in this run (attempt T1-1)', *s, '--class', 'Left_Out word!', *B); p.ok('andon', 'N1', '--task', 'T2', '--class', 'left-out word', '--detail', 'a word is missing again'); p.no('is stopped by Andon N1', *s); p.agent('d1', 'audit-andon for N1', done=True, says='The orders are written by hand'); p.ok('helper', 'd1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'found the cause'); p.ok(*s)
     p.ok(*fails(3, 1)); p.ok('lost', 'T3', '--reason', 'broke off'); s = fails(3, 2); p.no('happened before', *s, '--class', 'left-out word', *B); p.ok(*s, '--class', 'broken line', '--because', 'the connection ended, it is back')
     q = P(b, 'c166b'); q.plain = True; q.open(); q.task('T1'); q.agent('w1', 'Do task T1'); q.ok('start', 'T1', '--worker', 'w1'); q.file('T1.txt', 'one'); q.end('w1'); q.ok('return', 'T1', '--result', 'made', '--check', 'read it', '--file', 'T1.txt', '--exit', 'none'); q.agent('k1', 'check T1', done=True); q.ok('accept', 'T1', '--by', 'k1', '--reason', 'it is right'); q.file('T1.txt', 'two'); q.run('join', 'T1'); q.agent('w2', 'Do task T1'); q.ok('start', 'T1', '--worker', 'w2')
 
@@ -612,6 +612,44 @@ def c165_places(b):
         except store.Refused: pass
         finally: (p.cwd / 'real/in').chmod(0o755)
     q = P(b, 'c165b'); q.open(); q.task('T1'); q.blocked('T1'); con = sqlite3.connect(q.db, isolation_level=None); trig = [x[0] for x in con.execute("select name from sqlite_master where type='trigger'")]; [con.execute(f'drop trigger "{x}"') for x in trig]; con.execute("update sessions set session='gone'"); con.close(); out = q.hook('Stop', last_assistant_message='done'); assert out and 'CANNOT CHECK' in str(out).upper(), out
+
+
+def c167_last_look(b):
+    """the last review holds for exactly what is settled: a claim, an item or an outside effect that is settled after its PASS needs a new look, and after its FAIL a repair without a file is reviewed anew; writing a finding down changes nothing. PASS with another verdict behind it is no PASS. Kinds of fault are the same however they are written"""
+    sys.path.insert(0, str(flow.HERE)); import records
+    def two(n): p = P(b, n); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; return p
+    p = two('c167'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('claim', 'K1', '--detail', 'all files read'); p.ok('claim-close', 'K1', '--status', 'PARTIAL', '--task', 'T1', '--seen', '1', '--total', '9', '--reason', 'no time'); p.no('last independent review', 'close'); p.review('r2'); p.ok('round', 'AUDIT', '--by', 'r2')
+    p.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a hole', '--source', 'r2'); p.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1'); p.no('last independent review', 'close'); p.review('r3'); p.ok('round', 'AUDIT', '--by', 'r3'); p.ok('close')
+    q = two('c167b'); q.review('r1', 'FAIL: the hole is not written down'); q.ok('round', 'AUDIT', '--by', 'r1'); q.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a hole', '--source', 'r1'); q.no('said FAIL', 'close'); q.review('r2'); q.no('does not remove it', 'round', 'AUDIT', '--by', 'r2'); q.ok('helper', 'r2', '--purpose', 'SIDE', '--reason', 'too early')
+    q.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1'); q.review('r3'); q.ok('round', 'AUDIT', '--by', 'r3'); q.ok('close')
+    r = two('c167c'); r.review('r1', 'PASS for the review of F1. All six tests passed. I could not bind the tree, so the formal audit-assess disposition remains NONVERDICT.'); r.no('Two verdicts are none', 'round', 'AUDIT', '--by', 'r1'); r.ok('helper', 'r1', '--purpose', 'SIDE', '--reason', 'two verdicts'); r.review('r2', 'PASS. The earlier verdict was FAIL, that is repaired. 0 failed'); r.ok('round', 'AUDIT', '--by', 'r2'); r.ok('close')
+    s = P(b, 'c167d'); s.open(); s.task('T1'); s.work('T1', 'a1'); s.agent('k1', 'check T1', done=True, says='PASS on tests.\n\nNONVERDICT: missing packet'); s.no('Two verdicts are none', 'accept', 'T1', '--by', 'k1', '--reason', 'read')
+    for t in ('PASS\nFAIL: line 3', 'PASS\n**Verdict:** FAIL', 'PASS but my verdict is NONVERDICT'): assert records.torn(t), t
+    for t in ('PASS', 'PASS. 0 tests failed\nFAIL: 0', 'PASS. NONVERDICT is handled as neither yes nor no', 'PASS\n- c1: PASS, on the old code it would fail', 'PASS. A failing verdict was repaired', 'PASS\nFAIL counts as final in this engine, tested'): assert not records.torn(t), t
+
+
+def c168_owner_reads(b):
+    """a ban is lifted, and a question decided, only when a fresh helper reads that in the words of the owner"""
+    p = P(b, 'c168'); p.plain = True; p.owner('Never push main, that is forbidden'); p.open(); p.owner('Never push main, that is forbidden'); at = ('--action', 'push', '--target', 'main', '--place', 'o/r', '--until', '2099-01-01'); p.ok('grant', 'G1', *at, '--quote', 'Never push main', '--forbid'); p.owner('Pushing main is strictly forbidden, as I said'); R = ('revoke', 'G1', '--reason', 'said so', '--quote', 'is strictly forbidden')
+    order = p.no('a fresh helper reads the words', *R).split('Its order:\n')[1]; assert 'no longer forbidden' in order; p.no('not the main agent', *R, '--by', 'governor'); p.agent('h1', order, done=True, says='FAIL, that is the ban again'); p.no('does not begin with PASS', *R, '--by', 'h1'); p.agent('h2', order, done=True); p.no('h1 read the same words and said FAIL', *R, '--by', 'h2')
+    q = P(b, 'c168b'); q.plain = True; q.open(); q.task('T1'); q.ok('item', 'D1', '--kind', 'DECISION', '--detail', 'may a helper check it', '--source', 'the rules'); q.owner('Leave the changes uncommitted.'); D = ('item-close', 'D1', '--status', 'DONE', '--outcome', 'yes, a helper may', '--quote', 'Leave the changes uncommitted'); order = q.no('a fresh helper reads the words', *D).split('Its order:\n')[1]; assert 'may a helper check it: yes, a helper may' in order; q.agent('h1', order, done=True, says='FAIL, that is about the commit'); q.no('does not begin with PASS', *D, '--by', 'h1')
+
+
+def c169_windows_hooks(b):
+    """on Windows Codex starts the hooks with a line of its own, the same for PowerShell and for cmd. A hook that cannot work says so wherever a run is near: in a folder below, and, except on that line, in a linked worktree. A Python launcher that leads nowhere is passed over"""
+    root = flow.HERE.parents[3]; h = {k: v[0]['hooks'][0] for k, v in json.loads((root / 'hooks/hooks.json').read_text(encoding='utf-8'))['hooks'].items()}
+    assert all(set(x) == {'type', 'command', 'commandWindows', 'timeout'} and x['commandWindows'].startswith('cmd /d /c "') and not re.search(r'[$%`]', x['commandWindows']) and x['commandWindows'].count('"') == 2 for x in h.values())
+    p = P(b, 'c169'); p.open(); p.task('T1'); (p.cwd / 'sub/deep').mkdir(parents=True); tree = p.base / 'tree'; tree.mkdir(); (tree / '.git').write_text(f'gitdir: {p.cwd.as_posix()}/.git/worktrees/tree\n', encoding='utf-8'); (b / 'plain169').mkdir()
+    shells = [[shutil.which('bash') if os.name != 'nt' else str(next(x for q in pathlib.Path(shutil.which('git')).resolve().parents for x in [q / 'bin/bash.exe'] if x.is_file())), '-c']]
+    if os.name == 'nt': shells += [['powershell', '-NoProfile', '-Command'], None]
+    for sh in shells:
+        def fire(cwd, ev, root_):
+            line = h[ev]['command' if sh and sh[-1] == '-c' else 'commandWindows']; env = {k: v for k, v in os.environ.items() if k != 'CLAUDE_PLUGIN_ROOT'} | dict(PLUGIN_ROOT=str(root_), IA_DATA=str(p.base / 'data'))
+            r = subprocess.run([*sh, line] if sh and sh[-1] == '-c' else 'powershell -NoProfile -EncodedCommand ' + base64.b64encode(line.encode('utf-16-le')).decode() if sh else 'cmd /d /s /c "' + line + '"', cwd=cwd, input=json.dumps(dict(session_id='S1', cwd=str(cwd), transcript_path=str(p.log), hook_event_name=ev)), capture_output=True, text=True, encoding='utf-8', env=env); assert not r.returncode or 'NOTHING CHECKED' in r.stderr, (sh, r.stderr); return r.stdout if not r.returncode else r.stderr
+        assert json.loads(fire(p.cwd, 'Stop', root))['decision'] == 'block', sh; assert 'Run R1 is open' in fire(p.cwd, 'SessionStart', root), sh
+        for w in (p.cwd, p.cwd / 'sub/deep', *([tree] if sh and sh[-1] == '-c' else [])):  # without any Python the Windows line knows only folders above; the start of the session says it everywhere
+            assert 'NOTHING CHECKED' in fire(w, 'Stop', b / 'gone'), (sh, w)
+        assert fire(b / 'plain169', 'Stop', b / 'gone') == '' and 'NOTHING CHECKED' in fire(b / 'plain169', 'SessionStart', b / 'gone'), sh
 
 
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})

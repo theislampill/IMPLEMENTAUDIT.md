@@ -24,6 +24,7 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py COMMAND`, one call at 
 | The task was the wrong one | `replace T1 --into T2 T3 --by <checker> --reason ..`, only out of an open Andon |
 | The owner does not want a task, or not now | `replace T1 --quote "<words of the owner>" --reason ..`. A fresh helper reads the words, as for a permission. What is still to be done later goes into an `item` |
 | A question, an outside wait, a blocker | `wait W1 --kind QUESTION --task T1 --detail ..`, `wait-probe`, `wait-close`. It holds this task only |
+| The rules of the project forbid helpers without a yes | do the work yourself (`--worker governor`, then `return`) and ask: `wait W1 --kind QUESTION --task T1 --detail "may a fresh helper check it?"`, then `handoff --reason ..`. The work stays unchecked and the run open until the owner answers. Say that, with the block |
 | After a compaction, a takeover or a new session | a helper whose order contains `audit-state for R1`, then `resume --helper <agent id>`. Running work goes on meanwhile |
 | Any other helper | `helper <id> --purpose SIDE --reason ..`, or `AUDIT_IMPLEMENT` for one whose order said `audit-implement for R1`. Unrecorded helpers block the end |
 | Instructions, decisions, findings, what remains | `item`, `item-close`. Putting off needs `--owner` and `--tracker`, declining needs the owner's words |
