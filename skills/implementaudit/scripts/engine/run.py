@@ -76,6 +76,7 @@ class Run:
             self.bound = s.one('select * from sessions where session=?', session)
             if not self.bound: raise Refused(f'session {session} belongs to no run. First: run.py open')
             self.id = self.bound['run']; self._log = None
+            self.tree = s.one('select tree from runs where id=?', self.id)['tree']; self.root = pathlib.Path(self.tree) if self.tree else s.root  # the files are read where the run works, the record lies in the main worktree
 
     @property
     def log(self):
@@ -349,7 +350,7 @@ class Run:
         v = self.view(); st = self.s.one('select status from runs where id=?', self.id)['status']
         if st == 'OPEN' and v['done'] and not any(v[k] for k in ('ready', 'running', 'waiting', 'blocked', 'open', 'owed', 'unrecorded')): v['next'] = self.finish() or 'close'
         if self.taken(): v['taken_over_by'] = self.taken()
-        return v
+        return dict(v, works_in=self.tree + ('' if self.root.is_dir() else GONE)) if self.tree else v
 
 
     def unmet(self, t, kind): return [e['needs'] for e in self.s.all("select e.needs,t.status from edges e join tasks t on t.run=e.run and t.id=e.needs where e.run=? and e.task=? and e.kind=?", self.id, t, kind) if e['status'] in ('OPEN', 'OUTDATED')]
@@ -452,7 +453,11 @@ class Run:
         return new
 
 
+GONE = ': this folder is gone. Is its work in the folder you are in now? Then: run.py here --reason ..'
+
+
 def do(a):
+    here, home = store.trees(a.cwd or os.getcwd())
     store.BASE = a.cwd or ''; n = store.note('linked', a.session) if a.session and a.cmd != 'open' else None
     if n and os.path.isdir(n['root']): a.cwd = store.BASE = n['root']  # the agent may have changed its folder
     if a.cmd == 'restore': return store.restore(a.cwd)
@@ -471,7 +476,7 @@ def do(a):
                 ident(a.run)
                 old = s.one('select status from runs where id=?', a.run)
                 if old and old['status'] == 'CLOSED': raise Refused('this run is closed, choose another id')
-                if not old: s.event('run_opened', id=a.run, title=a.title, status='OPEN', room=a.room, session=a.session)
+                if not old: s.event('run_opened', id=a.run, title=a.title, status='OPEN', room=a.room, session=a.session, tree='' if here == home else str(here))
                 if not old and any(p.exists() for p in (export.folder(s, a.run),)): raise Refused(f'there are already records under the name {a.run}, choose another id')
                 if old and a.state and not s.one('select 1 from handoffs where run=? and state=?', a.run, a.state): raise Refused('no handover with this state belongs to the run')
                 known = s.one('select x.*,r.status,r.session owner from sessions x join runs r on r.id=x.run where x.session=?', a.session)
@@ -504,6 +509,10 @@ def do(a):
         r = Run(s, a.session); a.codex = r.bound['host'] == 'codex'
         if a.codex and a.cmd in ('task', 'andon', 'grant', 'effect') and not re.fullmatch('[A-Za-z0-9]{1,20}', a.id): raise Refused(f'{a.id}: on Codex an id has letters and digits only, 20 at most, because the name of a helper carries it')
         if a.cmd == 'status': v = r.answer(); del v['tasks']; n = len(v['done']) - 20; v['done'] = [*([f'{n} earlier ones, see state.json'] if n > 0 else []), *v['done'][-20:]]; b = store.board(s.root); return dict(v, board=b) if b else v  # what is read at every step stays small, however long the history
+        tree = '' if here == home else str(here)
+        if a.cmd == 'here': a.tree = tree if home == s.root else None
+        elif not r.root.is_dir() and a.cmd not in ('export', 'plan', 'handoff', 'pause', 'continue', 'lost'): raise Refused(r.tree + GONE)
+        elif a.cmd in ('return', 'effect-end') and home == s.root and here != r.root: raise Refused(f'{r.id} works in {r.root}, you are in {here}. A file of the same name there is another file. Go there, or bring the run here: run.py here --reason ..')
         if a.cmd == 'export':
             with s.write(): return export.write(s, r.id, r)
         if a.cmd == 'plan': return dict(done='plan', **CMD['plan'](r, a))
@@ -777,6 +786,16 @@ def c_pause(r, a):
     r.set_pause()
 
 
+def c_here(r, a):
+    """The run goes on in another worktree of the same repository. What was proven is compared with the files that lie there."""
+    if a.tree is None: raise Refused(f'this folder is no worktree of {r.s.root}')
+    if a.tree == r.tree: raise Refused('the run already works here')
+    if x := r.s.all("select task from attempts where run=? and status='RUNNING'", r.id): raise Refused('still at work in the other folder: ' + ', '.join(y['task'] for y in x))
+    r.s.event('run_status', id=r.id, tree=a.tree); r.tree, r.root = a.tree, pathlib.Path(a.tree) if a.tree else r.s.root
+    r.s.event('item_added', run=r.id, id=f"here-{r.s.one('select count(*) n from events')['n']}", kind='RESIDUAL', detail=f'the run went on in {r.root}: {a.reason}', source='here', status='DONE', outcome='recorded', task='', owner='', tracker='')
+    return dict(works_in=str(r.root), differences=[f'{t["task"]}: {f}' for t in r.s.all("select task,no from attempts where run=? and status in('RETURNED','JOINED')", r.id) for f in r.stale(t['task'], t['no'])])
+
+
 def c_continue(r, a):
     if hostlog.is_pause(r.log['human']): raise Refused('the last message of the owner is a pause')
     r.s.event('session_handled', session=r.bound['session'], handled=r.log['lines']); r.s.event('run_status', id=r.id, status='OPEN')
@@ -831,7 +850,7 @@ def parser():
     add('claim', 'id', detail=R); add('claim-close', 'id', status=pick('VERIFIED', 'PARTIAL', 'NOT_APPLICABLE'), task={}, seen=N, total=N, truncated=yes, reason={})
     x = add('round', by=R, max=dict(type=whole(1)), quote={}, model={}); x.add_argument('kind', choices=['PLAN', 'REVIEW', 'AUDIT'])
     add('job', 'id', task=R, intent=R, stop=R, look=dict(type=whole(1), required=True), until=R, scarce=yes, rehearsal={}); add('job-look', 'id', until={}); add('job-end', 'id', status=pick('ENDED', 'STOPPED'), outcome=R)
-    add('effect', 'id', grant=R, before=R, undo=R, undoes={}, given=dict(action='append', flag='with')); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), after={}, witness={}, by={}); add('handoff', reason=R, quote={}); add('plan')
+    add('effect', 'id', grant=R, before=R, undo=R, undoes={}, given=dict(action='append', flag='with')); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), after={}, witness={}, by={}); add('handoff', reason=R, quote={}); add('here', reason=R); add('plan')
     for n in ('pause', 'continue', 'close', 'status', 'export', 'verify', 'restore'): add(n)
     return p
 

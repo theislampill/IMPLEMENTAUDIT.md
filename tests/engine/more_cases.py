@@ -1,7 +1,7 @@
 """More promises of the retired tests, found while every case got its own line.
 usage: python -X utf8 tests/engine/more_cases.py SCRATCH [name ...]"""
 import re
-import concurrent.futures, json, os, pathlib, shutil, sqlite3, subprocess, sys, threading, time
+import concurrent.futures, hashlib, json, os, pathlib, shutil, sqlite3, subprocess, sys, threading, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flow
 from flow import HERE, P
@@ -539,6 +539,16 @@ def c114_text(b):
     for x in code:
         w = x.split()[0]
         if w in q: assert not set(re.findall(r'--[a-z][a-z-]*', x)) - set(q[w]._option_string_actions), x
+
+
+def c161_worktree(b):
+    """a run in a linked worktree is judged by the files that lie there, never by the old ones of the main folder; from there nothing is returned; when the work has moved, the run moves with it and every difference counts"""
+    p = P(b, 'c161'); g = lambda *a, c=p.cwd: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', *a], cwd=c, check=True, capture_output=True); g('init', '-q'); p.file('T1.txt', 'old'); g('add', '.'); g('commit', '-qm', 'x'); g('worktree', 'add', '-q', '../wt')
+    q = P(b, 'c161', cwd=p.base / 'wt'); new = hashlib.sha256(b'new').hexdigest(); q.open(); q.task('T1'); q.agent('a1', 'Do task T1'); q.ok('start', 'T1', '--worker', 'a1'); (q.cwd / 'T1.txt').write_bytes(b'new'); q.end('a1')
+    back = ('return', 'T1', '--result', 'written', '--check', 'read it', '--exit', 'none', '--file', 'T1.txt'); p.no('is another file', *back)
+    q.ok(*back); c = sqlite3.connect(p.db); got = c.execute("select sha256 from evidence where path='T1.txt'").fetchall(); c.close(); assert got == [(new,)], got; q.agent('c1', 'check T1', done=True); q.ok('accept', 'T1', '--by', 'c1', '--reason', 'looked'); q.ok('join', 'T1'); assert not q.ok('status')['ready']
+    q.no('already works here', 'here', '--reason', 'the work moved over'); (q.cwd / 'T1.txt').write_bytes(b'other'); assert 'T1.txt changed' in str(q.ok('status')); (q.cwd / 'T1.txt').write_bytes(b'new')
+    shutil.rmtree(q.cwd); assert 'is gone' in p.ok('status')['works_in']; p.no('is gone', 'close'); x = p.ok('here', '--reason', 'the work was merged here'); assert 'T1.txt changed' in str(x['differences']), x; assert 'T1.txt changed' in str(p.ok('status')); (p.cwd / 'T1.txt').write_bytes(b'new'); assert 'changed' not in str(p.ok('status'))
 
 
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})

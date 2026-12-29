@@ -309,7 +309,7 @@ def differences(s, run):
     """What is not as the last handover left it, and proof that changed since."""
     out = []; h = s.one('select * from handoffs where run=? order by no desc limit 1', run)
     if h:
-        n = repo(s.root)
+        t = s.one('select tree from runs where id=?', run)['tree']; n = repo(t or s.root)
         for k, w in (('branch', 'branch'), ('head', 'commit'), ('dirty', 'uncommitted files')):
             if 'unverified' in (h[k], n[k]): out.append(f'{w}: unverified, git could not be read')
             elif h[k] != n[k]: out.append(f'{w}: was {h[k]}, is {n[k]}')

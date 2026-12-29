@@ -28,7 +28,7 @@ COMMANDS = dict(
     lost='an attempt never came back', confirm='finished work still holds after a change', reopen='finished work must be done again', andon='something is wrong: stop here and find the cause', replace='other tasks take a wrong one over',
     wait='a question, an outside wait or a blocker of one task', helper='record a helper that is no worker and no checker', resume='join the answer of the audit-state helper', grant='what the owner allowed or forbade, in the owner\'s words',
     may='ask whether something is allowed', revoke='a permission ends', item='an instruction, a decision, a finding or what remains', claim='a claim that has to be shown', round='a review of the plan, a part or the whole', job='a long job outside',
-    effect='announce an outside effect before it happens', handoff='hand over when nothing can go on here', plan='the longest chain and what is ready', pause='the owner wants to stop now', close='finish, only if nothing is open',
+    effect='announce an outside effect before it happens', handoff='hand over when nothing can go on here', here='the run goes on in another worktree', plan='the longest chain and what is ready', pause='the owner wants to stop now', close='finish, only if nothing is open',
     status='what now? the one answer', export='write the copies again', verify='check the database', restore='take the last good copy') | {
     'return': 'the helper is back with a result', 'continue': 'go on after a pause', 'andon-close': 'cause found, repaired', 'wait-probe': 'look again later', 'wait-close': 'the wait is over', 'item-close': 'settle an item', 'claim-close': 'say how far a claim is shown',
     'job-look': 'look at a job', 'job-end': 'a job is over', 'effect-end': 'say what happened, with proof'}

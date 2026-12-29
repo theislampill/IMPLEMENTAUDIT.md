@@ -18,7 +18,7 @@ class Broken(Exception):
 SCHEMA = """
 create table meta(key text primary key, value text not null) strict;
 create table events(seq integer primary key, at text not null, kind text not null, data text not null, prev text not null, hash text not null unique) strict;
-create table runs(id text primary key, title text not null, status text not null {runs}, room integer not null check(room>0), session text not null) strict;
+create table runs(id text primary key, title text not null, status text not null {runs}, room integer not null check(room>0), session text not null, tree text not null) strict;
 create table sessions(session text primary key, host text not null check(host in('claude-code','codex')), run text not null references runs(id), log text not null, since integer not null, handled integer not null, floor integer not null) strict;
 create table helpers(run text not null references runs(id), id text not null, purpose text not null check(purpose in('CHECK','AUDIT_STATE','AUDIT_ASSESS','AUDIT_IMPLEMENT','AUDIT_ANDON','SIDE')), reason text not null, task text not null, andon text not null, primary key(run,id)) strict;
 create table tasks(run text not null references runs(id), id text not null, title text not null, required integer not null check(required in(0,1)),
@@ -75,21 +75,24 @@ def there(p, kind='exists'):
     except OSError: return False
 
 
-def root_of(cwd):
-    """Main worktree of the repository around cwd, read from .git by hand. Without Git: cwd itself."""
+def root_of(cwd): return trees(cwd)[1]
+
+
+def trees(cwd):
+    """The worktree around cwd, and the main one of its repository where the record lies, read from .git by hand. Without Git: cwd itself."""
     here = pathlib.Path(cwd).resolve()
     for d in (here, *here.parents):
         g = d / '.git'
-        if g.is_dir(): return d
+        if g.is_dir(): return d, d
         if g.is_file():
             text = g.read_text(encoding='utf-8').strip()
             if text.startswith('gitdir:'):
                 gd = (d / text[7:].strip()).resolve(); c = gd / 'commondir'
                 if c.is_file():
                     common = (gd / c.read_text(encoding='utf-8').strip()).resolve()
-                    if common.name == '.git': return common.parent
-            return d
-    return here  # never a parent: an old .IMPLEMENTAUDIT higher up would swallow foreign projects
+                    if common.name == '.git': return d, common.parent
+            return d, d
+    return here, here  # never a parent: an old .IMPLEMENTAUDIT higher up would swallow foreign projects
 
 
 def unseen(folder, *lines):
