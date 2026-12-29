@@ -22,7 +22,7 @@ holds the question. It is fresh only when all of this holds:
 ```bash
 git diff --quiet <built_at_commit> -- <scope>            # exit 0: no tracked file changed
 git status --short --ignored -- <scope>                  # empty: nothing added or ignored there
-git rev-parse HEAD                                       # name it beside built_at_commit
+git rev-parse HEAD                                       # equal to built_at_commit
 ```
 
 Anything else, an unknown commit, a link in the scope or a changed graph file is

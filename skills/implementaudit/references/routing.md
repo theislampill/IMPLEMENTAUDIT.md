@@ -125,7 +125,7 @@ The outer shell remains DMAIC; the new or replacement design remains DMADV. Ando
 
 ## Sidecar Boundary
 
-Graphify may aid first-contact terrain inspection only when the repo is unfamiliar, majority-code, the question is terrain-shaped, and one deterministic search cannot answer it. A reference-shaped question is an anti-trigger: data-file consumers, constants/literals, embedded languages, prose censuses, definition/consumer lookup, and Git topology route to `rg`, `git grep`, `git ls-tree`, direct reads, or native Git. Before any query compare `graph.json` `built_at_commit` with `git rev-parse HEAD`; on a mismatch only the scope check of `references/sidecars.md` can still clear it, otherwise `stale-sidecar`. Absent, stale, unauthorized, or inapplicable Graphify falls back to ordinary Gemba.
+Graphify may aid first-contact terrain inspection only when the repo is unfamiliar, majority-code, the question is terrain-shaped, and one deterministic search cannot answer it. A reference-shaped question is an anti-trigger: data-file consumers, constants/literals, embedded languages, prose censuses, definition/consumer lookup, and Git topology route to `rg`, `git grep`, `git ls-tree`, direct reads, or native Git. Before any query compare `graph.json` `built_at_commit` with `git rev-parse HEAD`; mismatch fires `stale-sidecar`. Absent, stale, unauthorized, or inapplicable Graphify falls back to ordinary Gemba.
 
 ActiveGraph may assist authorized `fork` / `diff` resume-from-checkpoint. Event stores are optional non-authoritative mirrors; the run root remains the sole authority for lifecycle facts. Absent ActiveGraph falls back to Markdown ledgers and final reports.
 

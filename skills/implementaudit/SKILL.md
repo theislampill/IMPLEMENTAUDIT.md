@@ -73,8 +73,8 @@ Run invariants:
 - Smoke A happens before mutation; Smoke B happens after implementation.
 - Verify mutations in post-state; tool success is not proof. Generated artifacts stay generator-first.
 - Graphify output is orientation evidence, not proof. ActiveGraph custody is not correctness proof. Sidecars are optional unless a repo says otherwise; their presence authorizes no install, indexing, setup, config, export, or sidecar mutation.
-- Capability Ledger entries, when configured, are derived from recorded gate
-  passages only. Do not claim general competence from one run.
+- Capability Ledger entries, when configured, are
+  derived from recorded gate passages only. Do not claim general competence from one run.
 
 ## State-derived RC self-dogfood route
 `SELF_DOGFOOD_TRIGGER` applies only when the audit object is the exact
