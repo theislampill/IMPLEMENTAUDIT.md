@@ -197,7 +197,9 @@ row and cite prior same-class rows on escalation.
   rerun evidence. On success, the phase resumes from
   IMPLEMENTAUDIT_PHASE_VERIFY. Escalation may repeat with new evidence;
   repeating it without new evidence or progress routes to the ANDON_HANDOFF
-  conditions. Every open
+  conditions. After a first failed attempt a
+  clear cause is named with the next `start` (`--class`, `--because`); an unclear
+  one, or a class that came before in the run, needs an Andon. Every open
   Andon needs a fresh `audit-andon` helper from the first one on, and after two
   failed attempts or reviews the engine lets no next one start without an Andon. The third Andon of one
   class is closed only with a decision about the mechanism (`--mechanism`):

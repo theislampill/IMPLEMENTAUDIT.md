@@ -229,6 +229,13 @@ class Run:
         if b: return 'running', f'{t}: {b[-1]} checks it again'
         return 'ready', f'{t}: {why}. Have it checked again: a fresh helper whose order contains "{order}", then ' + ('accept' if back else 'confirm. Or reopen it')
 
+    def fault(self, t):
+        """The last attempt, if it failed and no audit-andon helper answered since. An attempt that only went stale has its cause already."""
+        x = self.s.one("select no,status,reason from attempts a where run=? and task=? and no=(select max(no) from attempts where run=a.run and task=a.task)", self.id, t)
+        if not x or x['status'] not in ('REJECTED', 'LOST') or x['reason'].startswith(('CHANGED after', 'built on an older')): return None
+        looked = max([0, *(q for n in self.s.all('select id from andon where run=? and task=?', self.id, t) for q in self.s.seqs('helper_noted', run=self.id, purpose='AUDIT_ANDON', andon=n['id']))])
+        return x if self.s.seqs('attempt_changed', run=self.id, task=t, no=x['no'], status=x['status'])[-1] > looked else None
+
     def tired(self, t):
         """Two attempts failed since somebody looked for the cause: a helper for the audit-andon of this task has answered."""
         if self.tries(t) < 2: return False
@@ -311,7 +318,7 @@ class Run:
             elif self.held(t['id'], busy, room): item = ('blocked', f"{t['id']}: {self.held(t['id'], busy, room)}")
             elif no_plan: item = ('blocked', f"{t['id']}: {no_plan}")
             elif self.plan_no(): item = ('blocked', f"{t['id']}: PLAN round {self.plan_no()} said FAIL, the plan has to change and pass first")
-            else: item = ('ready', f"{t['id']}: {'try again after ' + st + ', with an Andon for the failure first' if st in ('REJECTED', 'LOST') else 'start'}: {t['title']}")
+            else: item = ('ready', f"{t['id']}: {'try again after ' + st + ', and say the cause' if st in ('REJECTED', 'LOST') else 'start'}: {t['title']}")
             order = 0 if st == 'ACCEPTED' else 1 if st == 'RETURNED' else 2 if st == 'RUNNING' else 3 if t['goal'] in begun else 4
             late.append((order, t, *item))
         wait_ = {w['task']: w['kind'] for w in s.all("select task,kind from waits where run=? and status='OPEN' order by kind='QUESTION'", i)}
@@ -584,11 +591,17 @@ def c_start(r, a):
     if t['budget'] and r.tries(a.id) >= t['budget']: raise Refused(f'{a.id}: all {t["budget"]} attempts are used. Open an Andon and replace the task')
     if r.stopped(a.id): raise Refused(f'{a.id} {r.stopped(a.id)}')
     if r.tired(a.id): raise Refused(f'{a.id}: two attempts failed and nobody looked for the cause since. First: andon <id> --task {a.id}, and an answer of its audit-andon helper')
+    bad = r.fault(a.id); andon = f'open an Andon: andon <id> --task {a.id}, its audit-andon helper looks for the cause'
+    if bad and not (a.cls and a.because): raise Refused(f'attempt {bad["no"]} of {a.id} failed: {bad["reason"]}. If the cause is clear, say it: start with --class <kind of fault> --because "<the cause, and what is different now>". If it is not clear, {andon}')
+    if bad:
+        text(a.cls, 'class'); text(a.because, 'because'); seen = [x['id'] for x in r.s.all('select id,class c from andon where run=?', r.id) if x['c'].casefold() == a.cls.casefold()] + [x['source'] for x in r.s.all("select source,detail from items where run=? and id like 'cause-%'", r.id) if x['detail'].casefold().startswith(a.cls.casefold() + ': ')]
+        if seen: raise Refused(f'"{a.cls}" happened before in this run ({", ".join(seen[:3])}). The same fault again has a deeper cause: {andon}')
     why = r.abroad(a.id) or r.held(a.id, r.occupied(a.worker), r.s.one('select room from runs where id=?', r.id)['room'])
     if why: raise Refused(f'{a.id} {why}')
     who = r.who(a.worker, 'task ' + a.id)[0]
     rest = [x['id'] for x in r.s.all("select t.id from tasks t join attempts x on x.run=t.run and x.task=t.id where t.run=? and t.goal<>? and x.status in('RETURNED','ACCEPTED')", r.id, t['goal'])]
     r.s.event('attempt_started', run=r.id, task=a.id, no=last['no'] + 1 if last else 1, worker=a.worker, identity=who, status='RUNNING', result='', check_text='', line=r.log['lines'], session=r.bound['session'], answer='', checker='', checker_identity='', reason='', model='unknown', asked_model=a.model or '', despite='', exit_code='')
+    if bad: r.s.event('item_added', run=r.id, id=f'cause-{a.id}-{bad["no"]}', kind='RESIDUAL', detail=f'{a.cls}: {a.because}', source=f'attempt {a.id}-{bad["no"]}', status='DONE', outcome='recorded', task='', owner='', tracker='')
     return dict(identity=who, **(dict(warning=f'finish first: {", ".join(rest)} of another goal is not joined yet') if rest else {}))
 
 
@@ -650,11 +663,11 @@ def c_reject(r, a):
     who, said = r.who(a.by, 'check ' + a.id, r.after(at['line'], at['session']), 'FAIL')
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason)
     n = r.s.one("select count(*) n from attempts where run=? and task=? and status='REJECTED'", r.id, a.id)['n']
-    return dict(next=f'open an Andon: andon <id> --task {a.id}. Its audit-andon helper finds the cause, then the next attempt' + (f' ({n} rejections)' if n > 1 else ''))
+    return dict(next=f'open an Andon: {n} rejections. andon <id> --task {a.id}' if n > 1 else f'cause clear: start {a.id} with --class and --because. Not clear, or it happened before: andon <id> --task {a.id}')
 
 
 def c_lost(r, a):
-    at = r.attempt(a.id, ('RUNNING',)); r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='LOST', reason=a.reason); return dict(next=f'open an Andon: andon <id> --task {a.id}. Its audit-andon helper finds the cause, then the next attempt')
+    at = r.attempt(a.id, ('RUNNING',)); r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='LOST', reason=a.reason); return dict(next=f'cause clear: start {a.id} with --class and --because. Not clear, or it happened before: andon <id> --task {a.id}')
 
 
 def c_join(r, a):
@@ -866,7 +879,7 @@ def parser():
     N = dict(type=whole(0), default=0); many = dict(action='append'); yes = dict(action='store_true')
     add('open', 'run', title=R, log={}, state={}, room=dict(type=whole(1), default=4))
     add('task', 'id', title=R, target={}, checker={}, consumer={}, capacity={}, goal={}, writes=dict(nargs='+'), reads_only=yes, parent={}, needs=dict(nargs='*'), effect_needs=dict(nargs='*'), criterion=many, minutes=N, budget=dict(type=whole(1), default=0), optional=dict(metavar='REASON'))
-    add('start', 'id', worker=R, model={}); add('return', 'id', result=R, check=R, file=dict(action='extend', nargs='+'), expect=many, exit=dict(required=True, type=exit_code)); add('accept', 'id', by=R, reason=R, criterion=many); add('reject', 'id', by=R, reason=R)
+    add('start', 'id', worker=R, model={}, because={}, **{'class': dict(dest='cls')}); add('return', 'id', result=R, check=R, file=dict(action='extend', nargs='+'), expect=many, exit=dict(required=True, type=exit_code)); add('accept', 'id', by=R, reason=R, criterion=many); add('reject', 'id', by=R, reason=R)
     add('lost', 'id', reason=R); add('join', 'id', over={}); add('confirm', 'id', by=R, reason=R); add('reopen', 'id', reason=R); add('andon', 'id', task=R, detail=R, **{'class': dict(required=True, dest='cls')}); add('andon-close', 'id', outcome=R, mechanism={})
     add('replace', 'id', into=dict(nargs='+'), reason=R, by={}, quote={}); add('wait', 'id', kind=dict(required=True, choices=['QUESTION', 'OUTSIDE', 'BLOCKER']), task=R, detail=R, probe={}); add('wait-probe', 'id', probe=R); add('wait-close', 'id')
     add('helper', 'id', purpose=dict(required=True, choices=['CHECK', 'AUDIT_STATE', 'AUDIT_ASSESS', 'AUDIT_IMPLEMENT', 'AUDIT_ANDON', 'SIDE']), reason=R, task={}, andon={}); add('resume', helper=R, summary={})

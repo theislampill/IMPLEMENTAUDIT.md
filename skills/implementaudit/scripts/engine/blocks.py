@@ -58,7 +58,7 @@ def show(r, cmd, a, out):
         head = dict(PARENT_HOLON=up, CHILD_TASK=a.id, CHILD_TASK_KIND='ORDINARY_HOLARCHIC_CHILD_TASK')
         if cmd == 'task': return block(f"I'm opening the `{a.id}` holon for `{up}`: {t['title']}.", **head, STATUS='OPEN', PURPOSE=t['title'])
         result = f'{a.id}-{at["no"]}'
-        if cmd == 'start': return block(f'Helper {at["worker"]} works on `{a.id}` for `{up}`, attempt {at["no"]}.', *([dict(head, STATUS='OPEN', ATTEMPT=at['no'])] if at['no'] > 1 else []), dict(head, STATUS='RUNNING', ATTEMPT=at['no'], WORKER_TASK=at['worker']))
+        if cmd == 'start': return block(f'Helper {at["worker"]} works on `{a.id}` for `{up}`, attempt {at["no"]}.' + (f' The last one failed ({a.cls}): {a.because}' if a.because and at['no'] > 1 else ''), *([dict(head, STATUS='OPEN', ATTEMPT=at['no'])] if at['no'] > 1 else []), dict(head, STATUS='RUNNING', ATTEMPT=at['no'], WORKER_TASK=at['worker']))
         if cmd == 'lost': return block(f'The `{a.id}` holon ended without a return for `{up}`: {a.reason}', **head, STATUS='BLOCKED', ATTEMPT=at['no'], ACCEPTED='NO', JOINED='NO', CONSUMING_PARENT=up, CONSUMING_FRONTIER=run, PARENT_COMPLETE='NO')
         no = cmd == 'reject' or out.get('refused'); ok = cmd in ('accept', 'join') and not no
         say = f'I rejected `{result}` from `{a.id}` for `{up}` and kept the parent open.' if no else dict([('return', f'The `{a.id}` holon returned `{result}` to `{up}` for review.'), ('accept', f'I accepted `{result}` from `{a.id}` for `{up}`, checked by {at["checker"]}.'), ('join', f'I joined `{result}` from `{a.id}` into `{up}`.')])[cmd]
