@@ -209,17 +209,24 @@ def c_ready(a, bad):
     elif last[-1]['verdict'] != 'PASS': bad(f'the last REVIEW of exactly this work said {last[-1]["verdict"]}')
 
 
+SUGGESTED = '## Suggested Commit Message When No Commit Authorized'
+
+
 def c_message(a, bad):
-    raw = text(a.file)
-    if m := re.search(r'(?ims)^[^\n]*commit message[^\n]*\n\s*^ {0,3}(```|~~~)[^\n]*\n(.*?)^ {0,3}\1', raw): raw = m[2]  # a page that proposes a commit text: only what stands in the text itself goes with it
-    state = {x['id']: x['status'] for x in run_state(a.state)['claims']}
-    marks = re.findall(r'(?m)^Evidence anchor:(.*)$', raw); rest = re.sub(r'(?m)^(Evidence anchor:|[A-Z][\w-]*-[Bb]y:).*$', '', document.clean(raw)); names = []
-    for m in marks:
-        if x := re.fullmatch(r'claim:([\w.-]+)', m.strip()): names.append(x[1])
-        else: bad('an anchor is written "Evidence anchor: claim:ID": ' + m.strip())
-    if not names and re.search(r'\d|\b(pass(es|ed)?|fail(s|ed)?|fixed|fixes|verified|closed|closes|refuted|proven|tested|machine-checked)\b', rest, re.I): bad('the text claims something, a number or a result, and names no "Evidence anchor: claim:ID"')
-    for n in names:
-        if state.get(n) != 'VERIFIED': bad(f'claim {n} is {state.get(n, "unknown to the run").lower()}, not verified')
+    """One line says which verified claim the text rests on, or "none". Whether the words claim more than that is read by the reviewer."""
+    raw = text(a.file); parts = re.split(rf'(?m)^{re.escape(SUGGESTED)}[ \t]*$', raw)
+    if len(parts) > 2: return bad(f'"{SUGGESTED}" stands there {len(parts) - 1} times')
+    if len(parts) == 2:  # a page that proposes a commit text: only what stands in the block goes with it
+        m = re.match(r'(?ms)\s*^ {0,3}(`{3,}|~{3,})[^\n]*\n(.*?)^ {0,3}\1[ \t]*$(.*)', parts[1])
+        if not m: return bad(f'under "{SUGGESTED}" no fenced block follows')
+        if re.search(r'(?m)^ {0,3}(```|~~~)', re.split(r'(?m)^## ', m[3])[0]): return bad(f'under "{SUGGESTED}" stands more than one block')
+        raw = m[2]
+    marks = [x.strip() for x in re.findall(r'(?m)^Evidence anchor:(.*)$', raw)]
+    if len(marks) != 1: return bad(f'the text has {len(marks)} lines "Evidence anchor: ..", exactly one is needed: claim:ID, or none')
+    if marks[0] == 'none': return
+    if not (x := re.fullmatch(r'claim:([\w.-]+)', marks[0])): return bad('an anchor is written "Evidence anchor: claim:ID" or "Evidence anchor: none": ' + marks[0])
+    was = {y['id']: y['status'] for y in run_state(a.state)['claims']}.get(x[1])
+    if was != 'VERIFIED': bad(f'claim {x[1]} is {(was or "unknown to the run").lower()}, not verified')
 
 
 def git(repo, *a):

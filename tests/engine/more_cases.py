@@ -842,6 +842,15 @@ def c195_late_link(b):
     p.agent('a2', 'Do task T2'); p.no('goes through a link now', 'start', 'T2', '--worker', 'a2'); assert any('goes through a link now' in x for x in p.ok('status')['blocked']); os.rmdir(p.cwd / 'way') if os.name == 'nt' else (p.cwd / 'way').unlink(); p.ok('start', 'T2', '--worker', 'a2')
 
 
+def c196_changed_meanwhile(b):
+    """something that the check reads was changed after the work began: the order for the checker says so and lets it run the check itself; what was there before, or what the task writes itself, says nothing"""
+    p = P(b, 'c196'); p.open(); p.file('in.txt', 'one'); p.file('old.txt', 'old'); p.task('T1', '--writes', 'T1.txt', 'own.txt'); p.task('T2'); time.sleep(1.1); p.agent('a1', 'Do task T1', done=True); p.ok('start', 'T1', '--worker', 'a1'); time.sleep(2.1); p.file('in.txt', 'two'); p.file('T1.txt'); p.file('own.txt')
+    R = lambda t, *k: ('return', t, '--result', 'made', '--check', *k, '--exit', '0', '--file', f'{t}.txt'); x = p.ok(*R('T1', 'grep one in.txt old.txt own.txt'))['next']
+    assert 'in.txt changed after the work began' in x and 'old.txt' not in x and 'own.txt' not in x, x; assert any('in.txt changed after' in y for y in p.ok('status')['ready'])
+    p.agent('a2', 'Do task T2', done=True); time.sleep(1.1); p.ok('start', 'T2', '--worker', 'a2'); p.file('T2.txt'); x = p.ok(*R('T2', 'grep one in.txt old.txt')); assert 'changed after' not in x['next'] and 'note' not in x, x
+    p.task('T3'); (p.cwd / 'part').mkdir(); p.file('part/x.txt'); p.agent('a3', 'Do task T3', done=True); p.ok('start', 'T3', '--worker', 'a3'); p.file('T3.txt'); assert 'the check reads all of part/' in p.ok(*R('T3', 'grep -r one part'))['note']
+
+
 def c182_state_of_nobody(b):
     """a handover mark opens only the run that it belongs to: a mistyped run name does not begin an empty run beside the real one, and leaves nothing behind"""
     p = P(b, 'c182'); p.open(); p.task('T1')

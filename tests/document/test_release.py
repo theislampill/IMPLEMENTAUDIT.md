@@ -77,12 +77,15 @@ def c04_ready(b):
 
 
 def c05_message(b):
-    """a commit text with a number or a result names a claim that the run has verified"""
-    m = tool(); f, st = b / 'msg', b / 'state.json'; m.run_state = lambda _: dict(claims=[dict(id='C1', status='VERIFIED'), dict(id='C2', status='OPEN')])
+    """a commit text says in one line which verified claim it rests on, or none; no word of the text decides anything, in no language"""
+    m = tool(); f, st = b / 'msg', b / 'state.json'; m.run_state = lambda _: dict(claims=[dict(id='C1', status='VERIFIED'), dict(id='C2', status='OPEN')]); H = '## Suggested Commit Message When No Commit Authorized\n\n'
     def go(t): f.write_text(t, encoding='utf-8'); return m, 'message', f, st
-    yes(*go('Explain the plan\n\nWords only.\n\nCo-Authored-By: Opus 5 <x@y>\n')); [yes(*go(f'Tests pass\n\nEvidence anchor:{x}\n')) for x in (' claim:C1', ' claim:C1 ', '  claim:C1')]
-    for t in ('Tests pass\n', '12 files\n', 'Bug fixed\n', 'Tests pa\u200bss\n'): no('names no', *go(t))
+    for w in ('Tests pass', 'Alle Tests bestanden', 'Words only', '12 files', 'テスト合格'):
+        for x in (' claim:C1', ' claim:C1 ', '  claim:C1', ' none'): yes(*go(f'{w}\n\nEvidence anchor:{x}\nCo-Authored-By: Opus 5 <x@y>\n'))
+        no('has 0 lines', *go(w + '\n')); no('has 2 lines', *go(f'{w}\n\nEvidence anchor: claim:C1\nEvidence anchor: claim:C1\n'))
     no('not verified', *go('Fixed\n\nEvidence anchor: claim:C2\n')); no('unknown to the run', *go('Fixed\n\nEvidence anchor: claim:C9\n')); no('is written', *go('Fixed\n\nEvidence anchor: C1\n'))
+    B = '```\nFix\n\nEvidence anchor: claim:C1\n```\n'; yes(*go('# Report\n' + H + B + '\n## Next\n```\nother\n```\n')); yes(*go(H + '~~~text\nFix\n## part\nEvidence anchor: none\n~~~\n'))
+    no('has 0 lines', *go('Evidence anchor: claim:C1\n' + H + '```\nFix 2 files\n```\n')); no('no fenced block', *go(H + 'Fix\n' + B)); no('more than one block', *go(H + B + B)); no('2 times', *go(H + B + H + B))
 
 
 def c06_anchored(b):

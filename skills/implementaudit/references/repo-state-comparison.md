@@ -264,9 +264,10 @@ Concrete-object quality and first-use expansion of codenames or internal labels
 remain reviewer judgments; each message must stand alone for a fresh reader.
 
 The fenced block under `## Suggested Commit Message When No Commit Authorized`
-is also a claim carrier. A digit or verdict token in that block has exactly one
-`Evidence anchor: claim:<Claim-ID>` inside the block, and that ID is a claim the
-run has verified. `check-release.py message <text> <state.json>` compares them.
+is also a claim carrier. The block has exactly one line `Evidence anchor: claim:<Claim-ID>`,
+and that ID is a claim the run has verified, or `Evidence anchor: none`.
+`check-release.py message <text> <state.json>` compares them. With `none` a reviewer
+reads whether the text claims a number or a result after all.
 
 Commit bodies should also retain owner/source, countermeasure, boundaries, and
 Andon/Hansei when relevant. Do not commit when validation is red, when

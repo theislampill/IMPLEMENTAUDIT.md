@@ -486,7 +486,7 @@ Rules:
 - If the final audit finds gaps, use an audit-fix round or handoff instead of
   printing completion.
 - In a governed run the final audit is `round AUDIT` by a fresh reviewer of
-  exactly this version, and `close` comes directly before `AUDIT_COMPLETE`. If
+  exactly this version, or the check of the only task there ever was, and `close` comes directly before `AUDIT_COMPLETE`. If
   `close` refuses, no completion marker may be printed.
 
 ## STOP / Andon / Hansei blocks

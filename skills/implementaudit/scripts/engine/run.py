@@ -310,9 +310,17 @@ class Run:
         if last and last['max'] and last['no'] >= last['max']: return f'the {last["max"]} AUDIT rounds that the plan gave itself are used up without a PASS. Ask the owner (item <id> --kind DECISION): another approach, or more rounds (round AUDIT --max <n> --quote "<the words of the owner>")'
         return f'the finished work needs a last independent review: {records.assess(self, "AUDIT")}'
 
+    def late(self, t):
+        """What a check reads and somebody changed after the work began. Whether the check ran before or after that cannot be seen from outside, so its checker is told."""
+        at = self.s.one("select no from attempts where run=? and task=? and status='RETURNED' order by no desc limit 1", self.id, t)
+        if not at: return []
+        begun = datetime.datetime.fromisoformat(self.s.one('select at from events where seq=?', self.s.seqs('attempt_started', run=self.id, task=t, no=at['no'])[-1])['at'].replace('Z', '+00:00')).timestamp()
+        mine = [x['path'] for x in self.s.all('select path from writes where run=? and task=?', self.id, t)]; read = [x['path'] for x in self.s.all("select path from evidence where run=? and task=? and no=? and role='check'", self.id, t, at['no'])]
+        return [k for k in read if k[0] != '@' and not any(same(k, m) for m in mine) and (self.root / k).is_file() and (self.root / k).stat().st_mtime >= begun + 1]
+
     def order(self, t):
         c = [x['id'] for x in self.s.all('select id from criteria where run=? and task=?', self.id, t)]
-        return f'a fresh helper whose order contains "check {t}" and asks for PASS, FAIL or NONVERDICT (cannot judge) alone on the first line' + (' and a line "' + '", "'.join(f'{k}: PASS what was seen' for k in c) + '"' if c else '')
+        return f'a fresh helper whose order contains "check {t}" and asks for PASS, FAIL or NONVERDICT (cannot judge) alone on the first line' + (' and a line "' + '", "'.join(f'{k}: PASS what was seen' for k in c) + '"' if c else '') + (f'. Tell it that {", ".join(late[:5])} changed after the work began, and let it run the check itself' if (late := self.late(t)) else '')
 
     def view(self):
         """The one answer to "what now". Each line also knows what it is about (model.Line)."""
@@ -682,7 +690,9 @@ def c_return(r, a):
     for k, p in found.items(): files.setdefault(k, (p, 'check'))
     for k, (p, role) in files.items(): r.s.event('evidence_added', run=r.id, task=a.id, no=at['no'], path=k, sha256=sha(p) if role == 'result' else digest(r.root, k), role=role, superseded='')
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='RETURNED', line=r.log['lines'], session=r.bound['session'], result=a.result, check_text=a.check, exit_code=a.exit, model='governor' if at['worker'] == 'governor' else r.model(at['worker']))
-    return dict(watched=sorted(files), next=r.order(a.id), **(dict(note='no exit code was recorded: the checker has to run the check itself') if a.exit == 'none' else {}), **(dict(not_followed=dark) if dark else {}))
+    note = ['no exit code was recorded: the checker has to run the check itself'] if a.exit == 'none' else []
+    if whole_ := [k for k, (p, role) in files.items() if role == 'check' and p.is_dir()]: note.append(f'the check reads all of {", ".join(whole_[:3])}: any new file there makes this task be checked again. For one small task name the files it is about, and keep the whole folder for the task that puts the parts together')
+    return dict(watched=sorted(files), next=r.order(a.id), **(dict(note='. '.join(note)) if note else {}), **(dict(not_followed=dark) if dark else {}))
 
 
 def judge(r, a, at, said):
