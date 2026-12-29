@@ -531,7 +531,7 @@ def do(a):
                 if old and old['status'] == 'CLOSED': raise Refused('this run is closed, choose another id')
                 if not old: s.event('run_opened', id=a.run, title=a.title, status='OPEN', room=a.room, session=a.session, tree='' if here == home else str(here))
                 if not old and any(p.exists() for p in (export.folder(s, a.run),)): raise Refused(f'there are already records under the name {a.run}, choose another id')
-                if old and a.state and not s.one('select 1 from handoffs where run=? and state=?', a.run, a.state): raise Refused('no handover with this state belongs to the run')
+                if a.state and not s.one('select 1 from handoffs where run=? and state=?', a.run, a.state): raise Refused(f'no handover with this state belongs to {a.run}' + ('' if old else ', and there is no such run here. Runs in this project: ' + (', '.join(x['id'] for x in s.all("select id from runs where status<>'CLOSED' and id<>? order by rowid", a.run)) or 'none')))
                 known = s.one('select x.*,r.status,r.session owner from sessions x join runs r on r.id=x.run where x.session=?', a.session)
                 if known and known['host'] != ('codex' if log['codex'] else 'claude-code'): raise Refused(f'session {a.session} is known here as one of {known["host"]}, this log is of another app')
                 # what the owner said for an earlier run of this session gives no permission in this one
@@ -906,11 +906,18 @@ def exit_code(v):
     return v
 
 
+class Once(argparse.Action):
+    """Of two values for one option the first would vanish without a word. Options that take several are marked as such."""
+    def __call__(self, p, space, v, option=None):
+        if option and self.dest in p.given: p.error(f'{option} is given twice')
+        p.given.add(self.dest); setattr(space, self.dest, v)
+
+
 def parser():
     p = argparse.ArgumentParser(prog='run.py', allow_abbrev=False); p.add_argument('--cwd', default=os.getcwd()); p.add_argument('--session', default=os.environ.get('IA_SESSION') or os.environ.get('CLAUDE_CODE_SESSION_ID') or os.environ.get('CODEX_THREAD_ID'))
     q = p.add_subparsers(dest='cmd', required=True)
     def add(n, *pos, **opt):
-        x = q.add_parser(n, allow_abbrev=False, help=COMMANDS[n], description=COMMANDS[n]); x.add_argument('--session', default=argparse.SUPPRESS)
+        x = q.add_parser(n, allow_abbrev=False, help=COMMANDS[n], description=COMMANDS[n]); x.given = set(); x.register('action', None, Once); x.register('action', 'store', Once); x.add_argument('--session', default=argparse.SUPPRESS)
         for y in pos: x.add_argument(y)
         for k, v in opt.items(): v = dict(dict(dest=k), **v); x.add_argument('--' + v.pop('flag', k.replace('_', '-')), **v)
         return x

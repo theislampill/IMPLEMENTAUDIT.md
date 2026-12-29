@@ -737,6 +737,26 @@ def c180_older_put_back(b):
 
 
 
+def c181_exact_value(b):
+    """a closed value is exactly itself: a letter, digit, accent or unseen sign behind PASS makes another word of it, a space or mark of any language does not; an option given twice is refused instead of the last one winning"""
+    sys.path.insert(0, str(HERE)); import basic
+    assert not any(basic.first('PASS' + x) for x in ('\u00e9', '\uff11', '\u200bFAIL', '\u0301', '-ish', '/FAIL', '|FAIL', 'ED', '_x', '1')); assert all(basic.first('PASS' + x) == 'PASS' for x in ('', '.', ', ok', '\u00a0ok', '\u3002', '\u2026', '\uff0c', ' \u2013 ok', ': \u00e9', '\n', '**'))
+    p = P(b, 'c181'); p.open(); p.task('T1'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True, says='PASS\u00e9'); p.no('does not begin with PASS', 'accept', 'T1', '--by', 'k1', '--reason', 'read')
+    p.ok('claim', 'K1', '--detail', 'all files read'); r = p.raw('claim-close', 'K1', '--status', 'VERIFIED', '--status', 'NOT_APPLICABLE', '--reason', 'no such files here'); assert r.returncode and '--status is given twice' in r.stderr, r
+    r = p.raw('task', 'T2', '--title', 'more work', '--needs', 'T1', '--needs', 'T1'); assert r.returncode and '--needs is given twice' in r.stderr, r; p.task('T3', '--needs', 'T1', '--criterion', 'c1=the first', '--criterion', 'c2=the second')
+
+
+
+def c182_state_of_nobody(b):
+    """a handover mark opens only the run that it belongs to: a mistyped run name does not begin an empty run beside the real one, and leaves nothing behind"""
+    p = P(b, 'c182'); p.open(); p.task('T1')
+    q = lambda run, state: p.raw('open', run, '--title', 'the trial', '--log', str(p.log), '--state', state)
+    with sqlite3.connect(p.db) as c: n = c.execute('select count(*) from runs').fetchone()[0]
+    p.sid = 'S2'; p.log = p.log.with_name('S2.jsonl'); p.log.write_text(''.join(x.replace('"S1"', '"S2"') for x in p.log.with_name('S1.jsonl').open(encoding='utf-8')), encoding='utf-8')
+    r = q('R7', '0' * 64); assert r.returncode == 1 and 'no such run here' in r.stderr and 'R1' in r.stderr, r
+    with sqlite3.connect(p.db) as c: assert c.execute('select count(*) from runs').fetchone()[0] == n
+
+
 def c177_check_ends(b):
     """a check that names a text file is recorded at once: names inside texts are not followed, names inside scripts are, and nothing outside the project is looked up, also no computer on the network"""
     import time; sys.path.insert(0, str(flow.HERE)); import run

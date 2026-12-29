@@ -65,7 +65,7 @@ class P:
 
     def open(self, run='R1'): return self.ok('open', run, '--title', 'the trial', '--log', str(self.log))
 
-    def task(self, i, *a): return self.ok('task', i, '--title', 'work on ' + i, '--target', i + '.txt', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', '--goal', 'the trial', *([] if '--writes' in a or '--reads-only' in a else ['--writes', i + '.txt']), *a)
+    def task(self, i, *a): return self.ok('task', i, '--title', 'work on ' + i, '--target', i + '.txt', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', *([] if '--goal' in a else ['--goal', 'the trial']), *([] if '--writes' in a or '--reads-only' in a else ['--writes', i + '.txt']), *a)
 
     def work(self, i, aid, check='test -f README', file=None):
         self.agent(aid, f'Do task {i}: write the file'); self.ok('start', i, '--worker', aid); self.end(aid)
