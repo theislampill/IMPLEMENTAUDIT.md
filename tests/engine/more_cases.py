@@ -225,7 +225,7 @@ def appeals(b, rnd):
 def c124_appeal(b):
     """seen in real session 3: a reviewer said FAIL, miscounted, and took it back. Another reviewer does not remove it; an Andon with a helper that finds the objection unfounded opens one new review; a second FAIL is final, and so is the first judgement of the objection"""
     for case in ('UNFOUNDED', 'FOUNDED'):
-        p = P(b, 'c124' + case); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; seen = {}; now = lambda: re.search(r'audit round \d+ of R1 version ([0-9a-f]+)', json.dumps(p.ok('status'))); ask = lambda h, w: (seen.update(v=now()[1]) if now() else None, p.agent(h, f'audit round {1 if h == "r1" else 3 if h == "r4" else 2} of R1 version {seen["v"]}', done=True, says=w)); rnd = lambda h: ('round', 'AUDIT', '--by', h); note = lambda h: p.ok('helper', h, '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judged it'); wrong = 'audit-andon on the FAIL of r1: FAIL: the sum is 18. No, it is 17, I take that back'
+        p = P(b, 'c124' + case); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; seen = {}; now = lambda: re.search(r'audit round \d+ of R1 version ([0-9a-f]+(?: after FAIL \d+)?)', json.dumps(p.ok('status'))); ask = lambda h, w: (seen.update(v=now()[1]) if now() else None, p.agent(h, f'audit round {1 if h == "r1" else 3 if h == "r4" else 2} of R1 version {seen["v"]}', done=True, says=w)); rnd = lambda h: ('round', 'AUDIT', '--by', h); note = lambda h: p.ok('helper', h, '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judged it'); wrong = 'audit-andon on the FAIL of r1: FAIL: the sum is 18. No, it is 17, I take that back'
         ask('r1', 'FAIL: the sum is 18. No, it is 17, I take that back'); p.ok(*rnd('r1')); assert 'judges the objection' in json.dumps(p.ok('status')) and 'judges the objection' in json.dumps(p.hook('Stop')); ask('r2', 'PASS all right'); p.no('does not remove it', *rnd('r2')); p.ok('andon', 'N1', '--task', 'T2', '--class', 'evidence-mismatch', '--detail', 'reviewer miscounted')
         p.agent('j1', 'audit-andon for N1: what is wrong here', done=True, says='UNFOUNDED: the sum is right'); note('j1'); p.no('does not remove it', *rnd('r2')); p.agent('j0', 'audit-andon for N1, audit-andon on the FAIL of r1: it only miscounted', done=True, says='UNFOUNDED: yes'); note('j0'); p.agent('j2', 'audit-andon for N1, ' + wrong, done=True, says=case + ': 3 + 5 + 9 = 17'); note('j2'); p.no('does not remove it', *rnd('r2')); p.ok('andon-close', 'N1', '--outcome', 'judged')
         if case == 'UNFOUNDED': appeals(b, rnd)
@@ -615,13 +615,13 @@ def c165_places(b):
 
 
 def c167_last_look(b):
-    """the last review holds for exactly what is settled: a claim, an item or an outside effect that is settled after its PASS needs a new look, and after its FAIL a repair without a file is reviewed anew; writing a finding down changes nothing. The first word is the verdict, whatever words follow. Kinds of fault are the same however they are written"""
+    """the last review holds for exactly what is settled: a claim, an item or an outside effect that is settled after its PASS needs a new look, and after its FAIL a change in the record alone is no repair (c170); writing a finding down changes nothing. The first word is the verdict, whatever words follow. Kinds of fault are the same however they are written"""
     sys.path.insert(0, str(flow.HERE)); import records
     def two(n): p = P(b, n); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; return p
     p = two('c167'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('claim', 'K1', '--detail', 'all files read'); p.ok('claim-close', 'K1', '--status', 'PARTIAL', '--task', 'T1', '--seen', '1', '--total', '9', '--reason', 'no time'); p.no('last independent review', 'close'); p.review('r2'); p.ok('round', 'AUDIT', '--by', 'r2')
     p.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a hole', '--source', 'r2'); p.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1'); p.no('last independent review', 'close'); p.review('r3'); p.ok('round', 'AUDIT', '--by', 'r3'); p.ok('close')
     q = two('c167b'); q.review('r1', 'FAIL: the hole is not written down'); q.ok('round', 'AUDIT', '--by', 'r1'); q.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a hole', '--source', 'r1'); q.no('said FAIL', 'close'); q.review('r2'); q.no('does not remove it', 'round', 'AUDIT', '--by', 'r2'); q.ok('helper', 'r2', '--purpose', 'SIDE', '--reason', 'too early')
-    q.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1'); q.review('r3'); q.ok('round', 'AUDIT', '--by', 'r3'); q.ok('close')
+    q.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1'); q.review('r3'); q.no('no change in the record', 'round', 'AUDIT', '--by', 'r3'); q.no('said FAIL', 'close')  # until E1 this closed: a FAIL was washed off by a deferral that nobody checked
     r = two('c167c'); r.review('r1', 'NONVERDICT. All six tests passed, PASS for F1, but I could not bind the tree'); r.ok('round', 'AUDIT', '--by', 'r1'); r.no('last independent review', 'close'); r.review('r2', "PASS. The checker's verdict is FAIL on the broken copy, as it should be\n--- FAIL: TestJoin was the old output\nFAIL: none"); r.ok('round', 'AUDIT', '--by', 'r2'); r.ok('close')
     s = P(b, 'c167d'); s.open(); s.task('T1'); s.work('T1', 'a1'); s.agent('k1', 'check T1', done=True, says='FAIL: missing packet\n\nPASS on tests'); s.no('does not begin with PASS', 'accept', 'T1', '--by', 'k1', '--reason', 'read'); s.agent('k2', 'check T1', done=True, says='All tests PASS'); s.no('does not begin with PASS', 'accept', 'T1', '--by', 'k2', '--reason', 'read')
 
@@ -642,6 +642,18 @@ def c172_first_word(b):
         for n, tail in enumerate(behind[:6] + behind[8:9]):
             p = P(b, f'c172r{word}{n}'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; p.review('r1', word + tail); r = p.raw('round', 'AUDIT', '--by', 'r1'); got.add((r.returncode, json.loads(r.stdout)['verdict'] if not r.returncode else r.stderr[:60]))
         assert len(got) == 1, (word, sorted(got))
+
+
+def c170_no_stands(b):
+    """a FAIL of the last review stands for the joined work. Settling a claim or an item does not remove it, a reviewer's FAIL filed as something else stands as before (c83), and it is recorded also when the record moved on. Joined work answers it, and who reviews then is told of it"""
+    def two(n): p = P(b, n); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; return p
+    na = lambda p: (p.ok('claim', 'K1', '--detail', 'all files read'), p.ok('claim-close', 'K1', '--status', 'NOT_APPLICABLE', '--reason', 'nobody claims it'))
+    p = two('c170'); p.review('r1', 'FAIL: nobody read the files'); p.ok('round', 'AUDIT', '--by', 'r1'); na(p); assert 'said FAIL' in json.dumps(p.ok('status')); p.no('said FAIL', 'close'); p.review('r2'); p.no('A repair without a file is a task too', 'round', 'AUDIT', '--by', 'r2'); p.ok('helper', 'r2', '--purpose', 'SIDE', '--reason', 'too early')
+    p.task('T3'); p.finish('T3', 'aT3'); o = p.review('r3'); assert o.endswith(' after FAIL 1') and o in p.no('last independent review', 'close'), o; p.agent('r0', o.replace(' after FAIL 1', ''), done=True, says='PASS'); p.no('its order does not say', 'round', 'AUDIT', '--by', 'r0'); p.ok('helper', 'r0', '--purpose', 'SIDE', '--reason', 'was not told of the FAIL')
+    p.ok('round', 'AUDIT', '--by', 'r3'); p.ok('close')
+    q = two('c170b'); q.review('r1', 'FAIL: nobody read the files'); na(q); q.ok('helper', 'r1', '--purpose', 'SIDE', '--reason', 'not needed'); q.no('not recorded as a round', 'close'); q.review('r2'); q.no('said FAIL about exactly this version', 'round', 'AUDIT', '--by', 'r2')
+    assert q.ok('round', 'AUDIT', '--by', 'r1')['verdict'] == 'FAIL'; q.no('said FAIL', 'close'); q.task('T3'); q.finish('T3', 'aT3'); q.ok('helper', 'r2', '--purpose', 'SIDE', '--reason', 'too early'); q.review('r3'); q.ok('round', 'AUDIT', '--by', 'r3'); q.ok('close')
+    s = two('c170c'); s.review('r1'); na(s); s.no('its order does not say', 'round', 'AUDIT', '--by', 'r1')  # a PASS covers only what its reviewer saw
 
 
 def c168_owner_reads(b):

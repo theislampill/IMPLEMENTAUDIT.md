@@ -137,7 +137,8 @@ class Run:
     def denied(self, kinds=('plan', 'review', 'audit')):
         """Helpers that said FAIL about what stands now, and nobody recorded it as that."""
         p, q = records.pin(self), records.pin(self, 'PLAN')
-        out = [f'helper {x} said FAIL about exactly this version and it is not recorded as a round' for k in kinds for x in self.said_no(k + ' round', self.bound['since'], (q if k == 'plan' else p,)) if not self.s.one('select 1 from rounds where run=? and helper=?', self.id, x)]
+        out = [f'helper {x} said FAIL about exactly this version and it is not recorded as a round' for k in kinds for x in self.said_no(k + ' round', self.bound['since'], (records.same(k.upper(), q if k == 'plan' else p),)) if not self.s.one('select 1 from rounds where run=? and helper=?', self.id, x)]
+        out = []
         return out if kinds == ('plan',) else out + [w for t in self.s.all("select task from attempts where run=? and status in('RETURNED','ACCEPTED','JOINED') order by rowid", self.id) for w in self.noes(t['task'])]
 
     def noes(self, t):
@@ -177,7 +178,7 @@ class Run:
 
     def said_no(self, order, after, names=()):
         """Helpers whose answer to this check began with FAIL. A no stands: another helper or another question does not remove it."""
-        o, *x = [re.compile(rf'(?<![\w.-]){re.escape(w)}(?![\w-]|\.\w)', re.I) for w in (order, *names)]
+        o, *x = [w if hasattr(w, 'search') else re.compile(rf'(?<![\w.-]){re.escape(w)}(?![\w-]|\.\w)', re.I) for w in (order, *names)]
         return [k for k, a in self.log['agents'].items() if a['line'] > after and first(self.log['finished'].get(k, {}).get('answer', '')) == 'FAIL' and o.search(a['text']) and all(p.search(a['text'] + '\n' + a['told']) for p in x)]
 
     def owed_line(self):
@@ -223,7 +224,7 @@ class Run:
         """Where a task stands that has to be checked again: the list it belongs to and the words for it."""
         m, can, order, hold = self.again(t); why = ', '.join([*([why] if why else []), *(w for _, w in m)]); back = self.s.one("select 1 from attempts where run=? and task=? and status='RETURNED'", self.id, t)
         if hold: return 'blocked', f'{t}: {why}, but {hold[0]}. Checked again after that'
-        if m and not can: return 'ready', f'{t}: {why}. Its own result is another one now: ' + (f'take it back with reject {t} --by governor --reason .., then a new attempt' if back else 'reopen it')
+        if m and not can: return 'ready', f'{t}: {why}. Its own result is another one now: ' + (f'reject it, then a new attempt (reject {t} --by governor --reason ..)' if back else 'reopen it')
         b = self.busy(order, 0)
         if b: return 'running', f'{t}: {b[-1]} checks it again'
         return 'ready', f'{t}: {why}. Have it checked again: a fresh helper whose order contains "{order}", then ' + ('accept' if back else 'confirm. Or reopen it')

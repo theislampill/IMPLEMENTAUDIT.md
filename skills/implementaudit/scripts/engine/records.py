@@ -64,27 +64,38 @@ def c_claim_close(r, a):
 
 
 def pin(r, kind='AUDIT'):
-    """The exact thing that a review is about: the joined work, or for PLAN the tasks and how they hang together."""
+    """The exact thing that a review is about. For PLAN the tasks and how they hang together. Else two halves: the joined work, then what is settled in the record.
+    A PASS holds for both halves. A FAIL stands for the first: only joined work answers it, no change in the record does (same)."""
     if kind == 'PLAN':
         q = ("select id,title,required,target,checker,consumer,capacity,coalesce(parent,''),goal,status='REPLACED' from tasks where run=? order by id", 'select task,id,detail from criteria where run=? order by 1,2', 'select task,path from writes where run=? order by 1,2', 'select task,needs,kind from edges where run=? order by 1,2,3')
         top = export.folder(r.s, r.id); near = lambda p: p.relative_to(top).as_posix(); written = sorted(p for p in (top / 'THINKING.md', *(top / 'phases').rglob('*')) if there(p, 'is_file') and not linked(top, p))  # the written part of the plan is reviewed with it
         return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q] + [[near(p), hashlib.sha256(p.read_bytes()).hexdigest()] for p in written]).encode()).hexdigest()[:12]
     rows = r.s.all("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", r.id)
     q = ("select id,status,required from tasks where run=? and status in('DONE','REPLACED') order by 1", "select * from claims where run=? and status<>'OPEN' order by id", "select * from items where run=? and status<>'OPEN' order by id", "select id,grant_id,status,after,witness from effects where run=? and status not in('INTENT','UNKNOWN') order by id")  # only what is settled: a finding that is written down changes nothing yet
-    return hashlib.sha256(json.dumps([[tuple(x) for x in y] for y in (rows, *(r.s.all(z, r.id) for z in q))]).encode()).hexdigest()[:12]
+    half = lambda *y: hashlib.sha256(json.dumps([[tuple(x) for x in z] for z in y]).encode()).hexdigest()[:6]
+    return half(rows, r.s.all("select task,no from attempts where run=? and status='JOINED' order by 1,2", r.id)) + half(*(r.s.all(z, r.id) for z in q))
+
+
+def same(kind, p):
+    """What a FAIL is about, as a word to find in an order: the whole version of a plan, else the half that is the joined work."""
+    return p if kind == 'PLAN' else re.compile(rf'(?<![\w.-])version {p[:6]}[0-9a-f]{{6}}(?![\w-]|\.\w)')
+
+
+WORK = 'Repair first: only work that is checked and joined answers it, no change in the record and no other reviewer. A repair without a file is a task too,'
 
 
 def round_order(r, kind):
     n = r.s.one('select max(no) n from rounds where run=? and kind=?', r.id, kind)['n'] or 0
-    return n + 1, f'{kind.lower()} round {n + 1} of {r.id} version {pin(r, kind)}'
+    last = r.s.one("select no,verdict from rounds where run=? and kind=? and verdict<>'NONVERDICT' order by no desc limit 1", r.id, kind)  # who reviews after a FAIL is told that there was one
+    return n + 1, f'{kind.lower()} round {n + 1} of {r.id} version {pin(r, kind)}' + (f' after FAIL {last["no"]}' if kind != 'PLAN' and last and last['verdict'] == 'FAIL' else '')
 
 
 def assess(r, kind):
     """The whole order for a reviewer, with the skill that it works by."""
-    return f'a fresh helper whose order contains "{round_order(r, kind)[1]}", that it first reads {blocks.source("audit-assess")}, what exactly it reviews, and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word, then: round {kind} --by <agent id>'
+    return f'a fresh helper whose order contains "{round_order(r, kind)[1]}", that it first reads {blocks.source("audit-assess")}, what exactly it reviews{" and what that round objected to (rounds in state.json)" if " after FAIL " in round_order(r, kind)[1] else ""}, and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word, then: round {kind} --by <agent id>'
 
 
-def failed(r, kind, p): return [x['helper'] for x in r.s.all("select helper from rounds where run=? and kind=? and pin=? and verdict='FAIL' order by no", r.id, kind, p)]
+def failed(r, kind, p): return [x['helper'] for x in r.s.all("select helper from rounds where run=? and kind=? and substr(pin,1,?)=? and verdict='FAIL' order by no", r.id, kind, *((12, p) if kind == 'PLAN' else (6, p[:6])))]
 
 
 def appeal(r, against):
@@ -106,8 +117,8 @@ def standing(r, kind, p):
     """The one answer to: does a FAIL still stand about this version? Asked by status, by the Stop hook and by close."""
     bad = failed(r, kind, p)
     if not bad: return ''
-    if why := appeal(r, bad): return why.replace('reviewer ' + bad[-1], f'{kind} round {r.s.one("select no from rounds where run=? and kind=? and helper=?", r.id, kind, bad[-1])["no"]} by {bad[-1]}', 1)
-    return '' if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='PASS' and no>(select max(no) from rounds where run=?1 and kind=?2 and pin=?3 and verdict='FAIL')", r.id, kind, p) else f'to be reviewed afresh: the FAIL of {bad[-1]} was unfounded, but no {kind} round has passed since'
+    if why := appeal(r, bad): return (why if kind == 'PLAN' else why.replace('Repair first,', WORK, 1)).replace('reviewer ' + bad[-1], f'{kind} round {r.s.one("select no from rounds where run=? and kind=? and helper=?", r.id, kind, bad[-1])["no"]} by {bad[-1]}', 1)
+    return '' if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='PASS' and no>(select max(no) from rounds where run=?1 and kind=?2 and helper=?4)", r.id, kind, p, bad[-1]) else f'to be reviewed afresh: the FAIL of {bad[-1]} was unfounded, but no {kind} round has passed since'
 
 
 def c_round(r, a):
@@ -119,11 +130,12 @@ def c_round(r, a):
         quoted(r, a.quote); limit = a.max
     if limit and no > limit: raise Refused(f'the {limit} rounds that the plan gave itself are used up. Ask the owner: another approach, or a higher limit with --max and --quote')
     against = failed(r, a.kind, p)
-    if why := appeal(r, against): raise Refused(why)
+    if why := appeal(r, against): raise Refused(why if a.kind == 'PLAN' else why.replace('Repair first,', WORK, 1))
     if r.twice(a.kind): raise Refused(r.twice(a.kind))
     if a.by == 'governor': raise Refused(f'not the main agent reviews, but {assess(r, a.kind)}')
-    who, said = r.who(a.by, order, r.bound['since'], '')
-    no_ = [x for x in r.said_no(a.kind.lower() + ' round', r.bound['since'], (p,)) if x != a.by and x not in against]
+    late = a.by in r.said_no(a.kind.lower() + ' round', r.bound['since'], (same(a.kind, p),))  # a FAIL about this work is recorded as that, also when the record moved on since it was asked
+    who, said = r.who(a.by, a.kind.lower() + ' round' if late else order, r.bound['since'], '')
+    no_ = [x for x in r.said_no(a.kind.lower() + ' round', r.bound['since'], (same(a.kind, p),)) if x != a.by and x not in against]
     if no_: raise Refused(f'helper {no_[0]} said FAIL about exactly this version. That stands: record it with round {a.kind} --by {no_[0]}, repair, and have the new version reviewed')
     if who != 'HOST': raise Refused('the app log cannot be read, a review cannot be recorded')
     m = r.model(a.by)

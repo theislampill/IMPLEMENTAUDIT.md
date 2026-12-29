@@ -75,7 +75,7 @@ class P:
 
     def review(self, aid, says='PASS, looked at every file', kind='AUDIT', *a):
         c = sqlite3.connect(self.db); run = c.execute('select run from sessions where session=?', (self.sid,)).fetchone()[0]; n = c.execute('select count(*) from rounds where run=? and kind=?', (run, kind.upper())).fetchone()[0]
-        sys.path.insert(0, str(HERE)); import records, types; q = types.SimpleNamespace(id=run, s=types.SimpleNamespace(root=self.cwd, all=lambda s, *a: c.execute(s, a).fetchall())); c.row_factory = sqlite3.Row; order = f'{kind.lower()} round {n + 1} of {run} version {records.pin(q, "PLAN" if kind.upper() == "PLAN" else "AUDIT")}'; c.close(); self.agent(aid, order, done=True, says=says); return order
+        sys.path.insert(0, str(HERE)); import records, types; q = types.SimpleNamespace(id=run, s=types.SimpleNamespace(root=self.cwd, all=lambda s, *a: c.execute(s, a).fetchall())); c.row_factory = sqlite3.Row; order = f'{kind.lower()} round {n + 1} of {run} version {records.pin(q, "PLAN" if kind.upper() == "PLAN" else "AUDIT")}'; f = c.execute("select no,verdict from rounds where run=? and kind=? and verdict<>'NONVERDICT' order by no desc limit 1", (run, kind.upper())).fetchone(); order += f' after FAIL {f[0]}' if f and f[1] == 'FAIL' and kind.upper() != 'PLAN' else ''; c.close(); self.agent(aid, order, done=True, says=says); return order
 
     def shut(self):
         """Closes, with the last review where the engine asks for one."""
