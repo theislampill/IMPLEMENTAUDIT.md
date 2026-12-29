@@ -762,6 +762,15 @@ def c184_lost_abroad(b):
     q.no('of the other open run R1', 'start', 'T1', '--worker', 'b1'); p.end('a1'); q.ok('start', 'T1', '--worker', 'b1')
 
 
+def c185_no_guess(b):
+    """no word list judges a sentence: what stands behind PASS is always shown, in any language, and honest short words are no empty field; an unfilled field still is"""
+    p = P(b, 'c185'); p.open('test')
+    for i, says in enumerate(('PASS\nDe tweede helft heb ik niet bekeken.', 'PASS: no test failed', 'PASS. I ran three of the nine.'), 1):
+        p.task(f'T{i}'); p.agent(f'a{i}', f'Do task T{i}', done=True); p.ok('start', f'T{i}', '--worker', f'a{i}'); p.ok('return', f'T{i}', '--result', 'same', '--check', 'read it', '--file', p.file(f'T{i}.txt'), '--exit', 'none')
+        p.agent(f'k{i}', f'check T{i}', done=True, says=says); assert says.split(None, 1)[1] in p.ok('accept', f'T{i}', '--by', f'k{i}', '--reason', 'checked')['read'][0]
+    for v in ('TODO', 'n/a', 'none', ' ', '<why>'): p.no('says nothing', 'claim', 'K1', '--detail', v)
+
+
 def c182_state_of_nobody(b):
     """a handover mark opens only the run that it belongs to: a mistyped run name does not begin an empty run beside the real one, and leaves nothing behind"""
     p = P(b, 'c182'); p.open(); p.task('T1')

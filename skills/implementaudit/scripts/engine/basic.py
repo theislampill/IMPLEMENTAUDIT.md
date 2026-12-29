@@ -2,7 +2,7 @@
 import datetime, hashlib, os, pathlib, re, stat, unicodedata
 from store import Refused, is_link
 
-EMPTY = set('tbd todo na none nil pending unknown evidence xxx fixme placeholder later reason detail test asdf same'.split()) | {'n a', 'not run', 'to do', 'continue', 'go on', 'good place to pause', 'long session', 'needs more time', 'taking a break'}
+EMPTY = {'tbd', 'todo', 'to do', 'fixme', 'xxx', 'placeholder', 'none', 'nil', 'na', 'n a'}  # marks of a field nobody filled in, as the whole value. Whether a real sentence says enough is for a reader
 
 
 VERDICTS = ('PASS', 'FAIL', 'NONVERDICT')

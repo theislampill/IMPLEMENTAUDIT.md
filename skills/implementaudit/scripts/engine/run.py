@@ -150,7 +150,7 @@ class Run:
         if verdict in ('FAIL', '') and f.get('no'): return 'HOST', f['no']
         if verdict and first(f['answer']) != verdict: raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if first(f['answer']) == 'NONVERDICT' else ''))
         if verdict == 'PASS' and f.get('no'): raise Refused(f'helper {name} said FAIL first: {f["no"][:120]}. That stands, whatever it said later. Repair, then ask a fresh one')
-        if verdict == 'PASS' and records.doubt(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Read the whole answer before you build on it')
+        if verdict == 'PASS' and records.behind(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.behind(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
 
     def plan_no(self):

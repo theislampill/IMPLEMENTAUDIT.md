@@ -142,18 +142,16 @@ def c_round(r, a):
     if a.model and not is_model(a.model, m): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
     v = (said, first(said))
     if not v[1]: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT, in capitals and alone')
-    if v[1].upper() == 'PASS' and doubt(said): r.notes.append(f'the reviewer said PASS, but also: "{doubt(said)}". Read the whole answer before you build on it')
+    if v[1].upper() == 'PASS' and behind(said): r.notes.append(f'the reviewer said PASS, but also: "{behind(said)}". Read the whole answer before you build on it')
     r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
     if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail: give the next one what was missing')
     return dict(verdict=v[1].upper(), left=limit - no if limit else 'no limit', model=m)
 
 
-def doubt(said):
-    """A sentence behind PASS that takes it back. A hint for the reader, never a verdict of its own."""
-    for line in re.split(r'(?<=[.!?])\s+|\n', re.sub(r'^\W*PASS\b', '', said, flags=re.I)):
-        if re.search(r'\b(no|zero|0|without|not a single) (test |check |case |criterion )?(failed|fails|failures?|errors?)\b', line, re.I): continue
-        if re.search(r'\b(FAIL(ED|S)?|(was|were|is|are|did|could|have|has|can) ?not (be )?(verif\w+|test\w*|check\w*|run|proven?|confirm\w*|look\w*|read|open\w*)|cannot (verify|test|check|run|prove|confirm|read|open)|untested|unverified|unproven|not (tested|verified|checked|proven|run))\b', line, re.I): return line.strip()[:160]
-    return ''
+def behind(said):
+    """What stands behind the word PASS, always shown, never judged: whether it takes the yes back is for the one who reads it."""
+    rest = ' '.join(re.sub(r'^[\s*_`#>]*PASS[*_`]*[.:,;!]?', '', said).split())
+    return rest if len(rest) < 400 else f'{rest[:400]} .. ({len(rest)} characters in all)'
 
 
 def c_job(r, a):
