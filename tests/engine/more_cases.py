@@ -526,7 +526,7 @@ def c159_locked(b):
 def c160_model(b):
     """what the model says about commands, the way through a run and where to look agrees with the program: every command, state and file exists, and every state is reached"""
     sys.path.insert(0, str(flow.HERE)); import model, run; root = flow.HERE.parents[1]; assert set(model.TRANSITIONS) <= set(run.CMD) | {'open'} and set(model.GOLDEN_PATH) <= set(model.COMMANDS); assert all((root / f).is_file() for f in model.WHERE_TO_LOOK.values())
-    reach = {(t, s) for y in model.TRANSITIONS.values() for v in y.split('|') for t, _, w in [v.partition(':')] for s in w.split()}; every = {(t, s) for t, x in model.STATES.items() for s in x}; assert reach <= every and every - reach == {('tasks', 'OUTDATED'), ('compactions', 'OWED'), ('effects', 'REVERTED')}, every - reach
+    reach = {(t, s) for y in model.TRANSITIONS.values() for v in y.split('|') for t, _, w in [v.partition(':')] for s in w.split()}; every = {(t, s) for t, x in model.STATES.items() for s in x}; assert reach <= every and every - reach == {('tasks', 'OUTDATED'), ('compactions', 'OWED')}, every - reach
 
 
 def c114_text(b):

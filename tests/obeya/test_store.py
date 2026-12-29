@@ -159,6 +159,7 @@ def c60_worktree(b):
    
     p = P(b, 'c58'); g = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', *a], cwd=p.cwd, check=True, capture_output=True); g('init', '-q'); p.file('a'); g('add', '.'); g('commit', '-qm', 'x'); g('worktree', 'add', '-q', '../wt')
     q = P(b, 'c58', cwd=p.base / 'wt'); q.open(); q.task('T1'); shutil.rmtree(pathlib.Path(q.env['IA_DATA']) / 'linked'); q.rec(type='user', cwd=str(q.cwd / 'sub'), message=dict(role='user', content='go on'))
+    (p.base / '.IMPLEMENTAUDIT/runs').mkdir(parents=True)  # a foreign one higher up
     th, page = look(q); assert th.store.root and pathlib.Path(th.store.root).resolve() == p.cwd.resolve(), th.store.root; assert 'T1' in page, page
 
 
