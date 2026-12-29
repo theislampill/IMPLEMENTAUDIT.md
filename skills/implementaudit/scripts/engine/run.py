@@ -797,6 +797,7 @@ def c_helper(r, a):
     if r.s.one('select 1 from helpers where run=? and id=?', r.id, a.id): raise Refused(f'helper {a.id} is already recorded')
     if a.task: r.task(a.task)
     if a.andon and not r.s.one('select 1 from andon where run=? and id=?', r.id, a.andon): raise Refused(f'there is no Andon {a.andon}')
+    if a.purpose == 'AUDIT_ANDON' and a.andon and r.s.one('select status from andon where run=? and id=?', r.id, a.andon)['status'] != 'OPEN': raise Refused(f'Andon {a.andon} is closed. Open a new one for a new fault')
     if a.purpose == 'AUDIT_ANDON' and not a.andon: raise Refused('name the Andon it works on: --andon')
     if a.purpose == 'AUDIT_ANDON' and re.match(r'\W*NONVERDICT\b', r.who(a.id, 'audit-andon for ' + a.andon, 0, '')[1], re.I): raise Refused(f'helper {a.id} could not say what the cause is. Record it as SIDE and give a fresh one what was missing')
     if a.purpose in blocks.CHILD and a.id not in r.log['finished']: raise Refused(f'helper {a.id} has not returned yet, there is nothing to record')
