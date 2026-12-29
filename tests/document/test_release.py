@@ -64,8 +64,8 @@ def c03_plan(b):
 def c04_ready(b):
     """a package goes out only when these exact bytes are joined work and the last REVIEW of exactly this work passed"""
     e = flow.P(b, 'ready'); e.open(); e.task('T1'); e.finish('T1', 'a1'); s = json.loads((e.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json').read_text(encoding='utf-8')); row = next(x for x in s['evidence'] if x['role'] == 'result'); f = b / 'pkg'; f.write_bytes((e.cwd / row['path']).read_bytes()); st = b / 'state.json'; m = tool()
-    def go(**k): m.run_state = lambda _: dict(s, **k); return m, 'ready', st, f
-    rows = sorted((x['task'], x['no'], x['path'], x['sha256']) for x in s['evidence']); pin = hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:12]
+    def go(**k): m.run_state = lambda _: dict(s, work=pin, **k); return m, 'ready', st, f
+    pin = 'a' * 12
     ok = dict(kind='REVIEW', pin=pin, verdict='PASS'); no('no REVIEW', *go()); yes(*go(rounds=[ok])); no('said FAIL', *go(rounds=[ok, dict(ok, verdict='FAIL')])); no('no REVIEW', *go(rounds=[dict(ok, pin='0' * 12), dict(ok, kind='PLAN')]))
     no('still OPEN', *go(rounds=[ok], tasks=s['tasks'] + [dict(s['tasks'][0], id='T2', status='OPEN')])); yes(*go(rounds=[ok], tasks=s['tasks'] + [dict(s['tasks'][0], id='T2', status='OPEN')]), '--open-task', 'T2')
     chk = next((x for x in s['evidence'] if x['role'] == 'result'), None); no('no accepted', *go(rounds=[ok], evidence=[dict(x, role='check') if x is chk else x for x in s['evidence']]))  # what only checked the work is no delivery

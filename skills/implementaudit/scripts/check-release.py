@@ -14,7 +14,7 @@ python -I -B -X utf8 <skill>/scripts/check-release.py COMMAND ..
 --gh          ask with the program gh, for what is not public. The login stays with gh
 Exit 0: yes. 1: no, with every reason. 2: it cannot be told, never read this as yes.
 """
-import argparse, fnmatch, hashlib, importlib.util, json, pathlib, re, subprocess, sys, urllib.error, urllib.parse, urllib.request, zipfile
+import argparse, fnmatch, hashlib, importlib.util, json, pathlib, re, subprocess, sys, types, urllib.error, urllib.parse, urllib.request, zipfile
 
 SPEC = importlib.util.spec_from_file_location('check_document', pathlib.Path(__file__).resolve().parent / 'check-document.py'); document = importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(document)
 FULL = r'[0-9a-f]{40}'
@@ -182,21 +182,21 @@ def run_state(path):
     p = pathlib.Path(path).absolute(); said = text(path)
     if p.name != 'state.json' or len(p.parts) < 6 or p.parents[1].name != 'runs' or p.parents[2].name != '.IMPLEMENTAUDIT': raise Unknown(f'{path} is no state.json of a run in its project')
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / 'engine'))
-    import export, store
+    import export, records, store
     try:
         s = store.Store(p.parents[3])
-        try: s.verify(); now = json.loads(export.render(s, p.parent.name)[1])
+        try: s.verify(); now = json.loads(export.render(s, p.parent.name)[1]); work = records.pin(types.SimpleNamespace(s=s, id=p.parent.name), 'REVIEW')
         finally: s.close()
         said = json.loads(said, object_pairs_hook=once); head = ('events', 'last', 'at')  # these also move with other runs
         if {k: v for k, v in said.items() if k not in head} != {k: v for k, v in now.items() if k not in head}: raise Unknown(f'{path} is not what the database says. Write it again with run.py export and look what was changed')
         if not now['runs']: raise Unknown(f'the database knows no run {p.parent.name}')
-        return now
+        return dict(now, work=work)  # which version a review has to be about, by the engine's own count
     except (store.Broken, OSError, ValueError, AttributeError) as e: raise Unknown(f'the run behind {path} cannot be read: {e}')
 
 
 def c_ready(a, bad):
     s = run_state(a.state); joined = {(x['task'], x['no']) for x in s['attempts'] if x['status'] == 'JOINED'}
-    rows = sorted((x['task'], x['no'], x['path'], x['sha256']) for x in s['evidence'] if (x['task'], x['no']) in joined); pin = digest(json.dumps(rows).encode())[:12]
+    pin = s['work']
     old = {(x['task'], x['no'], x['path']) for x in s['evidence'] if x['superseded']}; have = {x['sha256'] for x in s['evidence'] if x['role'] == 'result' and (x['task'], x['no']) in joined and (x['task'], x['no'], x['path']) not in old}
     for f in a.file:
         p = pathlib.Path(f)
