@@ -294,6 +294,17 @@ def c_effect_end(r, a):
     if a.status != 'UNKNOWN':
         if not (a.after and a.witness): raise Refused('say what is there now (--after) and name the saved proof (--witness file). If you do not know: --status UNKNOWN')
         p = member(r.root, a.witness); a.witness = f'{a.witness} sha256:{hashlib.sha256(p.read_bytes()).hexdigest()}'
+    if a.status == 'DONE' and not e['undoes']:
+        if not re.fullmatch(r'\d{1,10}|timeout|none', a.exit or ''): raise Refused('how did the command end? --exit <number>, timeout, or none when there was no command')
+        if a.exit != '0':  # it may have happened all the same, and only somebody who did not do it says so
+            order = f'check effect {a.id}'; since = r.after(e['line'], e['session'])
+            if not a.by: raise Refused(f'the command did not end with 0, so a fresh helper looks first whether it really happened, then the same command with --by <agent id>. Its order:\n{order}\nIt was to {e["action"]} {e["target"]}. Before it was: "{e["before"]}"\nIt is said to be now: "{a.after}"\nLook for yourself what is there now. Is that so? PASS, FAIL or NONVERDICT (cannot judge) alone on the first line, and what you saw.')
+            if a.by == 'governor': raise Refused('a fresh helper looks, not the main agent')
+            if r.who(a.by, order, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, this effect cannot be confirmed')
+            if hostlog.plain(a.after).casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the order of helper {a.by} did not say what is said to be there now. Start a fresh one with the order as it was given')
+            if no := [x for x in r.said_no(order, since) if x != a.by]: raise Refused(f'helper {no[0]} looked and said FAIL. That stands: settle it as FAILED or UNKNOWN')
+            r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the effect ' + a.id, task='', andon='')
+        a.after = f'{a.after} (exit {a.exit})'
     if e['undoes'] and a.status == 'DONE':  # an undo procedure is no undo: somebody else compares what is there now with what was there before
         u = r.s.one('select * from effects where run=? and id=?', r.id, e['undoes']); order = f'check undo of {u["id"]}'; since = r.after(e['line'], e['session'])
         if not a.by: raise Refused(f'a fresh helper looks first whether the old state is really back, then the same command with --by <agent id>. Its order:\n{order}\nBefore it was: "{u["before"]}"\nLook for yourself what is there now. Is that state back? PASS, FAIL or NONVERDICT (cannot judge) alone on the first line, and what you saw.')

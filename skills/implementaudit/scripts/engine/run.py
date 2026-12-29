@@ -87,7 +87,7 @@ def path_name(v):
 
 
 def same(a, b):
-    if '@' in (a[:1], b[:1]): return a == b
+    if '@' in (a[:1], b[:1]): return a == b or a.startswith(b + '/') or b.startswith(a + '/')  # a shared thing that is no file; a folder may be called so too
     a, b = (os.path.normcase(x).replace('\\', '/') for x in (a, b)); return a == b or a == '.' or b == '.' or a.startswith(b + '/') or b.startswith(a + '/')
 
 
@@ -405,8 +405,8 @@ class Run:
 
 
     def ground(self, n, t):
-        """Finished work holds the next task only while it is as it was joined. What the next task itself writes does not count against it."""
-        at = self.s.one("select no from attempts where run=? and task=? and status='JOINED' order by no desc limit 1", self.id, n); mine = [x['path'] for x in self.s.all('select path from writes where run=? and task=?', self.id, t)]
+        """Finished work holds the next task only while it is as it was joined. What the next task itself wrote does not count against it, and it wrote nothing before its first attempt."""
+        at = self.s.one("select no from attempts where run=? and task=? and status='JOINED' order by no desc limit 1", self.id, n); mine = [x['path'] for x in self.s.all('select path from writes where run=? and task=?', self.id, t)] if self.s.one('select 1 from attempts where run=? and task=?', self.id, t) else []
         return bool(at) and any(not any(same(e['path'], m) for m in mine) for e, _ in self.moved(n, at['no']))
 
     def unmet(self, t, kind): return [e['needs'] for e in self.s.all("select e.needs,t.status from edges e join tasks t on t.run=e.run and t.id=e.needs where e.run=? and e.task=? and e.kind=?", self.id, t, kind) if e['status'] in ('OPEN', 'OUTDATED') or e['status'] == 'DONE' and self.ground(e['needs'], t)]
@@ -964,7 +964,7 @@ def parser():
     add('claim', 'id', detail=R); add('claim-close', 'id', status=pick('VERIFIED', 'PARTIAL', 'NOT_APPLICABLE'), task={}, seen=N, total=N, truncated=yes, reason={})
     x = add('round', by=R, max=dict(type=whole(1)), quote={}, model={}); x.add_argument('kind', choices=['PLAN', 'REVIEW', 'AUDIT'])
     add('job', 'id', task=R, intent=R, stop=R, look=dict(type=whole(1), required=True), until=R, scarce=yes, rehearsal={}); add('job-look', 'id', until={}); add('job-end', 'id', status=pick('ENDED', 'STOPPED'), outcome=R)
-    add('effect', 'id', grant=R, before=R, undo=R, undoes={}, given=dict(action='append', flag='with')); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), after={}, witness={}, by={}); add('handoff', reason=R, quote={}, by={}); add('here', reason=R); add('plan')
+    add('effect', 'id', grant=R, before=R, undo=R, undoes={}, given=dict(action='append', flag='with')); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), exit={}, after={}, witness={}, by={}); add('handoff', reason=R, quote={}, by={}); add('here', reason=R); add('plan')
     for n in ('pause', 'continue', 'close', 'status', 'export', 'verify', 'restore'): add(n)
     return p
 

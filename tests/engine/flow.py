@@ -36,6 +36,7 @@ class P:
 
     def raw(self, *a, **env):
         if a[0] == 'return' and '--exit' not in a: a += ('--exit', 'none')
+        if a[0] == 'effect-end' and '--exit' not in a and 'DONE' in a and not getattr(self, 'plain', False): a += ('--exit', '0')
         r = self.run(*a, **env); self.more = getattr(self, 'more', 0) + 1; h = f'auto{self.sid}{self.more}'  # what the engine asks for before it says yes is done here, unless a test looks at just that
         if getattr(self, 'plain', False) or not r.returncode: return r
         if a[0] in ('grant', 'replace', 'handoff', 'item-close', 'revoke') and 'a fresh helper reads the words' in r.stderr: self.agent(h, r.stderr.split('Its order:\n')[1], done=True); return self.run(*a, '--by', h, **env)
