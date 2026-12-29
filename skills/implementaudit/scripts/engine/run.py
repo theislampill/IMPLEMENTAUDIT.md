@@ -327,7 +327,7 @@ class Run:
         for x in s.all("select * from effects where run=? and status in('INTENT','UNKNOWN')", i):
             h = self.busy('check undo of ' + x['undoes']) if x['undoes'] else []; checking += h
             v['running' if h else 'ready'].append(Line('effects', x['id'], x['status'], f"{h[-1]} looks whether {x['undoes']} is undone, then effect-end {x['id']}" if h else f"effect {x['id']} is {x['status']}: look whether it happened, then effect-end"))
-        for h in self.busy('check grant'): checking.append(h); v['running'].append(Line('helpers', h, 'RUNNING', f'{h} reads the words of the owner for a grant'))
+        for h in [h for k in ('grant', 'handoff', 'drop', 'decline', 'later') for h in self.busy('check ' + k)]: checking.append(h); v['running'].append(Line('helpers', h, 'RUNNING', f'{h} reads the words of the owner'))
         known = {r[0] for r in s.all('select worker from attempts where run=? union select id from helpers where run=? union select helper from compactions where run=? union select checker from attempts where run=? union select helper from rounds where run=?', i, i, i, i, i)}
         for k in ('plan', 'review', 'audit'):
             for h in self.busy(k + ' round'): checking.append(h); v['running'].append(Line('rounds', h, 'RUNNING', f'{h} holds the {k} round'))
@@ -721,10 +721,11 @@ def settled(r, t):
 
 def dropped(r, a, t):
     """The owner does not want this task done, or not now. What rests on it is decided first."""
-    line, said = records.quoted(r, a.quote); settled(r, a.id)
+    records.quoted(r, a.quote); settled(r, a.id)
     rest = [x['id'] for x in r.s.all("select t.id from edges e join tasks t on t.run=e.run and t.id=e.task where e.run=? and e.needs=? and e.kind in('needs','effect') and t.status in('OPEN','OUTDATED')", r.id, a.id)]
     if rest: raise Refused(f'{", ".join(rest)} still needs {a.id}. Settle that with the owner first')
     if r.s.one("select 1 from andon where run=? and task=? and status='OPEN'", r.id, a.id) or r.asked(a.id): raise Refused(f'{a.id} still has an open Andon or wait. Close it first')
+    line, said = records.wants(r, a, f'check drop {a.id}', f'task {a.id} is not to be done now')
     r.s.event('task_status', run=r.id, id=a.id, status='REPLACED', reason=f'{a.reason} [owner, log line {line}: {said}]')
 
 
@@ -846,11 +847,11 @@ def parser():
     add('helper', 'id', purpose=dict(required=True, choices=['CHECK', 'AUDIT_STATE', 'AUDIT_ASSESS', 'AUDIT_IMPLEMENT', 'AUDIT_ANDON', 'SIDE']), reason=R, task={}, andon={}); add('resume', helper=R, summary={})
     add('grant', 'id', by={}, action=dict(required=True, choices=['commit', 'push', 'merge', 'tag', 'publish', 'delete', 'change']), target=R, place=R, until=R, quote=R, forbid=yes, limit=many); add('may', 'action', target=R, place=R, given=dict(action='append', flag='with')); add('revoke', 'id', reason=R, quote={})
     pick = lambda *c: dict(required=True, choices=c)
-    add('item', 'id', kind=pick('INSTRUCTION', 'DECISION', 'FINDING', 'RESIDUAL'), detail=R, source=R); add('item-close', 'id', status=pick('DONE', 'DEFERRED', 'DECLINED'), outcome=R, task={}, owner={}, tracker={}, quote={})
+    add('item', 'id', kind=pick('INSTRUCTION', 'DECISION', 'FINDING', 'RESIDUAL'), detail=R, source=R); add('item-close', 'id', status=pick('DONE', 'DEFERRED', 'DECLINED'), outcome=R, task={}, owner={}, tracker={}, quote={}, by={})
     add('claim', 'id', detail=R); add('claim-close', 'id', status=pick('VERIFIED', 'PARTIAL', 'NOT_APPLICABLE'), task={}, seen=N, total=N, truncated=yes, reason={})
     x = add('round', by=R, max=dict(type=whole(1)), quote={}, model={}); x.add_argument('kind', choices=['PLAN', 'REVIEW', 'AUDIT'])
     add('job', 'id', task=R, intent=R, stop=R, look=dict(type=whole(1), required=True), until=R, scarce=yes, rehearsal={}); add('job-look', 'id', until={}); add('job-end', 'id', status=pick('ENDED', 'STOPPED'), outcome=R)
-    add('effect', 'id', grant=R, before=R, undo=R, undoes={}, given=dict(action='append', flag='with')); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), after={}, witness={}, by={}); add('handoff', reason=R, quote={}); add('here', reason=R); add('plan')
+    add('effect', 'id', grant=R, before=R, undo=R, undoes={}, given=dict(action='append', flag='with')); add('effect-end', 'id', status=pick('DONE', 'FAILED', 'UNKNOWN'), after={}, witness={}, by={}); add('handoff', reason=R, quote={}, by={}); add('here', reason=R); add('plan')
     for n in ('pause', 'continue', 'close', 'status', 'export', 'verify', 'restore'): add(n)
     return p
 

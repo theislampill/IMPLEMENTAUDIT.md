@@ -551,4 +551,15 @@ def c161_worktree(b):
     shutil.rmtree(q.cwd); assert 'is gone' in p.ok('status')['works_in']; p.no('is gone', 'close'); x = p.ok('here', '--reason', 'the work was merged here'); assert 'T1.txt changed' in str(x['differences']), x; assert 'T1.txt changed' in str(p.ok('status')); (p.cwd / 'T1.txt').write_bytes(b'new'); assert 'changed' not in str(p.ok('status'))
 
 
+def c162_owner_means_it(b):
+    """a phrase out of the order to do the work ends no work: before a handover, a dropped task or a declined instruction a fresh helper reads all that the owner wrote; its FAIL stands, a later word of the owner needs a fresh look"""
+    p = P(b, 'c162'); p.plain = True; p.owner('Audit this and fix all five findings'); p.open(); p.owner('fix all five findings, please'); p.task('T1'); p.task('T2'); Q = ('--quote', 'fix all five findings'); H = ('handoff', '--reason', 'stopping here', *Q); D = ('replace', 'T2', '--reason', 'dropped here', *Q)
+    p.ok('item', 'I1', '--kind', 'INSTRUCTION', '--detail', 'fix them all', '--source', 'fix all five findings'); I = ('item-close', 'I1', '--status', 'DECLINED', '--outcome', 'not wanted', *Q); L = ('item-close', 'I1', '--status', 'DEFERRED', '--outcome', 'done later', '--owner', 'the owner', '--tracker', 'issue 7', *Q)
+    for n, a in enumerate((H, D, I, L)):
+        o = p.no('a fresh helper reads the words', *a).split('Its order:\n')[1]; p.no('not the main agent', *a, '--by', 'governor'); p.agent(f'f{n}', o, done=True, says='FAIL: the owner wants the work done'); p.no('does not begin with PASS', *a, '--by', f'f{n}'); p.agent(f'g{n}', o, done=True); p.no('That stands', *a, '--by', f'g{n}')
+        for h in (f'f{n}', f'g{n}'): p.ok('helper', h, '--purpose', 'SIDE', '--reason', 'read the words of the owner')
+    p.blocked('Ready work'); p.owner('Stop there and hand over to a new session'); H = ('handoff', '--reason', 'the owner wants it', '--quote', 'hand over to a new session'); o = p.no('a fresh helper reads the words', *H).split('Its order:\n')[1]; p.agent('k1', o, done=True); p.owner('No wait, go on with the work'); p.no('does not hold all', *H, '--by', 'k1')
+    assert 'go on with the work' in p.no('a fresh helper reads the words', *H); p.blocked('Ready work'); p.owner('Now hand over to a new session after all'); o = p.no('a fresh helper reads the words', *H).split('Its order:\n')[1]; p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'its words were taken back'); p.agent('k2', o, done=True); p.ok(*H, '--by', 'k2'); p.free('was handed over')
+
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})

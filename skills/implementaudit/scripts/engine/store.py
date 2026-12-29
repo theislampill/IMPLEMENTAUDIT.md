@@ -323,7 +323,7 @@ def restore(cwd):
     if not there(copy): raise Refused('there is no copy to restore')
     for f in (path, *copies):
         if there(f) and owner_of(f) not in (None, SYSTEM): raise Broken(f'{f} belongs to {owner_of(f)}, this is {SYSTEM}. Nothing was changed')
-    if path.exists():
+    if there(path):
         try:
             s = Store(cwd)
             try: s.verify()

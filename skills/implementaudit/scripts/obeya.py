@@ -849,6 +849,18 @@ class Store:
         s.wide_ = False
         s.asked = True
 
+    def main(s, p):
+        """The main worktree, if p lies in a linked one: the record is kept there."""
+        for d in (p, *p.parents):
+            g = d / '.git'
+            if g.is_file():
+                gd = (d / g.read_text(encoding='utf-8').strip().removeprefix('gitdir:').strip()).resolve()
+                c = (gd / (gd / 'commondir').read_text(encoding='utf-8').strip()).resolve()
+                return [c.parent] if c.name == '.git' else []
+            if g.is_dir():
+                break
+        return []
+
     def home(s):
         """The project folder: the engine's own note about this session, otherwise a folder in the thread's log that holds a run."""
         import hashlib
@@ -870,8 +882,8 @@ class Store:
         for m in reversed(list(dict.fromkeys(re.findall(b'"cwd": ?("(?:[^"\\\\]|\\\\.)*")', part)))):
             try:
                 p = pathlib.Path(json.loads(m))
-                for q in (p, *p.parents):
-                    if (q / '.IMPLEMENTAUDIT' / 'runs').is_dir() or os.path.lexists(q / '.IMPLEMENTAUDIT' / 'board.db'):
+                for q in (p, *p.parents, *s.main(p)):
+                    if (q / '.IMPLEMENTAUDIT' / 'runs').is_dir() or any(os.path.lexists(q / '.IMPLEMENTAUDIT' / n) for n in ('run.db', 'board.db')):
                         return q
             except (OSError, ValueError):
                 continue

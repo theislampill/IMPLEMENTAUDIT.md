@@ -154,4 +154,12 @@ def c55_shape(b):
         g = p.base / 'away.json'; f.rename(g); f.symlink_to(g); assert 'no plain file' in look(p)[0].store.note; f.unlink(); os.mkfifo(f); assert 'no plain file' in look(p)[0].store.note; f.unlink(); f.write_text(text, encoding='utf-8'); p.db.rename(p.base / 'away.db'); os.mkfifo(p.db); assert 'it is not opened' in look(p)[0].store.note
 
 
+def c60_worktree(b):
+    """a thread that works in a linked worktree finds the run in the main folder, also without the engine's own note about the session"""
+   
+    p = P(b, 'c58'); g = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', *a], cwd=p.cwd, check=True, capture_output=True); g('init', '-q'); p.file('a'); g('add', '.'); g('commit', '-qm', 'x'); g('worktree', 'add', '-q', '../wt')
+    q = P(b, 'c58', cwd=p.base / 'wt'); q.open(); q.task('T1'); shutil.rmtree(pathlib.Path(q.env['IA_DATA']) / 'linked'); q.rec(type='user', cwd=str(q.cwd / 'sub'), message=dict(role='user', content='go on'))
+    th, page = look(q); assert th.store.root and pathlib.Path(th.store.root).resolve() == p.cwd.resolve(), th.store.root; assert 'T1' in page, page
+
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

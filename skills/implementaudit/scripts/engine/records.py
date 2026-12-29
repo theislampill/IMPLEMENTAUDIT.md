@@ -2,7 +2,7 @@
 Same rule as run.py: every change is an event, and a refusal says what to do instead."""
 import datetime, hashlib, json, os, pathlib, re, subprocess
 import blocks, export, hostlog
-from basic import ident, member, names, now, now_at, text, when
+from basic import ident, linked, member, names, now, now_at, text, when
 from store import Refused, is_link, there
 
 BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b', re.I)
@@ -17,6 +17,19 @@ def quoted(r, q):
     n, said = hit[-1]; at = said.casefold().index(w); return n, said[max(0, at - 200):at + len(w) + 200]
 
 
+def wants(r, a, head, what):
+    """The owner's words let work go undone. What they mean is no question for a program: a fresh helper reads them, with all that the owner wrote since."""
+    line, said = quoted(r, a.quote); since = r.after(line, r.bound['session']); whole = ' / '.join(x for n, x in r.log['said'] if n >= line)
+    if len(whole) > 6000: whole = whole[:4000] + ' [...] ' + whole[-2000:]
+    if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote, oldest first: "{whole}"\nDoes the owner ask for exactly this ("{what}"), and does nothing written later take it back? An order to do the work is no such wish. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
+    if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
+    if r.who(a.by, head, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, so nobody can see what the owner wants')
+    told = hostlog.plain(r.log['agents'][a.by]['told']).casefold()
+    if whole.casefold() not in told or what.casefold() not in told: raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not hold all that the owner wrote and "{what}". Start a fresh one with the order as it is given now')
+    if no := [x for x in r.said_no(head, since) if x != a.by]: raise Refused(f'helper {no[0]} read the same words and said FAIL. That stands: ask the owner')
+    r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason=head, task='', andon=''); return line, said
+
+
 def c_item(r, a):
     if a.kind == 'INSTRUCTION': a.source = 'owner, log line {}: {}'.format(*quoted(r, a.source))
     r.s.event('item_added', run=r.id, id=ident(a.id), kind=a.kind, detail=a.detail, source=a.source, status='OPEN', outcome='', task='', owner='', tracker='')
@@ -28,10 +41,10 @@ def c_item_close(r, a):
     if a.status == 'DEFERRED' and not (a.owner and a.tracker): raise Refused('what is left for later needs --owner and --tracker')
     if a.status == 'DECLINED' or x['kind'] == 'DECISION' and a.status == 'DONE':
         if not a.quote: raise Refused('only the owner decides this: --quote with the owner\'s words')
-        quoted(r, a.quote)
+        if a.status == 'DECLINED': wants(r, a, f'check decline {a.id}', f'{a.id} is not to be done')
     if a.status == 'DEFERRED' and x['kind'] == 'INSTRUCTION':
         if not a.quote: raise Refused('an instruction of the owner is put off only by the owner: --quote')
-        quoted(r, a.quote)
+        wants(r, a, f'check later {a.id}', f'{a.id} is to be done later')
     if a.status == 'DONE' and x['kind'] in ('INSTRUCTION', 'FINDING', 'RESIDUAL'):
         if not a.task or r.task(a.task)['status'] != 'DONE': raise Refused('name the finished task that settles it: --task')
     r.s.event('item_settled', run=r.id, id=a.id, status=a.status, outcome=a.outcome + (' [owner, log line {}: {}]'.format(*quoted(r, a.quote)) if a.quote else ''), task=a.task or '', owner=a.owner or '', tracker=a.tracker or '')
@@ -52,7 +65,7 @@ def pin(r, kind='AUDIT'):
     """The exact thing that a review is about: the joined work, or for PLAN the tasks and how they hang together."""
     if kind == 'PLAN':
         q = ("select id,title,required,target,checker,consumer,capacity,coalesce(parent,''),goal,status='REPLACED' from tasks where run=? order by id", 'select task,id,detail from criteria where run=? order by 1,2', 'select task,path from writes where run=? order by 1,2', 'select task,needs,kind from edges where run=? order by 1,2,3')
-        top = export.folder(r.s, r.id); near = lambda p: p.relative_to(top).as_posix(); written = sorted(p for p in (top / 'THINKING.md', *(top / 'phases').rglob('*')) if there(p, 'is_file') and not is_link(p))  # the written part of the plan is reviewed with it
+        top = export.folder(r.s, r.id); near = lambda p: p.relative_to(top).as_posix(); written = sorted(p for p in (top / 'THINKING.md', *(top / 'phases').rglob('*')) if there(p, 'is_file') and not linked(top, p))  # the written part of the plan is reviewed with it
         return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q] + [[near(p), hashlib.sha256(p.read_bytes()).hexdigest()] for p in written]).encode()).hexdigest()[:12]
     rows = r.s.all("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", r.id)
     return hashlib.sha256(json.dumps([tuple(x) for x in rows]).encode()).hexdigest()[:12]
@@ -317,8 +330,8 @@ def differences(s, run):
 
 
 def c_handoff(r, a):
-    v = r.view()
-    here = ([] if a.quote else v['ready']) + v['unrecorded'] + v['owed']; said = quoted(r, a.quote)[1] if a.quote else ''
+    said = wants(r, a, f'check handoff {r.id}', f'hand over run {r.id} now, with work still open')[1] if a.quote else ''; v = r.view()
+    here = ([] if a.quote else v['ready']) + v['unrecorded'] + v['owed']
     if here: raise Refused('a handover is no way out of work that can go on now: ' + '; '.join(here) + ('' if a.quote else '. If the owner wants the handover now: --quote with the owner\'s words'))
     if r.denied(): raise Refused('a handover hides no FAIL: ' + '; '.join(r.denied()))
     n = r.s.one('select max(no) n from handoffs where run=?', r.id)['n'] or 0; state = r.s.one('select hash from events order by seq desc limit 1')['hash']

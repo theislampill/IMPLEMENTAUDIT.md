@@ -21,7 +21,7 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py COMMAND`, one call at 
 | A later task changed a file that a finished check rests on | `status` says so at once and gives the order for a fresh check of exactly this version, then `confirm` |
 | A check failed or something is odd; after two failed attempts or reviews the engine insists | `andon N1 --task T1 --class .. --detail ..`, then a fresh helper whose order contains `audit-andon for N1` looks for the cause, `helper <id> --purpose AUDIT_ANDON --andon N1 --reason ..` records its answer, repair, `andon-close N1 --outcome ..`. The next attempt and the end of the Andon wait for that answer, so do they after two failures without an Andon; the third Andon of one class also needs `--mechanism` |
 | The task was the wrong one | `replace T1 --into T2 T3 --by <checker> --reason ..`, only out of an open Andon |
-| The owner does not want a task, or not now | `replace T1 --quote "<words of the owner>" --reason ..`. What is still to be done later goes into an `item` |
+| The owner does not want a task, or not now | `replace T1 --quote "<words of the owner>" --reason ..`. A fresh helper reads the words, as for a permission. What is still to be done later goes into an `item` |
 | A question, an outside wait, a blocker | `wait W1 --kind QUESTION --task T1 --detail ..`, `wait-probe`, `wait-close`. It holds this task only |
 | After a compaction, a takeover or a new session | a helper whose order contains `audit-state for R1`, then `resume --helper <agent id>`. Running work goes on meanwhile |
 | Any other helper | `helper <id> --purpose SIDE --reason ..`, or `AUDIT_IMPLEMENT` for one whose order said `audit-implement for R1`. Unrecorded helpers block the end |
@@ -35,7 +35,7 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py COMMAND`, one call at 
 | An outside effect | `effect E1 --grant G1 --before .. --undo ..` first, then do it, then `effect-end E1 --status DONE --after .. --witness <file>`. If you do not know whether it happened: `UNKNOWN`, look, never repeat blindly |
 | Take an outside effect back | An undo plan is no undo. `effect E2 --grant G2 --undoes E1 --before .. --undo ..` (the undo needs its own permission), undo it, then `effect-end E2 --status DONE --after .. --witness <file>`: it answers with the order for a fresh helper that looks whether the old state is back; repeat it with `--by <agent id>`. Only then E1 is `REVERTED`. A failed undo stays open as a finding |
 | The run works in a linked worktree | Open it there: its files are read there, the record lies in the main folder. `return` from another worktree is refused. After the work is merged: `here --reason ..` in the folder where it goes on, it names what differs there |
-| Hand over | `handoff --reason ..`. Refused while work can go on here, unless the owner wants it: `--quote "<words of the owner>"` |
+| Hand over | `handoff --reason ..`. Refused while work can go on here, unless the owner wants it: `--quote "<words of the owner>"`. A fresh helper reads the words, as for a permission |
 | The owner writes "pause" | the Stop hook lets go at once; `pause` records it, `continue` goes on when the owner wants to |
 | Copies and care | `export` writes the copies again, `verify` checks the chain, `restore` takes the last good backup |
 

@@ -37,7 +37,7 @@ COMMANDS = dict(
 # which command makes which change, the way through a run, and where a question is answered. For the manual, the map and the reader; the engine itself does not read these three
 TRANSITIONS = dict(open='runs:OPEN', pause='runs:PAUSED', close='runs:CLOSED', task='tasks:OPEN', join='attempts:JOINED|tasks:DONE', confirm='tasks:DONE', reopen='tasks:OPEN', replace='tasks:REPLACED', start='attempts:RUNNING', accept='attempts:ACCEPTED', reject='attempts:REJECTED', lost='attempts:LOST',
                    andon='andon:OPEN', wait='waits:OPEN', item='items:OPEN', claim='claims:OPEN', job='jobs:RUNNING', effect='effects:INTENT', resume='compactions:JOINED') | {
-    'continue': 'runs:OPEN', 'return': 'attempts:RETURNED', 'andon-close': 'andon:CLOSED', 'wait-close': 'waits:CLOSED', 'item-close': 'items:DONE DEFERRED DECLINED', 'claim-close': 'claims:VERIFIED PARTIAL NOT_APPLICABLE', 'job-end': 'jobs:ENDED STOPPED', 'effect-end': 'effects:DONE FAILED UNKNOWN'}
+    'continue': 'runs:OPEN', 'return': 'attempts:RETURNED', 'andon-close': 'andon:CLOSED', 'wait-close': 'waits:CLOSED', 'item-close': 'items:DONE DEFERRED DECLINED', 'claim-close': 'claims:VERIFIED PARTIAL NOT_APPLICABLE', 'job-end': 'jobs:ENDED STOPPED', 'effect-end': 'effects:DONE FAILED UNKNOWN REVERTED'}
 GOLDEN_PATH = 'open task status start return accept join round close'.split()
 WHERE_TO_LOOK = dict(commands='references/engine.md', states='scripts/engine/model.py', work='references/child-agents.md', plan='references/plan-lifecycle.md', visible='references/transcript-contract.md', andon='templates/PROTOCOL.md', recovery='references/continuity.md', routes='references/routing.md', release='references/repo-state-comparison.md', window='references/obeya.md')
 

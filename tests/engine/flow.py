@@ -36,7 +36,7 @@ class P:
         if a[0] == 'return' and '--exit' not in a: a += ('--exit', 'none')
         r = self.run(*a, **env); self.more = getattr(self, 'more', 0) + 1; h = f'auto{self.sid}{self.more}'  # what the engine asks for before it says yes is done here, unless a test looks at just that
         if getattr(self, 'plain', False) or not r.returncode: return r
-        if a[0] == 'grant' and 'a fresh helper reads the words' in r.stderr: self.agent(h, r.stderr.split('Its order:\n')[1], done=True); return self.run(*a, '--by', h, **env)
+        if a[0] in ('grant', 'replace', 'handoff', 'item-close') and 'a fresh helper reads the words' in r.stderr: self.agent(h, r.stderr.split('Its order:\n')[1], done=True); return self.run(*a, '--by', h, **env)
         if a[0] == 'andon-close' and 'nobody has looked for the cause' in r.stderr: self.agent(h, f'audit-andon for {a[1]}: what happened', done=True, says='The cause is the order'); x = self.run('helper', h, '--purpose', 'AUDIT_ANDON', '--andon', a[1], '--reason', 'looked for the cause'); assert not x.returncode, x.stderr; return self.run(*a, **env)
         return r
 
