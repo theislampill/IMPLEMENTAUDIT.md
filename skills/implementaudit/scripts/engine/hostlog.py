@@ -34,12 +34,17 @@ def owner(out, c, n, marked):
     if plain(text) and not re.match(r'<(local-command|command-|task-notification|bash-)', plain(text)): out['own'].append((n, text, marked))
 
 
+def ending_of(out, k, end):
+    """A helper can be asked again and end twice. Its newest answer counts, but a FAIL it once gave stays beside it."""
+    was = out['finished'].get(k, {}); out['finished'][k] = {**end, 'no': was.get('no') or (end['answer'] if basic.first(end['answer']) == 'FAIL' else '')}
+
+
 def ended(out, note):
     """The app's notice that a helper ended. Only the head counts, so a helper cannot write a notice for another one into its answer."""
     m = re.match(r'\s*<task-notification>\s*<task-id>([\w-]+)</task-id>(.*)', note, re.S)
     if not m: return
     head, _, rest = m[2].partition('<result>'); st = re.search(r'<status>(\w+)</status>', head)
-    out['finished'][m[1]] = dict(status=st[1] if st else '', answer=rest.rpartition('</result>')[0].strip())
+    ending_of(out, m[1], dict(status=st[1] if st else '', answer=rest.rpartition('</result>')[0].strip()))
 
 
 def parsed(line):
@@ -146,11 +151,11 @@ def codex(path, me):
             names = [k for k, a in out['agents'].items() if a['full'] == full]; ends = [ending(f) for _, f in fs]
             if len(fs) != len(names) or len({i for i, _ in fs}) < len(fs):  # a log too many or too few, or one helper twice: nobody can say whose it is. A FAIL in any of them stands
                 no = next((e for e in ends if e and basic.first(e['answer']) == 'FAIL'), dict(status='unclear, its logs do not match the helpers of this name', answer=''))
-                for k in names: out['finished'][k] = no; out['agents'][k]['told'] = no['answer']
+                for k in names: ending_of(out, k, no); out['agents'][k]['told'] = no['answer']
                 continue
             for k, (_, f), e in zip(names, fs, ends):
                 out['files'][k] = f
-                if e: out['finished'][k] = e; out['agents'][k]['told'] = e['answer']  # the order cannot be read, so what it had to hold must stand in the answer
+                if e: ending_of(out, k, e); out['agents'][k]['told'] = e['answer']  # the order cannot be read, so what it had to hold must stand in the answer
     out['said'] = [(n, plain(t)) for n, t in own]; out['pauses'] = [n for n, t in own if is_pause(t)]; out['human'] = own[-1][1] if own else ''
     out['known'] = seen > 0 and not unmarked and out['problems'] * 20 <= out['lines']
     return out
@@ -214,7 +219,7 @@ def read(path):
                     for b in c:
                         if isinstance(b, dict) and b.get('tool_use_id') in out['calls']:
                             out['agents'].setdefault(t['agentId'], out['calls'].pop(b['tool_use_id']))
-                    if t.get('status') in ('completed', 'failed', 'killed'): out['finished'][t['agentId']] = dict(status=t['status'], answer=words(t.get('content')))
+                    if t.get('status') in ('completed', 'failed', 'killed'): ending_of(out, t['agentId'], dict(status=t['status'], answer=words(t.get('content'))))
                 elif isinstance(c, list):
                     for b in c:  # a launch the app refused never became a helper
                         if isinstance(b, dict) and b.get('type') == 'tool_result' and b.get('is_error'): out['calls'].pop(b.get('tool_use_id'), None)

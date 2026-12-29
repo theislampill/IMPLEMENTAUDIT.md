@@ -77,7 +77,7 @@ def old_runs(i):
 
 def audit(r, RUN):
     skill = blocks.source('audit-state'); show = blocks.opened(r.id, 'audit-state', 'audit-state', 'compare the record with what is there')
-    return (f'start one fresh helper whose order begins "audit-state for {r.id}": it first reads {skill}, then runs exactly `{RUN} status` and answers, in at most 150 words, each open task by its id and the next step. '
+    return (f'start one fresh helper whose order begins "audit-state for {r.id}": it first reads {skill}, then runs exactly `{RUN} status` and answers with the id of every open task, and in at most 150 further words what matters and the next step. '
             f'When it has returned: {RUN} resume --helper <agent id>. Show this before you start it:\n{show}')
 
 

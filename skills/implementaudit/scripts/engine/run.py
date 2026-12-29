@@ -24,9 +24,12 @@ def imports(rel, body):
     return out
 
 
+RUNS = {'.py', '.sh', '.bash', '.ps1', '.bat', '.cmd', '.js', '.mjs', '.cjs', '.ts', '.rb', '.pl'}  # kinds of files that are run
+
+
 def check_files(root, command):
     """Files and folders named by the check, files named inside those files, and names that are not there yet. Returns them and what could not be followed."""
-    todo, seen, dark = re.findall(r'[\w./\\-]+', command), {}, []; top = root.resolve()
+    todo, seen, dark = re.findall(r'[\w./\\-]+', command), {}, []; top = root.resolve(); inside = os.path.normcase(os.path.join(str(top), ''))
     words = {x.replace('\\', '/') for x in re.findall(r'''(?<![^\s'"=<>])[\w./\\-]+(?![^\s'";|&<>)])''', re.sub(r'''"[^"]*[\s(;][^"]*"|'[^']*[\s(;][^']*\'''', ' ', command))}  # a file that is not there yet counts only as a word of its own, not inside quoted code
     for w in {*re.findall(r'(?<!\S)-m\s+([\w.]+)', command), *(x for x in words if '.' in x and '/' not in x and not (top / x).exists())}:  # a Python module by its dotted name, also with a class or test behind it
         parts = w.strip('.').split('.'); found = [f for k in range(1, len(parts) + 1) for f in ('/'.join(parts[:k]) + '.py', *('/'.join([*parts[:k], x]) for x in ('__init__.py', '__main__.py'))) if (top / f).is_file()]
@@ -36,23 +39,42 @@ def check_files(root, command):
         if p == top or not p.is_relative_to(top) or {'.git', '.IMPLEMENTAUDIT'} & set(p.relative_to(top).parts): continue
         if p.is_dir(): seen[p.relative_to(top).as_posix() + '/'] = p
         elif w in words and not p.exists() and re.search(r'\w\.(?=\w*[^\W\d])\w+$', w): seen[p.relative_to(top).as_posix()] = p
-    while todo:
-        w = todo.pop().replace('\\', '/').rstrip('.')
-        for base in (root, *{f.parent for f in [*seen.values()] if f.is_file()}):
-            try: q = pathlib.Path(os.path.abspath(base / w)); p = q.resolve(); q.is_file(), p.is_file()
+    named = {root, *(f if f.is_dir() else f.parent for f in seen.values())}; ways = [(w, None) for w in todo]; done, held = set(), {}
+
+    def there(q):  # one look into each folder, not one for each name
+        d, n = os.path.split(os.path.normcase(q))
+        if d not in held:
+            try: held[d] = {os.path.normcase(x) for x in os.listdir(d)}
+            except (OSError, ValueError): held[d] = ()
+        return n in held[d]
+
+    while ways:
+        w, by = ways.pop(); w = w.replace('\\', '/').rstrip('.')
+        if not w: continue
+        for base in (*named, *([by] if by else [])):
+            if (base, w) in done: continue
+            done.add((base, w))
+            try:
+                q = os.path.abspath(os.path.join(base, w))
+                if q in done or not os.path.normcase(q).startswith(inside) or not there(q): continue  # nothing outside is looked up: //name would ask the network
+                done.add(q); q = pathlib.Path(q)
+                if not q.is_file(): continue
+                p = q.resolve()
             except (OSError, ValueError): continue  # also a place of the computer that nobody may look into
-            if w and q.is_file() and q.is_relative_to(top) and linked(top, q): seen.setdefault(q.relative_to(top).as_posix(), q)  # the link is watched as well as its target
-            if w and p.is_file() and p.is_relative_to(root.resolve()):
-                rel = p.relative_to(root.resolve()).as_posix()
-                if rel not in seen and '.IMPLEMENTAUDIT' not in rel:
-                    seen[rel] = p
-                    if p.stat().st_size < 1_000_000: 
-                        body = p.read_text(encoding='utf-8', errors='replace'); todo += re.findall(r'[\w./\\-]*\w\.\w+', body)
-                        if p.suffix == '.py':
-                            todo += imports(rel, body)
-                            try: ast.parse(body)
-                            except (SyntaxError, ValueError): dark.append(f'{rel} cannot be parsed')
-                            if re.search(r'\b(import_module|__import__|exec|eval|runpy)\b', body): dark.append(f'{rel} loads code by a computed name')
+            if q.is_relative_to(top) and linked(top, q): seen.setdefault(q.relative_to(top).as_posix(), q)  # the link is watched as well as its target
+            if not p.is_relative_to(top): continue
+            rel = p.relative_to(top).as_posix()
+            if rel in seen or '.IMPLEMENTAUDIT' in rel: continue
+            seen[rel] = p
+            if by is None: named.add(p.parent)  # a file of the command itself: the check runs from the root or from beside it
+            if p.stat().st_size >= 1_000_000: continue
+            body = p.read_text(encoding='utf-8', errors='replace')
+            if p.suffix.lower() not in RUNS and body[:2] != '#!': continue  # a text or data file is compared, the names in it are not followed
+            ways += [(x, p.parent) for x in {*(x for w in re.findall(r'[\w./\\-]+', body) if '.' in w and len(w) < 1000 for x in re.findall(r'[\w./\\-]*\w\.\w+', w)), *(imports(rel, body) if p.suffix == '.py' else ())}]
+            if p.suffix == '.py':
+                try: ast.parse(body)
+                except (SyntaxError, ValueError): dark.append(f'{rel} cannot be parsed')
+                if re.search(r'\b(import_module|__import__|exec|eval|runpy)\b', body): dark.append(f'{rel} loads code by a computed name')
     return seen, dark
 
 
@@ -125,6 +147,8 @@ class Run:
         f = self.log['finished'].get(name)
         if not f: raise Refused(f'helper {name} has not returned yet, wait for its answer')
         if f['status'] != 'completed' or not f['answer']: raise Refused(f'helper {name} ended without an answer ({f["status"] or "no status"}), start a fresh one')
+        if verdict in ('FAIL', '') and f.get('no'): return 'HOST', f['no']
+        if verdict == 'PASS' and f.get('no'): raise Refused(f'helper {name} said FAIL first: {f["no"][:120]}. That stands, whatever it said later. Repair, then ask a fresh one')
         if verdict and first(f['answer']) != verdict: raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if first(f['answer']) == 'NONVERDICT' else ''))
         if verdict == 'PASS' and records.doubt(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
@@ -179,7 +203,7 @@ class Run:
     def said_no(self, order, after, names=()):
         """Helpers whose answer to this check began with FAIL. A no stands: another helper or another question does not remove it."""
         o, *x = [w if hasattr(w, 'search') else re.compile(rf'(?<![\w.-]){re.escape(w)}(?![\w-]|\.\w)', re.I) for w in (order, *names)]
-        return [k for k, a in self.log['agents'].items() if a['line'] > after and first(self.log['finished'].get(k, {}).get('answer', '')) == 'FAIL' and o.search(a['text']) and all(p.search(a['text'] + '\n' + a['told']) for p in x)]
+        return [k for k, a in self.log['agents'].items() if a['line'] > after and self.log['finished'].get(k, {}).get('no') and o.search(a['text']) and all(p.search(a['text'] + '\n' + a['told']) for p in x)]
 
     def owed_line(self):
         """Log line of the newest owed compaction. Only a helper started after it can answer for it."""
@@ -817,15 +841,6 @@ def c_helper(r, a):
     if a.purpose == 'SIDE' and (m := re.search(r'\bDo task ([\w.-]*\w)', r.log['agents'][a.id].get('text', ''))) and r.s.one('select 1 from tasks where run=? and id=?', r.id, m[1]): r.s.event('item_added', run=r.id, id='side-' + a.id, kind='RESIDUAL', detail=f'helper {a.id} was sent to do task {m[1]} and is called a side matter: {a.reason}', source='helper ' + a.id, status='DONE', outcome='recorded', task='', owner='', tracker='')
 
 
-def uncut(text):
-    """Does the text hold an answer of "status" up to its end? An app may cut a long one off."""
-    for m in re.finditer(r'\{', text):
-        try: x = json.JSONDecoder().raw_decode(text, m.start())[0]
-        except ValueError: continue
-        if 'ready' in x and 'blocked' in x: return True
-    return False
-
-
 def c_resume(r, a):
     """Joins the thin audit-state. The text comes from the app's notice about the helper, not from the main agent."""
     r.owe('Stop'); owed = r.s.all("select * from compactions where run=? and status='OWED'", r.id)  # also what a former session still owed: this look comes after it
@@ -835,9 +850,8 @@ def c_resume(r, a):
     if who != 'HOST': raise Refused('the app log cannot be read, the audit-state cannot be joined')
     seen = r.helper_saw(a.helper)
     if seen == '': raise Refused(f'helper {a.helper} never got an answer from "status", start a fresh one')
-    cut = seen is None or not uncut(seen)
-    missing = [t['id'] for t in r.s.all("select id from tasks where run=? and status in('OPEN','OUTDATED')", r.id) for x in [rf'(?<![\w.-]){re.escape(t["id"])}(?![\w-]|\.\w)'] if (cut or re.search(x, seen)) and not re.search(x, said)]
-    if missing: raise Refused(('the helper got only a part of what "status" says, so its answer has to name every open task. It' if cut and seen else 'the answer of the helper') + ' does not mention ' + ', '.join(missing) + '. Start a fresh one')
+    missing = [t['id'] for t in r.s.all("select id from tasks where run=? and status in('OPEN','OUTDATED')", r.id) if not re.search(rf'(?<![\w.-]){re.escape(t["id"])}(?![\w-]|\.\w)', said)]
+    if missing: raise Refused('the answer of the helper does not mention ' + ', '.join(missing) + '. It has to name every open task, also one that came after its look or that the app cut off. Start a fresh one')
     size = -1 if seen is None else len(seen.encode())
     for o in owed: r.s.event('compaction_joined', session=o['session'], mark=o['mark'], status='JOINED', helper=a.helper, summary=said, bytes_read=size, bytes_returned=len(said.encode()))
     return dict(bytes_read=size if size >= 0 else 'not measured', bytes_returned=len(said.encode()))

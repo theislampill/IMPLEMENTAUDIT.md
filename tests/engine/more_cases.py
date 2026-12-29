@@ -577,9 +577,9 @@ def c163_ground(b):
 
 
 def c164_no_is_no(b):
-    """a worker that says itself that it failed brings no good exit; a report that calls itself partial is no PASS; who read the words of the owner does no work; an empty phrase is no mechanism; a failed open leaves nothing behind"""
+    """a worker that says itself that it failed brings no good exit; a checker that saw only a part says NONVERDICT, and that is no PASS; who read the words of the owner does no work; an empty phrase is no mechanism; a failed open leaves nothing behind"""
     p = P(b, 'c164'); p.plain = True; p.no('is not known to the app', 'open', 'R1', '--title', 'the trial'); assert not p.db.exists(); p.open(); p.task('T1'); p.agent('a1', 'Do task T1', done=True, says='FAIL: could not write it'); p.ok('start', 'T1', '--worker', 'a1'); p.file('T1.txt', 'half'); R = ('return', 'T1', '--result', 'made', '--check', 'read it', '--file', 'T1.txt', '--exit'); p.no('says itself that it did not work', *R, '0'); p.ok(*R, 'none')
-    p.no('Only a fresh helper', 'accept', 'T1', '--by', 'governor', '--reason', 'looks right'); p.agent('k1', 'check T1', done=True, says='PASS. Report state: interrupted-partial'); p.no('only partial', 'accept', 'T1', '--by', 'k1', '--reason', 'it is right'); p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'was cut off'); p.agent('k2', 'check T1', done=True, says='PASS. Report state: complete'); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'it is right'); p.ok('join', 'T1')
+    p.no('Only a fresh helper', 'accept', 'T1', '--by', 'governor', '--reason', 'looks right'); p.agent('k1', 'check T1', done=True, says='NONVERDICT. Report state: interrupted-partial'); p.no('NONVERDICT means that it could not judge', 'accept', 'T1', '--by', 'k1', '--reason', 'it is right'); p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'was cut off'); p.agent('k2', 'check T1', done=True, says='PASS. Report state: complete'); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'it is right'); p.ok('join', 'T1')
     p.task('T2'); p.task('T3'); p.owner('Leave out task T2 please'); D = ('replace', 'T2', '--reason', 'the owner wants it so', '--quote', 'Leave out task T2'); o = p.no('a fresh helper reads the words', *D).split('Its order:\n')[1]; p.agent('d1', o + '\nDo task T3', done=True); p.ok(*D, '--by', 'd1'); p.no('already served', 'start', 'T3', '--worker', 'd1'); p.no('says nothing that can be checked', 'andon', 'N1', '--task', 'T3', '--class', 'x1', '--detail', 'continue')
     q = P(b, 'c164b'); q.open(); q.task('T1'); q.task('T2'); q.agent('a1', 'Do task T1', done=True); q.ok('helper', 'a1', '--purpose', 'SIDE', '--reason', 'not needed'); assert 'was sent to do task T1' in str(sqlite3.connect(q.db).execute("select detail from items where source='helper a1'").fetchall()); q.agent('a2', 'Do task T2'); q.ok('start', 'T2', '--worker', 'a2'); assert '--because' in q.ok('lost', 'T2', '--reason', 'broke off')['next']
     q.compact(); q.hook('Stop'); q.agent('s1', 'audit-state for R1', done=True); assert 'JOINED=NO' in str(q.ok('helper', 's1', '--purpose', 'AUDIT_STATE', '--reason', 'left out a task'))
@@ -693,11 +693,34 @@ def c169_windows_hooks(b):
 
 
 def c173_cut_status(b):
-    """a status answer that the app cut off hides no open task: then the helper has to name every one. One whole answer beside it is enough"""
-    p = P(b, 'c170'); p.open(); p.task('T1'); [p.task(f'T{i}', '--needs', 'T1') for i in range(2, 5)]; p.compact(); s = p.raw('status').stdout; k = '"blocked": ['; cut = s[:s.index(k) + len(k)]
-    p.agent('s1', 'audit-state for R1', done=True, says='T1 is ready'); p.saw('s1', cut); assert 'T2, T3, T4' in p.no('only a part of what "status" says', 'resume', '--helper', 's1')
-    p.agent('s2', 'audit-state for R1', done=True, says='T1 is ready'); p.saw('s2', 'Output:\n' + s + '\ndone'); assert 'only a part' not in p.no('does not mention T2, T3, T4', 'resume', '--helper', 's2')
-    p.agent('s3', 'audit-state for R1', done=True, says='T1 is ready, T2, T3 and T4 wait for it'); p.saw('s3', cut); p.ok('resume', '--helper', 's3')
+    """the answer after a compaction names every open task: also one that the app cut off, one that came after the look, and one of a helper whose log nobody can read"""
+    p = P(b, 'c173'); p.open(); p.task('T1'); [p.task(f'T{i}', '--needs', 'T1') for i in range(2, 5)]; p.compact(); s = p.raw('status').stdout; k = '"blocked": ['; cut = s[:s.index(k) + len(k)]
+    p.agent('s1', 'audit-state for R1', done=True, says='T1 is ready'); p.saw('s1', cut); p.no('does not mention T2, T3, T4', 'resume', '--helper', 's1')
+    p.agent('s2', 'audit-state for R1', done=True, says='All in order'); p.saw('s2', '{"ready": [], "blocked": []}'); p.no('does not mention T1, T2, T3, T4', 'resume', '--helper', 's2')
+    p.agent('s3', 'audit-state for R1', done=True, says='T1 is ready, T2, T3 and T4 wait for it'); p.saw('s3', s); p.task('T5'); p.no('does not mention T5', 'resume', '--helper', 's3')
+    p.agent('s4', 'audit-state for R1', done=True, says='nothing is open'); p.no('does not mention T1', 'resume', '--helper', 's4')
+    p.agent('s5', 'audit-state for R1', done=True, says='T1 and T5 are ready, T2, T3 and T4 wait'); p.saw('s5', cut); p.ok('resume', '--helper', 's5')
+
+
+def c176_second_answer(b):
+    """a helper that said FAIL and is asked again cannot take it back: neither its PASS nor other words of it, nor the PASS of another helper. The FAIL still settles the attempt; a worker may go on after a FAIL of its own"""
+    for n, again in enumerate(('PASS, on second thought', 'all good now')):
+        p = P(b, f'c176{n}'); p.open(); p.task('T1'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True, says='FAIL: the file is wrong'); p.end('k1', again); assert p.raw('accept', 'T1', '--by', 'k1', '--reason', 'read').returncode
+        p.agent('k2', 'check T1', done=True); p.no('k1 said FAIL', 'accept', 'T1', '--by', 'k2', '--reason', 'read'); p.ok('reject', 'T1', '--by', 'k1', '--reason', 'the file is wrong')
+    q = P(b, 'c176r'); q.open(); [(q.task(x), q.finish(x, 'a' + x)) for x in ('T1', 'T2')]; q.review('r1', 'FAIL: a hole'); q.end('r1', 'PASS'); assert q.raw('round', 'AUDIT', '--by', 'r1').returncode or q.raw('close').returncode
+    w = P(b, 'c176w'); w.open(); w.task('T1'); w.agent('a1', 'Do task T1'); w.ok('start', 'T1', '--worker', 'a1'); w.end('a1', 'FAIL: tests red'); w.end('a1', 'done, tests green'); w.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', w.file('T1.txt')); w.agent('k1', 'check T1', done=True); w.ok('accept', 'T1', '--by', 'k1', '--reason', 'read'); w.ok('join', 'T1')
+
+
+def c177_check_ends(b):
+    """a check that names a text file is recorded at once: names inside texts are not followed, names inside scripts are, and nothing outside the project is looked up, also no computer on the network"""
+    import time; sys.path.insert(0, str(flow.HERE)); import run
+    d = b / 'c177'; d.mkdir(); [(d / f'n{i}.md').write_text(f'see n{i + 1}.md and run.sh', encoding='utf-8') for i in range(300)]
+    (d / 'run.sh').write_text('python inner.py\ncurl //no-such-host-c177/share/a.txt\ncat n7.md\n' + 'x' * 400_000, encoding='utf-8'); (d / 'inner.py').write_text('A = 1\n', encoding='utf-8')
+    t = time.time(); assert set(run.check_files(d, 'git diff n0.md')[0]) == {'n0.md'}; assert set(run.check_files(d, 'bash run.sh')[0]) == {'run.sh', 'inner.py', 'n7.md'}; assert time.time() - t < 10
+    seen, real = [], run.os.listdir
+    try: run.os.listdir = lambda x='.': (seen.append(str(x)), real(x))[1]; run.check_files(d, 'bash run.sh')
+    finally: run.os.listdir = real
+    assert seen and all(os.path.normcase(x).startswith(os.path.normcase(str(d.resolve()))) for x in seen), seen
 
 
 def c174_order_as_given(b):
