@@ -72,8 +72,16 @@ def c04_ready(b):
     f.write_text('other'); no('no accepted', *go(rounds=[ok]))
     # the real thing: what counts is the database, a copy written by hand is not believed
     m = tool(); real = e.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json'; f.write_bytes((e.cwd / row['path']).read_bytes()); no('no REVIEW', m, 'ready', real, f); e.review('v1', kind='REVIEW'); e.ok('round', 'REVIEW', '--by', 'v1'); yes(m, 'ready', real, f); good = real.read_text(encoding='utf-8')
-    st.write_text(good, encoding='utf-8'); cannot('no state.json', m, 'ready', st, f); real.write_text(good.replace('v1', 'v2'), encoding='utf-8'); cannot('not what the database says', m, 'ready', real, f); real.write_text('{}'); cannot('not what the database says', m, 'message', f, real)
+    st.write_text(good, encoding='utf-8'); cannot('no state.json', m, 'ready', st, f); real.write_text(good.replace('v1', 'v2'), encoding='utf-8'); cannot('not what the database says', m, 'ready', real, f); real.write_text('{}'); (b / 'msg').write_text('Fix\n\nEvidence anchor: claim:C1\n'); cannot('not what the database says', m, 'message', b / 'msg', real)
     e.ok('export'); yes(m, 'ready', real, f); e.db.write_bytes(b'nonsense' * 500); cannot('cannot be read', m, 'ready', real, f)
+
+
+def c10_whole_tree(b):
+    """the census of changes is about the whole project, also when it is asked from a folder inside it"""
+    import runpy; root = pathlib.Path(__file__).resolve().parents[2]; bash = runpy.run_path(str(root / 'scripts/run-tests.py'))['bash'](); sh = lambda w, *a: subprocess.run(a, cwd=w, check=True, capture_output=True, text=True).stdout
+    g = lambda *a: sh(b, 'git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a); g('init', '-q'); g('commit', '-q', '--allow-empty', '-m', 'x'); one = g('rev-parse', 'HEAD').strip(); (b / 'part').mkdir(); (b / 'out.txt').write_text('OUT\n'); (b / 'part/in.txt').write_text('IN\n')
+    for w in (b, b / 'part'):
+        for c, want in (('changed-files', ['out.txt', 'part/in.txt']), ('added-lines', ['OUT', 'IN'])): got = sh(w, bash, (root / 'skills/implementaudit/scripts/repo-state.sh').as_posix(), c, one).split(); assert got == want, (w.name, c, got)
 
 
 def c05_message(b):

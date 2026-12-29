@@ -80,8 +80,12 @@ census_baseline() {
   return 1
 }
 
-cmd_changed_files() {
+# Git lists new files only below the folder it is called in. The census is about the whole tree, so it starts at the top.
+at_top() { local top; top="$(git rev-parse --show-toplevel)" && cd -- "$top"; }
+
+cmd_changed_files() (
   local baseline="$1" paths excluded=0 file
+  at_top || return $?
   census_baseline changed-files "$baseline" || return $?
   paths="$(
     {
@@ -104,10 +108,11 @@ cmd_changed_files() {
     esac
   done <<< "$paths"
   note_excluded "$excluded"
-}
+)
 
 cmd_added_lines() (
   local baseline="$1"
+  at_top || return $?
   census_baseline added-lines "$baseline" || return $?
   local scratch physical here excluded=0 file code
   local committed_paths=() index_paths=()
