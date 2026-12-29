@@ -755,6 +755,13 @@ def c183_model_name(b):
     say('a1', 'small-10'); p.agent('a1', 'Do task T1: write the file'); p.ok('start', 'T1', '--worker', 'a1', '--model', 'small-1'); p.end('a1'); p.ok('return', 'T1', '--result', 'written', '--check', 'test -f README', '--file', p.file('T1.txt')); p.agent('k1', 'check T1', done=True); p.no('was to be done by small-1', 'accept', 'T1', '--by', 'k1', '--reason', 'read')
 
 
+def c184_lost_abroad(b):
+    """a helper that another run gave up as lost and that still runs keeps its file, also against this run; its end in the app's log lets it go"""
+    p = P(b, 'c184'); p.open(); p.task('T1', '--writes', 'one.txt'); p.agent('a1', 'Do task T1: write the file'); p.ok('start', 'T1', '--worker', 'a1'); p.ok('lost', 'T1', '--reason', 'no sign of it')
+    q = P(b, 'c184', 'S2'); q.ok('open', 'R2', '--title', 'another', '--log', str(q.log)); q.task('T1', '--writes', 'one.txt'); q.task('T2', '--writes', 'two.txt'); q.agent('b1', 'Do task T1: write the file'); q.agent('b2', 'Do task T2: write the file'); q.ok('start', 'T2', '--worker', 'b2')
+    q.no('of the other open run R1', 'start', 'T1', '--worker', 'b1'); p.end('a1'); q.ok('start', 'T1', '--worker', 'b1')
+
+
 def c182_state_of_nobody(b):
     """a handover mark opens only the run that it belongs to: a mistyped run name does not begin an empty run beside the real one, and leaves nothing behind"""
     p = P(b, 'c182'); p.open(); p.task('T1')

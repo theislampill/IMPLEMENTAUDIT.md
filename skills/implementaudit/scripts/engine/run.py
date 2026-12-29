@@ -432,7 +432,13 @@ class Run:
 
     def foreign(self):
         """What other unfinished runs of this project have in hand: run, task, path."""
-        return self.s.all("select w.run,w.task,w.path from writes w join attempts a on a.run=w.run and a.task=w.task join runs r on r.id=w.run where w.run<>? and r.status<>'CLOSED' and a.status in('RUNNING','RETURNED','ACCEPTED')", self.id)
+        out, logs = [], {}
+        for x in self.s.all("select w.run,w.task,w.path,a.status,a.worker,s.log from writes w join attempts a on a.run=w.run and a.task=w.task join runs r on r.id=w.run join sessions s on s.session=r.session where w.run<>? and r.status<>'CLOSED' and a.status in('RUNNING','RETURNED','ACCEPTED','LOST')", self.id):
+            if x['status'] == 'LOST':  # given up there, and it may still be writing: the log of that run knows, as in writers()
+                if x['log'] not in logs: logs[x['log']] = hostlog.read(x['log'])
+                if x['worker'] not in logs[x['log']]['agents'] or x['worker'] in logs[x['log']]['finished']: continue
+            out.append(x)
+        return out
 
     def abroad(self, t):
         """The same file in the hands of another unfinished run of this project. Only that run can let it go."""
