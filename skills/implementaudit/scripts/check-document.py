@@ -358,8 +358,21 @@ def absent(row, bad):
         if len({clean(m[i]).strip().casefold() for m in proof}) < len(proof): bad(f'blocker {name}: the {what} are the same, that is one look and not two')
 
 
+def cited(d, bad):
+    """A saved log that a row cites as complete is opened: it has to be there and not cut off."""
+    for row in d.lines:
+        if not re.search(r'\bcoverage:\s*full\b', row, re.I): continue
+        for name, f in re.findall(r'\b(capture|evidence):\s*(`[^`]+`|[^;|]+)', row, re.I):
+            f = f.strip().strip('`'); p = pathlib.Path(d.path or '.').parent / f
+            try: there = '://' not in f and p.is_file(); cut = there and re.search(rb'warning:\s*truncated output', p.read_bytes(), re.I)
+            except (OSError, ValueError): there = cut = False
+            if name.casefold() == 'capture' and not there: bad(f'`capture:` names no file that is there: {f}')
+            if cut: bad(f'`coverage: full`, but {f} says itself that it was cut off')
+
+
 def report(d, bad):
     """The first line below "## Verdict" that says something is the verdict."""
+    cited(d, bad)
     for x in d.lines:
         x = re.sub(r'[*`]|(?<![A-Za-z0-9])_|_(?![A-Za-z0-9])', '', re.sub(r'^[\s|]*(?:(?:[-*+]|\d+[.)])\s+)?', '', TAG.sub('', clean(x))))  # bold names are the same names
         if re.match('blocker:', x, re.I): absent(x, bad)

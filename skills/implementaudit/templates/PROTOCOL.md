@@ -59,7 +59,8 @@ task; tasks that do not depend on each other may run side by side.
 
 1. **Ask the record.** `status` says that the task is ready. If the phase spec and
    the record disagree, the record counts and the difference is a finding.
-2. **Read the phase spec** in full. A missing file or missing marker is an Andon.
+2. **Read the phase spec** in full, if the phase has one. A file that the plan names
+   and that is missing, or a missing marker, is an Andon.
 3. **Validate it**: `check-document.py phase <file>`. Do not execute a refused spec.
 4. **Print `IMPLEMENTAUDIT_PHASE_START`** and `start` the task.
 5. **Smoke A.** Run or inspect the state before. Record command, result, evidence
@@ -349,7 +350,9 @@ After the last phase, in rounds until terminal closure or an audited handoff.
 6. **`AUDIT_GAPS`** when something is missing: each gap, blocking or not, and the
    fix. Each blocking gap becomes a task; then back to `AUDIT_START`.
 7. **A fresh reviewer** looks at exactly this version (`round AUDIT`), then
-   `close`. It refuses while anything is open, owed, running or changed.
+   `close`. It refuses while anything is open, owed, running or changed. Only where one
+   task was all there ever was (no claim, outside effect or deferred item either) is
+   its check by a fresh helper that look.
 
 ### What stays open
 

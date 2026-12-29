@@ -104,7 +104,7 @@ def c51_differ(b):
     say(p, 'CHILD_TASK=T1 STATUS=RETURNED ACCEPTED=YES JOINED=YES', old); assert '≠ T1: block says JOINED, store says RETURNED' in look(p)[1]
     say(p, 'CHILD_TASK=T2 STATUS=OPEN', old); say(p, 'CHILD_TASK=T2 STATUS=RETURNED ACCEPTED=YES', old); assert '≠ T2: block says ACCEPTED, store says no attempt' in look(p)[1]
     p.finish('T3', 'a3'); say(p, 'CHILD_TASK=T3 STATUS=OPEN', old); say(p, 'CHILD_TASK=T3 STATUS=BLOCKED RESULT=BLOCKED', old); th, t = look(p); assert '≠ T3: block says BLOCKED, store says JOINED' in t, t; assert '3 differ' in o.ANSI.sub('', th.store.line(time.time()))
-    p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.ok('join', 'T1'); assert 'T1: block' not in look(p)[1]; p.task('T4'); say(p, 'CHILD_TASK=T4 STATUS=OPEN', time.time() + 30); assert '? T4: block says OPEN, not in the store yet' in look(p)[1]
+    p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.ok('join', 'T1'); assert 'T1: block' not in look(p)[1]; p.task('T4'); say(p, 'CHILD_TASK=T4 STATUS=RUNNING ATTEMPT=1', time.time() + 30); assert '? T4: block says OPEN, not in the store yet' in look(p)[1]
 
 
 def c52_damage(b):
@@ -135,9 +135,9 @@ def c54_audit(b):
 
 
 def c56_replaced(b):
-    """S03: a task that was replaced before anyone began it is no contradiction to its old block; one that is open and never begun is"""
-    p = make(b, 9); p.open(); p.task('T1'); p.task('T2'); p.task('T9'); old = time.time() - 60; say(p, 'CHILD_TASK=T1 STATUS=OPEN', old); say(p, 'CHILD_TASK=T9 STATUS=OPEN', old); p.ok('andon', 'N1', '--task', 'T1', '--class', 'plan', '--detail', 'the wrong task'); p.agent('k1', 'check T1: is it covered by T2', done=True); p.ok('replace', 'T1', '--into', 'T2', '--by', 'k1', '--reason', 'T2 does it all'); t = look(p)[1]
-    assert 'T1: block' not in t and 'T9: block says OPEN, store says no attempt' in t, t
+    """S03: a task that was replaced before anyone began it is no contradiction to its old block; so is one that was only admitted; one that its block calls running and nobody began is"""
+    p = make(b, 9); p.open(); p.task('T1'); p.task('T2'); p.task('T9'); old = time.time() - 60; say(p, 'CHILD_TASK=T1 STATUS=OPEN', old); say(p, 'CHILD_TASK=T9 STATUS=OPEN', old); say(p, 'CHILD_TASK=T8 STATUS=OPEN', old); p.task('T8'); say(p, 'CHILD_TASK=T9 STATUS=RUNNING ATTEMPT=1 WORKER_TASK=a9', old); p.ok('andon', 'N1', '--task', 'T1', '--class', 'plan', '--detail', 'the wrong task'); p.agent('k1', 'check T1: is it covered by T2', done=True); p.ok('replace', 'T1', '--into', 'T2', '--by', 'k1', '--reason', 'T2 does it all'); t = look(p)[1]
+    assert 'T1: block' not in t and 'T8: block' not in t and 'T9: block says OPEN, store says no attempt' in t, t
 
 
 def c55_shape(b):

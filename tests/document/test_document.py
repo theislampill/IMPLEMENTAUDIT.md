@@ -183,4 +183,11 @@ def own(f):
     return g
 
 
+def c40_cited(b):
+    """a closing report that cites a saved log as complete is refused when the log is missing or says that it was cut off; other evidence may be plain words"""
+    b.mkdir(parents=True, exist_ok=True); (b / 'ok.txt').write_text('all 7 pass'); (b / 'cut.txt').write_text('1\nWarning: truncated output (original 9)\n'); page = lambda row: f'# Final report\n\n## Verdict\n\nProven.\n\n## Evidence\n\n| claim: all pass; {row} |\n'; at = b / 'report.md'
+    for row in ('coverage: full; capture: ok.txt', 'coverage: full; capture: `ok.txt`', 'coverage: full; evidence: seen by hand', 'coverage: partial; range: 1-9; omission: the rest; capture: cut.txt'): yes(page(row), 'report', at)
+    no('cut off', page('coverage: full; capture: cut.txt'), 'report', at); no('cut off', page('coverage: full; evidence: cut.txt'), 'report', at); no('no file that is there', page('coverage: full; capture: gone.txt'), 'report', at)
+
+
 if __name__ == '__main__': flow.main({k: own(v) for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

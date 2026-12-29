@@ -66,14 +66,16 @@ filled. The reviewer acts as cold reader and weak executor and returns
 findings plus one overall disposition: PASS / GAP-REVISE / BLOCKED /
 OWNER DECISION. Where the host cannot run subagents, the fallback is a
 bounded serial fresh-context pass with the same exclusion of authoring
-context. Like every child agent, the cold reviewer is non-authoritative:
+context; it closes no round, that waits for the owner's leave to start a helper. Like every child agent, the cold reviewer is non-authoritative:
 the disposition gates readiness, while mutation and closure stay with the
 main governed run.
 
 In a governed run this is `round PLAN` for a plan and `round REVIEW` for a
-part (`references/engine.md`). `status` gives the exact order for the reviewer
+part (`references/engine.md`). `plan`, or `round REVIEW --by governor`, gives the
+exact order for the reviewer, who works by `audit-assess`,
 and the engine reads the answer from the app's own log: PASS lets work start,
-GAP-REVISE and BLOCKED are FAIL, OWNER DECISION is an `item --kind DECISION`.
+GAP-REVISE and BLOCKED are FAIL, OWNER DECISION is a `wait --kind QUESTION` if it holds one task, otherwise an
+`item --kind DECISION`.
 Self-critique by the author is useful evidence; it is not this gate. Written
 reviews use `templates/child-agent-report.md` and end with `Report state: FINAL`.
 

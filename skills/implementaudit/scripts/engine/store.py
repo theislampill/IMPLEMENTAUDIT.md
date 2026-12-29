@@ -23,7 +23,7 @@ create table sessions(session text primary key, host text not null check(host in
 create table helpers(run text not null references runs(id), id text not null, purpose text not null check(purpose in('CHECK','AUDIT_STATE','AUDIT_ASSESS','AUDIT_IMPLEMENT','AUDIT_ANDON','SIDE')), reason text not null, task text not null, andon text not null, primary key(run,id)) strict;
 create table tasks(run text not null references runs(id), id text not null, title text not null, required integer not null check(required in(0,1)),
   target text not null, checker text not null, consumer text not null, capacity text not null,
-  status text not null {tasks}, reason text not null, parent text, goal text not null, minutes integer not null, budget integer not null check(budget>0), mark integer not null, mark_in text not null,
+  status text not null {tasks}, reason text not null, parent text, goal text not null, minutes integer not null, budget integer not null check(budget>=0), mark integer not null, mark_in text not null,
   primary key(run,id), foreign key(run,parent) references tasks(run,id)) strict;
 create table writes(run text not null, task text not null, path text not null, primary key(run,task,path), foreign key(run,task) references tasks(run,id)) strict;
 create table criteria(run text not null, task text not null, id text not null, detail text not null, primary key(run,task,id), foreign key(run,task) references tasks(run,id)) strict;
@@ -44,14 +44,14 @@ create table rounds(run text not null references runs(id), kind text not null ch
   primary key(run,kind,no), check(max=0 or no<=max)) strict;
 create table jobs(run text not null references runs(id), id text not null, task text not null, intent text not null, stop text not null, look integer not null, until text not null, rehearsal text not null,
   status text not null {jobs}, looked text not null, outcome text not null, primary key(run,id), foreign key(run,task) references tasks(run,id)) strict;
-create table handoffs(run text not null references runs(id), no integer not null, session text not null, state text not null, reason text not null, branch text not null, head text not null, dirty text not null, primary key(run,no)) strict;
+create table handoffs(run text not null references runs(id), no integer not null, session text not null, state text not null, reason text not null, quote text not null, branch text not null, head text not null, dirty text not null, primary key(run,no)) strict;
 create table waits(run text not null references runs(id), id text not null, kind text not null check(kind in('QUESTION','OUTSIDE','BLOCKER')), detail text not null, task text not null, probe text not null,
   status text not null {waits}, primary key(run,id), foreign key(run,task) references tasks(run,id), check(kind='QUESTION' or probe<>'')) strict;
 create table andon(run text not null, id text not null, task text not null, class text not null, detail text not null, status text not null {andon}, outcome text not null,
   primary key(run,id), foreign key(run,task) references tasks(run,id)) strict;
 create table compactions(run text not null references runs(id), session text not null, mark text not null, found_by text not null check(found_by in('SessionStart','Stop','open')),
   status text not null {compactions}, helper text not null, summary text not null, bytes_read integer not null, bytes_returned integer not null, primary key(session,mark)) strict;
-create table grants(run text not null references runs(id), id text not null, action text not null check(action in('commit','push','merge','tag','publish','delete')),
+create table grants(run text not null references runs(id), id text not null, action text not null check(action in('commit','push','merge','tag','publish','delete','change')),
   target text not null, allowed integer not null check(allowed in(0,1)), until text not null, place text not null, quote text not null, reader text not null, line integer not null, session text not null, revoked text not null, revoked_line integer not null, revoked_in text not null, limits text not null, primary key(run,id)) strict;
 create table effects(run text not null, id text not null, grant_id text not null, action text not null, target text not null, before text not null, after text not null, status text not null {effects}, witness text not null, given text not null, undo text not null, undoes text not null, reader text not null, line integer not null, session text not null,
   primary key(run,id), foreign key(run,grant_id) references grants(run,id), check(status not in('DONE','FAILED') or (after<>'' and witness<>''))) strict;
@@ -67,6 +67,12 @@ def is_link(p):
     try: i = os.lstat(p)
     except OSError: return False
     return stat.S_ISLNK(i.st_mode) or bool(getattr(i, 'st_file_attributes', 0) & 0x400)
+
+
+def there(p, kind='exists'):
+    """Whether it is there and may be looked at. A locked folder counts as not there."""
+    try: return getattr(p, kind)()
+    except OSError: return False
 
 
 def root_of(cwd):
@@ -96,24 +102,27 @@ def unseen(folder, *lines):
 
 def board(root):
     """One line if this project has a message board. It is never opened here: what stands on it decides nothing."""
-    return 'This project has a message board: scripts/board.py --help. Look there before you choose the next goal and before you close, never as a checker or reviewer.' if (root / '.IMPLEMENTAUDIT' / 'board.db').is_file() else ''
+    return 'This project has a message board: scripts/board.py --help. Look there before you choose the next goal and before you close, never as a checker or reviewer.' if there(root / '.IMPLEMENTAUDIT' / 'board.db', 'is_file') else ''
 
 
 def older(cwd):
     """One line about runs of version 0.4.0 or before, or ''. They are only looked at: their files have no common form, so none is counted, judged or changed here."""
     names = {}
     for top in {root_of(cwd), pathlib.Path(cwd).resolve()}:
-        d = top / '.IMPLEMENTAUDIT' / 'runs'
-        try:
-            for x in () if is_link(d) or not d.is_dir() else d.iterdir():
-                f = [x / n for n in ('STATE.md', 'ROADMAP.md') if (x / n).is_file()]
+        d = top / '.IMPLEMENTAUDIT' / 'runs'; all_ = [d.parent]  # the folder itself: before 0.4.0 one run lay there without a folder of its own
+        try: all_ += () if is_link(d) or is_link(d.parent) or not d.is_dir() else d.iterdir()
+        except OSError: pass
+        for x in all_:
+            try:  # one locked folder hides no other run
+                f = [x / n for n in ('STATE.md', 'ROADMAP.md') if (x / n).is_file() and not is_link(x / n)]
                 if not f or is_link(x) or (x / 'state.json').exists(): continue
                 with f[0].open(encoding='utf-8', errors='replace') as h: head = h.read(20000)
-                if not re.search(r'(?mi)^\|\s*status\s*\|\s*`?done`?\s*\|', head): names[x.name] = max(p.stat().st_mtime for p in f)
-        except OSError: continue
+                head = re.split(r'(?m)^##\s', re.sub(r'(?s)<!--.*?(-->|\Z)|^ {0,3}(```|~~~).*?(^ {0,3}\2|\Z)', '', head, flags=re.M)); head = ''.join(head[:2])  # its own status stands in the first table, later ones are about something else
+                if not re.search(r'(?mi)^\|\s*status\s*\|\s*`?done`?\s*\|', head): names['(the folder .IMPLEMENTAUDIT itself)' if x == d.parent else x.name] = max(p.stat().st_mtime for p in f)
+            except OSError: continue
     if not names: return ''
     last = sorted(names, key=names.get, reverse=True); shown = ', '.join(json.dumps(n, ensure_ascii=False)[:80] for n in last[:3])
-    return f'{len(names)} run(s) of an older version lie in .IMPLEMENTAUDIT/runs and are not marked as done, the newest: {shown}. They stay as they are. To go on with one: open a new run, name the old one in its title, have its finished parts looked at afresh and make its open ones tasks.'
+    return f'{len(names)} run(s) of an older version lie in .IMPLEMENTAUDIT and are not marked as done, the newest: {shown}. They stay as they are. To go on with one: open a new run, name the old one in its title, have its finished parts looked at afresh and make its open ones tasks.'
 
 
 def data_dir():
@@ -128,13 +137,13 @@ def place(cwd):
     """The one function that decides where the file lives."""
     root = root_of(cwd)
     far = _far(root); near = root / '.IMPLEMENTAUDIT' / 'copy' / 'run.db'  # near: only for a host that locks the home folder
-    copy = near if near.is_file() and not is_link(near) and not is_link(near.parent) and _steps(near) > _steps(far) else far  # the one with more steps, whatever the clock says
+    copy = near if there(near, 'is_file') and not is_link(near) and not is_link(near.parent) and _steps(near) > _steps(far) else far  # the one with more steps, whatever the clock says
     return root, root / '.IMPLEMENTAUDIT' / 'run.db', copy
 
 
 def _steps(path):
     """How many steps a copy holds, -1 if it cannot be read."""
-    if not path.is_file(): return -1
+    if not there(path, 'is_file'): return -1
     try:
         con = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)
         try: return con.execute('select count(*) from events').fetchone()[0]
@@ -167,8 +176,8 @@ class Store:
         self.root, self.path, self.copy = place(cwd); self.con = None
         for p in (self.path.parent, self.path):
             if is_link(p): raise Broken(f'{p} is a link. The database must be a real file inside the project')
-        gone = not self.path.exists()
-        if (gone or not self.path.stat().st_size) and self.copy.exists(): raise Broken(f'the database {self.path} is {"gone" if gone else "empty"}, a copy exists. Repair: run.py restore')
+        gone = not there(self.path)
+        if (gone or not self.path.stat().st_size) and there(self.copy): raise Broken(f'the database {self.path} is {"gone" if gone else "empty"}, a copy exists. Repair: run.py restore')
         if gone:
             if not create: raise FileNotFoundError(self.path)
             self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -284,7 +293,7 @@ def note(kind, session, value=None):
     name = pathlib.Path(kind, hashlib.sha256(session.encode()).hexdigest()[:24] + '.json'); near = root_of(BASE or os.getcwd()) / '.IMPLEMENTAUDIT'
     at = [data_dir() / name, *([near / 'copy' / name] if near.is_dir() and not is_link(near) and not is_link(near / 'copy') else [])]
     if value is None:
-        for p in sorted((p for p in at if p.is_file()), key=lambda p: -p.stat().st_mtime_ns):
+        for p in sorted((p for p in at if there(p, 'is_file')), key=lambda p: -p.stat().st_mtime_ns):
             try: return json.loads(p.read_text(encoding='utf-8'))
             except (OSError, ValueError): pass
         return None
@@ -305,12 +314,12 @@ def owner_of(path):
 
 def restore(cwd):
     """Checks everything first and only then moves the damaged file aside."""
-    root, path, copy = place(cwd); near = path.parent / 'copy' / 'run.db'; far = _far(root); copies = [copy, *(p for p in (far, near) if p != copy and p.is_file())]
+    root, path, copy = place(cwd); near = path.parent / 'copy' / 'run.db'; far = _far(root); copies = [copy, *(p for p in (far, near) if p != copy and there(p, 'is_file'))]
     for p in (path.parent, path, *(x for c in copies for x in (c.parent, c))):
         if is_link(p): raise Broken(f'{p} is a link. Nothing was changed')
-    if not copy.exists(): raise Refused('there is no copy to restore')
+    if not there(copy): raise Refused('there is no copy to restore')
     for f in (path, *copies):
-        if f.exists() and owner_of(f) not in (None, SYSTEM): raise Broken(f'{f} belongs to {owner_of(f)}, this is {SYSTEM}. Nothing was changed')
+        if there(f) and owner_of(f) not in (None, SYSTEM): raise Broken(f'{f} belongs to {owner_of(f)}, this is {SYSTEM}. Nothing was changed')
     if path.exists():
         try:
             s = Store(cwd)

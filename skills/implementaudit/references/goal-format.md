@@ -143,7 +143,7 @@ IMPLEMENTAUDIT_PHASE_START, IMPLEMENTAUDIT_PHASE_VERIFY with acceptance criteria
 Smoke B, evidence type, complete repo-state comparison and remaining risk, then
 AGENTS_UPDATE_DECISION, optional CONTINUITY_DECISION and IMPLEMENTAUDIT_PHASE_DONE.
 
-If a criterion fails twice, or something is odd, open an andon and let a fresh
+If a criterion fails, or something is odd, open an andon and let a fresh
 helper look for the cause. Go on with everything that does not depend on it.
 Do not print IMPLEMENTAUDIT_RUN_COMPLETE after ANDON_HANDOFF.
 

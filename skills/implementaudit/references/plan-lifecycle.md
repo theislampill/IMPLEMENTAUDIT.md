@@ -172,7 +172,8 @@ self-critique is the author reviewing its own plan. Independent cold review
 is a separate `ydqyq-audit-action` by a reviewer that does not reuse the
 authoring action's working context: prefer a separate child agent (a
 fresh-context reviewer subagent) where the host supports it; otherwise run a
-bounded serial fresh-context pass. Whenever the lifecycle produces a handoff
+bounded serial fresh-context pass. In a run that pass is only useful evidence:
+the round stays open, and the owner is asked for one helper. Whenever the lifecycle produces a handoff
 or executor-ready phase artifact, independent cold review runs before
 preflight, dispatch, or handoff and records an overall disposition in the
 audit object:
@@ -188,11 +189,13 @@ without a recorded disposition. A cold review performed by the authoring
 action without separation does not satisfy the gate. The gate binds to
 executor-facing artifacts and materially risky phase plans, not to every
 trivial direct-governance edit, and it never requires a "review" keyword.
-In a run the review of the plan is `round PLAN --by <agent id>`. `status` gives
-the order for the fresh reviewer and the exact version. The first word of the
+In a run the review of the plan is `round PLAN --by <agent id>`. `plan` gives
+the order for the fresh reviewer, who works by `audit-assess`, and the exact
+version. It covers the tasks and the written plan (`THINKING.md`, `phases/`). The first word of the
 answer is PASS, FAIL or NONVERDICT. For GAP-REVISE and BLOCKED it is FAIL, with
 that word after it: nothing new starts until the plan changed and passed.
-OWNER DECISION is a `wait --kind QUESTION`. NONVERDICT leaves the gate open.
+OWNER DECISION is a `wait --kind QUESTION` if it holds one task, otherwise an
+`item --kind DECISION`. NONVERDICT leaves the gate open.
 Who the reviewer was, which model really ran and whether it was fresh comes from
 the app's log, not from what the report says of itself; a review by another model
 than the one asked for does not count.
@@ -533,7 +536,7 @@ Phases with 3+ independent units declare `unit_independence` and
 When the work is governed, `open` a run and admit each part as a `task`
 (`references/engine.md`). Write phase specs only where the task needs more than
 its one line, from `templates/phase-goal.txt`, under
-`.IMPLEMENTAUDIT/runs/<task-slug>-<id>/phases/`, and check them with
+`.IMPLEMENTAUDIT/runs/<run>/phases/`, and check them with
 `check-document.py phase <file>`. A refused task or file is not dispatchable.
 
 When safe containment with unresolved causality is available, contain first,

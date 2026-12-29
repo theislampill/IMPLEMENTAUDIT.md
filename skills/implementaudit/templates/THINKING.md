@@ -1,6 +1,6 @@
 # IMPLEMENTAUDIT Thinking
 
-Runtime copy target: `.IMPLEMENTAUDIT/runs/<task-slug>-<id>/THINKING.md`
+Runtime copy target: `.IMPLEMENTAUDIT/runs/<run>/THINKING.md`
 
 This file is reviewable planning evidence for goal synthesis or phased audit
 closure. Keep it concise. Do not use it for private chain-of-thought, raw logs,

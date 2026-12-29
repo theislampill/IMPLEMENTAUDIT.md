@@ -1,6 +1,6 @@
 """Obeya: watch IMPLEMENTAUDIT tasks flip through their steps. Reads only the logs of threads you open, uses no AI.
 
-  python -I -X utf8 obeya.py [LINK] [--once] [--all] [--plain] [--no-recent] [--seconds 1.3]
+  python -I -B -X utf8 obeya.py [LINK] [--once] [--tasks] [--store] [--board] [--all] [--plain] [--no-recent] [--seconds 1.3]
 Starts empty. Paste a Codex thread link or a Claude Code session ID into the window: it says whether that thread is active and shows its tasks.
 Threads you opened stay in a recent list until they have been silent for 24 hours. Open one window per thread to watch several.
 Key 4 shows the run store of the thread: tasks, attempts, waits, Andons and where the blocks and the store differ.
@@ -1150,6 +1150,8 @@ class Store:
             got = k.now
             says = 'JOINED' if got.get('JOINED') == 'YES' else 'ACCEPTED' if got.get('ACCEPTED') == 'YES' else (broke(got) or '').upper() or ('RETURNED' if got.get('STATUS') == 'RETURNED' else 'RUNNING')
             if here in ('OUTDATED', 'REPLACED') and says != 'JOINED':
+                continue
+            if here == 'no attempt' and says == 'RUNNING' and not {'ATTEMPT', 'WORKER_TASK'} & set(got) and got.get('STATUS') == 'OPEN':  # admitted, not begun: both say the same
                 continue
             if says == here or RANK.get(says, 0) and RANK.get(says, 0) < RANK.get(here, 0):
                 continue

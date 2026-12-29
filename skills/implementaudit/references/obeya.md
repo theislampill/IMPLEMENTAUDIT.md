@@ -8,7 +8,7 @@ It is a viewer, not an authority. It cannot start, stop, approve or change anyth
 
 In a terminal of your own:
 
-    python -I -S -B obeya.py [LINK] [--once] [--tasks] [--store] [--board] [--all] [--plain] [--no-recent]
+    python -I -B -X utf8 obeya.py [LINK] [--once] [--tasks] [--store] [--board] [--all] [--plain] [--no-recent] [--seconds 1.3]
 
 Then paste one of these:
 

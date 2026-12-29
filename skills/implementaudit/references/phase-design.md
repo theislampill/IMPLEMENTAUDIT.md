@@ -32,8 +32,8 @@ executable specs.
   fixture/checker or justified non-mechanical boundary, and final-audit check.
 - Stage 4 derives the phase count from dependencies, risk, and evidence shape;
   do not merge unrelated work to fit an artificial count.
-- Stage 5 writes one file per phase, `phases/phase-N.md`, and a roadmap only if a
-  reader needs one. Each phase, or each part of it that can be checked by itself,
+- Stage 5 writes `phases/phase-N.md` for each phase that needs more than its task
+  lines, and a roadmap only if a reader needs one. Each phase, or each part of it that can be checked by itself,
   becomes a task of the run (`references/engine.md`). Order, state, attempts and
   results stand in the record only; a phase file says what is to be done and
   how it is judged. Check it with `check-document.py phase <file>`.

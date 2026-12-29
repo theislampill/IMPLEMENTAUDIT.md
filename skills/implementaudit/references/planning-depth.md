@@ -111,7 +111,7 @@ reconstructibility from deeper structure, stay direct.
 
 Selection is recorded, both ways. Write an action-selection record into the
 audit object: the `## Action selection` section of `THINKING.md` when the run has
-one, an `item --kind DECISION` when it has not, a transcript row without a run. The record
+one, otherwise an `item --kind RESIDUAL` that the finished plan task settles. The record
 names:
 
 - input shape and intended executor;
@@ -490,8 +490,8 @@ dependencies, status, decisions and findings. Beside it stand only the files tha
 a reader needs:
 
 ```text
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/THINKING.md         the reasons, if they are longer than an item
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/phases/phase-N.md   what an executor needs beyond the task line
+.IMPLEMENTAUDIT/runs/<run>/THINKING.md         the reasons, if they are longer than an item
+.IMPLEMENTAUDIT/runs/<run>/phases/phase-N.md   what an executor needs beyond the task line
 ```
 
 Separate runs keep planning files apart; use separate git worktrees for true

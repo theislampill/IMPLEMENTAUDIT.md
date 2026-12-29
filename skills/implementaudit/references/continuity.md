@@ -17,7 +17,7 @@ STANDING_CONSTRAINT_ROLE=DO_NOT_PROMOTE_WITHOUT_LIVE_STATE
 4. When the helper has returned, read its answer, compare it with `status` and record it: `resume --helper <agent id>`. Correct with `item`, `reopen` or `reject` what does not fit.
 5. Your first substantive message says what the run is, what is running, ready and blocked, and every difference you found.
 
-Every boundary needs its own audit-state. One that began before a later boundary does not cover it, not even with the same state and the same words. One that began after the last boundary covers those before it too. A start, a failed return, an equal text or a later right answer is no audit-state. Stop, `handoff` and `close` wait until it is joined. If it cannot be done, say so visibly; do not call the run finished.
+Every boundary has to be covered by an audit-state that began after it. One that began before a later boundary does not cover that one, not even with the same state and the same words. One that began after the last boundary covers all before it, also those that a former session still owed. A gap that you noticed yourself gets the same helper, recorded with `helper <agent id> --purpose AUDIT_STATE --reason ..`. A start, a failed return, an equal text or a later right answer is no audit-state. Stop, `handoff` and `close` wait until it is joined. If it cannot be done, say so visibly; do not call the run finished.
 
 `audit-state` is cognition. It grants no permission, closes nothing and makes no state current. The record does that.
 
@@ -42,4 +42,4 @@ Prefer what the app logged over what a helper says of itself. If they differ, cl
 ## Where it lives
 The record is local to the project and one writer at a time appends to it. `.IMPLEMENTAUDIT/host-notes.md` is local context, not authority; rules for everybody go through `AGENTS_UPDATE_DECISION`. The hooks read only the log of their own session that the app names, on this computer, and send nothing anywhere.
 
-A run of version 0.4.0 or older (files `STATE.md` and `ROADMAP.md`, refs under `refs/implementaudit/`) is history. Leave it as it is. Read it as evidence, and carry what is still open into a new run that names the old one in its title. Finished parts get a fresh look at their evidence before they are recorded as done; open ones become tasks. The start of a session, `status` and `open` name such runs as long as this version has no record of its own here.
+A run of version 0.4.0 or older (files `STATE.md` and `ROADMAP.md`, in a folder of their own or right in `.IMPLEMENTAUDIT`, refs under `refs/implementaudit/`) is history. Leave it as it is. Read it as evidence, and carry what is still open into a new run that names the old one in its title. Finished parts get a fresh look at their evidence before they are recorded as done; open ones become tasks. The start of a session, `status` and `open` name such runs as long as this version has no record of its own here.

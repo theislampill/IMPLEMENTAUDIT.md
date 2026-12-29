@@ -464,6 +464,71 @@ def c134_no_power(b):
     (p.cwd / '.IMPLEMENTAUDIT/board.db').write_bytes(b'broken'); assert p.ok('status')['ready'] == quiet['ready']
 
 
+
+def c154_last_look(b):
+    """the check of a single task by a fresh helper is the last look only when that task was all there ever was: a claim, a replaced task or something put off needs a review of the whole. A PASS from before a FAIL does not outlive it"""
+    def one(n): p = P(b, 'c154' + n); p.open(); p.task('T1'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k1', '--reason', 'it passed'); p.ok('join', 'T1'); return p
+    one('a').ok('close'); p = one('b'); p.ok('claim', 'C1', '--detail', 'all read'); p.ok('claim-close', 'C1', '--status', 'VERIFIED', '--task', 'T1', '--seen', '3', '--total', '3'); p.no('last independent review', 'close'); p.shut()
+    p = one('c'); p.ok('item', 'I1', '--kind', 'RESIDUAL', '--detail', 'the rest', '--source', 'T1'); p.ok('item-close', 'I1', '--status', 'DEFERRED', '--outcome', 'done after the release', '--owner', 'the owner', '--tracker', 'issue 7'); p.no('last independent review', 'close')
+    p = P(b, 'c154d'); p.owner('Leave out the second one please'); p.open(); p.owner('No, leave out T2 for now'); p.task('T1'); p.task('T2'); p.task('T3', '--needs', 'T2'); D = ('replace', 'T2', '--reason', 'the owner put it off'); p.no('either --into', *D); p.no('did not write that', *D, '--quote', 'leave out everything you like'); p.no('T3 still needs T2', *D, '--quote', 'leave out T2 for now')
+    p.ok('replace', 'T3', '--reason', 'goes with T2', '--quote', 'leave out T2 for now'); assert 'took `T2` out' in p.ok(*D, '--quote', 'leave out T2 for now')['show_in_chat_now']; p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k1', '--reason', 'it passed'); p.ok('join', 'T1')
+    p.review('r1'); o = p.ok('round', 'AUDIT', '--by', 'r1'); assert 'CHILD_SKILL_ROUTE=audit-assess' in o['show_in_chat_now'] and 'LOAD=UNVERIFIED' in o['show_in_chat_now'], o; p.review('r2', 'FAIL: the title is wrong'); p.ok('round', 'AUDIT', '--by', 'r2'); p.no('said FAIL', 'close')
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'review', '--detail', 'the objection is wrong'); p.agent('j1', 'audit-andon for N1: audit-andon on the FAIL of r2. It said: FAIL: the title is wrong', done=True, says='UNFOUNDED, no title was asked for'); p.ok('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judged the objection'); p.ok('andon-close', 'N1', '--outcome', 'the objection was wrong')
+    p.no('reviewed afresh', 'close'); p.review('r3'); p.ok('round', 'AUDIT', '--by', 'r3'); p.ok('close')
+
+
+def c155_plan_known(b):
+    """a FAIL about the plan that nobody recorded yet holds the ready list as it holds start; a changed written plan is another version; the plan answer gives the order for its review with the skill to read"""
+    p = P(b, 'c155'); p.open(); p.task('T1'); r = p.ok('plan')['review']; assert 'plan round 1 of R1 version' in r and 'audit-assess' in r and 'SKILL.md' in r, r; p.review('p1', 'FAIL: no test', 'PLAN'); v = p.ok('status'); assert not v['ready'] and 'not recorded' in v['blocked'][0], v
+    p.ok('round', 'PLAN', '--by', 'p1'); p.review('p2', kind='PLAN'); p.no('exactly this version', 'round', 'PLAN', '--by', 'p2'); p.ok('helper', 'p2', '--purpose', 'SIDE', '--reason', 'too early'); p.file('.IMPLEMENTAUDIT/runs/R1/phases/phase-1.md', 'with a test now'); p.review('p3', kind='PLAN'); p.ok('round', 'PLAN', '--by', 'p3'); assert p.ok('status')['ready']
+
+
+def c156_takeover(b):
+    """a takeover owes its audit-state also without any task, shows that it is opened, and the one look settles what the former session still owed; the owner may have a run handed over while work is ready, and only the owner"""
+    p = P(b, 'c156'); p.open(); p.compact(); p.hook('SessionStart', source='compact'); assert p.ok('status')['owed']; (b / 'c156b').mkdir(); q = P(b, 'c156b', 'S2', p.cwd); q.env['IA_DATA'] = p.env['IA_DATA']; o = q.open(); assert 'CHILD_SKILL_SELECTED=audit-state' in o['show_in_chat_now'] and q.ok('status')['owed'], o
+    q.agent('s1', 'audit-state for R1', done=True, says='nothing is open'); q.ok('resume', '--helper', 's1'); con = sqlite3.connect(p.db); left = con.execute("select count(*) from compactions where status='OWED'").fetchone()[0]; con.close(); assert not left and not q.ok('status')['owed']
+    q.task('T1'); q.no("--quote with the owner's words", 'handoff', '--reason', 'context is full'); q.no('did not write that', 'handoff', '--reason', 'context is full', '--quote', 'hand it over please'); q.owner('Hand it over to a new session now'); q.blocked('Ready work'); o = q.ok('handoff', '--reason', 'the owner wants it', '--quote', 'Hand it over to a new session'); assert o['open']['ready'], o; q.free('was handed over'); assert 'decision' not in (q.hook('Stop', last_assistant_message='done so far\n\nAUDIT_HANDOFF\n') or {}); q.task('T2'); q.blocked('Ready work')
+
+
+def c157_helpers(b):
+    """a helper that still works by an internal skill counts as running and is recorded only when it is back; one that cannot name a cause ends no Andon; no attempts are counted out unless the task said so; a change of settings is a permission of its own"""
+    p = P(b, 'c157'); p.owner('You may change the branch rules'); p.open(); p.task('T1'); p.agent('i1', 'audit-implement for R1: does the package do it?'); v = p.ok('status'); assert any('i1 works by audit-implement' in x for x in v['running']) and not v['unrecorded'], v; H = ('helper', 'i1', '--purpose', 'AUDIT_IMPLEMENT', '--reason', 'what it does'); p.no('has not returned', *H); p.end('i1', 'It does all of it'); assert p.ok('status')['unrecorded']; o = p.ok(*H)['show_in_chat_now']; assert 'STATUS=OPEN' in o and 'CHILD_SKILL_ROUTE=audit-implement' in o, o
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'regression', '--detail', 'it broke'); p.agent('n1', 'audit-andon for N1', done=True, says='NONVERDICT: I had no log'); p.no('could not say', 'helper', 'n1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'the cause'); p.ok('helper', 'n1', '--purpose', 'SIDE', '--reason', 'had no log'); p.ok('andon-close', 'N1', '--outcome', 'repaired')
+    for n in range(7):
+        p.agent(f'w{n}', 'Do task T1'); r = p.raw('start', 'T1', '--worker', f'w{n}')
+        if r.returncode: assert 'two attempts failed' in r.stderr, r; p.ok('andon', f'M{n}', '--task', 'T1', '--class', f'try {n}', '--detail', 'again'); p.ok('andon-close', f'M{n}', '--outcome', 'another way'); p.ok('start', 'T1', '--worker', f'w{n}')
+        p.end(f'w{n}'); p.ok('lost', 'T1', '--reason', 'nothing came')
+    p.ok('grant', 'G1', '--action', 'change', '--target', 'branch rules', '--place', 'o/r', '--until', '2099-01-01', '--quote', 'You may change the branch rules')
+
+
+def c158_strange_text(b):
+    """pieces of a message without text stop nothing: in words of a person they make the log unverified, elsewhere they are left out"""
+    p = P(b, 'c158'); p.open(); p.task('T1')
+    for x in (None, ['a'], 7): p.rec(type='assistant', message=dict(role='assistant', content=[dict(type='text', text=x)])); p.saw('z', [dict(type='text', text=x)])
+    p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1'); p.rec(type='user', message=dict(role='user', content=[dict(type='tool_result', tool_use_id='toolu_a1', content='ok')]), toolUseResult=dict(status='completed', agentId='a1', content=[dict(type='text', text=None), dict(type='text', text='done')])); v = p.ok('status'); assert v['log'] == 'known' and 'has ended' in v['ready'][0], v
+    p.rec(type='user', message=dict(role='user', content=[dict(type='text', text=None)]), origin=dict(kind='human')); assert p.ok('status')['log'] == 'unverified'; p.hook('Stop')
+
+
+def c159_locked(b):
+    """a folder that may not be looked at is as good as not there, for the copies and for old runs beside it; an old run in the folder itself is named; done in a comment or in a later table is not its state"""
+    p = P(b, 'c159'); d = p.cwd / '.IMPLEMENTAUDIT/runs'; page = lambda st, more='': f'# State\n\n{more}## Current phase\n\n| Field | Value |\n|---|---|\n| Status | {st} |\n\n## Later\n\n| Status | done |\n'
+    for n, t in (('open-1', page('IN_PHASE')), ('open-2', page('open', '<!--\n| Status | done |\n-->\n```\n| Status | done |\n```\n')), ('done-1', page('DONE'))): (d / n).mkdir(parents=True); (d / n / 'STATE.md').write_text(t, encoding='utf-8')
+    (d.parent / 'STATE.md').write_text(page('open'), encoding='utf-8'); (p.base / 'far.md').write_text(page('open')); (d / 'link-1').mkdir(); linked = True
+    try: os.symlink(p.base / 'far.md', d / 'link-1/STATE.md')
+    except OSError: linked = False
+    t = p.no('First: run.py open', 'status'); assert '3 run(s)' in t and 'open-1' in t and 'open-2' in t and 'folder .IMPLEMENTAUDIT itself' in t and 'link-1' not in t, t
+    if os.name == 'nt' or not os.geteuid(): print('SKIP locked folders: only where this user can lock one'); return
+    (d / 'aaa').mkdir(); (d / 'aaa/STATE.md').write_text(page('open')); (d / 'aaa').chmod(0); data = p.base / 'data'; data.mkdir(exist_ok=True); data.chmod(0)
+    try: assert '3 run(s)' in p.no('First: run.py open', 'status'); o = p.open(); assert 'inside the project' in o['warning'], o; p.task('T1'); p.hook('Stop'); p.db.write_bytes(b''); p.ok('restore')
+    finally: (d / 'aaa').chmod(0o700); data.chmod(0o700)
+
+
+def c160_model(b):
+    """what the model says about commands, the way through a run and where to look agrees with the program: every command, state and file exists, and every state is reached"""
+    sys.path.insert(0, str(flow.HERE)); import model, run; root = flow.HERE.parents[1]; assert set(model.TRANSITIONS) <= set(run.CMD) | {'open'} and set(model.GOLDEN_PATH) <= set(model.COMMANDS); assert all((root / f).is_file() for f in model.WHERE_TO_LOOK.values())
+    reach = {(t, s) for y in model.TRANSITIONS.values() for v in y.split('|') for t, _, w in [v.partition(':')] for s in w.split()}; every = {(t, s) for t, x in model.STATES.items() for s in x}; assert reach <= every and every - reach == {('tasks', 'OUTDATED'), ('compactions', 'OWED'), ('effects', 'REVERTED')}, every - reach
+
+
 def c114_text(b):
     """engine.md names every command of the program, no other one, and only options that exist; the same for the options of the message board"""
     import argparse, re; sys.path.insert(0, str(flow.HERE)); import run

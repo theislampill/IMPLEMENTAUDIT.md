@@ -44,10 +44,11 @@ def opened(parent, name, child, why):
     return block(f"I'm opening the `{name}` holon for the `{child}` skill under `{parent}` to {why}.", PARENT_HOLON=parent, CHILD_TASK=name, CHILD_TASK_KIND='GOVERNED_CHILD_SKILL', CHILD_SKILL_SELECTED=child, STATUS='OPEN', LOAD='UNVERIFIED')
 
 
-def route(r, parent, name, child, helper, why):
+def route(r, parent, name, child, helper, why, first=False):
+    """first: nobody showed yet that it was opened."""
     yes = loaded(r, helper, child); head = dict(PARENT_HOLON=parent, CHILD_TASK=name, CHILD_SKILL_ROUTE=child, WORKER_TASK=helper)
     return block(f"I used the `{name}` holon with the `{child}` skill to {why}." if yes else f'Helper {helper} answered for `{name}`, but the log does not show that it read the `{child}` skill.',
-                 dict(head, LOAD='VERIFIED' if yes else 'UNVERIFIED'), dict(head, STATUS='RETURNED', RESULT=helper), dict(head, RESULT=helper, ACCEPTED='YES'), dict(head, EVENT='JOIN', RESULT=helper, JOINED='YES', CONSUMING_PARENT=parent))
+                 *([dict(PARENT_HOLON=parent, CHILD_TASK=name, CHILD_TASK_KIND='GOVERNED_CHILD_SKILL', CHILD_SKILL_SELECTED=child, STATUS='OPEN')] if first else []), dict(head, LOAD='VERIFIED' if yes else 'UNVERIFIED'), dict(head, STATUS='RETURNED', RESULT=helper), dict(head, RESULT=helper, ACCEPTED='YES'), dict(head, EVENT='JOIN', RESULT=helper, JOINED='YES', CONSUMING_PARENT=parent))
 
 
 def show(r, cmd, a, out):
@@ -62,12 +63,15 @@ def show(r, cmd, a, out):
         no = cmd == 'reject' or out.get('refused'); ok = cmd in ('accept', 'join') and not no
         say = f'I rejected `{result}` from `{a.id}` for `{up}` and kept the parent open.' if no else dict([('return', f'The `{a.id}` holon returned `{result}` to `{up}` for review.'), ('accept', f'I accepted `{result}` from `{a.id}` for `{up}`, checked by {at["checker"]}.'), ('join', f'I joined `{result}` from `{a.id}` into `{up}`.')])[cmd]
         return block(say, **head, **(dict(EVENT='JOIN') if cmd == 'join' and ok else {}), STATUS='RETURNED', RESULT=result, **(dict(DISPOSITION='REJECTED') if no else {}), ACCEPTED='YES' if ok else 'NO', JOINED='YES' if ok and cmd == 'join' else 'NO', CONSUMING_PARENT=up, CONSUMING_FRONTIER=run, PARENT_COMPLETE='NO')
+    if cmd == 'replace' and not a.into: return block(f'The owner took `{a.id}` out: {a.reason}', PARENT_HOLON=r.task(a.id)['parent'] or run, CHILD_TASK=a.id, STATUS='CLOSED', DISPOSITION='SUPERSEDED', SUCCESSORS='NONE', ACCEPTED='NO', JOINED='NO')
     if cmd == 'replace': return block(f'`{a.id}` is replaced by {", ".join(a.into)}: {a.reason}', PARENT_HOLON=r.task(a.id)['parent'] or run, CHILD_TASK=a.id, STATUS='CLOSED', DISPOSITION='SUPERSEDED', SUCCESSORS=' '.join(a.into), ACCEPTED='NO', JOINED='NO')
     if cmd == 'andon': return opened(a.task, a.id, 'audit-andon', 'find the cause of: ' + a.cls)
     if cmd == 'andon-close': return block(f'Andon `{a.id}` is settled: {a.outcome}', CHILD_TASK=a.id, EVENT='ANDON_CLOSED', STATUS='CLOSED')
     if cmd == 'resume': return route(r, run, 'audit-state', 'audit-state', a.helper, 'compare the record with what is there')
+    if cmd == 'helper' and a.purpose in CHILD and not r.log['finished'][a.id]['answer']: return block(f'Helper {a.id} ended without an answer for the `{CHILD[a.purpose]}` skill: {a.reason}', PARENT_HOLON=run, CHILD_TASK=a.andon or a.id, CHILD_SKILL_ROUTE=CHILD[a.purpose], WORKER_TASK=a.id, STATUS='BLOCKED', ACCEPTED='NO', JOINED='NO')
     if cmd == 'helper' and a.purpose in CHILD:
         n = r.s.one('select task from andon where run=? and id=?', run, a.andon) if a.andon else None
-        return route(r, n['task'] if n else a.task or run, a.andon or a.id, CHILD[a.purpose], a.id, 'answer: ' + a.reason)
+        return route(r, n['task'] if n else a.task or run, a.andon or a.id, CHILD[a.purpose], a.id, 'answer: ' + a.reason, a.purpose in ('AUDIT_ASSESS', 'AUDIT_IMPLEMENT'))
+    if cmd == 'round': return route(r, run, f'{a.kind.lower()}-round-{r.s.one("select max(no) n from rounds where run=? and kind=?", run, a.kind)["n"]}', 'audit-assess', a.by, f'review this version: {out["verdict"]}', True)
     if cmd == 'close': return block(f'The `{run}` run is complete after its own checks and the join of all required parts.', PARENT_HOLON=run, STATUS='CLOSED', PARENT_COMPLETE='YES')
     return ''

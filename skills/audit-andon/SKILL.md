@@ -23,7 +23,7 @@ TRIGGER=ESTABLISHED_NONTRIVIAL_ANDON_OR_EXPLICIT_CORD_PULL
 GOVERNED_ROUTE=L4_TO_AUDIT_ANDON_TO_L4_OR_GOVERNOR
 DIRECT_ENTRY=ALLOWED_BOUNDED_CORD_PULL
 DIRECT_RETURN=ACTUAL_CALLER
-DETERMINISTIC_ANDON_CHEAP_PATH=BYPASS
+DETERMINISTIC_ANDON_CHEAP_PATH=SHORT_LOOK
 CHILD_ROUTING=FORBIDDEN
 RETURN_TO_GOVERNOR=REQUIRED_FOR_GOVERNED_ROUTE
 AUTHORITY_OWNERSHIP=NONE
@@ -39,8 +39,8 @@ CAN_ESTABLISH_AUDIT_COMPLETE=NO
 For a governed route, accept only an exact governor envelope that proves the
 complete executing package and unambiguous precedence, binds the current Andon,
 audit object, currentness and authority ceiling, and identifies what bounded
-diagnostic judgement can change the response. Cheap mechanical Andons bypass
-this skill. Return the result to L4/governor for every authoritative action.
+diagnostic judgement can change the response. A plain mechanical Andon needs only
+a short look: name the cause and what proves it. Return the result to L4/governor for every authoritative action.
 
 Never convert a failed governed request into a direct cord-pull.
 Report which required fields are missing and return without diagnosing.
@@ -54,7 +54,8 @@ authority that the caller lacks. Return to the actual caller.
 In a governed run your order names the Andon (`audit-andon for <id>`), the
 broken task and what happened. `run.py status` shows the record. Your answer is
 what the next attempt and the end of the Andon wait for, so name the cause or
-say plainly that it is not known and which look would settle it.
+say plainly that it is not known and which look would settle it. If you could not
+judge at all, begin with NONVERDICT and say what was missing.
 
 Establish facts before causal claims. Perform proportional causal deepening and
 5 Whys only while another question can change the decision. Distinguish a local

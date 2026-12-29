@@ -1,6 +1,7 @@
 # Child-Agent Report
 
 Role:
+Task / parent chain:
 
 Reviewer attestation:
 - reviewer_identity: <host-visible reviewer or task identity>

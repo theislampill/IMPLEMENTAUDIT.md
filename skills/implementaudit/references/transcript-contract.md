@@ -298,8 +298,8 @@ values. Its `VALUE_VALIDATION` output does not authenticate host currentness,
 authority, evidence, semantic sufficiency or native admission.
 
 ```bash
-python3 scripts/validate-audit-implement-return.py --envelope envelope.json
-python3 scripts/validate-audit-implement-return.py --envelope envelope.json --result result.json --current-envelope current.json
+python <skill>/scripts/validate-audit-implement-return.py --envelope envelope.json
+python <skill>/scripts/validate-audit-implement-return.py --envelope envelope.json --result result.json --current-envelope current.json
 ```
 
 Paths above are relative to the executing governor directory. The first form
@@ -413,7 +413,8 @@ evidence that the executing IMPLEMENTAUDIT package is partial.
 
 A child skill is one of `audit-state`, `audit-assess`, `audit-implement` or
 `audit-andon`, read by a fresh helper. Its order says so (`audit-state for R1`,
-`audit-andon for N1`), `resume` or `helper` records its answer, and the engine
+`audit-andon for N1`, `audit-implement for R1`; a reviewer's order names its round and
+the skill `audit-assess`), `resume` or `helper` records its answer, and the engine
 prints the lines, for example:
 
 ```text
@@ -421,6 +422,8 @@ CHILD_SKILL_ROUTE=<selected-child>
 I used the <name> holon with the <selected-child> skill to <bounded reason>.
 ```
 
+- At every compaction, takeover, review, abnormality and dispute about evidence decide
+  which of the four applies. Leaving one out is a decision that you name.
 - A packaged child file, or a governor who thinks along the same lines, is no
   route. `LOAD=UNVERIFIED` means that the app's log does not show the helper
   reading the skill. Say it as it is.
@@ -462,7 +465,8 @@ Rules:
   or unavailable JSON-capable interpreter and is never guessed. This keeps the
   transcript attributable without making a host manifest the semantic owner.
 - `AUDIT_COMPLETE` must precede `IMPLEMENTAUDIT_RUN_COMPLETE`.
-- `AUDIT_COMPLETE` means the audit object reached terminal verified closure; it
+- `AUDIT_COMPLETE` means the audit object reached terminal verified closure, seen by a
+  fresh reviewer (`round AUDIT`, or the check of the only task there ever was); it
   does not merely mean the runtime performed an audit operation.
 - `AUDIT_HANDOFF` appears only when gaps, blockers, or handoff-required caveats
   remain.

@@ -44,7 +44,7 @@ def linked(i):
 
 
 def start(i):
-    if i.get('transcript_path'): store.note('sessions', i['session_id'], dict(log=i['transcript_path']))
+    log = i.get('transcript_path') or (store.note('sessions', i['session_id']) or {}).get('log', ''); store.note('sessions', i['session_id'], dict(log=log))  # also without a log: it shows that the hooks started
     try: r = linked(i)
     except Broken as e: return say(f'IMPLEMENTAUDIT CANNOT CHECK its run: {e}')
     if not r: return old_runs(i)
@@ -104,7 +104,7 @@ def claimed(r, said):
     said = re.sub(r'(?ms)^ {0,3}(```|~~~).*?^ {0,3}\1', '', said); w = set(re.findall(r'(?m)^[ \t*`]*(AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)[ \t*`]*$', said))
     if w & {'AUDIT_HANDOFF', 'ANDON_HANDOFF'}:  # true only while nothing happened in this run after the handover and nothing can go on
         last = [e['kind'] for e in r.s.all('select kind,data from events order by seq desc') if r.id in (json.loads(e['data']).get('run'), json.loads(e['data']).get('id'))][:1]; v = r.view()
-        if last == ['handed_over'] and not (v['ready'] or v['unrecorded'] or v['owed']): w -= {'AUDIT_HANDOFF', 'ANDON_HANDOFF'}
+        if r.handed() or last == ['handed_over'] and not (v['ready'] or v['unrecorded'] or v['owed']): w -= {'AUDIT_HANDOFF', 'ANDON_HANDOFF'}
     return ', '.join(sorted(w))
 
 
@@ -120,6 +120,7 @@ def decide(r, said=None):
         export.write(s, r.id, r)
     s.backup(); v = r.view(); false = claimed(r, said)
     if pause: return dict(systemMessage='. '.join([f'Run {r.id} is paused by the owner, not finished', *([drift + ' did not match the database and was written again'] if drift else []), *([f'The last message says {false}, that is not true'] if false else [])]))
+    if r.handed() and not v['unrecorded'] and not v['owed'] and not false: return dict(systemMessage=f'Run {r.id} was handed over because the owner wanted it, it is not finished. ' + '; '.join(v['ready'] + v['running'] + v['waiting']))
     why = [f'Your last message says {false}, the store does not. Take that back in your next message'] if false else []
     reading = r.busy('audit-state for ' + r.id, r.owed_line())
     notes = ([f'{drift} did not match the database and was written again'] if drift else []) + (['The app log could not be read: helpers and an owner pause are UNVERIFIED (the owner can interrupt with Esc)'] if v['log'] != 'known' else [])

@@ -90,7 +90,7 @@ establish completeness, absence, or terminal success.
 
 For a local closure capture, use `capture: <file>` (absolute or relative to the
 closure record). Full coverage requires that file to be available and free of
-transport truncation markers. The closure checker also inspects existing local
+transport truncation markers. `check-document.py report` also inspects existing local
 files named by `evidence:`; prose and external identifiers still need review.
 Planning checks do not require future captures to exist. An empty coverage tag
 is invalid; only absent tags use the legacy compatibility route.

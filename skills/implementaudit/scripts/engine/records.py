@@ -1,9 +1,9 @@
 """Commands for what stands around the tasks: instructions, findings, claims, reviews, jobs, permissions, outside effects, handover, plan.
 Same rule as run.py: every change is an event, and a refusal says what to do instead."""
 import datetime, hashlib, json, os, pathlib, re, subprocess
-import hostlog
+import blocks, export, hostlog
 from basic import ident, member, names, now, now_at, text, when
-from store import Refused
+from store import Refused, is_link, there
 
 BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b', re.I)
 
@@ -52,7 +52,8 @@ def pin(r, kind='AUDIT'):
     """The exact thing that a review is about: the joined work, or for PLAN the tasks and how they hang together."""
     if kind == 'PLAN':
         q = ("select id,title,required,target,checker,consumer,capacity,coalesce(parent,''),goal,status='REPLACED' from tasks where run=? order by id", 'select task,id,detail from criteria where run=? order by 1,2', 'select task,path from writes where run=? order by 1,2', 'select task,needs,kind from edges where run=? order by 1,2,3')
-        return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q]).encode()).hexdigest()[:12]
+        top = export.folder(r.s, r.id); near = lambda p: p.relative_to(top).as_posix(); written = sorted(p for p in (top / 'THINKING.md', *(top / 'phases').rglob('*')) if there(p, 'is_file') and not is_link(p))  # the written part of the plan is reviewed with it
+        return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q] + [[near(p), hashlib.sha256(p.read_bytes()).hexdigest()] for p in written]).encode()).hexdigest()[:12]
     rows = r.s.all("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", r.id)
     return hashlib.sha256(json.dumps([tuple(x) for x in rows]).encode()).hexdigest()[:12]
 
@@ -60,6 +61,11 @@ def pin(r, kind='AUDIT'):
 def round_order(r, kind):
     n = r.s.one('select max(no) n from rounds where run=? and kind=?', r.id, kind)['n'] or 0
     return n + 1, f'{kind.lower()} round {n + 1} of {r.id} version {pin(r, kind)}'
+
+
+def assess(r, kind):
+    """The whole order for a reviewer, with the skill that it works by."""
+    return f'a fresh helper whose order contains "{round_order(r, kind)[1]}", that it first reads {blocks.source("audit-assess")}, what exactly it reviews, and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word, then: round {kind} --by <agent id>'
 
 
 def failed(r, kind, p): return [x['helper'] for x in r.s.all("select helper from rounds where run=? and kind=? and pin=? and verdict='FAIL' order by no", r.id, kind, p)]
@@ -77,7 +83,7 @@ def appeal(r, against):
     judged = {k: m[1].upper() for k, x in r.log['agents'].items() if order.casefold() in x['text'].casefold() for m in [re.match(r'\W*(UNFOUNDED|FOUNDED)\b', r.log['finished'].get(k, {}).get('answer', ''), re.I)] if m}
     if 'FOUNDED' in judged.values(): return no + 'A helper judged the objection and found it right. That stands'
     if any(answer in hostlog.plain(r.log['agents'][k]['told']).casefold() and r.s.one("select 1 from helpers h join andon n on n.run=h.run and n.id=h.andon where h.run=? and h.id=? and h.purpose='AUDIT_ANDON' and n.status='CLOSED'", r.id, k) for k in judged): return ''  # one and the same helper saw the whole answer, judged it, and stands in the record
-    return no + f'If the reviewer was plainly wrong: open an Andon, and a fresh helper judges the objection, not the work. Its order contains "audit-andon for <Andon>", "{order}" and the whole answer of the reviewer; UNFOUNDED or FOUNDED is its first word. After UNFOUNDED close the Andon and have the version reviewed afresh. This is possible once'
+    return no + f'If the reviewer was plainly wrong: open an Andon, and a fresh helper judges the objection, not the work. Its order contains "audit-andon for <Andon>", "{order}" and the whole answer of the reviewer; UNFOUNDED or FOUNDED is its first word.' + (' After it the helper repeats the whole answer of the reviewer word for word.' if r.log['codex'] else '') + f' After UNFOUNDED close the Andon and have the version reviewed afresh. This is possible once'
 
 
 def standing(r, kind, p):
@@ -85,7 +91,7 @@ def standing(r, kind, p):
     bad = failed(r, kind, p)
     if not bad: return ''
     if why := appeal(r, bad): return why.replace('reviewer ' + bad[-1], f'{kind} round {r.s.one("select no from rounds where run=? and kind=? and helper=?", r.id, kind, bad[-1])["no"]} by {bad[-1]}', 1)
-    return '' if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='PASS'", r.id, kind, p) else f'to be reviewed afresh: the FAIL of {bad[-1]} was unfounded, but no {kind} round has passed since'
+    return '' if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='PASS' and no>(select max(no) from rounds where run=?1 and kind=?2 and pin=?3 and verdict='FAIL')", r.id, kind, p) else f'to be reviewed afresh: the FAIL of {bad[-1]} was unfounded, but no {kind} round has passed since'
 
 
 def c_round(r, a):
@@ -99,7 +105,7 @@ def c_round(r, a):
     against = failed(r, a.kind, p)
     if why := appeal(r, against): raise Refused(why)
     if r.twice(a.kind): raise Refused(r.twice(a.kind))
-    if a.by == 'governor': raise Refused(f'a fresh helper reviews. Its order contains: {order}')
+    if a.by == 'governor': raise Refused(f'not the main agent reviews, but {assess(r, a.kind)}')
     who, said = r.who(a.by, order, r.bound['since'], '')
     no_ = [x for x in r.said_no(a.kind.lower() + ' round', r.bound['since'], (p,)) if x != a.by and x not in against]
     if no_: raise Refused(f'helper {no_[0]} said FAIL about exactly this version. That stands: record it with round {a.kind} --by {no_[0]}, repair, and have the new version reviewed')
@@ -192,12 +198,13 @@ def c_grant(r, a):
     if not a.forbid:  # what the words mean is no question for a program: somebody who did not ask for the permission reads them
         ident(a.id); head = f'check grant {a.id}' if r.log['codex'] else f'check grant: {a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); what = f'{a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
         if len(whole) > 3000: whole = whole[max(0, at - 1000):at + 2000]
-        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ({what}), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
+        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ("{what}"), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
         if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
         reader, _ = r.who(a.by, head, r.after(line, r.bound['session']), 'PASS')
         if reader != 'HOST': raise Refused('the app log cannot be read, a permission cannot be recorded')
         if whole.casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the order of helper {a.by} did not hold the whole message of the owner. Start a fresh one with the order as it was given')
-        no = [x for x in r.said_no(head, r.after(line, r.bound['session'])) if x != a.by]
+        if what.casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not say "{what}", so nobody can see which permission it judged. Start a fresh one with the order as it was given')
+        since = r.after(line, r.bound['session']); no = [x for x in r.said_no(head, since) + r.said_no('check grant', since, (whole, what)) if x != a.by]  # another id for the permission takes no FAIL away
         if no: raise Refused(f'helper {no[0]} read the same words and said FAIL. That stands: ask the owner')
         reader = a.by; r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the words for ' + a.id, task='', andon='')
     r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=a.target, place=a.place, allowed=0 if a.forbid else 1, until=a.until, quote=said, reader=reader, line=line, session=r.bound['session'], revoked='', revoked_line=0, revoked_in='', limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
@@ -311,11 +318,12 @@ def differences(s, run):
 
 def c_handoff(r, a):
     v = r.view()
-    if v['ready'] or v['unrecorded'] or v['owed']: raise Refused('a handover is no way out of work that can go on now: ' + '; '.join(v['ready'] + v['unrecorded'] + v['owed']))
+    here = ([] if a.quote else v['ready']) + v['unrecorded'] + v['owed']; said = quoted(r, a.quote)[1] if a.quote else ''
+    if here: raise Refused('a handover is no way out of work that can go on now: ' + '; '.join(here) + ('' if a.quote else '. If the owner wants the handover now: --quote with the owner\'s words'))
     if r.denied(): raise Refused('a handover hides no FAIL: ' + '; '.join(r.denied()))
     n = r.s.one('select max(no) n from handoffs where run=?', r.id)['n'] or 0; state = r.s.one('select hash from events order by seq desc limit 1')['hash']
-    r.s.event('handed_over', run=r.id, no=n + 1, session=r.bound['session'], state=state, reason=a.reason, **repo(r.root))
-    return dict(run=r.id, state=state, open={k: v[k] for k in ('running', 'waiting', 'blocked', 'open') if v[k]}, next=f'in the new session: open {r.id} --title "{r.id}" --state {state}. Its first step is audit-state')
+    r.s.event('handed_over', run=r.id, no=n + 1, session=r.bound['session'], state=state, reason=a.reason, quote=said, **repo(r.root))
+    return dict(run=r.id, state=state, open={k: v[k] for k in ('ready', 'running', 'waiting', 'blocked', 'open') if v[k]}, next=f'in the new session: open {r.id} --title "{r.id}" --state {state}. Its first step is audit-state')
 
 
 def c_plan(r, a):
@@ -333,4 +341,4 @@ def c_plan(r, a):
     longest = max((chain(t, False) for t in T), key=len, default=[]); timed = bool(T) and all(t['minutes'] for t in T.values())
     slow = max((chain(t, True) for t in T), key=lambda c: sum(T[x]['minutes'] for x in c), default=[]) if timed else []
     total = sum(t['minutes'] for t in T.values()); path = sum(T[x]['minutes'] for x in slow); v = r.view()
-    return dict(open=len(T), longest_chain=longest, minutes=dict(all_work=total, longest_chain=path, chain=slow, at_least=round(path / total, 2)) if timed else 'unknown', room=v['room'], ready=v['ready'], waiting=v['waiting'])
+    return dict(open=len(T), longest_chain=longest, minutes=dict(all_work=total, longest_chain=path, chain=slow, at_least=round(path / total, 2)) if timed else 'unknown', room=v['room'], ready=v['ready'], waiting=v['waiting'], review=f'before the first start of a plan that matters: {assess(r, "PLAN")}')

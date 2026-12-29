@@ -46,7 +46,7 @@ You are the cheap look that spares the governor the long one. Be thin:
    could not see. Unknown is not the same as done.
 
 Running work goes on while you read. Stop, `handoff` and `close` wait for your
-answer. A witness for one boundary does not cover a later one; each has its own.
+answer. It covers every boundary before you were started and none after that.
 A copied text, an equal output or a failed return is no answer.
 
 The shared owner is `../implementaudit/references/continuity.md`. Do not change
