@@ -370,7 +370,7 @@ class Run:
             order = 0 if st == 'ACCEPTED' else 1 if st == 'RETURNED' else 2 if st == 'RUNNING' else 3 if t['goal'] in begun else 4
             late.append((order, t, *item))
         wait_ = {w['task']: w['kind'] for w in s.all("select task,kind from waits where run=? and status='OPEN' order by kind='QUESTION'", i)}
-        must = {t['id'] for n, t, *_ in late if t['required'] or n < 3}  # what was begun has to be finished, optional or not, and so does all that it rests on
+        must = {t['id'] for n, t, *_ in late if t['required'] or n < 3 or t['id'] in wait_ or self.tries(t['id'])}  # what was begun has to be finished, optional or not, and so does all that it rests on
         while more := {x for t in must for x in self.unmet(t, 'needs') + self.unmet(t, 'effect') + self.parts(t)} - must: must |= more
         for n, t, k, w in sorted(late, key=lambda x: x[0]): v[k if t['id'] in must else 'optional'].append(Line('tasks', t['id'], wait_.get(t['id'], 'OUTSIDE') if k == 'waiting' else 'STUCK' if k == 'ready' and 'Open an Andon' in w else self.stands(t), w))
         for n in s.all("select * from andon where run=? and status='OPEN'", i):

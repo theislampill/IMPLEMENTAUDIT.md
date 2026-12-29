@@ -58,6 +58,7 @@ def start(i):
         if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN': return None
         if r.taken(): return say(f'Run {r.id} was taken over by session {r.taken()}. Change nothing in it from here.')
         with s.write():
+            if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN' or r.taken(): return None  # it ended, or went to another session, while this start waited for the database
             r.owe('SessionStart')
             if i.get('source') == 'compact' and not r.view()['owed'] and not any(m > r.bound['since'] and m >= r.log['lines'] - 50 for m in r.log['compactions'].values()):  # the app says so and its log does not yet, or never
                 s.event('compaction_owed', run=r.id, session=i['session_id'], mark=f"hook-compact-{s.one('select count(*) n from events')['n']}-{r.log['lines']}", found_by='SessionStart', status='OWED', helper='', summary='', bytes_read=0, bytes_returned=0)

@@ -1,7 +1,7 @@
 """More promises of the retired tests, found while every case got its own line.
 usage: python -X utf8 tests/engine/more_cases.py SCRATCH [name ...]"""
 import re
-import base64, concurrent.futures, hashlib, json, os, pathlib, shutil, sqlite3, subprocess, sys, threading, time
+import base64, concurrent.futures, contextlib, hashlib, json, os, pathlib, shutil, sqlite3, subprocess, sys, threading, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flow
 from flow import HERE, P
@@ -887,6 +887,31 @@ def c175_own_result_moved(b):
     p.no('own work', 'reject', 'T1', '--by', 'governor', '--reason', 'not good'); p.agent('k1', 'check T1', done=True, says='PASS'); p.file('n.md', 'two'); p.no('another one now', 'accept', 'T1', '--by', 'k1', '--reason', 'it passed')
     assert 'reject T1 --by governor' in json.dumps(p.ok('status')['ready']); p.ok('helper', 'k1', '--purpose', 'CHECK', '--reason', 'read the older text'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'changed after the check')
     p.ok('start', 'T1', '--worker', 'governor', '--class', 'late edit', '--because', 'the text was still changed after the check, it is final now'); p.ok(*R); p.agent('k2', 'check T1', done=True, says='PASS'); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'it passed'); p.ok('join', 'T1'); p.shut()
+
+
+def c197_optional_begun(b):
+    """optional work that was begun, that waits for somebody or that has an open Andon holds the close like any other; untouched optional work does not"""
+    O = ('--optional', 'nice to have'); no = {'a try that failed': 0, 'an open wait': 0, 'an open Andon behind a wait': 0}
+    for n, k in enumerate(no):
+        p = P(b, f'c197{n}'); p.open(); p.task('T1'); p.task('O1', *O); p.task('O2', *O); p.finish('T1', 'a1')
+        if n == 0: p.work('O1', 'a2'); p.agent('k1', 'check O1', done=True, says='FAIL: wrong'); p.ok('reject', 'O1', '--by', 'k1', '--reason', 'it is wrong')
+        if n == 2: p.ok('andon', 'A1', '--task', 'O1', '--class', 'tool', '--detail', 'the tool gave no answer')
+        if n: p.ok('wait', 'W1', '--task', 'O1', '--kind', 'QUESTION', '--detail', 'which colour is wanted')
+        v = p.ok('status'); assert not any('O1' in x for x in v['optional']) and any('O2' in x for x in v['optional']), (k, v); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.no('O1', 'close')
+
+
+def c198_start_after_close(b):
+    """a session start that saw the run open and got the database only after the close adds nothing to the closed run"""
+    sys.path.insert(0, str(flow.HERE)); import hooks, run as engine
+    p = P(b, 'c198'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); old = engine.Run.taken; seen = []
+    def late(self):
+        if not seen: seen.append(1); p.shut(); p.compact()
+        return old(self)
+    engine.Run.taken = late; os.environ['IA_DATA'] = str(p.base / 'data')
+    try: hooks.start(dict(session_id=p.sid, cwd=str(p.cwd), transcript_path=str(p.log), source='compact', hook_event_name='SessionStart'))
+    finally: engine.Run.taken = old; del os.environ['IA_DATA']
+    with contextlib.closing(sqlite3.connect(p.cwd / '.IMPLEMENTAUDIT/run.db')) as c: rows = c.execute('select mark, status from compactions').fetchall()
+    assert seen and not rows, rows
 
 
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})
