@@ -242,7 +242,16 @@ automatic); (5) encoding written; (6) encoding mechanically ACTIVE, verified now
 (7) installed copy current, verified now; (8) the recurrence class it aims at;
 (9) later prevention evidence, NOT available at closure. Closure may claim only
 items 5–7; **closure must never claim "recurrence prevented"**. Check it with
-`check-document.py lesson <file> --state-file <state.json>`.
+`check-document.py lesson <file> --state-file <state.json>`. Use exact fields as below.
+A fresh reader checks trigger applicability, the reason and future claims. The checker
+compares exact environment-quirk IDs in parentheses. Reuse the host-note key.
+
+```text
+Qualifying trigger: {{TRIGGER}}
+Lesson-lift: lesson observed = {{OBSERVATION}}; decision: no-lift; reason: {{WHY}}; destination: no lift
+```
+
+For a checker use `decision: lift; reason: {{WHY}}; destination: checker; target: {{PATH}}; mechanically active: yes; enforcement state: ACTIVE; red exercise: {{COMMAND}} exit=1`.
 
 ## Andon escalation protocol (Jidoka)
 
@@ -403,7 +412,7 @@ until somebody has looked. An undo that was only planned is no undo.
 ### The end
 
 Before the markers run `check-document.py report <final report>` and, with a
-lesson, `check-document.py lesson`.
+lesson, `check-document.py lesson`. Only exit 0 passes form. Report exit 3 is valid but nonpositive. A stamp never closes the run.
 
 - Print `AUDIT_COMPLETE` only when `close` succeeded, every deliverable exists, no
   blocking gap remains, the coverage math is printed and every consequential

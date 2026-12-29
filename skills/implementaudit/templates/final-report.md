@@ -1,11 +1,14 @@
 # Final Report Template
 
 Use for a terminal response or tracked handoff; never outrun evidence. Check it
-with `scripts/check-document.py report <file>`.
+with `scripts/check-document.py report <file>`. Keep just one stamp. Use 1 for
+proven (including deferrals), 0 for unverified or -1 for blocked. Exit 3 means
+a valid nonpositive report. Only exit 0 passes the form check. Put other text in Goal.
+Use plain reasons without records, markup or markers. Omit unused optional sections.
 
 ## Verdict
 
-State one verdict: proven, proven with deferrals, blocked, or unverified.
+Verdict-stamp: 0 | {{REASON}}
 
 ## Goal
 
@@ -45,45 +48,32 @@ publication, licence, issue creation, and provenance.
 
 ## Claim Rows (proof-level discipline)
 
-Give every capability/parity/surpass claim a PL1-PL7 proof level and evidence
-basis (`docs/audits/RETENTION.md` in the source repo, when it is at hand). Command properties are
-`structural` / `behavioral` / `provenance`; verdict wording below PL6 states its
-limit. Full/N-of-N claims add `coverage: full`, `capture`,
-`population_definition`, `population_size`, `examined_count`, and mechanical or
-explicit-list `enumeration_source`; partial capture cannot set the denominator.
-
 | Claim | Scope | Proof level | Evidence basis | Freshness | Upgrade condition |
 |---|---|---|---|---|---|
 
 ## Public Capability Projection (when activated)
 
-When activated, reuse `references/audit-playbook.md` §Public capability
-projection:
-
 | Topic | Audience/job | Authority and placements | Abstraction/route | Current-state transition | Evidence |
 |---|---|---|---|---|---|
 
-Private source-only changes need no row.
+## Qualification
 
-For a verified `api`, `user-visible` or `publication` claim name what was looked at
-afterwards, from where, the expected and the observed value, and the digest of the
-file. Readback, not the output of the changing command, establishes state
-(`scripts/check-release.py`; `references/repo-state-comparison.md`).
-
-For a terminal qualification state:
-
-- the full commit id at `AUDIT_START` and at `AUDIT_VERIFY`. When they differ, each
-  finding is judged again on the later one. A finding whose object somebody else
-  changed meanwhile is `SUPERSEDED_BY_CONCURRENT_MUTATION` and stays a remainder.
-- `equivalent_config_attempts: <N_total>/<N_passing>`: all tries of the same
-  configuration, also the failed ones.
-- `stochasticity_budget: <N>|none` and where it was written before the first try.
-- `terminal_qualification: QUALIFIED|PROVISIONAL`. Several tries without a budget
-  written beforehand are `PROVISIONAL`; an ordinary `1/1` is `QUALIFIED`.
+AUDIT_START_ANCHOR: {{FULL_START_COMMIT}}
+AUDIT_VERIFY_ANCHOR: {{FULL_VERIFY_COMMIT}}
+equivalent_config_attempts: 1/1
+stochasticity_budget: none
+terminal_qualification: QUALIFIED
 
 ## Remaining Caveats
 
 List deferrals, owner decisions, unverified lanes, and invalidation conditions.
+Use PL1 through PL7 for claims and explain their limits. For complete claims include capture and census fields.
+Follow the public capability projection in references/audit-playbook.md when active.
+For external claims give vantage, expected and observed state, and digest from a separate readback.
+Recheck findings when anchors differ and retain SUPERSEDED_BY_CONCURRENT_MUTATION as a remainder.
+Count total/passing attempts. Several tries without a prior budget are PROVISIONAL.
+Omit Qualification when unused. Only include Terminal Marker Order after engine closure.
+Keep handoffs separate. A handoff section holds only AUDIT_HANDOFF or ANDON_HANDOFF.
 
 ## Authorization Boundary
 
@@ -106,8 +96,10 @@ choice, real-home install, marketplace claim, or provenance unless authorised.
 
 Check it with `scripts/check-release.py message <file> <state.json>`.
 
-## Terminal Marker Order
+After closure and a positive stamp, append this section outside the fence.
 
-For skill-governed runtime sessions, `AUDIT_COMPLETE` must appear before
-`IMPLEMENTAUDIT_RUN_COMPLETE`. Do not print completion markers with
-`AUDIT_HANDOFF` or `ANDON_HANDOFF`.
+```text
+## Terminal Marker Order
+AUDIT_COMPLETE
+IMPLEMENTAUDIT_RUN_COMPLETE
+```
