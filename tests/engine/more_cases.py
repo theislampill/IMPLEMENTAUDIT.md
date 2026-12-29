@@ -771,6 +771,21 @@ def c185_no_guess(b):
     for v in ('TODO', 'n/a', 'none', ' ', '<why>'): p.no('says nothing', 'claim', 'K1', '--detail', v)
 
 
+def c186_job_holds(b):
+    """the file of a task given up while its background job still runs stays held, in this run and for another one, until job-end"""
+    p = P(b, 'c186'); p.open(); p.task('T1', '--writes', 'one.txt'); p.task('T2', '--writes', 'one.txt'); p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1')
+    p.ok('job', 'J1', '--task', 'T1', '--intent', 'build', '--stop', 'end process 4711', '--look', '5', '--until', '2099-01-01T00:00:00Z'); p.end('a1', '', 'failed'); p.ok('lost', 'T1', '--reason', 'it broke off')
+    q = P(b, 'c186', 'S2'); q.ok('open', 'R2', '--title', 'another', '--log', str(q.log)); q.task('T1', '--writes', 'one.txt'); q.agent('b1', 'Do task T1'); q.no('of the other open run R1', 'start', 'T1', '--worker', 'b1')
+    p.agent('a2', 'Do task T2'); p.no('its job J1 still runs', 'start', 'T2', '--worker', 'a2'); p.ok('job-end', 'J1', '--status', 'ENDED', '--outcome', 'built'); p.ok('start', 'T2', '--worker', 'a2')
+
+
+def c187_own_status(b):
+    """the look after a compaction counts only when it was at this run: the status of another run of the project joins nothing"""
+    p = P(b, 'c187'); p.open(); p.task('T1'); q = P(b, 'c187', 'S2'); q.ok('open', 'R2', '--title', 'another', '--log', str(q.log)); q.task('T1')
+    p.compact(); o = 'audit-state for R1'; p.agent('h1', o, done=True, says='T1 is open'); p.saw('h1', q.raw('status').stdout); p.no('never got an answer', 'resume', '--helper', 'h1')
+    p.agent('h2', o, done=True, says='T1 is open'); p.looked('h2'); p.ok('resume', '--helper', 'h2')
+
+
 def c182_state_of_nobody(b):
     """a handover mark opens only the run that it belongs to: a mistyped run name does not begin an empty run beside the real one, and leaves nothing behind"""
     p = P(b, 'c182'); p.open(); p.task('T1')

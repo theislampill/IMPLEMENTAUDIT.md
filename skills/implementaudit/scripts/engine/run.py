@@ -91,6 +91,10 @@ def same(a, b):
     a, b = (os.path.normcase(x).replace('\\', '/') for x in (a, b)); return a == b or a == '.' or b == '.' or a.startswith(b + '/') or b.startswith(a + '/')
 
 
+# files of a task that was given up or refused while a job of it still runs in the background
+JOBS = "select distinct w.run,w.task,w.path,j.id job from writes w join jobs j on j.run=w.run and j.task=w.task and j.status='RUNNING' join runs r on r.id=w.run and r.status<>'CLOSED' join attempts a on a.run=w.run and a.task=w.task and a.status in('LOST','REJECTED') where "
+
+
 class Run:
     def __init__(self, s, session=None):
         self.s, self.root = s, s.root; self.bound = None; self.notes = []
@@ -214,7 +218,7 @@ class Run:
 
     def helper_saw(self, name):
         """What "status" really showed this helper, from its own log. None: that log is not there."""
-        x = self.steps(name); return None if x is None else ''.join(t for _, t in x['got'] if '"ready"' in t and '"blocked"' in t)
+        x = self.steps(name); return None if x is None else ''.join(t for _, t in x['got'] if '"ready"' in t and '"blocked"' in t and f'"run": "{self.id}"' in t)  # of this run: another chat of the project has its own
 
     def stale(self, t, no): return [w for _, w in self.moved(t, no)]
 
@@ -383,6 +387,7 @@ class Run:
         v = self.view(); st = self.s.one('select status from runs where id=?', self.id)['status']
         if st == 'OPEN' and v['done'] and not any(v[k] for k in ('ready', 'running', 'waiting', 'blocked', 'open', 'owed', 'unrecorded')): v['next'] = self.finish() or 'close'
         if self.taken(): v['taken_over_by'] = self.taken()
+        v = dict(run=self.id, **v)
         return dict(v, works_in=self.tree + ('' if self.root.is_dir() else GONE)) if self.tree else v
 
 
@@ -428,6 +433,8 @@ class Run:
             if x['status'] == 'LOST' and not alive or x['task'] == t and not alive: continue
             if x['status'] in ('RETURNED', 'ACCEPTED') and self.rests_on(x['task'], t): continue  # its own last step waits for t
             out.append((x['task'], x['path'], f" (helper {x['worker']} still runs: stop it in the app. If it died with the app and no end of it is shown, go on in a new session)" if alive else ''))
+        for x in self.s.all(JOBS + 'w.run=? and w.task<>?', self.id, t):
+            if not self.rests_on(x['task'], t): out.append((x['task'], x['path'], f" (its job {x['job']} still runs: job-end when it is over)"))
         return out
 
     def foreign(self):
@@ -438,7 +445,7 @@ class Run:
                 if x['log'] not in logs: logs[x['log']] = hostlog.read(x['log'])
                 if x['worker'] not in logs[x['log']]['agents'] or x['worker'] in logs[x['log']]['finished']: continue
             out.append(x)
-        return out
+        return out + self.s.all(JOBS + 'w.run<>?', self.id)
 
     def abroad(self, t):
         """The same file in the hands of another unfinished run of this project. Only that run can let it go."""
