@@ -97,7 +97,8 @@ def invalid_constant(value):
 
 def file_signature(value):
     return tuple(getattr(value, field) for field in
-                 ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns"))
+                 ("st_dev", "st_ino", "st_size", "st_mtime_ns") +
+                 (("st_ctime_ns",) if os.name != "nt" else ()))  # Python 3.12 on Windows gives two answers for it
 
 
 def recheck_inputs(read_set):

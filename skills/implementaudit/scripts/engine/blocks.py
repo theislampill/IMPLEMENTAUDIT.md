@@ -69,6 +69,7 @@ def show(r, cmd, a, out):
     if cmd == 'andon-close': return block(f'Andon `{a.id}` is settled: {a.outcome}', CHILD_TASK=a.id, EVENT='ANDON_CLOSED', STATUS='CLOSED')
     if cmd == 'resume': return route(r, run, 'audit-state', 'audit-state', a.helper, 'compare the record with what is there')
     if cmd == 'helper' and a.purpose in CHILD and not r.log['finished'][a.id]['answer']: return block(f'Helper {a.id} ended without an answer for the `{CHILD[a.purpose]}` skill: {a.reason}', PARENT_HOLON=run, CHILD_TASK=a.andon or a.id, CHILD_SKILL_ROUTE=CHILD[a.purpose], WORKER_TASK=a.id, STATUS='BLOCKED', ACCEPTED='NO', JOINED='NO')
+    if cmd == 'helper' and a.purpose == 'AUDIT_STATE' and r.s.one("select 1 from compactions where run=? and status='OWED'", run): return block(f'The answer of helper {a.id} for `audit-state` was not taken over, the look is still owed: {a.reason}', PARENT_HOLON=run, CHILD_TASK=a.id, CHILD_SKILL_ROUTE='audit-state', WORKER_TASK=a.id, STATUS='RETURNED', RESULT=a.id, DISPOSITION='REJECTED', ACCEPTED='NO', JOINED='NO')
     if cmd == 'helper' and a.purpose in CHILD:
         n = r.s.one('select task from andon where run=? and id=?', run, a.andon) if a.andon else None
         return route(r, n['task'] if n else a.task or run, a.andon or a.id, CHILD[a.purpose], a.id, 'answer: ' + a.reason, a.purpose in ('AUDIT_ASSESS', 'AUDIT_IMPLEMENT'))

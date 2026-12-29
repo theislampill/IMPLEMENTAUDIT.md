@@ -192,6 +192,8 @@ def limits(L):
     """What a permission allows for each value: a|b, or whole numbers from..to."""
     d = pairs(L, 'limit')
     for k, v in d.items():
+        if k == 'times' and not re.fullmatch(r'[1-9]\d{0,5}', v, re.A): raise Refused(f'--limit times={v} is no limit. times says how often it may be done: times=1 for once')
+        if k == 'times': continue
         m = re.fullmatch(r'(-?\d{1,15})\.\.(-?\d{1,15})', v, re.A)
         if m and int(m[1]) <= int(m[2]): continue
         if m or '..' in v or not all(x.strip() for x in v.split('|')): raise Refused(f'--limit {k}={v} is no limit. Use {k}=1..10 or {k}=one|other')
@@ -216,7 +218,7 @@ def c_grant(r, a):
     if not a.forbid:  # what the words mean is no question for a program: somebody who did not ask for the permission reads them
         ident(a.id); head = f'check grant {a.id}' if r.log['codex'] else f'check grant: {a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); what = f'{a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
         if len(whole) > 3000: whole = whole[max(0, at - 1000):at + 2000]
-        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ("{what}"), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
+        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ("{what}"), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. Do they allow it only once, or a number of times, and no "times=" stands there? Then the answer is FAIL. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
         if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
         reader, _ = r.who(a.by, head, r.after(line, r.bound['session']), 'PASS')
         if reader != 'HOST': raise Refused('the app log cannot be read, a permission cannot be recorded')
@@ -243,7 +245,7 @@ def permitted(r, action, target, place, given=None):
     if not g: raise Refused(f'there is no permission to {action} to {target} at {place}')
     d, why = pairs(given, 'with'), []
     for x in g:
-        lim = json.loads(x['limits']); bad = [f'{k} is not part of it' for k in d if k not in lim] + [f'{k} has to be stated (--with {k}=...)' for k in lim if k not in d] + [f'{k}={d[k]} is outside {lim[k]}' for k in lim if k in d and not within(d[k], lim[k])]
+        lim = json.loads(x['limits']); times = lim.pop('times', ''); used = r.s.one("select count(*) n from effects where run=? and grant_id=? and status<>'FAILED'", r.id, x['id'])['n']; bad = ([f'it was given for {times} time(s) and is used up'] if times and used >= int(times) else []) + [f'{k} is not part of it' for k in d if k not in lim] + [f'{k} has to be stated (--with {k}=...)' for k in lim if k not in d] + [f'{k}={d[k]} is outside {lim[k]}' for k in lim if k in d and not within(d[k], lim[k])]
         if bad: why.append(f'{x["id"]}: {", ".join(bad)}')
     ok = [x['id'] for x in g if not any(w.startswith(x['id'] + ': ') for w in why)]
     if not ok: raise Refused('the permission does not cover this. ' + ' | '.join(why))

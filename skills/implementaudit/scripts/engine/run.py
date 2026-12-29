@@ -39,8 +39,8 @@ def check_files(root, command):
     while todo:
         w = todo.pop().replace('\\', '/').rstrip('.')
         for base in (root, *{f.parent for f in [*seen.values()] if f.is_file()}):
-            try: q = pathlib.Path(os.path.abspath(base / w)); p = q.resolve()
-            except (OSError, ValueError): continue
+            try: q = pathlib.Path(os.path.abspath(base / w)); p = q.resolve(); q.is_file(), p.is_file()
+            except (OSError, ValueError): continue  # also a place of the computer that nobody may look into
             if w and q.is_file() and q.is_relative_to(top) and linked(top, q): seen.setdefault(q.relative_to(top).as_posix(), q)  # the link is watched as well as its target
             if w and p.is_file() and p.is_relative_to(root.resolve()):
                 rel = p.relative_to(root.resolve()).as_posix()
@@ -311,7 +311,7 @@ class Run:
             elif self.held(t['id'], busy, room): item = ('blocked', f"{t['id']}: {self.held(t['id'], busy, room)}")
             elif no_plan: item = ('blocked', f"{t['id']}: {no_plan}")
             elif self.plan_no(): item = ('blocked', f"{t['id']}: PLAN round {self.plan_no()} said FAIL, the plan has to change and pass first")
-            else: item = ('ready', f"{t['id']}: {'try again after ' + st if st in ('REJECTED', 'LOST') else 'start'}: {t['title']}")
+            else: item = ('ready', f"{t['id']}: {'try again after ' + st + ', with an Andon for the failure first' if st in ('REJECTED', 'LOST') else 'start'}: {t['title']}")
             order = 0 if st == 'ACCEPTED' else 1 if st == 'RETURNED' else 2 if st == 'RUNNING' else 3 if t['goal'] in begun else 4
             late.append((order, t, *item))
         wait_ = {w['task']: w['kind'] for w in s.all("select task,kind from waits where run=? and status='OPEN' order by kind='QUESTION'", i)}
@@ -397,7 +397,7 @@ class Run:
             alive = x['status'] == 'LOST' and x['worker'] in self.log['agents'] and x['worker'] not in self.log['finished']
             if x['status'] == 'LOST' and not alive or x['task'] == t and not alive: continue
             if x['status'] in ('RETURNED', 'ACCEPTED') and self.rests_on(x['task'], t): continue  # its own last step waits for t
-            out.append((x['task'], x['path'], f" (helper {x['worker']} still runs)" if alive else ''))
+            out.append((x['task'], x['path'], f" (helper {x['worker']} still runs: stop it in the app. If it died with the app and no end of it is shown, go on in a new session)" if alive else ''))
         return out
 
     def foreign(self):
@@ -608,7 +608,7 @@ def c_return(r, a):
     found, dark = a.found
     for x in a.expect or []:
         f, _, want = x.partition('='); p = files.get(member(r.root, f.strip()).relative_to(r.root.resolve()).as_posix())
-        if not p or not want.strip() or want.strip().encode() not in p[0].read_bytes(): raise Refused(f'{f}: "{want.strip()}" does not stand in this result file')
+        if not p or not want.strip() or not re.search(rb'(?<!\w)' + re.escape(want.strip().encode()) + rb'(?!\w)' if re.match(r'\w', want.strip()) and re.search(r'\w\Z', want.strip()) else re.escape(want.strip().encode()), p[0].read_bytes()): raise Refused(f'{f}: "{want.strip()}" does not stand in this result file')
     for k, p in found.items(): files.setdefault(k, (p, 'check'))
     for k, (p, role) in files.items(): r.s.event('evidence_added', run=r.id, task=a.id, no=at['no'], path=k, sha256=sha(p) if role == 'result' else digest(r.root, k), role=role, superseded='')
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='RETURNED', line=r.log['lines'], session=r.bound['session'], result=a.result, check_text=a.check, exit_code=a.exit, model='governor' if at['worker'] == 'governor' else r.model(at['worker']))
@@ -650,11 +650,11 @@ def c_reject(r, a):
     who, said = r.who(a.by, 'check ' + a.id, r.after(at['line'], at['session']), 'FAIL')
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason)
     n = r.s.one("select count(*) n from attempts where run=? and task=? and status='REJECTED'", r.id, a.id)['n']
-    return dict(next=f'open an Andon: {n} rejections' if n > 1 else 'start the next attempt')
+    return dict(next=f'open an Andon: andon <id> --task {a.id}. Its audit-andon helper finds the cause, then the next attempt' + (f' ({n} rejections)' if n > 1 else ''))
 
 
 def c_lost(r, a):
-    at = r.attempt(a.id, ('RUNNING',)); r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='LOST', reason=a.reason); return dict(next='start the next attempt')
+    at = r.attempt(a.id, ('RUNNING',)); r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='LOST', reason=a.reason); return dict(next=f'open an Andon: andon <id> --task {a.id}. Its audit-andon helper finds the cause, then the next attempt')
 
 
 def c_join(r, a):
@@ -788,6 +788,7 @@ def c_helper(r, a):
     if a.purpose == 'AUDIT_ANDON' and re.match(r'\W*NONVERDICT\b', r.who(a.id, 'audit-andon for ' + a.andon, 0, '')[1], re.I): raise Refused(f'helper {a.id} could not say what the cause is. Record it as SIDE and give a fresh one what was missing')
     if a.purpose in blocks.CHILD and a.id not in r.log['finished']: raise Refused(f'helper {a.id} has not returned yet, there is nothing to record')
     r.s.event('helper_noted', run=r.id, id=a.id, purpose=a.purpose, reason=a.reason, task=a.task or '', andon=a.andon or '')
+    if a.purpose == 'SIDE' and (m := re.search(r'\bDo task ([\w.-]*\w)', r.log['agents'][a.id].get('text', ''))) and r.s.one('select 1 from tasks where run=? and id=?', r.id, m[1]): r.s.event('item_added', run=r.id, id='side-' + a.id, kind='RESIDUAL', detail=f'helper {a.id} was sent to do task {m[1]} and is called a side matter: {a.reason}', source='helper ' + a.id, status='DONE', outcome='recorded', task='', owner='', tracker='')
 
 
 def c_resume(r, a):
