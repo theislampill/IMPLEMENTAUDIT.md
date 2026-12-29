@@ -815,6 +815,14 @@ def c191_first_ground(b):
     q = P(b, 'c191q'); q.open(); q.task('T1', '--writes', './@scope'); q.task('T2', '--writes', './@scope/lib/index.js'); q.task('T3', '--writes', '@port-80'); [q.agent(f'a{i}', f'Do task T{i}') for i in (1, 2, 3)]; q.ok('start', 'T1', '--worker', 'a1'); q.no('@scope', 'start', 'T2', '--worker', 'a2'); q.ok('start', 'T3', '--worker', 'a3')
 
 
+def c193_room_at_takeover(b):
+    """a session that takes a run over with fewer places keeps to them; without a number the old one stays"""
+    p = P(b, 'c193'); p.open(); [p.task(f'T{i}') for i in range(1, 6)]
+    room = lambda: sqlite3.connect(p.db).execute('select room from runs').fetchone()[0]
+    def over(n, *more): old = p.sid; p.sid = f'S{n}'; new = p.log.with_name(p.sid + '.jsonl'); new.write_text(p.log.read_text(encoding='utf-8').replace(f'"{old}"', f'"{p.sid}"'), encoding='utf-8'); p.log = new; p.ok('open', 'R1', '--title', 'the trial', '--log', str(p.log), *more)
+    assert room() == 4; over(2, '--room', '2'); assert room() == 2, room(); assert p.ok('status')['room'].startswith('0 of 2'); over(3); assert room() == 2, room(); p.ok('verify')
+
+
 def c182_state_of_nobody(b):
     """a handover mark opens only the run that it belongs to: a mistyped run name does not begin an empty run beside the real one, and leaves nothing behind"""
     p = P(b, 'c182'); p.open(); p.task('T1')

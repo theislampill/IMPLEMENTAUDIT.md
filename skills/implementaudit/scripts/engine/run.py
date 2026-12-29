@@ -558,7 +558,7 @@ def do(a):
                 ident(a.run)
                 old = s.one('select status from runs where id=?', a.run)
                 if old and old['status'] == 'CLOSED': raise Refused('this run is closed, choose another id')
-                if not old: s.event('run_opened', id=a.run, title=a.title, status='OPEN', room=a.room, session=a.session, tree='' if here == home else str(here))
+                if not old: s.event('run_opened', id=a.run, title=a.title, status='OPEN', room=a.room or 4, session=a.session, tree='' if here == home else str(here))
                 if not old and any(p.exists() for p in (export.folder(s, a.run),)): raise Refused(f'there are already records under the name {a.run}, choose another id')
                 if a.state and not s.one('select 1 from handoffs where run=? and state=?', a.run, a.state): raise Refused(f'no handover with this state belongs to {a.run}' + ('' if old else ', and there is no such run here. Runs in this project: ' + (', '.join(x['id'] for x in s.all("select id from runs where status<>'CLOSED' and id<>? order by rowid", a.run)) or 'none')))
                 known = s.one('select x.*,r.status,r.session owner from sessions x join runs r on r.id=x.run where x.session=?', a.session)
@@ -575,7 +575,7 @@ def do(a):
                 for k, d in left.items():
                     if d: found(k, 'left open when the session went on with another run: ', d)
                 if old:
-                    s.event('run_status', id=a.run, session=a.session); x = Run(s, a.session)
+                    s.event('run_status', id=a.run, session=a.session, **(dict(room=a.room) if a.room else {})); x = Run(s, a.session)
                     diff += [f'{t["task"]}: {f}' for t in s.all("select task,no from attempts where run=? and status='JOINED'", a.run) for f in x.stale(t['task'], t['no'])]
                     if diff: found(a.run, 'not as it was handed over: ', diff)
                 for m in log['compactions']:
@@ -952,7 +952,7 @@ def parser():
         return x
     R = dict(required=True)
     N = dict(type=whole(0), default=0); many = dict(action='append'); yes = dict(action='store_true')
-    add('open', 'run', title=R, log={}, state={}, room=dict(type=whole(1), default=4))
+    add('open', 'run', title=R, log={}, state={}, room=dict(type=whole(1)))
     add('task', 'id', title=R, target={}, checker={}, consumer={}, capacity={}, goal={}, writes=dict(nargs='+'), reads_only=yes, parent={}, needs=dict(nargs='*'), effect_needs=dict(nargs='*'), criterion=many, minutes=N, budget=dict(type=whole(1), default=0), optional=dict(metavar='REASON'))
     add('start', 'id', worker=R, model={}, because={}, **{'class': dict(dest='cls')}); add('return', 'id', result=R, check=R, file=dict(action='extend', nargs='+'), expect=many, exit=dict(required=True, type=exit_code)); add('accept', 'id', by=R, reason=R, criterion=many); add('reject', 'id', by=R, reason=R)
     add('lost', 'id', reason=R); add('join', 'id', over={}); add('confirm', 'id', by=R, reason=R); add('reopen', 'id', reason=R); add('andon', 'id', task=R, detail=R, **{'class': dict(required=True, dest='cls')}); add('andon-close', 'id', outcome=R, mechanism={})
