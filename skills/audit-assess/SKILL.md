@@ -42,7 +42,9 @@ insufficient; refuse and return to `/implementaudit`.
 In a governed run your order says `plan round`, `review round` or `audit round`
 with the run and a version. That version is the packet and its digest. Look at the
 thing itself; `run.py status` and `.IMPLEMENTAUDIT/runs/<run>/state.json` show the
-record. The first word of your answer is the disposition.
+record. The first word of your answer is the disposition, and
+only that word counts. If you could not check something that the disposition
+needs, it is NONVERDICT, not PASS with a remark below.
 
 Within the packet only, adversarially test each claim for missing semantic
 owners, omitted counterexamples, correlated evidence, unsupported identity or

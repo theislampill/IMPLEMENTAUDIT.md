@@ -9,7 +9,6 @@ import sys
 import os
 import re
 import stat
-import unicodedata
 
 
 VERSION = "implementaudit.evidential-support.v2"
@@ -19,14 +18,6 @@ STATES = ("SUPPORTED", "CONDITIONAL", "UNRESOLVED", "NOT_SUPPORTED")
 LEGACY = {"established": "SUPPORTED", "contradicted": "NOT_SUPPORTED",
           "insufficient": "UNRESOLVED", "qualification gap": "CONDITIONAL",
           "unresolved": "UNRESOLVED", "boundary not supportable": "NOT_SUPPORTED"}
-# Says that something is already out or in place. Such a claim needs the release branch, whatever class it names.
-REALISED = re.compile(r"\b(?:is|are|was|were|been|got|now|already)\s+(?:(?:now|already|live|successfully|publicly|fully|correctly|been)\s+)*"
-                      r"(?:released|published|deployed|installed|shipped|implemented|merged|live|in production|publicly available|generally available)\b"
-                      r"|\brelease\s+(?:(?:is|was)\s+)?(?:complete|completed|done|succeeded|successful)\b|\b(?:works|runs|running|working)\s+in\s+production\b"
-                      r"|\b(?:we|i|they|team|owner|maintainers?)\s+(?:(?:have|has|just|now|already|successfully|finally)\s+)*(?:released|published|deployed|installed|shipped|implemented|merged|launched)\b"
-                      r"|(?:\bv?\d+(?:\.\d+)+|\b(?:package|plugin|skill|version|fix|hook|feature|update|release|change))\s+(?:(?:has|have|just|now|already|successfully)\s+)*(?:released|published|deployed|installed|shipped|merged|launched|landed)"
-                      r"(?=\s+(?:to|cleanly|successfully|publicly|today|yesterday|without)\b|\s*(?:[.!;,]|$))"
-                      r"|\b(?:deployment|publication|installation|rollout|merge|launch|release)\s+(?:(?:has|just|already)\s+)*(?:succeeded|completed|finished|landed)\b|\b(?:went|gone)\s+live\b", re.I)
 REFUSALS = ("stale", "identity mismatch")
 MAX_BYTES = 131072
 PROOF_LIMIT = ("Validates supplied values only; does not authenticate host currentness, "
@@ -59,12 +50,6 @@ def choice(value, allowed, label):
 def sequence(value, label, nonempty=False):
     require(type(value) is list and len(value) <= 128 and (value or not nonempty),
             label + " must be a bounded list" + (" with at least one item" if nonempty else ""))
-
-
-def unrealised(text, label):
-    plain = "".join(c for c in unicodedata.normalize("NFKC", text) if unicodedata.category(c) != "Cf")
-    require(not REALISED.search(" ".join(plain.split())),
-            label + " claims a realised implementation or release: use " + RELEASE)
 
 
 def strings(value, label):
@@ -144,8 +129,6 @@ def envelope(value):
     keys(value["subject"], "identity configuration proposition boundary consumer consequence decision_time", "subject")
     for key, item in value["subject"].items():
         string(item, "subject." + key)
-    if branch == NONRELEASE:
-        unrealised(value["subject"]["proposition"], "subject.proposition")
     moment = datetime.datetime.fromisoformat(value["subject"]["decision_time"].replace("Z", "+00:00"))
     require(moment.tzinfo is not None, "decision_time must include a timezone")
     keys(value["package"], "identity sha256", "package")
@@ -194,8 +177,6 @@ def envelope(value):
         choice(claim["subject_class"], (branch,), "claim.subject_class (mixed subjects refused)")
         for key in ("claim_id", "proposition", "boundary"):
             string(claim[key], "claim." + key)
-        if branch == NONRELEASE:
-            unrealised(claim["proposition"], "claim.proposition")
         require(claim["claim_id"] not in claim_ids, "duplicate claim_id")
         claim_ids.add(claim["claim_id"])
         strings(claim["evidence_ids"], "claim.evidence_ids")

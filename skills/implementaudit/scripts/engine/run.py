@@ -127,7 +127,6 @@ class Run:
         if f['status'] != 'completed' or not f['answer']: raise Refused(f'helper {name} ended without an answer ({f["status"] or "no status"}), start a fresh one')
         if verdict and not re.match(rf'\W*{verdict}\b', f['answer'], re.I): raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if re.match(r'\W*NONVERDICT\b', f['answer'], re.I) else ''))
         if verdict == 'PASS' and records.partial(f['answer']): raise Refused(f'helper {name} says itself that its report is only partial. That is no PASS, start a fresh one')
-        if verdict == 'PASS' and records.torn(f['answer']): raise Refused(f'helper {name} says PASS first, but then: "{records.torn(f["answer"])}". Two verdicts are none: record it (helper {name} --purpose SIDE) and start a fresh one that gives one verdict')
         if verdict == 'PASS' and records.doubt(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.doubt(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
 

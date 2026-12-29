@@ -615,17 +615,15 @@ def c165_places(b):
 
 
 def c167_last_look(b):
-    """the last review holds for exactly what is settled: a claim, an item or an outside effect that is settled after its PASS needs a new look, and after its FAIL a repair without a file is reviewed anew; writing a finding down changes nothing. PASS with another verdict behind it is no PASS. Kinds of fault are the same however they are written"""
+    """the last review holds for exactly what is settled: a claim, an item or an outside effect that is settled after its PASS needs a new look, and after its FAIL a repair without a file is reviewed anew; writing a finding down changes nothing. The first word is the verdict, whatever words follow. Kinds of fault are the same however they are written"""
     sys.path.insert(0, str(flow.HERE)); import records
     def two(n): p = P(b, n); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; return p
     p = two('c167'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('claim', 'K1', '--detail', 'all files read'); p.ok('claim-close', 'K1', '--status', 'PARTIAL', '--task', 'T1', '--seen', '1', '--total', '9', '--reason', 'no time'); p.no('last independent review', 'close'); p.review('r2'); p.ok('round', 'AUDIT', '--by', 'r2')
     p.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a hole', '--source', 'r2'); p.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1'); p.no('last independent review', 'close'); p.review('r3'); p.ok('round', 'AUDIT', '--by', 'r3'); p.ok('close')
     q = two('c167b'); q.review('r1', 'FAIL: the hole is not written down'); q.ok('round', 'AUDIT', '--by', 'r1'); q.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a hole', '--source', 'r1'); q.no('said FAIL', 'close'); q.review('r2'); q.no('does not remove it', 'round', 'AUDIT', '--by', 'r2'); q.ok('helper', 'r2', '--purpose', 'SIDE', '--reason', 'too early')
     q.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1'); q.review('r3'); q.ok('round', 'AUDIT', '--by', 'r3'); q.ok('close')
-    r = two('c167c'); r.review('r1', 'PASS for the review of F1. All six tests passed. I could not bind the tree, so the formal audit-assess disposition remains NONVERDICT.'); r.no('Two verdicts are none', 'round', 'AUDIT', '--by', 'r1'); r.ok('helper', 'r1', '--purpose', 'SIDE', '--reason', 'two verdicts'); r.review('r2', 'PASS. The earlier verdict was FAIL, that is repaired. 0 failed'); r.ok('round', 'AUDIT', '--by', 'r2'); r.ok('close')
-    s = P(b, 'c167d'); s.open(); s.task('T1'); s.work('T1', 'a1'); s.agent('k1', 'check T1', done=True, says='PASS on tests.\n\nNONVERDICT: missing packet'); s.no('Two verdicts are none', 'accept', 'T1', '--by', 'k1', '--reason', 'read')
-    for t in ('PASS\nFAIL: line 3', 'PASS\n**Verdict:** FAIL', 'PASS but my verdict is NONVERDICT'): assert records.torn(t), t
-    for t in ('PASS', 'PASS. 0 tests failed\nFAIL: 0', 'PASS. NONVERDICT is handled as neither yes nor no', 'PASS\n- c1: PASS, on the old code it would fail', 'PASS. A failing verdict was repaired', 'PASS\nFAIL counts as final in this engine, tested'): assert not records.torn(t), t
+    r = two('c167c'); r.review('r1', 'NONVERDICT. All six tests passed, PASS for F1, but I could not bind the tree'); r.ok('round', 'AUDIT', '--by', 'r1'); r.no('last independent review', 'close'); r.review('r2', "PASS. The checker's verdict is FAIL on the broken copy, as it should be\n--- FAIL: TestJoin was the old output\nFAIL: none"); r.ok('round', 'AUDIT', '--by', 'r2'); r.ok('close')
+    s = P(b, 'c167d'); s.open(); s.task('T1'); s.work('T1', 'a1'); s.agent('k1', 'check T1', done=True, says='FAIL: missing packet\n\nPASS on tests'); s.no('does not begin with PASS', 'accept', 'T1', '--by', 'k1', '--reason', 'read'); s.agent('k2', 'check T1', done=True, says='All tests PASS'); s.no('does not begin with PASS', 'accept', 'T1', '--by', 'k2', '--reason', 'read')
 
 
 def c168_owner_reads(b):

@@ -1,4 +1,4 @@
-"""validate-audit-implement-return.py: the two refusals that were lost after October. The other rules have their cases in tests/evidential-support-cases.py."""
+"""validate-audit-implement-return.py: a claim without evidence, and the closed classes. The other rules have their cases in tests/evidential-support-cases.py."""
 import functools, importlib.util, json, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'tests/engine'))
 import flow
@@ -18,13 +18,11 @@ def c01_evidence(b):
 
 
 def c02_release(b):
-    """a claim that something is out or in place cannot be passed off as a claim of another kind, also with invisible signs in it"""
-    for where in ('subject', 'claim'):
-        for t in ('Version 0.4.1.0 is released.', 'The plugin has been published to the marketplace.', 'The fix is now live.', 'It was successfully deployed.', 'The skill is in\u200bstalled on both hosts.', 'The release succeeded.', 'The hook works in production.', 'All rows are already implemented.', 'We released v0.4.1.0 to production.', 'v0.4.1.0 shipped to users.', 'Deployment succeeded on main.', 'The package published cleanly.', 'The team has already merged it.', 'The site went live.'):
-            p = old.envelope(); (p['subject'] if where == 'subject' else p['claims'][0])['proposition'] = t; a = ask(b, p); assert a['status'] == 'INVALID' and 'realised' in a['error'], (t, a)
-        for t in ('The release notes name every changed file.', 'The plan says how the package will be installed.', 'The package is not published.', 'The release script stops at the first error.', 'The installed copy was read.', 'We have not released it.', 'The shipped hooks are read only.', 'The package installed by the test is removed.', 'We will publish it after the review.', 'Version 0.4.1.0 can be released.'):
-            p = old.envelope(); (p['subject'] if where == 'subject' else p['claims'][0])['proposition'] = t; assert ask(b, p)['status'] == 'VALID', t
-    p = old.envelope(old.RELEASE); p['claims'][0]['proposition'] = 'Version 0.4.1.0 is released.'; assert ask(b, p)['status'] == 'VALID'
+    """the chosen class decides, in the envelope and in the answer: classes are never mixed, a release needs its exact candidate and its currentness. What a sentence means is no question for this program"""
+    def bad(p, *r): a = ask(b, p, *r); assert a['status'] == 'INVALID', a
+    for branch, other in ((old.NONRELEASE, old.RELEASE), (old.RELEASE, old.NONRELEASE)):
+        p = old.envelope(branch); p['claims'][0]['proposition'] = 'The trials do not show that version 0.4.1.0 is released.'; good = old.result_for(p, legacy='established' if branch == old.RELEASE else None); assert ask(b, p, good)['status'] == 'VALID'; bad(p, dict(good, subject_class=other)); p['claims'][0]['subject_class'] = other; bad(p)
+    p = old.envelope(old.RELEASE); del p['candidate']; bad(p); p = old.envelope(old.RELEASE); p['release_currentness'] = 'NOT_APPLICABLE'; bad(p); p = old.envelope(); p['release_currentness'] = 'VERIFIED'; bad(p)
 
 
 def own(f):

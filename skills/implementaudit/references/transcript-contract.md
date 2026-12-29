@@ -263,6 +263,8 @@ public-readback states apart. The claim need not be disputed: a finished,
 tested and packaged feature is not yet shown to work where it is installed.
 Consider it before such a claim about a candidate is relied on in a handoff,
 an acceptance or a release. `NON_RELEASE_PROPOSITION` is every other material claim.
+The return check compares the chosen class. It does not read what a sentence
+means: the helper refuses a claim that belongs to the other branch.
 
 In both it judges each claim: does this evidence support exactly this
 statement, for this use, now? It is for a judgement that is no mechanical fact,

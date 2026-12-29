@@ -9,12 +9,6 @@ BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-na
 NO = re.compile(r'\W*(FAIL|NONVERDICT)\b', re.I)  # how an answer begins that says no
 
 
-def torn(said):
-    """The line with which an answer that begins with PASS gives another verdict after all."""
-    m = re.search(r'^.*\b(?:[Dd]isposition|[Vv]erdict)\b\W*(?:(?:remains|stays|is|are)\b)?[\s:*`"]*(?:still\s+|a\s+)?(?:FAIL|NONVERDICT)\b.*$|^\W*(?:NONVERDICT|FAIL(?!\W*0\b))\s*(?:[:.\u2013\u2014-].*)?$', said, re.M)
-    return m[0].strip()[:200] if m else ''
-
-
 def partial(said): return re.search(r'\breport state\b\W*(interrupted|partial)', said, re.I)
 
 
@@ -140,7 +134,6 @@ def c_round(r, a):
     v = re.match(r'\W*(PASS|FAIL|NONVERDICT)\b', said, re.I)
     if not v: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT')
     if v[1].upper() == 'PASS' and partial(said): raise Refused(f'helper {a.by} says itself that its report is only partial. That is no PASS: record it (helper {a.by} --purpose SIDE) and ask a new one')
-    if v[1].upper() == 'PASS' and torn(said): raise Refused(f'helper {a.by} says PASS first, but then: "{torn(said)}". Two verdicts are none: record it (helper {a.by} --purpose SIDE), give a fresh one what was missing, and ask for one verdict')
     if v[1].upper() == 'PASS' and doubt(said): r.notes.append(f'the reviewer said PASS, but also: "{doubt(said)}". Read the whole answer before you build on it')
     r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
     if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail: give the next one what was missing')
