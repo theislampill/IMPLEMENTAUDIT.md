@@ -286,7 +286,7 @@ automatic. Owners: `P` PROTOCOL, `R` this text, `C` child-agents, `S` SKILL.
 `R` runs its command and blocks the trigger; `O` and `S` never block. No event,
 no sweep. Python helpers start with `python -I -B -X utf8`.
 
-helper-route: scripts/check-document.py|R|document|P|-|<phase|spec|report|impact|lesson> <file>|no-document
+helper-route: scripts/check-document.py|R|document|P|-|<mode> <file>|no-document
 helper-route: scripts/check-duplication-parity.sh|R|duplication-set|R|-|<manifest>|no-set
 helper-route: scripts/check-release.py|R|outside-effect|R|-|<command> <args>|local-only
 helper-route: scripts/detect-env.sh|R|Stage-0|R|-|none|phased

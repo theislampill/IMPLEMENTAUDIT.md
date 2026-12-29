@@ -913,4 +913,12 @@ def c198_start_after_close(b):
     assert seen and not rows, rows
 
 
+def c199_own_job_holds(b):
+    """a new attempt does not touch the files while the job of the lost attempt still runs, and neither does a task on whose effect that one waits; other files are free"""
+    p = P(b, 'c199'); p.open(); p.task('T0', '--writes', 'data/x.txt'); p.task('T1', '--writes', 'data', '--effect-needs', 'T0'); p.task('T2', '--writes', 'other.txt')
+    p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1'); p.ok('job', 'J1', '--task', 'T1', '--intent', 'long check', '--stop', 'end process 4711', '--look', '5', '--until', '2099-01-01T00:00:00Z'); p.end('a1', 'I broke off', 'failed'); p.ok('lost', 'T1', '--reason', 'it broke off')
+    for t, w in (('T1', 'a2'), ('T0', 'a3')): p.agent(w, 'Do task ' + t); p.no('its job J1 still runs', 'start', t, '--worker', w)
+    p.agent('a4', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a4'); p.ok('job-end', 'J1', '--status', 'ENDED', '--outcome', 'over'); p.ok('start', 'T0', '--worker', 'a3')
+
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})

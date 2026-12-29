@@ -455,8 +455,8 @@ class Run:
             if x['status'] == 'LOST' and not alive or x['task'] == t and not alive: continue
             if x['status'] in ('RETURNED', 'ACCEPTED') and self.rests_on(x['task'], t): continue  # its own last step waits for t
             out.append((x['task'], x['path'], f" (helper {x['worker']} still runs: stop it in the app. If it died with the app and no end of it is shown, go on in a new session)" if alive else ''))
-        for x in self.s.all(JOBS + 'w.run=? and w.task<>?', self.id, t):
-            if not self.rests_on(x['task'], t): out.append((x['task'], x['path'], f" (its job {x['job']} still runs: job-end when it is over)"))
+        for x in self.s.all(JOBS + 'w.run=?', self.id):  # also its own from an earlier attempt, and one of a task that rests on it: the job reads or writes until it ends
+            out.append((x['task'], x['path'], f" (its job {x['job']} still runs: job-end when it is over)"))
         return out
 
     def foreign(self):
