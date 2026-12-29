@@ -20,13 +20,13 @@ class P:
 
     def compact(self): self.rec(type='system', subtype='compact_boundary', content='Conversation compacted')
 
-    def agent(self, aid, order, done=False, says='PASS, looked at it'):
+    def agent(self, aid, order, done=False, says='PASS: looked at it'):
         c = 'toolu_' + aid
         self.rec(type='assistant', message=dict(role='assistant', content=[dict(type='tool_use', id=c, name='Agent', input=dict(description='x', prompt=order))]))
         self.rec(type='user', message=dict(role='user', content=[dict(type='tool_result', tool_use_id=c, content='ok')]), toolUseResult=dict(isAsync=True, status='async_launched', agentId=aid))
         if done: self.end(aid, says)
 
-    def end(self, aid, says='PASS, looked at it', status='completed'): self.rec(type='user', origin=dict(kind='task-notification'), message=dict(role='user', content=f'<task-notification>\n<task-id>{aid}</task-id>\n<status>{status}</status>\n<result>{says}</result>\n</task-notification>'))
+    def end(self, aid, says='PASS: looked at it', status='completed'): self.rec(type='user', origin=dict(kind='task-notification'), message=dict(role='user', content=f'<task-notification>\n<task-id>{aid}</task-id>\n<status>{status}</status>\n<result>{says}</result>\n</task-notification>'))
 
     def saw(self, aid, text):
         f = self.log.with_suffix('') / 'subagents' / f'agent-{aid}.jsonl'; f.parent.mkdir(parents=True, exist_ok=True)
@@ -75,7 +75,7 @@ class P:
 
     def finish(self, i, aid, **k): self.work(i, aid, **k); self.ok('accept', i, '--by', 'governor', '--reason', 'read it, the content is right'); self.ok('join', i)
 
-    def review(self, aid, says='PASS, looked at every file', kind='AUDIT', *a):
+    def review(self, aid, says='PASS: looked at every file', kind='AUDIT', *a):
         c = sqlite3.connect(self.db); run = c.execute('select run from sessions where session=?', (self.sid,)).fetchone()[0]; n = c.execute('select count(*) from rounds where run=? and kind=?', (run, kind.upper())).fetchone()[0]
         sys.path.insert(0, str(HERE)); import records, types; q = types.SimpleNamespace(id=run, s=types.SimpleNamespace(root=self.cwd, all=lambda s, *a: c.execute(s, a).fetchall())); c.row_factory = sqlite3.Row; order = f'{kind.lower()} round {n + 1} of {run} version {records.pin(q, "PLAN" if kind.upper() == "PLAN" else "AUDIT")}'; f = c.execute("select no,verdict from rounds where run=? and kind=? and verdict<>'NONVERDICT' order by no desc limit 1", (run, kind.upper())).fetchone(); order += f' after FAIL {f[0]}' if f and f[1] == 'FAIL' and kind.upper() != 'PLAN' else ''; c.close(); self.agent(aid, order, done=True, says=says); return order
 
@@ -159,7 +159,7 @@ def c04_identity(b):
     p.no('no helper nobody', 'start', 'T1', '--worker', 'nobody'); p.no('was not started for this', 'start', 'T1', '--worker', 'ghost'); p.no('no helper nobody', 'helper', 'nobody', '--purpose', 'SIDE', '--reason', 'made up')
     p.ok('start', 'T1', '--worker', 'governor'); p.blocked('governor is under way'); p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('T1.txt'))
     p.no('own work', 'accept', 'T1', '--by', 'governor', '--reason', 'fine by me'); p.no('no helper checker2', 'accept', 'T1', '--by', 'checker2', '--reason', 'fine by me'); p.no('not started for this', 'accept', 'T1', '--by', 'ghost', '--reason', 'fine by me')
-    p.agent('k1', 'check T10 please', done=True); p.no('not started for this', 'accept', 'T1', '--by', 'k1', '--reason', 'fine by me'); p.agent('g2', 'check around a bit'); p.blocked('g2'); p.end('g2'); p.ok('helper', 'g2', '--purpose', 'SIDE', '--reason', 'looked around'); p.ok('helper', 'k1', '--purpose', 'CHECK', '--reason', 'wrong task in its order'); p.agent('k2', 'Please check T1.'); p.free('k2 is checking'); p.no('has not returned', 'accept', 'T1', '--by', 'k2', '--reason', 'content is right'); p.no('has not returned', 'reject', 'T1', '--by', 'k2', '--reason', 'content is wrong'); p.end('k2', 'FAIL: wrong word'); p.blocked('check the return'); p.no('does not begin with PASS', 'accept', 'T1', '--by', 'k2', '--reason', 'content is right'); p.ok('helper', 'k2', '--purpose', 'CHECK', '--reason', 'said no'); p.agent('k3', 'Please check T1.', done=True, says='**PASS** the content is right'); p.no('said FAIL about attempt 1 of T1', 'accept', 'T1', '--by', 'k3', '--reason', 'second opinion'); p.ok('helper', 'k3', '--purpose', 'SIDE', '--reason', 'second opinion'); p.ok('reject', 'T1', '--by', 'k2', '--reason', 'wrong word'); p.ok('start', 'T1', '--worker', 'governor'); p.ok('return', 'T1', '--result', 'written again', '--check', 'read it', '--file', p.file('T1.txt', 'better')); p.agent('k4', 'Please check T1.', done=True, says='**PASS** the content is right'); p.ok('accept', 'T1', '--by', 'k4', '--reason', 'content is right'); p.ok('join', 'T1')
+    p.agent('k1', 'check T10 please', done=True); p.no('not started for this', 'accept', 'T1', '--by', 'k1', '--reason', 'fine by me'); p.agent('g2', 'check around a bit'); p.blocked('g2'); p.end('g2'); p.ok('helper', 'g2', '--purpose', 'SIDE', '--reason', 'looked around'); p.ok('helper', 'k1', '--purpose', 'CHECK', '--reason', 'wrong task in its order'); p.agent('k2', 'Please check T1.'); p.free('k2 is checking'); p.no('has not returned', 'accept', 'T1', '--by', 'k2', '--reason', 'content is right'); p.no('has not returned', 'reject', 'T1', '--by', 'k2', '--reason', 'content is wrong'); p.end('k2', 'FAIL: wrong word'); p.blocked('check the return'); p.no('does not begin with PASS', 'accept', 'T1', '--by', 'k2', '--reason', 'content is right'); p.ok('helper', 'k2', '--purpose', 'CHECK', '--reason', 'said no'); p.agent('k3', 'Please check T1.', done=True, says='**PASS**: the content is right'); p.no('said FAIL about attempt 1 of T1', 'accept', 'T1', '--by', 'k3', '--reason', 'second opinion'); p.ok('helper', 'k3', '--purpose', 'SIDE', '--reason', 'second opinion'); p.ok('reject', 'T1', '--by', 'k2', '--reason', 'wrong word'); p.ok('start', 'T1', '--worker', 'governor'); p.ok('return', 'T1', '--result', 'written again', '--check', 'read it', '--file', p.file('T1.txt', 'better')); p.agent('k4', 'Please check T1.', done=True, says='**PASS**: the content is right'); p.ok('accept', 'T1', '--by', 'k4', '--reason', 'content is right'); p.ok('join', 'T1')
     v = p.ok('status'); assert not v['unrecorded'], v; p.shut()
 
 

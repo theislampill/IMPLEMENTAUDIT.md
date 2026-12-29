@@ -22,7 +22,7 @@ def wants(r, a, head, what, ask='An order to do the work is no such wish.'):
     """The owner's words let work go undone. What they mean is no question for a program: a fresh helper reads them, with all that the owner wrote since."""
     line, said = quoted(r, a.quote); since = r.after(line, r.bound['session']); whole = ' / '.join(x for n, x in r.log['said'] if n >= line)
     if len(whole) > 6000: whole = whole[:4000] + ' [...] ' + whole[-2000:]
-    if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote, oldest first: "{whole}"\nDoes the owner ask for exactly this ("{what}"), and does nothing written later take it back? {ask} PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
+    if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote, oldest first: "{whole}"\nDoes the owner ask for exactly this ("{what}"), and does nothing written later take it back? {ask} PASS, FAIL or NONVERDICT (cannot judge) alone on the first line.')
     if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
     if r.who(a.by, head, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, so nobody can see what the owner wants')
     told = hostlog.plain(r.log['agents'][a.by]['told']).casefold()
@@ -92,7 +92,7 @@ def round_order(r, kind):
 
 def assess(r, kind):
     """The whole order for a reviewer, with the skill that it works by."""
-    return f'a fresh helper whose order contains "{round_order(r, kind)[1]}", that it first reads {blocks.source("audit-assess")}, what exactly it reviews{" and what that round objected to (rounds in state.json)" if " after FAIL " in round_order(r, kind)[1] else ""}, and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word, then: round {kind} --by <agent id>'
+    return f'a fresh helper whose order contains "{round_order(r, kind)[1]}", that it first reads {blocks.source("audit-assess")}, what exactly it reviews{" and what that round objected to (rounds in state.json)" if " after FAIL " in round_order(r, kind)[1] else ""}, and asks for PASS, FAIL or NONVERDICT (cannot judge) alone on the first line, then: round {kind} --by <agent id>'
 
 
 def failed(r, kind, p): return [x['helper'] for x in r.s.all("select helper from rounds where run=? and kind=? and substr(pin,1,?)=? and verdict='FAIL' order by no", r.id, kind, *((12, p) if kind == 'PLAN' else (6, p[:6])))]
@@ -110,7 +110,7 @@ def appeal(r, against):
     judged = {k: m for k, x in r.log['agents'].items() if order.casefold() in x['text'].casefold() for m in [first(r.log['finished'].get(k, {}).get('answer', ''), ('UNFOUNDED', 'FOUNDED'))] if m}
     if 'FOUNDED' in judged.values(): return no + 'A helper judged the objection and found it right. That stands'
     if any(answer in hostlog.plain(r.log['agents'][k]['told']).casefold() and r.s.one("select 1 from helpers h join andon n on n.run=h.run and n.id=h.andon where h.run=? and h.id=? and h.purpose='AUDIT_ANDON' and n.status='CLOSED'", r.id, k) for k in judged): return ''  # one and the same helper saw the whole answer, judged it, and stands in the record
-    return no + f'If the reviewer was plainly wrong: open an Andon, and a fresh helper judges the objection, not the work. Its order contains "audit-andon for <Andon>", "{order}" and the whole answer of the reviewer; UNFOUNDED or FOUNDED is its first word.' + (' After it the helper repeats the whole answer of the reviewer word for word.' if r.log['codex'] else '') + f' After UNFOUNDED close the Andon and have the version reviewed afresh. This is possible once'
+    return no + f'If the reviewer was plainly wrong: open an Andon, and a fresh helper judges the objection, not the work. Its order contains "audit-andon for <Andon>", "{order}" and the whole answer of the reviewer; UNFOUNDED or FOUNDED stands alone on its first line.' + (' After it the helper repeats the whole answer of the reviewer word for word.' if r.log['codex'] else '') + f' After UNFOUNDED close the Andon and have the version reviewed afresh. This is possible once'
 
 
 def standing(r, kind, p):
@@ -142,6 +142,7 @@ def c_round(r, a):
     if a.model and not is_model(a.model, m): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
     v = (said, first(said))
     if not v[1]: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT, in capitals and alone')
+    if v[1] == 'PASS' and (odd := [x for x in r.unread(a.kind.lower() + ' round', r.bound['since'], (same(a.kind, p),)) if x != a.by]): raise Refused(r.unclear(odd[0]))
     if v[1].upper() == 'PASS' and behind(said): r.notes.append(f'the reviewer said PASS, but also: "{behind(said)}". Read the whole answer before you build on it')
     r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
     if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail: give the next one what was missing')
@@ -226,7 +227,7 @@ def c_grant(r, a):
     if not a.forbid:  # what the words mean is no question for a program: somebody who did not ask for the permission reads them
         ident(a.id); head = f'check grant {a.id}' if r.log['codex'] else f'check grant: {a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); what = f'{a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
         if len(whole) > 3000: whole = whole[max(0, at - 1000):at + 2000]
-        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ("{what}"), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. Do they allow it only once, or a number of times, and no "times=" stands there? Then the answer is FAIL. PASS, FAIL or NONVERDICT (cannot judge) as the first word.')
+        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ("{what}"), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. Do they allow it only once, or a number of times, and no "times=" stands there? Then the answer is FAIL. PASS, FAIL or NONVERDICT (cannot judge) alone on the first line.')
         if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
         reader, _ = r.who(a.by, head, r.after(line, r.bound['session']), 'PASS')
         if reader != 'HOST': raise Refused('the app log cannot be read, a permission cannot be recorded')
@@ -254,7 +255,7 @@ def permitted(r, action, target, place, given=None):
     if not g: raise Refused(f'there is no permission to {action} to {target} at {place}')
     d, why = pairs(given, 'with'), []
     for x in g:
-        lim = json.loads(x['limits']); times = lim.pop('times', ''); used = r.s.one("select count(*) n from effects where run=? and grant_id=? and status<>'FAILED'", r.id, x['id'])['n']; bad = ([f'it was given for {times} time(s) and is used up'] if times and used >= int(times) else []) + [f'{k} is not part of it' for k in d if k not in lim] + [f'{k} has to be stated (--with {k}=...)' for k in lim if k not in d] + [f'{k}={d[k]} is outside {lim[k]}' for k in lim if k in d and not within(d[k], lim[k])]
+        lim = json.loads(x['limits']); times = lim.pop('times', ''); odd = r.s.one("select id from effects where run=? and grant_id=? and status='UNKNOWN'", r.id, x['id']); used = r.s.one("select count(*) n from effects where run=? and grant_id=? and status<>'FAILED'", r.id, x['id'])['n']; bad = ([f'it was given for {times} time(s) and is used up'] if times and used >= int(times) else []) + ([f'nobody knows how its effect {odd["id"]} ended, look first'] if odd else []) + [f'{k} is not part of it' for k in d if k not in lim] + [f'{k} has to be stated (--with {k}=...)' for k in lim if k not in d] + [f'{k}={d[k]} is outside {lim[k]}' for k in lim if k in d and not within(d[k], lim[k])]
         if bad: why.append(f'{x["id"]}: {", ".join(bad)}')
     ok = [x['id'] for x in g if not any(w.startswith(x['id'] + ': ') for w in why)]
     if not ok: raise Refused('the permission does not cover this. ' + ' | '.join(why))
@@ -262,11 +263,12 @@ def permitted(r, action, target, place, given=None):
 
 
 def unknown(s):
-    """After a backup was put back, nobody knows what was done since under a permission that is in force. That is said for each as an effect of unknown outcome: until somebody has looked, it counts as used and is not repeated."""
+    """After a backup was put back, nobody knows what was done since under a permission that is in force. That is said for each as an effect of unknown outcome: until somebody has looked, it counts as used and is not repeated. The permission itself ends: how often it was used, and whether it was taken back, is lost. New words of the owner are needed."""
     out = []
     for g in s.all("select g.* from grants g join runs r on r.id=g.run where r.status<>'CLOSED' and g.allowed=1 and g.revoked='' and g.until>=? order by g.run,g.id", datetime.date.today().isoformat()):
         i = f'backup-{s.one("select count(*) n from events")["n"]}'; out.append(f'{g["run"]}: effect {i} under {g["id"]}')
         s.event('effect_intended', run=g['run'], undoes='', reader='', line=0, session=g['session'], id=i, grant_id=g['id'], action=g['action'], target=g['target'], before='not known: the record was put back from a backup, and what was done since is not in it', after='', status='UNKNOWN', witness='', given='{}', undo='')
+        s.event('grant_revoked', run=g['run'], id=g['id'], revoked='the record was put back from a backup', revoked_line=g['line'], revoked_in=g['session'])
     return out
 
 
@@ -277,9 +279,9 @@ def c_may(r, a):
 def c_effect(r, a):
     g = r.s.one('select * from grants where run=? and id=?', r.id, a.grant)
     if not g: raise Refused(f'there is no grant {a.grant}')
-    if a.grant not in permitted(r, g['action'], g['target'], g['place'], a.given): raise Refused(f'grant {a.grant} is not in force or does not cover this')
     open_ = r.s.one("select e.id,e.status from effects e join grants x on x.run=e.run and x.id=e.grant_id where e.run=? and e.action=? and e.target=? and x.place=? and e.status in('INTENT','UNKNOWN')", r.id, g['action'], g['target'], g['place'])
     if open_: raise Refused(f'{open_["id"]} is still {open_["status"]}: look whether it happened and settle it first, never repeat blindly')
+    if a.grant not in permitted(r, g['action'], g['target'], g['place'], a.given): raise Refused(f'grant {a.grant} is not in force or does not cover this')
     if a.undoes:
         u = r.s.one('select * from effects where run=? and id=?', r.id, a.undoes)
         if not u or u['status'] not in ('DONE', 'FAILED'): raise Refused(f'{a.undoes} is {u["status"] if u else "unknown here"}. Only a settled effect is undone: look first what is there')
@@ -294,7 +296,7 @@ def c_effect_end(r, a):
         p = member(r.root, a.witness); a.witness = f'{a.witness} sha256:{hashlib.sha256(p.read_bytes()).hexdigest()}'
     if e['undoes'] and a.status == 'DONE':  # an undo procedure is no undo: somebody else compares what is there now with what was there before
         u = r.s.one('select * from effects where run=? and id=?', r.id, e['undoes']); order = f'check undo of {u["id"]}'; since = r.after(e['line'], e['session'])
-        if not a.by: raise Refused(f'a fresh helper looks first whether the old state is really back, then the same command with --by <agent id>. Its order:\n{order}\nBefore it was: "{u["before"]}"\nLook for yourself what is there now. Is that state back? PASS, FAIL or NONVERDICT (cannot judge) as the first word, and what you saw.')
+        if not a.by: raise Refused(f'a fresh helper looks first whether the old state is really back, then the same command with --by <agent id>. Its order:\n{order}\nBefore it was: "{u["before"]}"\nLook for yourself what is there now. Is that state back? PASS, FAIL or NONVERDICT (cannot judge) alone on the first line, and what you saw.')
         if a.by == 'governor': raise Refused('a fresh helper looks, not the main agent')
         if r.who(a.by, order, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, an undo cannot be confirmed')
         if hostlog.plain(u['before']).casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the order of helper {a.by} did not say what was there before. Start a fresh one with the order as it was given')

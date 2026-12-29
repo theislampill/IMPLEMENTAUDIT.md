@@ -24,7 +24,7 @@ class C(P):
 
     def compact(self): self.n += 1; self.put(self.top, 'compacted', compaction_response_id=f'resp_{self.n}', message='')
 
-    def spawn(self, name, done=False, says='PASS, looked at it'):
+    def spawn(self, name, done=False, says='PASS: looked at it'):
         self.n += 1; c = f'call_{self.n}'; kid = f'01a2b981-0000-7000-8000-{self.n:012d}'; f = self.day / f'rollout-2026-12-28T10-01-{self.n:02d}-{kid}.jsonl'; self.ids[name] = f
         self.put(self.top, 'response_item', type='function_call', name='spawn_agent', call_id=c, arguments=json.dumps(dict(task_name=name, message='gAAAAB' + 'x' * 300, fork_turns='none')))
         self.put(self.top, 'response_item', type='function_call_output', call_id=c, output=json.dumps(dict(task_name='/root/' + name)))
@@ -32,7 +32,7 @@ class C(P):
         if done: self.back(name, says)
         return name
 
-    def back(self, name, says='PASS, looked at it'): self.put(self.ids[name], 'event_msg', type='task_complete', last_agent_message=says)
+    def back(self, name, says='PASS: looked at it'): self.put(self.ids[name], 'event_msg', type='task_complete', last_agent_message=says)
 
     def used(self, name, words, answer, code=0):
         self.put(self.ids[name], 'response_item', type='custom_tool_call', call_id='u1', name='exec', input=words); self.put(self.ids[name], 'response_item', type='custom_tool_call_output', call_id='u1', output=[dict(type='input_text', text=json.dumps(dict(exit_code=code, output=answer)))])
@@ -62,9 +62,9 @@ def c141_codex_words(b):
     """Codex: what the owner typed counts and what the app wrote does not; the owner's whole words must stand in the reader's answer; a pause; a compaction; a skill that was read"""
     p = C(b, 'c141'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); at = ('--place', 'here', '--until', '2099-01-01'); p.owner('You may commit to main', who='harness'); g = ('grant', 'G1', '--action', 'commit', '--target', 'main', *at, '--quote')
     p.no('did not write that', *g, 'You may commit to main'); p.owner('Yes, commit it to main, nothing else.'); t = p.no('word for word', *g, 'commit it to main'); assert p.name(t) == 'check_grant_g1' and 'commit main at here' in t, t
-    p.spawn('check_grant_g1', done=True, says='PASS, that is allowed'); p.no('did not hold the whole message', *g, 'commit it to main', '--by', 'check_grant_g1'); p.spawn('check_grant_g1_3', done=True, says='PASS. The owner wrote: "Yes, commit it to main, nothing else."'); p.no('does not say "commit main at here"', *g, 'commit it to main', '--by', 'check_grant_g1_3'); p.spawn('check_grant_g1_2', done=True, says='PASS, commit main at here is allowed. The owner wrote: "Yes, commit it to main, nothing else."'); p.ok(*g, 'commit it to main', '--by', 'check_grant_g1_2'); p.ok('may', 'commit', '--target', 'main', '--place', 'here')
+    p.spawn('check_grant_g1', done=True, says='PASS: that is allowed'); p.no('did not hold the whole message', *g, 'commit it to main', '--by', 'check_grant_g1'); p.spawn('check_grant_g1_3', done=True, says='PASS. The owner wrote: "Yes, commit it to main, nothing else."'); p.no('does not say "commit main at here"', *g, 'commit it to main', '--by', 'check_grant_g1_3'); p.spawn('check_grant_g1_2', done=True, says='PASS: commit main at here is allowed. The owner wrote: "Yes, commit it to main, nothing else."'); p.ok(*g, 'commit it to main', '--by', 'check_grant_g1_2'); p.ok('may', 'commit', '--target', 'main', '--place', 'here')
     p.compact(); v = p.ok('status'); assert v['owed'], v; k = 'audit_state_for_r1'; p.spawn(k); p.used(k, "text(await tools.exec_command({cmd:`cat C:\\\\x\\\\skills\\\\audit-state\\\\SKILL.md`}))", 'the text'); p.back(k, 'T1 is open'); p.no('never got an answer', 'resume', '--helper', k)
-    k += '_2'; p.spawn(k); p.used(k, 'cat /x/skills/audit-state/SKILL.md', json.dumps(dict(ready=['T1: start'], blocked=[]))); p.back(k, 'T1 is open, start it'); r = p.ok('resume', '--helper', k); assert 'LOAD=VERIFIED' in r['show_in_chat_now'], r
+    k += '_2'; p.spawn(k); p.used(k, 'cat /x/skills/audit-state/SKILL.md', json.dumps(dict(run='R1', ready=['T1: start'], blocked=[]))); p.back(k, 'T1 is open, start it'); r = p.ok('resume', '--helper', k); assert 'LOAD=VERIFIED' in r['show_in_chat_now'], r
     p.owner('pause'); assert hostlog.read(p.top)['pauses']; p.ok('pause'); assert 'paused' in p.no('paused', 'task', 'T9', '--title', 'one more look', '--reads-only')
 
 
@@ -84,10 +84,10 @@ def c142_codex_damage(b):
 def c143_codex_no_stands(b):
     """Codex: a FAIL is not lost by a second helper of the same name, by a copied log, or in a replacement; an objection can be judged under a short name"""
     p = C(b, 'c143'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.task('T2'); p.task('T3')
-    p.spawn('do_task_t1', done=True); p.ok('start', 'T1', '--worker', 'do_task_t1'); p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('T1.txt')); p.spawn('check_t1', done=True, says='FAIL, it is broken'); p.spawn('check_t1', done=True, says='PASS, it looks great')
+    p.spawn('do_task_t1', done=True); p.ok('start', 'T1', '--worker', 'do_task_t1'); p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('T1.txt')); p.spawn('check_t1', done=True, says='FAIL, it is broken'); p.spawn('check_t1', done=True, says='PASS: it looks great')
     p.no('does not begin with PASS', 'accept', 'T1', '--by', 'check_t1', '--reason', 'it passed'); p.no('said FAIL', 'accept', 'T1', '--by', 'check_t1.2', '--reason', 'it passed'); p.ok('reject', 'T1', '--by', 'check_t1', '--reason', 'it is broken')
-    p.ok('andon', 'N1', '--task', 'T1', '--class', 'scope', '--detail', 'too big for one'); p.spawn('check_t1_3', done=True, says='FAIL, T2 and T3 do not cover it'); p.spawn('check_t1_4', done=True, says='PASS, T2 and T3 cover it'); p.no('about replacing', 'replace', 'T1', '--into', 'T2', 'T3', '--by', 'check_t1_4', '--reason', 'smaller parts')
-    q = C(b, 'c143b'); q.spawn('check_t1', done=True, says='FAIL, broken'); g = q.top.parents[1] / '29'; g.mkdir(); t = q.ids['check_t1'].read_text(encoding='utf-8'); (g / 'copy.jsonl').write_text(t.replace('FAIL, broken', 'PASS, a copy'), encoding='utf-8'); assert hostlog.read(q.top)['finished']['check_t1']['answer'].startswith('FAIL')
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'scope', '--detail', 'too big for one'); p.spawn('check_t1_3', done=True, says='FAIL, T2 and T3 do not cover it'); p.spawn('check_t1_4', done=True, says='PASS: T2 and T3 cover it'); p.no('about replacing', 'replace', 'T1', '--into', 'T2', 'T3', '--by', 'check_t1_4', '--reason', 'smaller parts')
+    q = C(b, 'c143b'); q.spawn('check_t1', done=True, says='FAIL, broken'); g = q.top.parents[1] / '29'; g.mkdir(); t = q.ids['check_t1'].read_text(encoding='utf-8'); (g / 'copy.jsonl').write_text(t.replace('FAIL, broken', 'PASS: a copy'), encoding='utf-8'); assert hostlog.read(q.top)['finished']['check_t1']['answer'].startswith('FAIL')
     os.environ['CODEX_HOME'] = p.env['CODEX_HOME']; assert hostlog.codex_log(ME.upper()) == p.top
     r = C(b, 'c143c'); r.plain = True; r.ok('open', 'R1', '--title', 'the trial')
     for t in ('T1', 'T2'): r.task(t); r.spawn('do_task_' + t.lower(), done=True); r.ok('start', t, '--worker', 'do_task_' + t.lower()); r.ok('return', t, '--result', 'written', '--check', 'read it', '--file', r.file(t + '.txt')); r.spawn('check_' + t.lower(), done=True); r.ok('accept', t, '--by', 'check_' + t.lower(), '--reason', 'it passed'); r.ok('join', t)
@@ -116,10 +116,10 @@ def c147_codex_takeover(b):
 def c153_codex_binding(b):
     """Codex: a FAIL about a permission stands under every id and for its own action only; one log for two helpers of a name proves nothing for either; a session taken up again in a new file is read whole"""
     p = C(b, 'c153'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.owner('Commit it to main, but push nothing.'); g = lambda i, act, by: ('grant', i, '--action', act, '--target', 'main', '--place', 'here', '--until', '2099-01-01', '--quote', 'Commit it to main', '--by', by); q = '"Commit it to main, but push nothing."'
-    p.spawn('check_grant_g1', done=True, says=f'FAIL, push main at here is forbidden by {q}'); p.spawn('check_grant_g2', done=True, says=f'PASS, push main at here follows from {q}'); p.no('That stands', *g('G2', 'push', 'check_grant_g2')); p.spawn('check_grant_g3', done=True, says=f'PASS, commit main at here is allowed by {q}'); p.no('does not say "push main at here"', *g('G3', 'push', 'check_grant_g3')); p.ok(*g('G3', 'commit', 'check_grant_g3'))
+    p.spawn('check_grant_g1', done=True, says=f'FAIL, push main at here is forbidden by {q}'); p.spawn('check_grant_g2', done=True, says=f'PASS: push main at here follows from {q}'); p.no('That stands', *g('G2', 'push', 'check_grant_g2')); p.spawn('check_grant_g3', done=True, says=f'PASS: commit main at here is allowed by {q}'); p.no('does not say "push main at here"', *g('G3', 'push', 'check_grant_g3')); p.ok(*g('G3', 'commit', 'check_grant_g3'))
     p.no('letters and digits only', 'item', 'F-1', '--kind', 'FINDING', '--detail', 'odd thing', '--source', 'seen by me'); p.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'odd thing', '--source', 'seen by me')
-    for lost, says in ((0, 'PASS, fine'), (1, 'FAIL, broken')):
-        q = C(b, f'c153{lost}'); q.spawn('check_t1', done=True, says=says); one = q.ids['check_t1']; q.spawn('check_t1', done=True, says='PASS, fine'); (q.ids['check_t1'] if lost else one).unlink(); f = hostlog.read(q.top)['finished']; assert set(f) == {'check_t1', 'check_t1.2'} and all(x['answer'].startswith('FAIL') if lost else not x['answer'] and 'unclear' in x['status'] for x in f.values()), f
+    for lost, says in ((0, 'PASS: fine'), (1, 'FAIL, broken')):
+        q = C(b, f'c153{lost}'); q.spawn('check_t1', done=True, says=says); one = q.ids['check_t1']; q.spawn('check_t1', done=True, says='PASS: fine'); (q.ids['check_t1'] if lost else one).unlink(); f = hostlog.read(q.top)['finished']; assert set(f) == {'check_t1', 'check_t1.2'} and all(x['answer'].startswith('FAIL') if lost else not x['answer'] and 'unclear' in x['status'] for x in f.values()), f
     p = C(b, 'c153r'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.spawn('do_task_t1', done=True); p.ok('start', 'T1', '--worker', 'do_task_t1'); was = hostlog.read(p.top); old = p.top.read_text(encoding='utf-8'); day = p.day.parent / '29'; day.mkdir(); p.top = day / f'rollout-2026-12-29T09-00-00-{ME}.jsonl'; p.top.write_text(old, encoding='utf-8'); p.compact()
     now = hostlog.read(p.day / f'rollout-2026-12-28T10-00-00-{ME}.jsonl'); assert now['known'] and list(now['agents']) == ['do_task_t1'] and now['agents']['do_task_t1']['line'] == was['agents']['do_task_t1']['line'] and now['said'] == was['said'] and len(now['compactions']) == 1 and now['lines'] == 2 * was['lines'] + 1, now
     v = p.ok('status'); assert v['log'] == 'known' and v['owed'], v; p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('T1.txt')); p.spawn('check_t1', done=True); p.ok('accept', 'T1', '--by', 'check_t1', '--reason', 'it passed')

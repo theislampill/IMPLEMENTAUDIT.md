@@ -2,17 +2,21 @@
 import datetime, hashlib, os, pathlib, re, stat, unicodedata
 from store import Refused, is_link
 
-EMPTY = {'tbd', 'todo', 'to do', 'fixme', 'xxx', 'placeholder', 'none', 'nil', 'na', 'n a'}  # marks of a field nobody filled in, as the whole value. Whether a real sentence says enough is for a reader
+EMPTY = {'tbd', 'todo', 'to do', 'continue', 'fixme', 'xxx', 'placeholder', 'none', 'nil', 'na', 'n a'}  # marks of a field nobody filled in, as the whole value. Whether a real sentence says enough is for a reader
 
 
 VERDICTS = ('PASS', 'FAIL', 'NONVERDICT')
+END = r'[ \t\u00a0]*(?:[\r\n]|$|[\u2013\u2014])|[.:!\u3002\uff1a\uff01]'  # what may follow a yes: the end of the line, a dash, a full stop, a colon, an exclamation mark
 
 
 def first(answer, words=VERDICTS):
-    """The closed part of an answer: its first word, standing alone. The one place that turns an answer into a closed value. No program reads what comes behind it.
-    A yes counts in capitals only; a no counts however it is written (c30)."""
-    m = re.match(r'[\s*_`#>]*([A-Za-z]+)(.?)', answer or '', re.S); w = m[1] if m and m[2] not in ('/', '|', '-') and (m[2] in ('', '\t', '\n', '\r') or unicodedata.category(m[2])[0] in 'PSZ' and m[2] != '_') else ''  # a letter, digit, mark or unseen sign behind it makes another word of it
-    return w if w in words else w.upper() if w.upper() in words and w.upper() not in ('PASS', 'UNFOUNDED') else ''
+    """The closed part of an answer: its first word. The one place that turns an answer into a closed value. No program reads what comes behind it.
+    A yes counts in capitals only, and only when the line ends there or one of the marks in END follows: "PASS, FAIL or NONVERDICT? FAIL" is no yes. A no counts however it is written (c30). '' is an answer that nobody can read: it is neither, and Run.unread holds the check."""
+    m = re.match(r'[\s*_`#>]*([A-Za-z]+)([*_`]*)(.?)', answer or '', re.S)
+    if not m: return ''
+    w, mark, x = m[1], m[2], m[3]
+    if w.upper() in words and w.upper() not in ('PASS', 'UNFOUNDED'): return w.upper() if x not in ('/', '|', '-', '\\') and (mark or x in ('', '\t', '\n', '\r') or unicodedata.category(x)[0] in 'PSZ') and not (mark[:1] == '_' and x.isalnum()) else ''
+    return w if w in words and re.match(END, answer[m.end(2):]) else ''
 
 
 def text(v, name):

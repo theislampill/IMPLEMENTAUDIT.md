@@ -39,7 +39,7 @@ Successor review (when a predecessor ended without a verdict):
 - provisional findings carried over, each marked `provisional` until it was
   reproduced here. The predecessor's missing verdict is never read as one.
 
-First word of the answer to the governor: PASS, FAIL or NONVERDICT (cannot judge),
+First line of the answer to the governor, one word alone: PASS, FAIL or NONVERDICT (cannot judge),
 then one line for each criterion.
 
 Files inspected:

@@ -91,8 +91,10 @@ def same(a, b):
     a, b = (os.path.normcase(x).replace('\\', '/') for x in (a, b)); return a == b or a == '.' or b == '.' or a.startswith(b + '/') or b.startswith(a + '/')
 
 
-# files of a task that was given up or refused while a job of it still runs in the background
-JOBS = "select distinct w.run,w.task,w.path,j.id job from writes w join jobs j on j.run=w.run and j.task=w.task and j.status='RUNNING' join runs r on r.id=w.run and r.status<>'CLOSED' join attempts a on a.run=w.run and a.task=w.task and a.status in('LOST','REJECTED') where "
+UNREAD = 'helper {0} answered the same check, and its answer is no clear yes or no: "{1}". Ask the same helper again for PASS, FAIL or NONVERDICT alone on the first line. Until then nobody\'s yes counts here'
+
+# files of a task while a job of it still runs in the background
+JOBS = "select distinct w.run,w.task,w.path,j.id job from writes w join jobs j on j.run=w.run and j.task=w.task and j.status='RUNNING' join runs r on r.id=w.run and r.status<>'CLOSED' where "
 
 
 class Run:
@@ -136,7 +138,7 @@ class Run:
         """A helper serves once: one task as worker, one check, or one audit-state."""
         s = self.s; return bool(s.one('select 1 from attempts where run=? and (worker=? or checker=?)', self.id, name, name) or s.one('select 1 from compactions where run=? and helper=?', self.id, name) or s.one('select 1 from rounds where run=? and helper=?', self.id, name) or s.one("select 1 from helpers where run=? and id=? and (reason like 'checked the replacement of %' or reason like 'checked again: %' or reason like 'checked the words for %' or reason like 'checked the undo of %' or purpose='AUDIT_ANDON')", self.id, name))
 
-    def who(self, name, order, after=0, verdict=None):
+    def who(self, name, order, after=0, verdict=None, names=()):
         """HOST only if the app log shows this helper, started with this order. A helper that gives an answer must be new, ended properly and have said it itself."""
         ident(name)
         if name == 'governor': return 'HOST', ''
@@ -154,6 +156,7 @@ class Run:
         if verdict in ('FAIL', '') and f.get('no'): return 'HOST', f['no']
         if verdict and first(f['answer']) != verdict: raise Refused(f'the answer of helper {name} does not begin with {verdict}. It says: {f["answer"][:120]}' + ('. NONVERDICT means that it could not judge: neither yes nor no. Give a fresh helper what was missing, and record this one (helper {} --purpose SIDE)'.format(name) if first(f['answer']) == 'NONVERDICT' else ''))
         if verdict == 'PASS' and f.get('no'): raise Refused(f'helper {name} said FAIL first: {f["no"][:120]}. That stands, whatever it said later. Repair, then ask a fresh one')
+        if verdict == 'PASS' and (odd := [k for k in self.unread(order, after, names) if k != name]): raise Refused(self.unclear(odd[0]))
         if verdict == 'PASS' and records.behind(f['answer']): self.notes.append(f'helper {name} said PASS, but also: "{records.behind(f["answer"])}". Read the whole answer before you build on it')
         return 'HOST', f['answer']
 
@@ -203,15 +206,25 @@ class Run:
         x = self.asks(order)
         return [k for k, a in self.log['agents'].items() if a['line'] > max(after, self.bound['since']) and not self.used(k) and not self.s.one('select 1 from helpers where run=? and id=?', self.id, k) and x.search(a['text'])]
 
+    def answered(self, order, after, names=()):
+        """Helpers that were asked exactly this after that line."""
+        o, *x = [w if hasattr(w, 'search') else re.compile(rf'(?<![\w.-]){re.escape(w)}(?![\w-]|\.\w)', re.I) for w in (order, *names)]
+        return [k for k, a in self.log['agents'].items() if a['line'] > after and self.log['finished'].get(k) and o.search(a['text']) and all(p.search(a['text'] + '\n' + a['told']) for p in x)]
+
     def said_no(self, order, after, names=()):
         """Helpers whose answer to this check began with FAIL. A no stands: another helper or another question does not remove it."""
-        o, *x = [w if hasattr(w, 'search') else re.compile(rf'(?<![\w.-]){re.escape(w)}(?![\w-]|\.\w)', re.I) for w in (order, *names)]
-        return [k for k, a in self.log['agents'].items() if a['line'] > after and self.log['finished'].get(k, {}).get('no') and o.search(a['text']) and all(p.search(a['text'] + '\n' + a['told']) for p in x)]
+        return [k for k in self.answered(order, after, names) if self.log['finished'][k].get('no')]
+
+    def unclear(self, k): return UNREAD.format(k, self.log['finished'][k]['answer'].strip()[:120])
+
+    def unread(self, order, after, names=()):
+        """Helpers that answered this check, and nobody can tell whether it is a yes or a no: "FAILED: ..", "[FAIL]", "Verdict: FAIL". No program guesses which. It holds the yes of others until the same helper has said it in one word."""
+        return [k for k in self.answered(order, after, names) for f in [self.log['finished'][k]] if f['status'] == 'completed' and f['answer'].strip() and not f.get('no') and not first(f['answer']) and not self.s.one('select 1 from attempts where run=? and worker=?', self.id, k)]
 
     def owed_line(self):
         """Log line of the newest owed compaction. Only a helper started after it can answer for it."""
         rows = [o['mark'] for o in self.s.all("select mark from compactions where run=? and session=? and status='OWED'", self.id, self.bound['session'])]
-        return max([self.log['compactions'].get(m, self.bound['since']) for m in rows + [m for m in self.log['compactions'] if self.log['compactions'][m] > self.bound['since']]] or [self.bound['since']])
+        return max([self.log['compactions'].get(m, int(m.rsplit('-', 1)[1]) if m.startswith('hook-compact-') else self.bound['since']) for m in rows + [m for m in self.log['compactions'] if self.log['compactions'][m] > self.bound['since']]] or [self.bound['since']])
 
     def steps(self, name):
         return hostlog.steps(self.log['files'].get(name) if self.log['codex'] else pathlib.Path(self.bound['log']).with_suffix('') / 'subagents' / f'agent-{name}.jsonl')
@@ -299,7 +312,7 @@ class Run:
 
     def order(self, t):
         c = [x['id'] for x in self.s.all('select id from criteria where run=? and task=?', self.id, t)]
-        return f'a fresh helper whose order contains "check {t}" and asks for PASS, FAIL or NONVERDICT (cannot judge) as the first word' + (' and a line "' + '", "'.join(f'{k}: PASS what was seen' for k in c) + '"' if c else '')
+        return f'a fresh helper whose order contains "check {t}" and asks for PASS, FAIL or NONVERDICT (cannot judge) alone on the first line' + (' and a line "' + '", "'.join(f'{k}: PASS what was seen' for k in c) + '"' if c else '')
 
     def view(self):
         """The one answer to "what now". Each line also knows what it is about (model.Line)."""
@@ -531,6 +544,9 @@ def do(a):
             try: store.Store(a.cwd).close()  # a damaged database is said first
             except FileNotFoundError: pass
             raise
+    if a.cmd == 'open':  # what can be refused without a record is refused before one is made
+        ident(a.run)
+        if a.state and not store.there(home / '.IMPLEMENTAUDIT' / 'run.db') and not store.there(home / '.IMPLEMENTAUDIT' / 'copy' / 'run.db'): raise Refused(f'no handover with this state belongs to {a.run}, and there is no such run here. Runs in this project: none')
     s = store.Store(a.cwd, create=a.cmd == 'open')
     try:
         chain = s.verify()  # every command: an emptied or edited table must never read as nothing open
@@ -782,7 +798,7 @@ def c_replace(r, a):
     if a.quote: return dropped(r, a, t)
     if not r.s.one("select 1 from andon where run=? and task=? and status='OPEN'", r.id, a.id): raise Refused(f'{a.id}: a task is replaced only out of an open Andon')
     if a.by == 'governor': raise Refused('a different helper has to check the replacement: its order says "check ' + a.id + '" and names ' + ', '.join(a.into) + (', and its answer names them too' if r.log['codex'] else ''))
-    if r.who(a.by, 'check ' + a.id, r.bound['since'], 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, a replacement cannot be checked now')
+    if r.who(a.by, 'check ' + a.id, r.bound['since'], 'PASS', a.into)[0] != 'HOST': raise Refused('the app log cannot be read, a replacement cannot be checked now')
     lost = [n for n in a.into if not re.search(rf'(?<![\w.-]){re.escape(n)}(?![\w-]|\.\w)', r.log['agents'][a.by]['told'])]
     if lost: raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not name {", ".join(lost)}, so nobody checked that they cover {a.id}')
     no = r.said_no('check ' + a.id, r.bound['since'], a.into) + [k for k in r.said_no('check ' + a.id, r.bound['since']) if r.log['codex'] and not r.used(k)]  # there a FAIL that names no task may be about this set
@@ -927,10 +943,10 @@ class Once(argparse.Action):
 
 
 def parser():
-    p = argparse.ArgumentParser(prog='run.py', allow_abbrev=False); p.add_argument('--cwd', default=os.getcwd()); p.add_argument('--session', default=os.environ.get('IA_SESSION') or os.environ.get('CLAUDE_CODE_SESSION_ID') or os.environ.get('CODEX_THREAD_ID'))
+    p = argparse.ArgumentParser(prog='run.py', allow_abbrev=False); p.given = set(); p.register('action', None, Once); p.register('action', 'store', Once); p.add_argument('--cwd', default=os.getcwd()); p.add_argument('--session', default=os.environ.get('IA_SESSION') or os.environ.get('CLAUDE_CODE_SESSION_ID') or os.environ.get('CODEX_THREAD_ID'))
     q = p.add_subparsers(dest='cmd', required=True)
     def add(n, *pos, **opt):
-        x = q.add_parser(n, allow_abbrev=False, help=COMMANDS[n], description=COMMANDS[n]); x.given = set(); x.register('action', None, Once); x.register('action', 'store', Once); x.add_argument('--session', default=argparse.SUPPRESS)
+        x = q.add_parser(n, allow_abbrev=False, help=COMMANDS[n], description=COMMANDS[n]); x.given = p.given; x.register('action', None, Once); x.register('action', 'store', Once); x.add_argument('--session', default=argparse.SUPPRESS)
         for y in pos: x.add_argument(y)
         for k, v in opt.items(): v = dict(dict(dest=k), **v); x.add_argument('--' + v.pop('flag', k.replace('_', '-')), **v)
         return x

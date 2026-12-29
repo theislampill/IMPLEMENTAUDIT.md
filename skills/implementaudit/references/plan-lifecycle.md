@@ -191,8 +191,8 @@ executor-facing artifacts and materially risky phase plans, not to every
 trivial direct-governance edit, and it never requires a "review" keyword.
 In a run the review of the plan is `round PLAN --by <agent id>`. `plan` gives
 the order for the fresh reviewer, who works by `audit-assess`, and the exact
-version. It covers the tasks and the written plan (`THINKING.md`, `phases/`). The first word of the
-answer is PASS, FAIL or NONVERDICT. For GAP-REVISE and BLOCKED it is FAIL, with
+version. It covers the tasks and the written plan (`THINKING.md`, `phases/`). The first line of the
+answer is PASS, FAIL or NONVERDICT alone. For GAP-REVISE and BLOCKED it is FAIL, with
 that word after it: nothing new starts until the plan changed and passed.
 OWNER DECISION is a `wait --kind QUESTION` if it holds one task, otherwise an
 `item --kind DECISION`. NONVERDICT leaves the gate open.

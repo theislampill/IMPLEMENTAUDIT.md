@@ -58,7 +58,10 @@ def start(i):
         if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN': return None
         if r.taken(): return say(f'Run {r.id} was taken over by session {r.taken()}. Change nothing in it from here.')
         with s.write():
-            r.owe('SessionStart'); export.write(s, r.id, r)
+            r.owe('SessionStart')
+            if i.get('source') == 'compact' and not r.view()['owed'] and not any(m > r.bound['since'] and m >= r.log['lines'] - 50 for m in r.log['compactions'].values()):  # the app says so and its log does not yet, or never
+                s.event('compaction_owed', run=r.id, session=i['session_id'], mark=f"hook-compact-{s.one('select count(*) n from events')['n']}-{r.log['lines']}", found_by='SessionStart', status='OWED', helper='', summary='', bytes_read=0, bytes_returned=0)
+            export.write(s, r.id, r)
         s.verify(); s.backup(); v = r.view(); owed = v['owed']; ready = v['ready'] and 'Ready: ' + ' | '.join(v['ready'][:5]) + (f' | and {len(v["ready"]) - 5} more' if len(v['ready']) > 5 else '') + '.'
         RUN = f'{TOOL} --session {i["session_id"]}'
         if not owed and i.get('source') != 'compact': return say(' '.join(filter(None, (f'Run {r.id} is open.', ready, f'State: {RUN} status', store.board(s.root)))), r.bound['host'] == 'codex')
