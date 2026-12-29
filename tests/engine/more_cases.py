@@ -164,7 +164,7 @@ def c118_folds(b):
     p.task('T1', '--criterion', 'c1=works'); p.agent('a1', 'Do task T1', done=True); p.ok('start', 'T1', '--worker', 'a1'); p.file('new.txt'); r = p.ok('return', 'T1', '--result', 'made', '--check', 'python -c "import sys; sys.path.insert(0, 1); print(stats.total)" && test ! -f gone.log', '--file', p.file('T1.txt'), 'new.txt', '--exit', 'none'); assert r['watched'] == ['T1.txt', 'gone.log', 'new.txt'] and 'c1: PASS' in r['next'] and 'check T1' in r['next'] and 'run the check itself' in r['note'], r
     p.ok('accept', 'T1', '--by', 'governor', '--reason', 'read it', '--criterion', 'c1=PASS ran it'); p.ok('join', 'T1'); assert 'audit round 1 of R1 version' in p.ok('status')['next']; p.agent('rr', p.ok('status')['next'].split('"')[1]); p.free('rr holds the audit round'); p.end('rr'); p.ok('round', 'AUDIT', '--by', 'rr'); assert p.ok('status')['next'] == 'close'; p.shut()
     q.task('T1'); q.agent('a1', 'Do task T1', done=True); q.ok('start', 'T1', '--worker', 'a1'); q.ok('lost', 'T1', '--reason', 'no answer came'); q.work('T1', 'a2'); q.ok('reject', 'T1', '--by', 'governor', '--reason', 'half of it'); assert any('Open an Andon' in x for x in q.ok('status')['ready']); q.agent('a3', 'Do task T1'); q.no('two attempts failed', 'start', 'T1', '--worker', 'a3')
-    q.ok('andon', 'N1', '--task', 'T1', '--class', 'order', '--detail', 'unclear order'); q.ok('andon-close', 'N1', '--outcome', 'order written anew'); q.ok('start', 'T1', '--worker', 'a3'); q.rec(type='user', message=dict(role='user', content='pause')); q.free()
+    q.ok('andon', 'N1', '--task', 'T1', '--class', 'owner-unclear', '--detail', 'unclear order'); q.ok('andon-close', 'N1', '--disposition', 'DIAGNOSED_ONLY', '--outcome', 'order written anew'); q.ok('start', 'T1', '--worker', 'a3'); q.rec(type='user', message=dict(role='user', content='pause')); q.free()
 
 
 def c119_parent(b):
@@ -189,8 +189,8 @@ def c121_andon(b):
     """an Andon is no label: the next attempt after two failures and the end of the Andon wait for the answer of a helper that looked for the cause; while it looks, Stop lets go"""
     p = P(b, 'c121'); p.plain = True; p.open(); p.task('T1')
     for h in ('a1', 'a2'): p.agent(h, 'Do task T1', done=True); p.ok('start', 'T1', '--worker', h, *(('--class', 'no answer', '--because', 'the order was unclear, now it is not') if h == 'a2' else ())); p.ok('lost', 'T1', '--reason', 'no useful answer')
-    p.agent('a3', 'Do task T1'); p.no('two attempts failed', 'start', 'T1', '--worker', 'a3'); assert 'audit-andon for N1' in p.ok('andon', 'N1', '--task', 'T1', '--class', 'order', '--detail', 'twice nothing')['next']; p.no('stopped by Andon N1', 'start', 'T1', '--worker', 'a3'); p.no('nobody has looked', 'andon-close', 'N1', '--outcome', 'surely fine now'); p.end('a3'); p.ok('helper', 'a3', '--purpose', 'SIDE', '--reason', 'started too soon')
-    p.blocked('find the cause'); p.agent('h1', 'audit-andon for N1: twice nothing'); p.no('has not returned', 'helper', 'h1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'cause'); assert any('h1 looks for the cause' in x for x in p.ok('status')['running']); p.end('h1', 'The order names no file'); p.ok('helper', 'h1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'order names no file'); p.agent('a4', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a4'); p.ok('andon-close', 'N1', '--outcome', 'order names the file'); p.agent('h2', 'audit-andon for N1: once more', done=True); p.no('is closed', 'helper', 'h2', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'looked again')
+    p.agent('a3', 'Do task T1'); p.no('two attempts failed', 'start', 'T1', '--worker', 'a3'); assert 'audit-andon for N1' in p.ok('andon', 'N1', '--task', 'T1', '--class', 'owner-unclear', '--detail', 'twice nothing')['next']; p.no('stopped by Andon N1', 'start', 'T1', '--worker', 'a3'); p.no('nobody has looked', 'andon-close', 'N1', '--outcome', 'surely fine now'); p.end('a3'); p.ok('helper', 'a3', '--purpose', 'SIDE', '--reason', 'started too soon')
+    p.blocked('find the cause'); p.agent('h1', 'audit-andon for N1: twice nothing'); p.no('has not returned', 'helper', 'h1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'cause'); assert any('h1 looks for the cause' in x for x in p.ok('status')['running']); p.end('h1', 'The order names no file'); p.ok('helper', 'h1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'order names no file'); p.agent('a4', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a4'); p.ok('andon-close', 'N1', '--disposition', 'DIAGNOSED_ONLY', '--outcome', 'order names the file'); p.agent('h2', 'audit-andon for N1: once more', done=True); p.no('is closed', 'helper', 'h2', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'looked again')
 
 
 def c122_audit(b):
@@ -242,7 +242,7 @@ def c125_real3(b):
     p.ok('effect', 'E1', '--grant', 'G3', '--before', 'no tag', '--undo', 'delete it'); p.ok('effect-end', 'E1', '--status', 'DONE', '--exit', '0', '--after', 'tag', '--witness', 'w.txt'); p.ok('effect', 'E2', '--grant', 'G4', '--before', 'tag', '--undo', 'set it', '--undoes', 'E1'); end = ('effect-end', 'E2', '--status', 'DONE', '--after', 'no tag', '--witness', 'w.txt'); p.no('not the main agent', *end, '--by', 'governor'); o = p.no('looks first', *end).split('Its order:\n')[1]; p.agent('h5', o); p.free('looks whether E1 is undone'); p.end('h5'); p.ok(*end, '--by', 'h5')
     p.task('T2')
     for h in ('b1', 'b2'): p.agent(h, 'Do task T2', done=True); p.ok('start', 'T2', '--worker', h, *(('--class', 'a slip', '--because', 'the order was unclear, now it is not') if h == 'b2' else ())); p.ok('lost', 'T2', '--reason', 'nothing came')
-    p.ok('andon', 'N1', '--task', 'T2', '--class', 'order', '--detail', 'twice nothing'); p.agent('j1', 'audit-andon for N1', done=True, says='The order is vague'); p.ok('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'cause'); p.blocked('N1'); p.agent('b3', 'Do task T2'); p.ok('start', 'T2', '--worker', 'b3'); p.free('T2: attempt 3'); p.end('b3'); p.file('T2.txt', 'x'); p.ok('return', 'T2', '--result', 'made', '--check', 'looked', '--file', 'T2.txt')
+    p.ok('andon', 'N1', '--task', 'T2', '--class', 'owner-unclear', '--detail', 'twice nothing'); p.agent('j1', 'audit-andon for N1', done=True, says='The order is vague'); p.ok('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'cause'); p.blocked('N1'); p.agent('b3', 'Do task T2'); p.ok('start', 'T2', '--worker', 'b3'); p.free('T2: attempt 3'); p.end('b3'); p.file('T2.txt', 'x'); p.ok('return', 'T2', '--result', 'made', '--check', 'looked', '--file', 'T2.txt')
     p.agent('k1', 'check T2 version 000000000000', done=True, says='FAIL: it is empty'); p.agent('k2', 'check T2', done=True); p.no('k1 said FAIL', 'accept', 'T2', '--by', 'k2', '--reason', 'fine')
 
 
@@ -253,6 +253,13 @@ def c126_nonverdict(b):
     p = P(b, 'c126f'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'audit round \d+ of R1 version ([0-9a-f]+)', json.dumps(p.ok('status')))[1]; ask('r1', 1, 'FAIL: a name is missing'); p.ok('round', 'AUDIT', '--by', 'r1'); ask('r2', 2, 'NONVERDICT: cannot say'); p.no('does not remove it', 'round', 'AUDIT', '--by', 'r2'); p.no('', 'close')
     p = P(b, 'c126t'); p.open(); p.task('T1'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True, says='NONVERDICT: I cannot open it'); p.no('neither yes nor no', 'accept', 'T1', '--by', 'k1', '--reason', 'could not judge it'); p.no('neither yes nor no', 'reject', 'T1', '--by', 'k1', '--reason', 'could not judge it'); p.ok('helper', 'k1', '--purpose', 'SIDE', '--reason', 'could not judge'); p.agent('k2', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'fine')
     p = P(b, 'c126p'); p.open(); p.task('T1'); order = lambda: re.search(r'plan round \d+ of R1 version [0-9a-f]+', p.no('', 'round', 'PLAN', '--by', 'governor'))[0]; p.agent('p1', order(), done=True, says='FAIL: no checker'); p.ok('round', 'PLAN', '--by', 'p1'); p.task('T2'); p.agent('p2', order(), done=True, says='NONVERDICT: too little'); p.ok('round', 'PLAN', '--by', 'p2'); p.agent('w1', 'Do task T1', done=True); p.no('', 'start', 'T1', '--worker', 'w1')
+
+    p = P(b, 'c126fresh'); p.open(); p.task('T1')
+    p.review('r1', 'NONVERDICT', 'PLAN'); p.ok('round', 'PLAN', '--by', 'r1')
+    p.no('NONVERDICT', 'start', 'T1', '--worker', 'governor')
+    assert 'NONVERDICT' in str(p.ok('status')['blocked'])
+    p.review('r2', 'PASS', 'PLAN'); p.ok('round', 'PLAN', '--by', 'r2')
+    p.ok('start', 'T1', '--worker', 'governor')
 
 
 def c127_model(b):
@@ -284,7 +291,7 @@ def c127_model(b):
 def c128_cord(b):
     """an open Andon stops its task at once, after one failure or none: no new attempt until its helper has answered; other tasks go on"""
     p = P(b, 'c128'); p.plain = True; p.open(); p.task('T1'); p.task('T2'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True, says='FAIL: wrong file'); p.ok('reject', 'T1', '--by', 'k1', '--reason', 'wrong file')
-    p.ok('andon', 'N1', '--task', 'T1', '--class', 'plan', '--detail', 'wrong file'); v = p.ok('status'); assert any(x.startswith('T1: is stopped by Andon N1') for x in v['blocked']) and not any('try again' in x for x in v['ready']) and any(x.startswith('T2: start') for x in v['ready']), v
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'impossible-criterion', '--detail', 'wrong file'); v = p.ok('status'); assert any(x.startswith('T1: is stopped by Andon N1') for x in v['blocked']) and not any('try again' in x for x in v['ready']) and any(x.startswith('T2: start') for x in v['ready']), v
     p.agent('a2', 'Do task T1'); p.no('stopped by Andon N1', 'start', 'T1', '--worker', 'a2'); p.agent('a3', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a3')
     p.agent('j1', 'audit-andon for N1', done=True, says='The order named the wrong file'); p.ok('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'find the cause'); p.ok('start', 'T1', '--worker', 'a2')
 
@@ -303,13 +310,13 @@ def c130_spent(b):
     """two AUDIT rounds without a verdict or with a FAIL: status and Stop ask for the cause and not for a third that would be refused; then it goes on without the owner, as often as it takes; only a limit of the plan itself leads to the owner; done work in status stays short; a small-letter Founded counts"""
     p = P(b, 'c130'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'version ([0-9a-f]+)', p.ok('status')['next'])[1]
     def ask(n, w='NONVERDICT: cannot open it'): p.agent(f'r{n}', f'audit round {n} of R1 version {v}', done=True, says=w)
-    def cause(k): p.ok('andon', k, '--task', 'T1', '--class', 'review', '--detail', 'nobody can open it'); p.agent('j' + k, f'audit-andon for {k}', done=True, says='the order names no file'); p.ok('helper', 'j' + k, '--purpose', 'AUDIT_ANDON', '--andon', k, '--reason', 'find the cause'); p.ok('andon-close', k, '--outcome', 'the order names the file now')
+    def cause(k): p.ok('andon', k, '--task', 'T1', '--class', 'evidence-mismatch', '--detail', 'nobody can open it'); p.agent('j' + k, f'audit-andon for {k}', done=True, says='the order names no file'); p.ok('helper', 'j' + k, '--purpose', 'AUDIT_ANDON', '--andon', k, '--reason', 'find the cause'); p.ok('andon-close', k, '--outcome', 'the order names the file now')
     for n in (1, 2): ask(n); p.ok('round', 'AUDIT', '--by', f'r{n}')
     x = p.ok('status')['next']; assert 'open an Andon' in x and 'audit round 3' not in x, x; p.blocked('open an Andon'); ask(3); p.no('without a verdict', 'round', 'AUDIT', '--by', 'r3'); cause('N1'); x = p.ok('status'); assert 'r3' in json.dumps(x['unrecorded']) and 'next' not in x, x  # its answer is there, it only has to be recorded
     p.ok('round', 'AUDIT', '--by', 'r3'); ask(4); p.ok('round', 'AUDIT', '--by', 'r4'); cause('N2'); ask(5, 'PASS: all right'); p.ok('round', 'AUDIT', '--by', 'r5'); p.ok('close')
     p = P(b, 'c130m'); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; v = re.search(r'version ([0-9a-f]+)', p.ok('status')['next'])[1]; ask(1); p.ok('round', 'AUDIT', '--by', 'r1', '--max', '1')
     x = p.ok('status')['next']; assert 'used up' in x and 'Ask the owner' in x and 'audit round 4' not in x, x; p.blocked('used up'); p.ok('item', 'Q1', '--kind', 'DECISION', '--detail', 'more rounds or another way', '--source', 'three rounds without a verdict'); p.free('Q1'); p.no('', 'close')
-    p = P(b, 'c130f'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2'); p.finish('T2', 'a2'); v = re.search(r'version ([0-9a-f]+)', p.ok('status')['next'])[1]; p.agent('r1', f'audit round 1 of R1 version {v}', done=True, says='FAIL: a name is missing'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'review', '--detail', 'odd FAIL')
+    p = P(b, 'c130f'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2'); p.finish('T2', 'a2'); v = re.search(r'version ([0-9a-f]+)', p.ok('status')['next'])[1]; p.agent('r1', f'audit round 1 of R1 version {v}', done=True, says='FAIL: a name is missing'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'evidence-mismatch', '--detail', 'odd FAIL')
     for h, w in (('j1', 'Founded: the reviewer was right'), ('j2', 'UNFOUNDED: it is there')): p.agent(h, 'audit-andon for N1, audit-andon on the FAIL of r1: FAIL: a name is missing', done=True, says=w); p.ok('helper', h, '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judge the FAIL')
     p.ok('andon-close', 'N1', '--outcome', 'judged'); p.agent('r2', f'audit round 2 of R1 version {v}', done=True); p.no('found it right', 'round', 'AUDIT', '--by', 'r2')
 
@@ -472,11 +479,11 @@ def c154_last_look(b):
     """the check of a single task by a fresh helper is the last look only when that task was all there ever was: a claim, a replaced task or something put off needs a review of the whole. A PASS from before a FAIL does not outlive it"""
     def one(n): p = P(b, 'c154' + n); p.open(); p.task('T1'); p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k1', '--reason', 'it passed'); p.ok('join', 'T1'); return p
     one('a').ok('close'); p = one('b'); p.ok('claim', 'C1', '--detail', 'all read'); p.ok('claim-close', 'C1', '--status', 'VERIFIED', '--task', 'T1', '--seen', '3', '--total', '3'); p.no('last independent review', 'close'); p.shut()
-    p = one('c'); p.ok('item', 'I1', '--kind', 'RESIDUAL', '--detail', 'the rest', '--source', 'T1'); p.ok('item-close', 'I1', '--status', 'DEFERRED', '--outcome', 'done after the release', '--owner', 'the owner', '--tracker', 'issue 7'); p.no('last independent review', 'close')
+    p = one('c'); p.ok('item', 'I1', '--kind', 'RESIDUAL', '--detail', 'the rest', '--source', 'T1'); p.owner('Leave this for later'); p.ok('item-close', 'I1', '--status', 'DEFERRED', '--outcome', 'done after the release', '--owner', 'the owner', '--tracker', 'issue 7', '--quote', 'Leave this for later'); p.no('last independent review', 'close')
     p = P(b, 'c154d'); p.owner('Leave out the second one please'); p.open(); p.owner('No, leave out T2 for now'); p.task('T1'); p.task('T2'); p.task('T3', '--needs', 'T2'); D = ('replace', 'T2', '--reason', 'the owner put it off'); p.no('either --into', *D); p.no('did not write that', *D, '--quote', 'leave out everything you like'); p.no('T3 still needs T2', *D, '--quote', 'leave out T2 for now')
     p.ok('replace', 'T3', '--reason', 'goes with T2', '--quote', 'leave out T2 for now'); assert 'took `T2` out' in p.ok(*D, '--quote', 'leave out T2 for now')['show_in_chat_now']; p.work('T1', 'a1'); p.agent('k1', 'check T1', done=True); p.ok('accept', 'T1', '--by', 'k1', '--reason', 'it passed'); p.ok('join', 'T1')
     p.review('r1'); o = p.ok('round', 'AUDIT', '--by', 'r1'); assert 'CHILD_SKILL_ROUTE=audit-assess' in o['show_in_chat_now'] and 'LOAD=UNVERIFIED' in o['show_in_chat_now'], o; p.review('r2', 'FAIL: the title is wrong'); p.ok('round', 'AUDIT', '--by', 'r2'); p.no('said FAIL', 'close')
-    p.ok('andon', 'N1', '--task', 'T1', '--class', 'review', '--detail', 'the objection is wrong'); p.agent('j1', 'audit-andon for N1: audit-andon on the FAIL of r2. It said: FAIL: the title is wrong', done=True, says='UNFOUNDED: no title was asked for'); p.ok('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judged the objection'); p.ok('andon-close', 'N1', '--outcome', 'the objection was wrong')
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'evidence-mismatch', '--detail', 'the objection is wrong'); p.agent('j1', 'audit-andon for N1: audit-andon on the FAIL of r2. It said: FAIL: the title is wrong', done=True, says='UNFOUNDED: no title was asked for'); p.ok('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judged the objection'); p.ok('andon-close', 'N1', '--outcome', 'the objection was wrong')
     p.no('reviewed afresh', 'close'); p.review('r3'); p.ok('round', 'AUDIT', '--by', 'r3'); p.ok('close')
 
 
@@ -499,7 +506,7 @@ def c157_helpers(b):
     p.ok('andon', 'N1', '--task', 'T1', '--class', 'regression', '--detail', 'it broke'); p.agent('n1', 'audit-andon for N1', done=True, says='NONVERDICT: I had no log'); p.no('could not say', 'helper', 'n1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'the cause'); p.ok('helper', 'n1', '--purpose', 'SIDE', '--reason', 'had no log'); p.ok('andon-close', 'N1', '--outcome', 'repaired')
     for n in range(7):
         p.agent(f'w{n}', 'Do task T1'); r = p.raw('start', 'T1', '--worker', f'w{n}')
-        if r.returncode: assert 'two attempts failed' in r.stderr, r; p.ok('andon', f'M{n}', '--task', 'T1', '--class', f'try {n}', '--detail', 'again'); p.ok('andon-close', f'M{n}', '--outcome', 'another way'); p.ok('start', 'T1', '--worker', f'w{n}')
+        if r.returncode: assert 'two attempts failed' in r.stderr, r; p.ok('andon', f'M{n}', '--task', 'T1', '--class', 'transport-infrastructure', '--detail', 'again'); p.ok('andon-close', f'M{n}', '--disposition', 'DIAGNOSED_ONLY', '--outcome', 'another way', '--mechanism', 'replace the transport'); p.ok('start', 'T1', '--worker', f'w{n}')
         p.end(f'w{n}'); p.ok('lost', 'T1', '--reason', 'nothing came')
     p.ok('grant', 'G1', '--action', 'change', '--target', 'branch rules', '--place', 'o/r', '--until', '2099-01-01', '--quote', 'You may change the branch rules')
 
@@ -591,7 +598,7 @@ def c166_first_fault(b):
     def fails(i, k, says='FAIL: a word is missing'): p.agent(f'w{i}{k}', f'Do task T{i}'); p.file(f'T{i}.txt', f'text {k}'); p.end(f'w{i}{k}'); return ('start', f'T{i}', '--worker', f'w{i}{k}')
     def no(i, k): p.ok('return', f'T{i}', '--result', 'made', '--check', 'read it', '--file', f'T{i}.txt', '--exit', 'none'); p.agent(f'k{i}{k}', f'check T{i}', done=True, says='FAIL: a word is missing'); return p.ok('reject', f'T{i}', '--by', f'k{i}{k}', '--reason', 'a word is missing')
     p.ok(*fails(1, 1)); assert '--because' in no(1, 1)['next']; s = fails(1, 2); p.no('If the cause is clear, say it', *s); p.no('If the cause is clear', *s, '--class', 'left-out word'); p.no('says nothing', *s, '--class', 'left-out word', '--because', 'todo'); o = p.ok(*s, '--class', 'left-out word', '--because', 'the order did not name the word, now it does'); assert 'did not name the word' in str(o); assert 'cause-T1-1' in (p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json').read_text(encoding='utf-8')
-    p.ok(*fails(2, 1)); no(2, 1); s = fails(2, 2); B = ('--because', 'the order was short again'); p.no('happened before in this run (attempt T1-1)', *s, '--class', 'Left_Out word!', *B); p.ok('andon', 'N1', '--task', 'T2', '--class', 'left-out word', '--detail', 'a word is missing again'); p.no('is stopped by Andon N1', *s); p.agent('d1', 'audit-andon for N1', done=True, says='The orders are written by hand'); p.ok('helper', 'd1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'found the cause'); p.ok(*s)
+    p.ok(*fails(2, 1)); no(2, 1); s = fails(2, 2); B = ('--because', 'the order was short again'); p.no('happened before in this run (attempt T1-1)', *s, '--class', 'Left_Out word!', *B); p.ok('andon', 'N1', '--task', 'T2', '--class', 'failed-criterion', '--detail', 'a word is missing again'); p.no('is stopped by Andon N1', *s); p.agent('d1', 'audit-andon for N1', done=True, says='The orders are written by hand'); p.ok('helper', 'd1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'found the cause'); p.ok(*s)
     p.ok(*fails(3, 1)); p.ok('lost', 'T3', '--reason', 'broke off'); s = fails(3, 2); p.no('happened before', *s, '--class', 'left-out word', *B); p.ok(*s, '--class', 'broken line', '--because', 'the connection ended, it is back')
     q = P(b, 'c166b'); q.plain = True; q.open(); q.task('T1'); q.agent('w1', 'Do task T1'); q.ok('start', 'T1', '--worker', 'w1'); q.file('T1.txt', 'one'); q.end('w1'); q.ok('return', 'T1', '--result', 'made', '--check', 'read it', '--file', 'T1.txt', '--exit', 'none'); q.agent('k1', 'check T1', done=True); q.ok('accept', 'T1', '--by', 'k1', '--reason', 'it is right'); q.file('T1.txt', 'two'); q.run('join', 'T1'); q.agent('w2', 'Do task T1'); q.ok('start', 'T1', '--worker', 'w2')
 
@@ -619,9 +626,9 @@ def c167_last_look(b):
     sys.path.insert(0, str(flow.HERE)); import records
     def two(n): p = P(b, n); p.open(); [(p.task(t), p.finish(t, 'a' + t)) for t in ('T1', 'T2')]; return p
     p = two('c167'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('claim', 'K1', '--detail', 'all files read'); p.ok('claim-close', 'K1', '--status', 'PARTIAL', '--task', 'T1', '--seen', '1', '--total', '9', '--reason', 'no time'); p.no('last independent review', 'close'); p.review('r2'); p.ok('round', 'AUDIT', '--by', 'r2')
-    p.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a hole', '--source', 'r2'); p.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1'); p.no('last independent review', 'close'); p.review('r3'); p.ok('round', 'AUDIT', '--by', 'r3'); p.ok('close')
+    p.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a hole', '--source', 'r2'); p.owner('Leave this for later'); p.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1', '--quote', 'Leave this for later'); p.no('last independent review', 'close'); p.review('r3'); p.ok('round', 'AUDIT', '--by', 'r3'); p.ok('close')
     q = two('c167b'); q.review('r1', 'FAIL: the hole is not written down'); q.ok('round', 'AUDIT', '--by', 'r1'); q.ok('item', 'F1', '--kind', 'FINDING', '--detail', 'a hole', '--source', 'r1'); q.no('said FAIL', 'close'); q.review('r2'); q.no('does not remove it', 'round', 'AUDIT', '--by', 'r2'); q.ok('helper', 'r2', '--purpose', 'SIDE', '--reason', 'too early')
-    q.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1'); q.review('r3'); q.no('no change in the record', 'round', 'AUDIT', '--by', 'r3'); q.no('said FAIL', 'close')  # until E1 this closed: a FAIL was washed off by a deferral that nobody checked
+    q.owner('Leave this for later'); q.ok('item-close', 'F1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', 'me', '--tracker', 'issue 1', '--quote', 'Leave this for later'); q.review('r3'); q.no('no change in the record', 'round', 'AUDIT', '--by', 'r3'); q.no('said FAIL', 'close')  # until E1 this closed: a FAIL was washed off by a deferral that nobody checked
     r = two('c167c'); r.review('r1', 'NONVERDICT. All six tests passed, PASS for F1, but I could not bind the tree'); r.ok('round', 'AUDIT', '--by', 'r1'); r.no('last independent review', 'close'); r.review('r2', "PASS. The checker's verdict is FAIL on the broken copy, as it should be\n--- FAIL: TestJoin was the old output\nFAIL: none"); r.ok('round', 'AUDIT', '--by', 'r2'); r.ok('close')
     s = P(b, 'c167d'); s.open(); s.task('T1'); s.work('T1', 'a1'); s.agent('k1', 'check T1', done=True, says='FAIL: missing packet\n\nPASS on tests'); s.no('does not begin with PASS', 'accept', 'T1', '--by', 'k1', '--reason', 'read'); s.agent('k2', 'check T1', done=True, says='All tests PASS'); s.no('does not begin with PASS', 'accept', 'T1', '--by', 'k2', '--reason', 'read')
 
@@ -894,7 +901,7 @@ def c197_optional_waits(b):
     O = ('--optional', 'nice to have')
     for n, k in enumerate(('an open wait', 'an open Andon behind a wait')):
         p = P(b, f'c197{n}'); p.open(); p.task('T1'); p.task('O1', *O); p.task('O2', *O); p.finish('T1', 'a1')
-        if n: p.ok('andon', 'A1', '--task', 'O1', '--class', 'tool', '--detail', 'the tool gave no answer')
+        if n: p.ok('andon', 'A1', '--task', 'O1', '--class', 'transport-infrastructure', '--detail', 'the tool gave no answer')
         p.ok('wait', 'W1', '--task', 'O1', '--kind', 'QUESTION', '--detail', 'which colour is wanted')
         v = p.ok('status'); assert not any('O1' in x for x in v['optional']) and any('O2' in x for x in v['optional']), (k, v); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.no('O1', 'close')
 
@@ -919,6 +926,398 @@ def c199_own_job_holds(b):
     p.agent('a1', 'Do task T1'); p.ok('start', 'T1', '--worker', 'a1'); p.ok('job', 'J1', '--task', 'T1', '--intent', 'long check', '--stop', 'end process 4711', '--look', '5', '--until', '2099-01-01T00:00:00Z'); p.end('a1', 'I broke off', 'failed'); p.ok('lost', 'T1', '--reason', 'it broke off')
     for t, w in (('T1', 'a2'), ('T0', 'a3')): p.agent(w, 'Do task ' + t); p.no('its job J1 still runs', 'start', t, '--worker', w)
     p.agent('a4', 'Do task T2'); p.ok('start', 'T2', '--worker', 'a4'); p.ok('job-end', 'J1', '--status', 'ENDED', '--outcome', 'over'); p.ok('start', 'T0', '--worker', 'a3')
+
+
+def c310_grant_limits(b):
+    """A new limit needs all old answers. A new id cannot undo FAIL."""
+    p = P(b, 'c310'); p.plain = True
+    p.owner('You may push main now'); p.open()
+    def order(*args): return p.no('Its order', *args).split('Its order:\n')[1]
+    wide = G('G1'); narrow = G('G2', '--limit', 'times=1')
+    old = order(*wide)
+    p.agent('g1', old, True, 'FAIL\nOnly  once.')
+    p.agent('g2', old, True, 'Verdict: PASS\nCheck again.')
+    p.agent('g3', old.replace('main at o/r', 'main at o/r with times=1'), True, 'PASS')
+    p.no('g1', *narrow, '--by', 'g3')
+    prompt = order(*narrow)
+    assert 'FAIL\nOnly  once.' in prompt and 'Verdict: PASS\nCheck again.' in prompt
+    p.agent('g4', prompt.replace('Only  once.', 'Only once.'), True, 'PASS')
+    p.no('g1', *narrow, '--by', 'g4')
+    p.agent('g5', prompt, True, 'PASS')
+    p.ok(*narrow, '--by', 'g5'); p.ok(*MAY)
+
+
+def c311_grant_codex(b):
+    """Codex shows the old answer in the new reader's reply."""
+    from codex_cases import C
+    p = C(b, 'c311'); p.plain = True; p.owner('You may push main now'); p.open()
+    words = 'You may push main now\npush main at o/r'
+    p.spawn('check_grant_g1', True, 'FAIL\n' + words)
+    p.spawn('check_grant_g2', True, 'PASS\n' + words)
+    p.no('said FAIL', *G('G2'), '--by', 'check_grant_g2')
+    narrow = G('G3', '--limit', 'times=1')
+    p.spawn('check_grant_g3', True, 'PASS\n' + words + ' with times=1')
+    p.no('check_grant_g1', *narrow, '--by', 'check_grant_g3')
+    p.spawn('check_grant_g3_2', True, 'PASS\n' + words + ' with times=1\nFAIL\n' + words)
+    p.ok(*narrow, '--by', 'check_grant_g3_2')
+
+
+def resolve(p, old, who, answer, decision='CLEAR', missing=False):
+    order = 'resolve ' + hashlib.sha256((old + '\n' + answer).encode()).hexdigest()[:16]
+    p.agent(who, order + '\n' + (answer[:-1] if missing else answer), True, decision)
+    return ('helper', who, '--purpose', 'CHECK', '--resolve', old, '--reason', 'read the reply')
+
+
+def c312_resolve(b):
+    """A fresh reading lifts only the hold and needs the exact whole answer."""
+    p = P(b, 'c312'); p.open(); p.task('T1'); p.work('T1', 'a1')
+    answer = 'PASS, all clean\nMore  here'
+    p.agent('bad', 'check T1', True, answer); p.agent('good', 'check T1', True, 'PASS')
+    check = ('accept', 'T1', '--reason', 'seen', '--by')
+    p.no('no clear yes', *check, 'good')
+    p.no('whole answer', *resolve(p, 'bad', 'short', answer, missing=True))
+    p.no('alone', *resolve(p, 'bad', 'wrong', answer, 'CLEAR, fine'))
+    p.ok(*resolve(p, 'bad', 'reader', answer))
+    p.no('already served', *check, 'reader')
+    p.ok(*check, 'good'); p.ok('join', 'T1')
+    p.review('r1', answer); p.review('r2')
+    p.no('no clear yes', 'round', 'AUDIT', '--by', 'r2')
+    p.ok(*resolve(p, 'r1', 'h2', answer))
+    p.ok('round', 'AUDIT', '--by', 'r2'); p.ok('verify')
+
+
+def c313_refusal(b):
+    """A refusal stands after another reading and can be recorded as FAIL."""
+    p = P(b, 'c313'); p.open(); p.task('T1')
+    answer = 'Verdict: PASS'
+    p.review('r1', answer, 'PLAN'); p.review('r2', kind='PLAN')
+    p.ok(*resolve(p, 'r1', 'h1', answer, 'REFUSAL'))
+    p.no('FAIL', *resolve(p, 'r1', 'h2', answer))
+    p.no('said FAIL', 'round', 'PLAN', '--by', 'r2')
+    assert p.ok('round', 'PLAN', '--by', 'r1')['verdict'] == 'FAIL'
+
+
+def c314_grant_clear(b):
+    """Codex must echo an unclear reply. A CLEAR grants nothing."""
+    from codex_cases import C
+    p = C(b, 'c314'); p.plain = True; p.owner('You may push main now'); p.open()
+    old = 'check_grant_g1'; words = 'You may push main now\npush main at o/r'
+    answer = 'Verdict: PASS\n' + words
+    p.spawn(old, True, answer); p.spawn('check_grant_g2', True, 'PASS\n' + words)
+    g = (*G('G2'), '--by', 'check_grant_g2')
+    p.no('no clear yes', *g)
+    name = 'resolve_' + hashlib.sha256((old + '\n' + answer).encode()).hexdigest()[:16]
+    p.spawn(name, True, 'CLEAR\n' + answer)
+    p.ok('helper', name, '--resolve', old, '--purpose', 'CHECK', '--reason', 'read it')
+    p.no('no permission', *MAY); p.ok(*g)
+
+
+def c315_compact_again(b):
+    """A joined mark cannot hide a second hook. A queued mark counts once."""
+    p = P(b, 'c315'); p.open(); p.task('T1'); p.compact()
+    def hook():
+        p.hook('SessionStart', source='compact')
+        with contextlib.closing(sqlite3.connect(p.db)) as c:
+            return c.execute("select mark from compactions where status='OWED'").fetchall()
+    first = hook()
+    assert len(first) == 1 and first == hook()
+    p.agent('h1', 'audit-state for R1', True, 'T1 is open')
+    f = p.log.with_suffix('') / 'subagents/agent-h1.jsonl'; f.parent.mkdir(parents=True, exist_ok=True)
+    call = dict(type='tool_use', id='toolu_1', name='Bash', input=dict(command='python run.py status'))
+    result = dict(type='tool_result', tool_use_id='toolu_1', content=p.raw('status').stdout)
+    with f.open('w', encoding='utf8') as h:
+        for role, block in [('assistant', call), ('user', result)]:
+            print(json.dumps(dict(type=role, sessionId=p.sid, agentId='h1', isSidechain=True,
+                                  message=dict(role=role, content=[block]))), file=h)
+    p.ok('resume', '--helper', 'h1'); assert not p.ok('status')['owed']
+    second = hook()
+    assert len(second) == 1 and second != first and second == hook(), second
+    p.compact()
+    assert len(hook()) == 2  # a late log line might be another compaction
+
+
+def c316_scoped_files(b):
+    """@scope as a directory gets file locks and link checks."""
+    p = P(b, 'c316'); p.open()
+    real = p.cwd / 'real'; real.mkdir(); flow.link(real, p.cwd / '@linked')
+    p.no('link', 'task', 'T0', *T, '--writes', './@linked/a.js')
+    p.task('T1', '--writes', './@Scope/a.js')
+    p.task('T2', '--writes', '@scope')
+    p.task('T3', '--writes', './@scope/a.js' if os.name == 'nt' else './@Scope/a.js')
+    p.task('T4', '--writes', './@later')
+    flow.link(real, p.cwd / '@later')
+    for t in ('T1', 'T2'): p.ok('start', t, '--worker', 'governor')
+    p.no('also writes', 'start', 'T3', '--worker', 'governor')
+    p.no('link now', 'start', 'T4', '--worker', 'governor')
+
+
+def c317_classes(b):
+    """Only the protocol classes enter new Andons."""
+    p = P(b, 'c317'); p.open(); p.task('T1')
+    cmd = ('andon', 'N1', '--task', 'T1', '--detail', 'bad report', '--class')
+    p.no('--detail', *cmd, 'model')
+    p.ok(*cmd, 'evidence-mismatch')
+
+
+def c318_defer(b):
+    """A deferral needs owner words or a live decision of this run."""
+    p = P(b, 'c318'); p.owner('You may push main now'); p.open()
+    def item(i, kind='FINDING'):
+        p.ok('item', i, '--kind', kind, '--detail', 'the footer', '--source', 'report')
+        return ('item-close', i, '--status', 'DEFERRED', '--owner', 'Sam', '--tracker', 'issue 1', '--outcome', 'later on')
+    a = item('F1'); p.no('--quote', *a)
+    item('D1', 'DECISION'); p.no('decision', *a, '--decision', 'D1')
+    p.owner('Leave the footer for later')
+    p.ok('item-close', 'D1', '--status', 'DONE', '--outcome', 'later on', '--quote', 'Leave the footer for later')
+    p.ok(*a, '--decision', 'D1')
+    p.ok(*G('G1')); p.ok(*item('F2'), '--decision', 'G1')
+    p.ok('revoke', 'G1', '--reason', 'owner withdrew it')
+    c = item('F3'); p.no('decision', *c, '--decision', 'G1')
+    p.ok(*c, '--quote', 'Leave the footer for later')
+
+
+def c319_repair(b):
+    """An old pass and a running retry cannot prove repair."""
+    p = P(b, 'c319'); p.open(); p.task('T1'); p.finish('T1', 'a1')
+    p.ok('reopen', 'T1', '--reason', 'bad report')
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'regression', '--detail', 'bad report')
+    close = ('andon-close', 'N1', '--outcome', 'looked again')
+    p.no('--disposition', *close)
+    p.work('T1', 'a2'); p.no('--disposition', *close)
+    p.ok('accept', 'T1', '--by', 'governor', '--reason', 'ran again'); p.ok(*close)
+    p.ok('join', 'T1')
+    p.task('T2')
+    begin(p, 'T2', 'a3'); p.ok('lost', 'T2', '--reason', 'lost reply')
+    p.ok('andon', 'N2', '--task', 'T2', '--class', 'regression', '--detail', 'no reply')
+    p.no('--disposition', 'andon-close', 'N2', '--outcome', 'fixed')
+    p.ok('andon-close', 'N2', '--disposition', 'DIAGNOSED_ONLY', '--outcome', 'connection lost')
+
+
+def c320_base(b):
+    """A retired base cannot point commands at a different record."""
+    p = P(b, 'c320'); p.env['IMPLEMENTAUDIT_BASE'] = str(p.base / 'other')
+    p.no('Unset IMPLEMENTAUDIT_BASE', 'open', 'R1', '--title', 'trial', '--log', str(p.log))
+    assert not p.db.exists()
+    del p.env['IMPLEMENTAUDIT_BASE']; p.open(); p.ok('verify')
+    p.env['IMPLEMENTAUDIT_BASE'] = 'elsewhere'
+    for cmd in ('status', 'verify'): p.no('Unset IMPLEMENTAUDIT_BASE', cmd)
+
+
+def c321_promises(b):
+    """Paths promised at open or plan stay in the version while missing."""
+    p = P(b, 'c321')
+    p.ok('open', 'R1', '--title', 'trial', '--log', str(p.log), '--plan-file', 'THINKING.md')
+    p.task('T1'); start = ('start', 'T1', '--worker', 'governor')
+    p.no('THINKING.md', *start)
+    top = '.IMPLEMENTAUDIT/runs/R1/'
+    p.file(top + 'THINKING.md')
+    before = p.ok('plan')['review']
+    after = p.ok('plan', '--plan-file', 'phases/one.md')['review']
+    assert before != after
+    p.file(top + 'phases/two.md')
+    p.no('phases/one.md', *start)
+    name = p.file(top + 'phases/one.md')
+    p.finish('T1', 'a1'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1')
+    (p.cwd / name).rename(p.cwd / 'away')
+    p.no('phases/one.md', 'close')
+    (p.cwd / 'away').rename(p.cwd / name)
+    p.ok('close'); p.ok('verify')
+
+
+def c322_drift(b):
+    """An unborn branch can move. Close names both sides and keeps the remainder."""
+    p = P(b, 'c322')
+    subprocess.run(['git', 'init', '-q', '-b', 'first'], cwd=p.cwd, check=True)
+    p.open(); p.task('T1'); p.finish('T1', 'a1'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1')
+    subprocess.run(['git', 'symbolic-ref', 'HEAD', 'refs/heads/second'], cwd=p.cwd, check=True)
+    why = p.no('drift', 'close')
+    assert 'first' in why and 'second' in why
+    p.ok('export')
+    top = p.cwd / '.IMPLEMENTAUDIT/runs/R1'
+    for file in ('state.json', 'STATE.md', 'status.json'):
+        body = (top / file).read_text('utf8')
+        assert all(x in body for x in ('first', 'second', 'NONE', 'drift')), body
+    p.ok('close', '--remainder', 'Review the new branch separately')
+    assert 'Review the new branch separately' in (top / 'STATE.md').read_text('utf8')
+    p.ok('verify')
+
+
+def small_run(b, name):
+    p = P(b, name); p.open(); p.task('T1'); p.work('T1', 'a1')
+    p.agent('k1', 'check T1', True, 'PASS')
+    p.ok('accept', 'T1', '--by', 'k1', '--reason', 'read it'); p.ok('join', 'T1')
+    return p
+
+
+def c323_review_file(b):
+    """A review file in this run removes the one-task exception."""
+    p = small_run(b, 'c323')
+    p.file('.IMPLEMENTAUDIT/runs/R2/reviews/audit.md')
+    assert p.ok('status')['next'] == 'close'
+    p.file('.IMPLEMENTAUDIT/runs/R1/reviews/audit.md')
+    p.no('last independent review', 'close')
+    p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.ok('close')
+
+
+def c324_interrupted(b):
+    """An interruption after binding rolls back the run and the session."""
+    p = P(b, 'c324')
+    code = """
+import os, sys
+sys.path.insert(0, sys.argv.pop(1))
+import run, store
+event = store.Store.event
+def interrupt(self, kind, **data):
+    event(self, kind, **data)
+    if kind == 'session_bound': os._exit(42)
+store.Store.event = interrupt
+run.main()
+"""
+    result = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', '-c', code, str(HERE),
+                             '--cwd', str(p.cwd), '--session', p.sid, 'open', 'R1', '--title', 'trial', '--log', str(p.log)], env=p.env)
+    assert result.returncode == 42
+    with contextlib.closing(sqlite3.connect(p.db)) as c:
+        for table in ('events', 'runs', 'sessions'):
+            assert not c.execute('select * from ' + table).fetchall(), table
+    p.no('belongs to no run', 'task', 'T1', *T, '--reads-only')
+    p.open(); p.task('T1'); p.ok('verify')
+
+
+def c325_chain(b):
+    """Each event has its parent. Editing a copy cannot add work to the record."""
+    p = P(b, 'c325'); p.open(); p.task('T1')
+    with contextlib.closing(sqlite3.connect(p.db)) as c:
+        prev = ''
+        for n, row in enumerate(c.execute('select seq, at, kind, data, prev, hash from events order by seq'), 1):
+            seq, at, kind, data, parent, digest = row
+            assert seq == n and parent == prev
+            prev = hashlib.sha256('\n'.join((prev, str(n), at, kind, data)).encode()).hexdigest()
+            assert prev == digest
+        assert n >= 3
+    target = p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json'
+    v = json.loads(target.read_text('utf8')); v['tasks'][0]['id'] = 'T9'
+    target.write_text(json.dumps(v), 'utf8')
+    p.no('no task T9', 'start', 'T9', '--worker', 'governor')
+    p.ok('export'); assert json.loads(target.read_text('utf8'))['tasks'][0]['id'] == 'T1'
+    assert p.ok('verify')['chain'] == prev
+
+
+def c326_late_log(b):
+    """Host events arriving at the last write keep the run open."""
+    for kind in ('pause', 'compact', 'helper', 'answer'):
+        p = small_run(b, 'c326' + kind)
+        before = p.ok('verify')
+        code = """
+import sys
+sys.path.insert(0, sys.argv.pop(1))
+sys.path.insert(0, sys.argv.pop(1))
+import run, store, flow, pathlib
+p = flow.P(pathlib.Path(sys.argv.pop(1)), sys.argv.pop(1))
+what = sys.argv.pop(1)
+event = store.Store.event
+def append(self, kind, **data):
+    event(self, kind, **data)
+    if kind != 'session_handled': return
+    assert self.con.in_transaction
+    if what == 'pause': p.owner('pause')
+    if what == 'compact': p.compact()
+    if what == 'helper': p.agent('late', 'check T1')
+    if what == 'answer': p.end('k1', 'FAIL')
+store.Store.event = append
+sys.exit(run.main())
+"""
+        result = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', '-c', code, str(HERE),
+                                 str(pathlib.Path(__file__).resolve().parent), str(b), p.base.name, kind, '--cwd', str(p.cwd), '--session', p.sid, 'close'],
+                                env=p.env, capture_output=True, text=True, encoding='utf8')
+        assert result.returncode == 1 and 'log changed' in result.stderr, (kind, result)
+        assert p.ok('verify') == before
+        if kind == 'helper':
+            p.end('late', 'PASS'); p.ok('helper', 'late', '--purpose', 'SIDE', '--reason', 'late check')
+            p.ok('close')
+
+
+def c327_budget(b):
+    """Freeze even an unlimited round and attempt budget. A raise needs real words."""
+    p = P(b, 'c327'); p.open(); p.task('T1', '--budget', '1')
+    p.review('r1', 'NONVERDICT', 'PLAN'); p.ok('round', 'PLAN', '--by', 'r1')
+    p.review('r2', 'PASS', 'PLAN')
+    p.no('fixed', 'round', 'PLAN', '--by', 'r2', '--max', '2')
+    p.ok('round', 'PLAN', '--by', 'r2')
+    p.work('T1', 'a1'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'wrong file')
+    p.agent('a2', 'Do task T1')
+    more = ('start', 'T1', '--worker', 'a2', '--class', 'slip', '--because', 'wrong name', '--budget', '2')
+    p.no('--quote', *more); p.no('did not write', *more, '--quote', 'Allow one more attempt')
+    p.owner('Allow one more attempt'); p.ok(*more, '--quote', 'Allow one more attempt')
+    p.ok('verify')
+
+
+def c328_round_limit(b):
+    """Refuse a changed limit instead of silently ignoring it."""
+    p = P(b, 'c328'); p.open(); p.task('T1')
+    p.review('r1', 'NONVERDICT', 'PLAN'); p.ok('round', 'PLAN', '--by', 'r1', '--max', '4')
+    p.review('r2', 'PASS', 'PLAN')
+    p.no('fixed', 'round', 'PLAN', '--by', 'r2', '--max', '3')
+    p.no('Only the owner raises', 'round', 'PLAN', '--by', 'r2', '--max', '5')
+    p.owner('Raise the limit to five')
+    assert p.ok('round', 'PLAN', '--by', 'r2', '--max', '5', '--quote', 'Raise the limit to five')['left'] == 3
+
+
+def c329_check_after(b):
+    """A pre-open repair check is too early even with the right order."""
+    p = P(b, 'c329'); p.open(); p.task('T1'); begin(p, 'T1', 'a1')
+    p.ok('lost', 'T1', '--reason', 'no reply')
+    seq = p.ok('verify')['events'] + 1
+    order = f'check Andon N1 event {seq}'
+    p.agent('early', order, True, 'PASS')
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'regression', '--detail', 'lost reply')
+    p.agent('j1', 'audit-andon for N1', True, 'cause found')
+    p.ok('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'cause')
+    close = ('andon-close', 'N1', '--outcome', 'checked', '--by')
+    p.no('too early', *close, 'early')
+    p.agent('later', order, True, 'PASS'); p.ok(*close, 'later')
+
+
+def c330_drift_check(b):
+    """A fresh check is tied to the new commit, also on a detached head."""
+    p = P(b, 'c330')
+    subprocess.run(['git', 'init', '-q', '-b', 'first'], cwd=p.cwd, check=True)
+    head = p.cwd / '.git/HEAD'
+    head.write_text('1' * 40 + '\n')
+    p.open(); p.task('T1'); p.finish('T1', 'a1'); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1')
+    head.write_text('2' * 40 + '\n')
+    order = p.no('commit was', 'close').split('"')[1]
+    p.agent('check1', order, True, 'PASS')
+    head.write_text('3' * 40 + '\n')
+    p.no('order', 'close', '--by', 'check1')
+    p.ok('helper', 'check1', '--purpose', 'SIDE', '--reason', 'older commit')
+    p.agent('check2', p.no('commit was', 'close').split('"')[1], True, 'PASS')
+    p.ok('close', '--by', 'check2'); p.ok('verify')
+
+
+def c331_same_limits(b):
+    """A repeated request cannot turn an earlier no into a yes with the same limits."""
+    p = P(b, 'c331'); p.plain = True; p.owner('You may push main now'); p.open()
+    cmd = G('G1', '--limit', 'times=1')
+    order = p.no('Its order', *cmd).split('Its order:\n')[1]
+    p.agent('g1', order, True, 'FAIL\nNot this target')
+    p.agent('g2', p.no('Its order', *cmd).split('Its order:\n')[1], True, 'PASS')
+    p.no('said FAIL', *G('G2', '--limit', 'times=1'), '--by', 'g2')
+    p.owner('You may push main now after all')
+    cmd = G('G3', '--limit', 'times=1', q='You may push main now after all')
+    p.agent('g3', p.no('Its order', *cmd).split('Its order:\n')[1], True, 'PASS')
+    p.ok(*cmd, '--by', 'g3')
+
+
+def c332_prior_reading(b):
+    """A logged REFUSAL cannot be passed over by recording a later CLEAR first."""
+    p = P(b, 'c332'); p.open(); p.task('T1'); p.work('T1', 'a1')
+    answer = 'Verdict: PASS'
+    p.agent('odd', 'check T1', True, answer)
+    refuse = resolve(p, 'odd', 'h1', answer, 'REFUSAL')
+    p.no('h1', *resolve(p, 'odd', 'h2', answer))
+    p.ok(*refuse)
+    p.no('said FAIL', 'accept', 'T1', '--by', 'governor', '--reason', 'checked')
+    p.ok('reject', 'T1', '--by', 'odd', '--reason', 'reader found a refusal')
 
 
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})

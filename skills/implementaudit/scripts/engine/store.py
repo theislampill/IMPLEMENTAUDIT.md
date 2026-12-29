@@ -385,6 +385,15 @@ CHANGE = dict(run_status=('runs', ('id',)), session_handled=('sessions', ('sessi
 
 def apply(con, kind, d):
     """The only code that fills the tables."""
+    if kind == 'plan_promised':
+        if not con.execute('select 1 from runs where id=?', (d['run'],)).fetchone(): raise Refused('No run for this plan')
+        return  # The paths live in the event.
+    if kind in ('run_opened', 'run_status', 'andon_opened', 'task_status', 'round_held') and 'context' in d:
+        d = dict(d)
+        del d['context']
+    if kind == 'answer_read':
+        # Keep the reading in the event. The helper still serves only once.
+        kind, d = 'helper_noted', {k: d[k] for k in ('run', 'id', 'purpose', 'reason', 'task', 'andon')}
     if kind in INSERT: con.execute(f'insert into {INSERT[kind]}({",".join(d)}) values({",".join("?" * len(d))})', tuple(d.values())); return
     if kind not in CHANGE: raise Refused('unknown event ' + kind)
     table, keys = CHANGE[kind]; new = [k for k in d if k not in keys]

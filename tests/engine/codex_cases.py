@@ -86,14 +86,14 @@ def c143_codex_no_stands(b):
     p = C(b, 'c143'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.task('T2'); p.task('T3')
     p.spawn('do_task_t1', done=True); p.ok('start', 'T1', '--worker', 'do_task_t1'); p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('T1.txt')); p.spawn('check_t1', done=True, says='FAIL, it is broken'); p.spawn('check_t1', done=True, says='PASS: it looks great')
     p.no('does not begin with PASS', 'accept', 'T1', '--by', 'check_t1', '--reason', 'it passed'); p.no('said FAIL', 'accept', 'T1', '--by', 'check_t1.2', '--reason', 'it passed'); p.ok('reject', 'T1', '--by', 'check_t1', '--reason', 'it is broken')
-    p.ok('andon', 'N1', '--task', 'T1', '--class', 'scope', '--detail', 'too big for one'); p.spawn('check_t1_3', done=True, says='FAIL, T2 and T3 do not cover it'); p.spawn('check_t1_4', done=True, says='PASS: T2 and T3 cover it'); p.no('about replacing', 'replace', 'T1', '--into', 'T2', 'T3', '--by', 'check_t1_4', '--reason', 'smaller parts')
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'impossible-criterion', '--detail', 'too big for one'); p.spawn('check_t1_3', done=True, says='FAIL, T2 and T3 do not cover it'); p.spawn('check_t1_4', done=True, says='PASS: T2 and T3 cover it'); p.no('about replacing', 'replace', 'T1', '--into', 'T2', 'T3', '--by', 'check_t1_4', '--reason', 'smaller parts')
     q = C(b, 'c143b'); q.spawn('check_t1', done=True, says='FAIL, broken'); g = q.top.parents[1] / '29'; g.mkdir(); t = q.ids['check_t1'].read_text(encoding='utf-8'); (g / 'copy.jsonl').write_text(t.replace('FAIL, broken', 'PASS: a copy'), encoding='utf-8'); assert hostlog.read(q.top)['finished']['check_t1']['answer'].startswith('FAIL')
     os.environ['CODEX_HOME'] = p.env['CODEX_HOME']; assert hostlog.codex_log(ME.upper()) == p.top
     r = C(b, 'c143c'); r.plain = True; r.ok('open', 'R1', '--title', 'the trial')
     for t in ('T1', 'T2'): r.task(t); r.spawn('do_task_' + t.lower(), done=True); r.ok('start', t, '--worker', 'do_task_' + t.lower()); r.ok('return', t, '--result', 'written', '--check', 'read it', '--file', r.file(t + '.txt')); r.spawn('check_' + t.lower(), done=True); r.ok('accept', t, '--by', 'check_' + t.lower(), '--reason', 'it passed'); r.ok('join', t)
     k = r.name(r.no('last independent review', 'close')); r.spawn(k, done=True, says='FAIL, the title is missing'); r.ok('round', 'AUDIT', '--by', k); m = r.no('judges the objection', 'close') if 'judges the objection' in r.run('close').stderr else r.no('judges the objection', 'round', 'AUDIT', '--by', r.spawn(k + '_2', done=True))
     k = re.search(r'name \(task_name\) is "([\w<>]+)"', m)[1].replace('<andon>', 'n1'); assert len(k) < 50 and k.startswith('audit_andon_for_n1_fail_1_'), k
-    r.ok('andon', 'N1', '--task', 'T1', '--class', 'review', '--detail', 'the objection is wrong'); r.spawn(k, done=True, says='UNFOUNDED. The reviewer wrote: "FAIL, the title is missing", but no title was asked for'); r.ok('helper', k, '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judged the objection'); r.ok('andon-close', 'N1', '--outcome', 'the objection was wrong')
+    r.ok('andon', 'N1', '--task', 'T1', '--class', 'evidence-mismatch', '--detail', 'the objection is wrong'); r.spawn(k, done=True, says='UNFOUNDED. The reviewer wrote: "FAIL, the title is missing", but no title was asked for'); r.ok('helper', k, '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'judged the objection'); r.ok('andon-close', 'N1', '--outcome', 'the objection was wrong')
     n = r.name(r.no('last independent review', 'close')); r.spawn(n + '_3', done=True); r.ok('round', 'AUDIT', '--by', n + '_3')
 
 
@@ -106,9 +106,9 @@ def c150_codex_chat(b):
 
 def c147_codex_takeover(b):
     """Codex takes no run over whose open work, Andon, permission or effect has a name that no helper there can carry"""
-    p = C(b, 'c147'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'scope', '--detail', 'too big')
+    p = C(b, 'c147'); p.plain = True; p.ok('open', 'R1', '--title', 'the trial'); p.task('T1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'impossible-criterion', '--detail', 'too big')
     con = sqlite3.connect(p.db); s = con.execute("select 1 from andon where run='R1' and status='OPEN' and id='N1'").fetchone(); con.close(); assert s
-    q = P(b, 'c147b'); q.open(); q.task('T1'); q.ok('andon', 'N-1', '--task', 'T1', '--class', 'scope', '--detail', 'too big'); r = C(b, 'c147c'); r.cwd = q.cwd; r.env['IA_DATA'] = q.env['IA_DATA']; r.plain = True; r.no('what is open in it', 'open', 'R1', '--title', 'the trial')
+    q = P(b, 'c147b'); q.open(); q.task('T1'); q.ok('andon', 'N-1', '--task', 'T1', '--class', 'impossible-criterion', '--detail', 'too big'); r = C(b, 'c147c'); r.cwd = q.cwd; r.env['IA_DATA'] = q.env['IA_DATA']; r.plain = True; r.no('what is open in it', 'open', 'R1', '--title', 'the trial')
     q = P(b, 'c147d'); q.owner('Please push main now'); q.open(); q.owner('You may push main now'); q.ok('grant', 'G1', '--action', 'push', '--target', 'main', '--place', 'o/r', '--until', '2099-01-01', '--quote', 'You may push main now'); q.ok('effect', 'E-1', '--grant', 'G1', '--undo', 'put the old commit back', '--before', 'main is abc'); r.cwd = q.cwd; r.env['IA_DATA'] = q.env['IA_DATA']; r.no('what is open in it', 'open', 'R1', '--title', 'the trial')
 
 

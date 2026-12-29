@@ -84,9 +84,9 @@ def c65_exit(b):
     """D5, D9: a check that failed, was killed or timed out is no pass, whatever the words say; the expected text must stand in the file"""
     p = P(b, 'c65'); p.open(); p.task('T1')
     for n, x in enumerate(('1', '-9', 'timeout', '137')):
-        if n in (2,): p.agent('ax', 'Do task T1'); p.no('two attempts failed', 'start', 'T1', '--worker', 'ax'); p.ok('helper', 'ax', '--purpose', 'SIDE', '--reason', 'started too soon'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'check', '--detail', 'the check fails'); p.ok('andon-close', 'N1', '--outcome', 'the check was repaired')
+        if n in (2,): p.agent('ax', 'Do task T1'); p.no('two attempts failed', 'start', 'T1', '--worker', 'ax'); p.ok('helper', 'ax', '--purpose', 'SIDE', '--reason', 'started too soon'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'failed-criterion', '--detail', 'the check fails'); p.ok('andon-close', 'N1', '--disposition', 'DIAGNOSED_ONLY', '--outcome', 'the check was repaired')
         begin(p, 'T1', f'a{n}'); p.ok(*ret('T1', p.file('T1.txt', 'all good, 0 failed'), '--exit', x)); p.no('That is no pass', 'accept', 'T1', '--by', 'governor', '--reason', 'looks good'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'check failed')
-    p.ok('andon', 'N2', '--task', 'T1', '--class', 'check two', '--detail', 'fails again'); p.ok('andon-close', 'N2', '--outcome', 'repaired once more'); begin(p, 'T1', 'b1'); p.no('exit', *ret('T1', 'T1.txt', '--exit', 'fine'), code=2); p.no('does not stand', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.no('does not exist', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'other.txt=12')); p.file('T1.txt', 'x\n12 passed\n'); p.ok(*ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work')
+    p.ok('andon', 'N2', '--task', 'T1', '--class', 'hung-command', '--detail', 'fails again'); p.ok('andon-close', 'N2', '--disposition', 'DIAGNOSED_ONLY', '--outcome', 'repaired once more'); begin(p, 'T1', 'b1'); p.no('exit', *ret('T1', 'T1.txt', '--exit', 'fine'), code=2); p.no('does not stand', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.no('does not exist', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'other.txt=12')); p.file('T1.txt', 'x\n12 passed\n'); p.ok(*ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work')
 
 
 def c66_grants(b):
@@ -99,8 +99,8 @@ def c66_grants(b):
 def c67_shared(b):
     """D7, D8: a named shared thing blocks its second user; no join with an open Andon; the third Andon of one class needs a mechanism; others go on"""
     p = P(b, 'c67'); p.open(); p.task('T1', '--writes', '@port-80'); p.task('T2', '--writes', '@Port-80'); p.task('T3', '--writes', '@db', 'src'); p.work('T1', 'a1'); v = p.ok('status'); assert any('T2: waits for T1' in x for x in v['blocked']) and any('T3: start' in x for x in v['ready']), v
-    p.ok('andon', 'N1', '--task', 'T1', '--class', 'Wrong port', '--detail', 'odd result'); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.no('Andon N1 of T1 is still open', 'join', 'T1'); p.ok('andon-close', 'N1', '--outcome', 'the port was right'); p.ok('join', 'T1'); p.ok('start', 'T3', '--worker', 'governor')
-    for n in (2, 3): p.ok('andon', f'N{n}', '--task', 'T2', '--class', 'wrong port', '--detail', 'odd result')
+    p.ok('andon', 'N1', '--task', 'T1', '--class', 'misplacement', '--detail', 'odd result'); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.no('Andon N1 of T1 is still open', 'join', 'T1'); p.ok('andon-close', 'N1', '--outcome', 'the port was right'); p.ok('join', 'T1'); p.ok('start', 'T3', '--worker', 'governor')
+    for n in (2, 3): p.ok('andon', f'N{n}', '--task', 'T2', '--class', 'misplacement', '--detail', 'odd result')
     p.no('happened 3 times', 'andon-close', 'N2', '--outcome', 'patched it'); p.ok('andon-close', 'N2', '--outcome', 'patched it', '--mechanism', 'one port table for all')
 
 
@@ -135,7 +135,9 @@ def c71_reading(b):
 def c72_compactions(b):
     """an audit-state from before the second compaction does not clear it; repeated hooks owe nothing twice; another session's or helper's marks do not count"""
     p = P(b, 'c72'); p.open(); p.task('T1'); p.compact(); [p.hook('SessionStart', source='compact') for _ in range(3)]; assert len(p.ok('status')['owed']) == 1; p.agent('h1', 'audit-state for R1', done=True, says='T1 is open, start it next'); p.compact(); assert len(p.ok('status')['owed']) == 2; p.no('too early', 'resume', '--helper', 'h1'); p.ok('helper', 'h1', '--purpose', 'AUDIT_STATE', '--reason', 'came too early')
-    p.agent('h2', 'audit-state for R1', done=True, says='T1 is open, start it next'); p.looked('h2'); p.ok('resume', '--helper', 'h2'); assert not p.ok('status')['owed']; p.hook('SessionStart', source='compact'); assert not p.ok('status')['owed']; q = P(b, 'c72', 'S9'); q.compact(); assert not p.ok('status')['owed']; p.no('no audit-state is owed', 'resume', '--helper', 'h3')
+    p.agent('h2', 'audit-state for R1', done=True, says='T1 is open, start it next'); p.looked('h2'); p.ok('resume', '--helper', 'h2'); assert not p.ok('status')['owed']; p.hook('SessionStart', source='compact'); assert len(p.ok('status')['owed']) == 1
+    p.agent('later', 'audit-state for R1', done=True, says='T1 is open'); p.looked('later'); p.ok('resume', '--helper', 'later')
+    q = P(b, 'c72', 'S9'); q.compact(); assert not p.ok('status')['owed']; p.no('no audit-state is owed', 'resume', '--helper', 'h3')
 
 
 def c73_returns(b):

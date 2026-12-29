@@ -106,7 +106,7 @@ def c01_flow(b):
     p.work('T1', 'a1'); p.no('own work', 'accept', 'T1', '--by', 'a1', '--reason', 'looks right to me'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'the second line is wrong'); p.blocked('T1: try again')
     p.finish('T1', 'a2')
     p.agent('a3', 'Do task T2 now'); p.ok('start', 'T2', '--worker', 'a3'); p.free('a3 is under way'); p.end('a3'); p.blocked('has ended'); p.ok('lost', 'T2', '--reason', 'ended without a file')
-    p.ok('andon', 'AN1', '--task', 'T2', '--class', 'wrong plan', '--detail', 'the task is two tasks'); p.task('T4'); p.task('T5'); p.agent('k0', 'check T2: is it wrong?', done=True); p.no('does not name T4, T5', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'k0'); p.no('already served', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'a3'); p.ok('helper', 'k0', '--purpose', 'CHECK', '--reason', 'asked too little')
+    p.ok('andon', 'AN1', '--task', 'T2', '--class', 'impossible-criterion', '--detail', 'the task is two tasks'); p.task('T4'); p.task('T5'); p.agent('k0', 'check T2: is it wrong?', done=True); p.no('does not name T4, T5', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'k0'); p.no('already served', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'a3'); p.ok('helper', 'k0', '--purpose', 'CHECK', '--reason', 'asked too little')
     p.agent('kf', 'check T2 into T4 and T5', done=True, says='FAIL: T5 is missing a part'); p.no('does not begin with PASS', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'kf'); p.ok('helper', 'kf', '--purpose', 'CHECK', '--reason', 'said no'); p.agent('kz', 'check T2: do T4 and T5 cover it?', done=True); p.no('said FAIL about replacing T2', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'kz'); p.ok('helper', 'kz', '--purpose', 'SIDE', '--reason', 'asked once more'); p.task('T9'); p.agent('k1', 'check T2: do T4, T5 and T9 cover it?', done=True)
     p.ok('replace', 'T2', '--into', 'T4', 'T5', 'T9', '--reason', 'one file per task', '--by', 'k1')
     v = p.ok('status'); assert any('T3: needs' in x and 'T4' in x for x in v['blocked']), v
@@ -114,7 +114,7 @@ def c01_flow(b):
     p.no('was replaced', 'task', 'T6', '--title', 'late one', '--target', 'x.txt', '--checker', 'read it', '--consumer', 'owner', '--capacity', 'one', '--goal', 'the trial', '--reads-only', '--needs', 'T2')
     p.work('T4', 'a4'); p.agent('n4', 'check T4', done=True, says='FAIL: half of it'); p.no('said FAIL about attempt 1 of T4', 'accept', 'T4', '--by', 'governor', '--reason', 'I think it is fine'); p.ok('reject', 'T4', '--by', 'n4', '--reason', 'half of it'); p.finish('T4', 'a4b'); p.finish('T9', 'a9'); p.finish('T5', 'a5')
     v = p.ok('status'); assert any('AN1' in x for x in v['ready']), v
-    p.ok('andon-close', 'AN1', '--outcome', 'T4 and T5 took over')
+    p.ok('andon-close', 'AN1', '--disposition', 'REPLACED', '--outcome', 'T4 and T5 took over')
     v = p.ok('status'); assert any(x.startswith('T3: start') for x in v['ready']), v
     p.no('stays open', 'close'); p.finish('T3', 'a6'); p.blocked('last independent review'); p.no('last independent review', 'close'); p.review('rv'); p.ok('round', 'AUDIT', '--by', 'rv'); p.blocked('Finish with'); p.shut(); p.free(); p.ok('verify')
 
@@ -238,7 +238,7 @@ def c20_handover(b):
     p = P(b, 'c20'); p.open(); p.task('T1'); q = P(b, 'c20', sid='S9'); q.no('not the log', 'open', 'R1', '--title', 'the trial', '--log', str(p.log)); q.open(); q.blocked('audit-state'); q.agent('s1', 'audit-state for R1', done=True, says='T1 is open, start it'); q.looked('s1'); q.ok('resume', '--helper', 's1'); q.blocked('T1: start')
     q.owner('pause'); q.owner('what is open?'); q.free('paused by the owner'); q.free('not finished'); q.no('paused', 'start', 'T1', '--worker', 'governor'); q.ok('continue'); q.blocked('T1: start'); r = subprocess.run([sys.executable, '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(q.cwd), 'status', '--session', 'S9'], capture_output=True, text=True, env=q.env); assert r.returncode == 0 and '"ready"' in r.stdout, r.stderr
     t = q.hook('SessionStart', source='compact')['hookSpecificOutput']['additionalContext']; cmd = t.split('`')[1]; r = subprocess.run(cmd.replace('python ', f'"{sys.executable}" ', 1), shell=True, cwd=q.cwd, capture_output=True, text=True, env=q.env); assert r.returncode == 0 and '"ready"' in r.stdout, cmd + r.stderr
-    p2 = P(b, 'c20w'); p2.open(); p2.task('T1'); p2.ok('andon', 'A1', '--task', 'T1', '--class', 'no login', '--detail', 'the account is missing'); p2.ok('wait', 'B1', '--kind', 'BLOCKER', '--probe', '2099-01-01T00:00:00Z', '--task', 'T1', '--detail', 'no login'); p2.no('still open', 'andon-close', 'A1', '--outcome', 'gave up on it')
+    p2 = P(b, 'c20w'); p2.open(); p2.task('T1'); p2.ok('andon', 'A1', '--task', 'T1', '--class', 'transport-infrastructure', '--detail', 'the account is missing'); p2.ok('wait', 'B1', '--kind', 'BLOCKER', '--probe', '2099-01-01T00:00:00Z', '--task', 'T1', '--detail', 'no login'); p2.no('still open', 'andon-close', 'A1', '--outcome', 'gave up on it')
 
 
 def c10_ordinary(b):

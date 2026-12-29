@@ -60,7 +60,7 @@ def start(i):
         with s.write():
             if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN' or r.taken(): return None  # it ended, or went to another session, while this start waited for the database
             r.owe('SessionStart')
-            if i.get('source') == 'compact' and not r.view()['owed'] and not any(m > r.bound['since'] and m >= r.log['lines'] - 50 for m in r.log['compactions'].values()):  # the app says so and its log does not yet, or never
+            if i.get('source') == 'compact' and not r.view()['owed']:  # the app says so and its log does not yet, or never
                 s.event('compaction_owed', run=r.id, session=i['session_id'], mark=f"hook-compact-{s.one('select count(*) n from events')['n']}-{r.log['lines']}", found_by='SessionStart', status='OWED', helper='', summary='', bytes_read=0, bytes_returned=0)
             export.write(s, r.id, r)
         s.verify(); s.backup(); v = r.view(); owed = v['owed']; ready = v['ready'] and 'Ready: ' + ' | '.join(v['ready'][:5]) + (f' | and {len(v["ready"]) - 5} more' if len(v['ready']) > 5 else '') + '.'

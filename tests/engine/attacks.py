@@ -25,7 +25,7 @@ def c80_quotes(b):
 
 def c81_helpers(b):
     """M02: a helper of an earlier run is recorded for no purpose in the next"""
-    p = P(b, 'c81'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.shut(); p.open('R2'); p.task('T2'); p.ok('andon', 'N1', '--task', 'T2', '--class', 'bug', '--detail', 'odd result')
+    p = P(b, 'c81'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.shut(); p.open('R2'); p.task('T2'); p.ok('andon', 'N1', '--task', 'T2', '--class', 'regression', '--detail', 'odd result')
     for w in ('CHECK', 'AUDIT_ANDON', 'AUDIT_ASSESS', 'SIDE'): p.no('before this run was opened', 'helper', 'a1', '--purpose', w, '--andon', 'N1', '--reason', 'used again')
     p.agent('a2', 'audit-andon for N1', done=True); p.ok('helper', 'a2', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'its cause')
 
@@ -34,8 +34,8 @@ def c82_model(b):
     """M03: only an Andon about the model, opened for this attempt, explains another model than asked"""
     p = P(b, 'c82'); p.open(); p.task('T1'); d = p.log.with_suffix('') / 'subagents'; d.mkdir(parents=True); acc = ('accept', 'T1', '--by', 'governor', '--reason', 'fine work')
     def go(aid): (d / f'agent-{aid}.jsonl').write_text(json.dumps(dict(type='assistant', message=dict(model='small-1', content=[]))) + '\n'); p.agent(aid, 'Do task T1'); p.ok('start', 'T1', '--worker', aid, '--model', 'big-9'); p.end(aid); p.ok(*ret('T1', p.file('T1.txt')))
-    p.ok('andon', 'N0', '--task', 'T1', '--class', 'model', '--detail', 'odd result'); p.ok('andon-close', 'N0', '--outcome', 'nothing found'); go('a1'); p.no('for this attempt', *acc); p.ok('andon', 'N1', '--task', 'T1', '--class', 'plan', '--detail', 'odd result'); p.no('for this attempt', *acc); p.ok('andon', 'N2', '--task', 'T1', '--class', 'model swapped', '--detail', 'the app took small-1'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'try big-9'); [(p.agent('j' + n, f'audit-andon for {n}', done=True, says='The app chose another model'), p.ok('helper', 'j' + n, '--purpose', 'AUDIT_ANDON', '--andon', n, '--reason', 'find the cause')) for n in ('N1', 'N2')]; go('a2'); p.no('for this attempt', *acc)
-    p.ok('andon', 'N3', '--task', 'T1', '--class', 'model', '--detail', 'the app took small-1 again'); p.ok(*acc)
+    p.ok('andon', 'N0', '--task', 'T1', '--class', 'evidence-mismatch', '--detail', 'odd result'); p.ok('andon-close', 'N0', '--outcome', 'nothing found'); go('a1'); p.no('for this attempt', *acc); p.ok('andon', 'N1', '--task', 'T1', '--class', 'impossible-criterion', '--detail', 'odd result'); p.no('for this attempt', *acc); p.ok('andon', 'N2', '--task', 'T1', '--class', 'evidence-mismatch', '--detail', 'the app took small-1'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'try big-9'); [(p.agent('j' + n, f'audit-andon for {n}', done=True, says='The app chose another model'), p.ok('helper', 'j' + n, '--purpose', 'AUDIT_ANDON', '--andon', n, '--reason', 'find the cause')) for n in ('N1', 'N2')]; go('a2'); p.no('for this attempt', *acc)
+    p.ok('andon', 'N3', '--task', 'T1', '--class', 'evidence-mismatch', '--detail', 'the app took small-1 again'); p.ok(*acc)
 
 
 def c83_fail_stands(b):
@@ -64,12 +64,12 @@ def c86_older(b):
         p = P(b, 'c86' + k); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2', *rel); p.ok('start', 'T2', '--worker', 'governor'); p.ok(*ret('T2', p.file('T2.txt'))); p.agent('k1', 'check T2', done=True); p.ok('accept', 'T2', '--by', 'k1', '--reason', 'fine work'); redo(p, 'T1', 'a2'); p.no('older version of T1', 'join', 'T2'); assert any('T2: try again' in x for x in p.ok('status')['ready']); p.finish('T2', 'a3')
     p = P(b, 'c86p'); p.open(); p.task('M'); p.task('C', '--parent', 'M'); p.finish('C', 'a1'); accepted(p, 'M', 'a2'); redo(p, 'C', 'a3'); p.no('older version of C', 'join', 'M')
     p = P(b, 'c86f'); p.open(); p.task('T1'); p.task('T2', '--effect-needs', 'T1'); accepted(p, 'T2', 'a1'); p.finish('T1', 'a2'); p.ok('join', 'T2')
-    p = P(b, 'c86r'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2', '--effect-needs', 'T1'); accepted(p, 'T2', 'a2'); p.ok('reopen', 'T1', '--reason', 'a mistake in it'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'plan', '--detail', 'odd result'); p.task('T3'); p.agent('k1', 'check T1: is it covered by T3', done=True); p.ok('replace', 'T1', '--into', 'T3', '--by', 'k1', '--reason', 'smaller'); p.finish('T3', 'a3'); p.no('older version of T3', 'join', 'T2')
+    p = P(b, 'c86r'); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2', '--effect-needs', 'T1'); accepted(p, 'T2', 'a2'); p.ok('reopen', 'T1', '--reason', 'a mistake in it'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'impossible-criterion', '--detail', 'odd result'); p.task('T3'); p.agent('k1', 'check T1: is it covered by T3', done=True); p.ok('replace', 'T1', '--into', 'T3', '--by', 'k1', '--reason', 'smaller'); p.finish('T3', 'a3'); p.no('older version of T3', 'join', 'T2')
 
 
 def c87_closed(b):
     """M08: a settled Andon or wait stays as it was settled; an unknown one is refused"""
-    p = P(b, 'c87'); p.open(); p.task('T1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'bug', '--detail', 'odd result'); p.ok('andon-close', 'N1', '--outcome', 'the first cause'); p.no('no open Andon N1', 'andon-close', 'N1', '--outcome', 'another cause'); p.no('no open Andon N9', 'andon-close', 'N9', '--outcome', 'another cause'); assert 'the first cause' in (p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json').read_text(encoding='utf-8'); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); p.ok('wait-close', 'W1'); p.no('no open wait W1', 'wait-close', 'W1'); p.no('no open wait W9', 'wait-close', 'W9')
+    p = P(b, 'c87'); p.open(); p.task('T1'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'regression', '--detail', 'odd result'); p.ok('andon-close', 'N1', '--outcome', 'the first cause'); p.no('no open Andon N1', 'andon-close', 'N1', '--outcome', 'another cause'); p.no('no open Andon N9', 'andon-close', 'N9', '--outcome', 'another cause'); assert 'the first cause' in (p.cwd / '.IMPLEMENTAUDIT/runs/R1/state.json').read_text(encoding='utf-8'); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); p.ok('wait-close', 'W1'); p.no('no open wait W1', 'wait-close', 'W1'); p.no('no open wait W9', 'wait-close', 'W9')
 
 
 def c88_links(b):
@@ -90,7 +90,7 @@ def c89_rounds(b):
 def c90_confirm(b):
     """M11: who confirms outdated work has started after the repair, for needs, effects and parts, and also after a repair in a later round"""
     for k, rel in (('n', ('--needs', 'T1')), ('e', ('--effect-needs', 'T1'))):
-        p = P(b, 'c90' + k); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2', *rel); p.finish('T2', 'a2'); con = lambda h: ('confirm', 'T2', '--by', h, '--reason', 'still holds'); p.ok('reopen', 'T1', '--reason', 'a mistake in it'); p.agent('k0', 'check T2 against T1', done=True); p.file('T1.txt', 'new'); p.finish('T1', 'a3'); p.no('too early', *con('k0')); p.agent('k1', 'check T2 against T1', done=True); p.ok('andon', 'N1', '--task', 'T1', '--class', 'mistake', '--detail', 'wrong twice'); p.ok('andon-close', 'N1', '--outcome', 'cause found'); redo(p, 'T1', 'a4'); p.no('too early', *con('k1')); p.agent('k2', 'check T2 against T1', done=True); p.ok(*con('k2'))
+        p = P(b, 'c90' + k); p.open(); p.task('T1'); p.finish('T1', 'a1'); p.task('T2', *rel); p.finish('T2', 'a2'); con = lambda h: ('confirm', 'T2', '--by', h, '--reason', 'still holds'); p.ok('reopen', 'T1', '--reason', 'a mistake in it'); p.agent('k0', 'check T2 against T1', done=True); p.file('T1.txt', 'new'); p.finish('T1', 'a3'); p.no('too early', *con('k0')); p.agent('k1', 'check T2 against T1', done=True); p.ok('andon', 'N1', '--task', 'T1', '--class', 'failed-criterion', '--detail', 'wrong twice'); p.ok('andon-close', 'N1', '--outcome', 'cause found'); redo(p, 'T1', 'a4'); p.no('too early', *con('k1')); p.agent('k2', 'check T2 against T1', done=True); p.ok(*con('k2'))
     p = P(b, 'c90p'); p.open(); p.task('M'); p.task('C', '--parent', 'M'); p.finish('C', 'a1'); p.finish('M', 'a2'); p.ok('reopen', 'C', '--reason', 'a mistake in it'); p.agent('k0', 'check M against C', done=True); p.file('C.txt', 'new'); p.finish('C', 'a3'); p.no('too early', 'confirm', 'M', '--by', 'k0', '--reason', 'still holds')
 
 
@@ -131,7 +131,7 @@ def c95_small(b):
     for o, t in (('   ', 'issue 7'), ('Sam Lee', 'none'), ('evil\x07', 'issue 7')): p.no('', 'item-close', 'I1', '--status', 'DEFERRED', '--outcome', 'next release', '--owner', o, '--tracker', t)
     p.agent('a1', 'Do task T1'); p.no('control char', 'start', 'T1', '--worker', 'a1', '--model', 'bad\x07')
     for e in ({}, dict(hook_event_name='PreToolUse')): x = subprocess.run([sys.executable, '-I', '-X', 'utf8', str(flow.HERE / 'hooks.py')], input=json.dumps(dict(session_id='S1', **e)).encode(), capture_output=True, env=p.env); assert b'NOTHING CHECKED' in x.stdout.upper(), x
-    p.finish('T1', 'a2'); p.finish('T2', 'a3'); p.ok('reopen', 'T1', '--reason', 'found a fault'); p.finish('T1', 'a4'); p.ok('andon', 'N1', '--task', 'T2', '--class', 'bug', '--detail', 'odd result'); p.agent('k1', 'check T2', done=True); p.no('Andon N1', 'confirm', 'T2', '--by', 'k1', '--reason', 'still holds')
+    p.finish('T1', 'a2'); p.finish('T2', 'a3'); p.ok('reopen', 'T1', '--reason', 'found a fault'); p.finish('T1', 'a4'); p.ok('andon', 'N1', '--task', 'T2', '--class', 'regression', '--detail', 'odd result'); p.agent('k1', 'check T2', done=True); p.no('Andon N1', 'confirm', 'T2', '--by', 'k1', '--reason', 'still holds')
     p.task('T3'); p.agent('a5', 'Do task T3'); p.ok('start', 'T3', '--worker', 'a5'); p.end('a5'); p.file('out3.txt', 'x'); p.ok(*ret('T3', 'out3.txt', check='test ! -e ghost.txt')); (p.cwd / 'ghost.txt').mkdir(); p.no('ghost.txt', 'accept', 'T3', '--by', 'governor', '--reason', 'fine work')
 
 

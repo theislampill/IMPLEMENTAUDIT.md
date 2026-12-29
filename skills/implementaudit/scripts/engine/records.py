@@ -2,7 +2,7 @@
 Same rule as run.py: every change is an event, and a refusal says what to do instead."""
 import datetime, hashlib, json, os, pathlib, re, subprocess
 import blocks, export, hostlog
-from basic import first, ident, is_model, linked, member, names, now, now_at, text, when
+from basic import one_name, first, ident, is_model, linked, member, names, now, now_at, text, when
 from store import Refused, is_link, there
 
 BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b|\|\s*(stop-process|kill|spps)\b|win32_process\b.*\bname\b.*\b(terminate|invoke-cimmethod|remove-ciminstance|remove-wmiobject|delete)\b', re.I)
@@ -39,14 +39,20 @@ def c_item(r, a):
 def c_item_close(r, a):
     x = r.s.one('select * from items where run=? and id=?', r.id, a.id)
     if not x or x['status'] != 'OPEN': raise Refused(f'there is no open item {a.id}')
+    if a.decision and a.status != 'DEFERRED': raise Refused('Use --decision only for DEFERRED. Omit it for other outcomes')
     if a.status == 'DEFERRED' and not (a.owner and a.tracker): raise Refused('what is left for later needs --owner and --tracker')
     if a.status == 'DECLINED' or x['kind'] == 'DECISION' and a.status == 'DONE':
         if not a.quote: raise Refused('only the owner decides this: --quote with the owner\'s words')
         if a.status == 'DECLINED': wants(r, a, f'check decline {a.id}', f'{a.id} is not to be done')
         else: wants(r, a, f'check decision {a.id}', f'{x["detail"]}: {a.outcome}', 'Words about something else, or that leave the question open, are no such decision.')
-    if a.status == 'DEFERRED' and x['kind'] == 'INSTRUCTION':
-        if not a.quote: raise Refused('an instruction of the owner is put off only by the owner: --quote')
-        wants(r, a, f'check later {a.id}', f'{a.id} is to be done later')
+    if a.status == 'DEFERRED':
+        if bool(a.quote) == bool(a.decision): raise Refused('Give --quote with the words of the owner or --decision <id> for this deferral')
+        if a.quote: wants(r, a, f'check later {a.id}', f'{a.id} is to be done later')
+        else:
+            done = r.s.one("select 1 from items where run=? and id=? and kind='DECISION' and status='DONE'", r.id, a.decision)
+            if not done and not live_grant(r, a.decision):
+                raise Refused('Use --decision with a DONE decision or a permission in force in this run, or give --quote')
+            a.outcome += f' [decision {a.decision}]'
     if a.status == 'DONE' and x['kind'] in ('INSTRUCTION', 'FINDING', 'RESIDUAL'):
         if not a.task or r.task(a.task)['status'] != 'DONE': raise Refused('name the finished task that settles it: --task')
     r.s.event('item_settled', run=r.id, id=a.id, status=a.status, outcome=a.outcome + (' [owner, log line {}: {}]'.format(*quoted(r, a.quote)) if a.quote else ''), task=a.task or '', owner=a.owner or '', tracker=a.tracker or '')
@@ -63,13 +69,61 @@ def c_claim_close(r, a):
     r.s.event('claim_settled', run=r.id, id=a.id, status=a.status, task=a.task or '', seen=a.seen, total=a.total, truncated=1 if a.truncated else 0, reason=text(a.reason, 'reason') if a.reason or a.status != 'VERIFIED' else '')
 
 
+def review_file(r):
+    top = export.own(export.folder(r.s, r.id))
+    if any(there(top / name) for name in ('AUDIT.md', 'REVIEW.md', 'audit-review.md', 'cold-review.md', 'stage-6.i.md')): return True
+    for name in ('reviews', 'audit-reviews'):
+        folder = top / name
+        if linked(top, folder): return True
+        if there(folder, 'is_dir') and any(p.is_file() for p in folder.rglob('*')): return True
+    return False
+
+
+def promised(s, run):
+    return {path for row in s.all("select data from events where kind='plan_promised'")
+            for x in [json.loads(row[0])] if x['run'] == run for path in x['paths']}
+
+
+def plan_paths(s, run):
+    top = export.own(export.folder(s, run))
+    phases = top / 'phases'
+    paths = [top / 'THINKING.md']
+    if not linked(top, phases): paths.extend(phases.rglob('*'))
+    return {p.relative_to(top).as_posix() for p in paths if not linked(top, p) and there(p, 'is_file')}
+
+
+def promise(s, run, paths):
+    new = set()
+    for name in paths:
+        name = name.replace('\\', '/')
+        one_name(name)
+        if ':' in name or any(x in ('', '.', '..') for x in name.split('/')) or name.casefold() in ('state.md', 'state.json', 'status.json'):
+            raise Refused('Use --plan-file with a path inside the run folder, such as phases/one.md')
+        new.add(name)
+    new -= promised(s, run)
+    if new: s.event('plan_promised', run=run, paths=sorted(new))
+
+
+def plan_files(r):
+    top = export.own(export.folder(r.s, r.id))
+    for name in sorted(plan_paths(r.s, r.id) | promised(r.s, r.id)):
+        p = top / name
+        try: value = hashlib.sha256(p.read_bytes()).hexdigest() if not linked(top, p) and there(p, 'is_file') else 'MISSING'
+        except OSError: value = 'MISSING'
+        yield [name, value]
+
+
+def require_plan(r):
+    missing = [name for name, value in plan_files(r) if value == 'MISSING']
+    if missing: raise Refused(f'Restore these planning files under {export.folder(r.s, r.id)} and retry: {", ".join(missing)}')
+
+
 def pin(r, kind='AUDIT'):
     """The exact thing that a review is about. For PLAN the tasks and how they hang together. Else two halves: the joined work, then what is settled in the record.
     A PASS holds for both halves. A FAIL stands for the first: only joined work answers it, no change in the record does (same)."""
     if kind == 'PLAN':
         q = ("select id,title,required,target,checker,consumer,capacity,coalesce(parent,''),goal,status='REPLACED' from tasks where run=? order by id", 'select task,id,detail from criteria where run=? order by 1,2', 'select task,path from writes where run=? order by 1,2', 'select task,needs,kind from edges where run=? order by 1,2,3')
-        top = export.folder(r.s, r.id); near = lambda p: p.relative_to(top).as_posix(); written = sorted(p for p in (top / 'THINKING.md', *(top / 'phases').rglob('*')) if there(p, 'is_file') and not linked(top, p))  # the written part of the plan is reviewed with it
-        return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q] + [[near(p), hashlib.sha256(p.read_bytes()).hexdigest()] for p in written]).encode()).hexdigest()[:12]
+        return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q] + list(plan_files(r))).encode()).hexdigest()[:12]
     rows = r.s.all("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", r.id)
     q = ("select id,status,required from tasks where run=? and status in('DONE','REPLACED') order by 1", "select * from claims where run=? and status<>'OPEN' order by id", "select * from items where run=? and status<>'OPEN' order by id", "select id,grant_id,status,after,witness from effects where run=? and status not in('INTENT','UNKNOWN') order by id")  # only what is settled: a finding that is written down changes nothing yet
     half = lambda *y: hashlib.sha256(json.dumps([[tuple(x) for x in z] for z in y]).encode()).hexdigest()[:6]
@@ -121,13 +175,23 @@ def standing(r, kind, p):
     return '' if r.s.one("select 1 from rounds where run=? and kind=? and pin=? and verdict='PASS' and no>(select max(no) from rounds where run=?1 and kind=?2 and helper=?4)", r.id, kind, p, bad[-1]) else f'to be reviewed afresh: the FAIL of {bad[-1]} was unfounded, but no {kind} round has passed since'
 
 
+def budget(r, old, value, quote, started, flag):
+    if not value or value == old: return old, None
+    if not started: return value, None
+    if not old or value < old:
+        raise Refused(f'The limit is fixed at {old or "unlimited"}. Omit {flag} to keep it')
+    if not quote: raise Refused(f'The limit is {old}. Only the owner raises it. Repeat with --quote and the words of the owner')
+    line, words = quoted(r, quote)
+    return value, dict(session=r.bound['session'], line=line, words=words)
+
+
 def c_round(r, a):
+    if a.kind == 'PLAN':
+        promise(r.s, r.id, plan_paths(r.s, r.id))
+        require_plan(r)
     no, order = round_order(r, a.kind); p = pin(r, a.kind)
     old = r.s.one('select max from rounds where run=? and kind=? order by no desc limit 1', r.id, a.kind); limit = old['max'] if old else 0  # 0: no limit. A limit is what the plan gave itself
-    if a.max and not limit: limit = a.max
-    elif a.max and a.max > limit:
-        if not a.quote: raise Refused(f'the plan gave itself a limit of {limit}. Only the owner raises it: --quote')
-        quoted(r, a.quote); limit = a.max
+    limit, authority = budget(r, limit, a.max, a.quote, old, '--max')
     if limit and no > limit: raise Refused(f'the {limit} rounds that the plan gave itself are used up. Ask the owner: another approach, or a higher limit with --max and --quote')
     against = failed(r, a.kind, p)
     if why := appeal(r, against): raise Refused(why if a.kind == 'PLAN' else why.replace('Repair first,', WORK, 1))
@@ -142,10 +206,10 @@ def c_round(r, a):
     a.model = a.model or r.log['agents'][a.by].get('model') or ''  # what the launch itself asked for
     if a.model and not is_model(a.model, m): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
     v = (said, first(said))
-    if not v[1]: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT, in capitals and alone')
+    if not v[1]: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT, in capitals and alone. ' + r.unclear(a.by))
     if v[1] == 'PASS' and (odd := [x for x in r.unread(a.kind.lower() + ' round', r.bound['since'], (same(a.kind, p),)) if x != a.by]): raise Refused(r.unclear(odd[0]))
     if v[1].upper() == 'PASS' and behind(said): r.notes.append(f'the reviewer said PASS, but also: "{behind(said)}". Read the whole answer before you build on it')
-    r.s.event('round_held', run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
+    r.s.event('round_held', context=authority, run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
     if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail: give the next one what was missing')
     return dict(verdict=v[1].upper(), left=limit - no if limit else 'no limit', model=m)
 
@@ -215,6 +279,39 @@ def within(v, limit):
     return bool(re.fullmatch(r'-?\d{1,15}', v, re.A)) and int(m[1]) <= int(v) <= int(m[2]) if m else v in [x.strip() for x in limit.split('|')]
 
 
+def exact_scope(prompt, what):
+    """A longer limit or another 'with' is a different request."""
+    _, found, rest = prompt.partition(what)
+    return bool(found and not rest.startswith(' with ') and (not rest or rest[0] in ' ").,;:!?'))
+
+
+def grant_history(r, since, whole, base, what, head, by):
+    """The first scope in the order belongs to this reader. Quoted replies follow it."""
+    notes = []
+    base, what = hostlog.plain(base), hostlog.plain(what)
+    for k in r.answered('check grant', since):
+        if k == by: continue
+        f = r.log['finished'][k]
+        answer = f.get('refused_answer') or f.get('no') or f['answer']
+        if not f.get('no') and (first(answer) or not answer or f['status'] != 'completed' or f.get('clear')): continue
+        agent = r.log['agents'][k]
+        told = agent['told'].split('\nEarlier answer from ', 1)[0]
+        scope = hostlog.plain(told).replace(whole, '', 1) if r.log['codex'] else hostlog.plain(told)
+        if whole not in hostlog.plain(told) or base not in scope or not r.asks(base).search(scope):
+            if not (r.log['codex'] and r.asks(head).search(agent['text'])): continue
+            # The same Codex name with no readable scope cannot prove a change.
+            same = True
+        else:
+            same = exact_scope(scope, what)
+        if by and same:
+            if f.get('no'): raise Refused(f'helper {k} read the same words and said FAIL. That stands. Ask the owner for new words or ask about different limits')
+            raise Refused(r.unclear(k))
+        if by and answer not in r.log['agents'].get(by, {}).get('told', ''):
+            raise Refused(f'Start a fresh reader with the whole earlier answer from {k}. Repeat grant without --by for the order')
+        notes.append(f'\nEarlier answer from {k}:\n{answer}')
+    return ''.join(notes)
+
+
 def c_grant(r, a):
     try:
         if not re.fullmatch(r'\d{4}-\d\d-\d\d', a.until, re.A): raise ValueError
@@ -226,16 +323,21 @@ def c_grant(r, a):
         if (g['line'], g['session']) == (line, r.bound['session']) or g['revoked'] and line <= r.after(g['revoked_line'], g['revoked_in']): raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
     reader = ''
     if not a.forbid:  # what the words mean is no question for a program: somebody who did not ask for the permission reads them
-        ident(a.id); head = f'check grant {a.id}' if r.log['codex'] else f'check grant: {a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); what = f'{a.action} {a.target} at {a.place}' + ''.join(f' with {k}={v}' for k, v in sorted(lim.items())); whole = next(x for n, x in r.log['said'] if n == line); at = whole.casefold().index(hostlog.plain(a.quote).casefold())
-        if len(whole) > 3000: whole = whole[max(0, at - 1000):at + 2000]
-        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ("{what}"), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. Do they allow it only once, or a number of times, and no "times=" stands there? Then the answer is FAIL. PASS, FAIL or NONVERDICT (cannot judge) alone on the first line.')
+        ident(a.id)
+        base = f'{a.action} {a.target} at {a.place}'
+        what = base + ''.join(f' with {k}={v}' for k, v in sorted(lim.items()))
+        head = f'check grant {a.id}' if r.log['codex'] else f'check grant: {what}'
+        whole = next(x for n, x in r.log['said'] if n == line)
+        since = r.after(line, r.bound['session'])
+        if not a.by: history = grant_history(r, since, whole, base, what, head, None)
+        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ("{what}"), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. Do they allow it only once, or a number of times, and no "times=" stands there? Then the answer is FAIL. PASS, FAIL or NONVERDICT (cannot judge) alone on the first line.{history}')
         if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
-        reader, _ = r.who(a.by, head, r.after(line, r.bound['session']), 'PASS')
+        reader, _ = r.who(a.by, head, since, 'PASS', grant=True)
         if reader != 'HOST': raise Refused('the app log cannot be read, a permission cannot be recorded')
-        if whole.casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the order of helper {a.by} did not hold the whole message of the owner. Start a fresh one with the order as it was given')
-        if what.casefold() not in hostlog.plain(r.log['agents'][a.by]['told']).casefold(): raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not say "{what}", so nobody can see which permission it judged. Start a fresh one with the order as it was given')
-        since = r.after(line, r.bound['session']); no = [x for x in r.said_no(head, since) + r.said_no('check grant', since, (whole, what)) if x != a.by]  # another id for the permission takes no FAIL away
-        if no: raise Refused(f'helper {no[0]} read the same words and said FAIL. That stands: ask the owner')
+        prompt = r.log['agents'][a.by]['told'].split('\nEarlier answer from ', 1)[0]
+        if whole not in hostlog.plain(prompt): raise Refused(f'the order of helper {a.by} did not hold the whole message of the owner. Start a fresh one with the order as it was given')
+        if not exact_scope(hostlog.plain(prompt), hostlog.plain(what)): raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not say "{what}", so nobody can see which permission it judged. Start a fresh one with the order as it was given')
+        grant_history(r, since, whole, base, what, head, a.by)
         reader = a.by; r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the words for ' + a.id, task='', andon='')
     r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=a.target, place=a.place, allowed=0 if a.forbid else 1, until=a.until, quote=said, reader=reader, line=line, session=r.bound['session'], revoked='', revoked_line=0, revoked_in='', limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
 
@@ -250,13 +352,20 @@ def c_revoke(r, a):
     r.s.event('grant_revoked', run=r.id, id=a.id, revoked=a.reason, revoked_line=r.log['lines'], revoked_in=r.bound['session'])
 
 
-def permitted(r, action, target, place, given=None):
+def live_grant(r, name):
+    g = r.s.one('select * from grants where run=? and id=? and allowed=1', r.id, name)
+    if not g: return False
+    try: return name in permitted(r, g['action'], g['target'], g['place'], decision=True)
+    except Refused: return False
+
+
+def permitted(r, action, target, place, given=None, decision=False):
     today = datetime.date.today().isoformat(); g = r.s.all('select * from grants where run=? and action=? and target=? and place=? and until>=? and revoked=\'\'', r.id, action, target, place, today)
     if any(not x['allowed'] for x in g): raise Refused(f'{action} to {target} at {place} is forbidden')
     if not g: raise Refused(f'there is no permission to {action} to {target} at {place}')
     d, why = pairs(given, 'with'), []
     for x in g:
-        lim = json.loads(x['limits']); times = lim.pop('times', ''); odd = r.s.one("select id from effects where run=? and grant_id=? and status='UNKNOWN'", r.id, x['id']); used = r.s.one("select count(*) n from effects where run=? and grant_id=? and not (status='FAILED' and (reader<>'' or undoes<>''))", r.id, x['id'])['n']; bad = ([f'it was given for {times} time(s) and is used up'] if times and used >= int(times) else []) + ([f'nobody knows how its effect {odd["id"]} ended, look first'] if odd else []) + [f'{k} is not part of it' for k in d if k not in lim] + [f'{k} has to be stated (--with {k}=...)' for k in lim if k not in d] + [f'{k}={d[k]} is outside {lim[k]}' for k in lim if k in d and not within(d[k], lim[k])]
+        lim = json.loads(x['limits']); times = lim.pop('times', ''); odd = r.s.one("select id from effects where run=? and grant_id=? and status='UNKNOWN'", r.id, x['id']); used = r.s.one("select count(*) n from effects where run=? and grant_id=? and not (status='FAILED' and (reader<>'' or undoes<>''))", r.id, x['id'])['n']; bad = ([f'it was given for {times} time(s) and is used up'] if times and used >= int(times) else []) + ([f'nobody knows how its effect {odd["id"]} ended, look first'] if odd else []) + [f'{k} is not part of it' for k in d if k not in lim] + [f'{k} has to be stated (--with {k}=...)' for k in lim if not decision and k not in d] + [f'{k}={d[k]} is outside {lim[k]}' for k in lim if k in d and not within(d[k], lim[k])]
         if times and used >= int(times) and (f := r.s.one("select id from effects where run=? and grant_id=? and status='FAILED' and reader='' and undoes=''", r.id, x['id'])): bad.append(f'{f["id"]} failed, but part of it may have happened. Its use comes back when a fresh helper has seen that nothing did: effect-end {f["id"]} --status FAILED with --after, --witness and --by')
         if bad: why.append(f'{x["id"]}: {", ".join(bad)}')
     ok = [x['id'] for x in g if not any(w.startswith(x['id'] + ': ') for w in why)]
@@ -350,21 +459,44 @@ def git_program(root):
     raise OSError('no git')
 
 
-def repo(root):
+def repo(root, identity=False):
     """Branch, commit and a digest of what is not committed. Looks only: no lock, no hook, no program named by the repository."""
+    root = pathlib.Path(root)
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith('GIT_')} | dict(GIT_TERMINAL_PROMPT='0')
     def git(*a, extra=()):
         x = subprocess.run([program, '--no-optional-locks', '-c', 'core.fsmonitor=false', '-c', f'core.hooksPath={os.devnull}', *extra, '-C', str(root), *a], capture_output=True, env=env, timeout=30, stdin=subprocess.DEVNULL)
         return x.stdout if x.returncode == 0 else None
     try:
         program = git_program(root); head = git('rev-parse', '--verify', 'HEAD')
+        if identity:
+            branch = git('symbolic-ref', '-q', '--short', 'HEAD')
+            if not branch and not head: return dict(branch='unverified', commit='unverified')
+            return dict(branch=branch.decode('utf8', 'replace').strip() if branch else 'NONE', commit=head.decode().strip() if head else 'NONE')
         if head is None: return dict(branch='unverified', head='unverified', dirty='unverified')
         off = [y for k in (git('config', '--name-only', '--get-regexp', r'^filter\..*\.(clean|process)$') or b'').decode('utf-8', 'replace').split('\n') if k for y in ('-c', k + '=')]
         dirty = git('status', '--porcelain', '-z', '--untracked-files=all', '--ignore-submodules=all', '--', '.', ':(exclude).IMPLEMENTAUDIT', extra=off)
         if dirty:  # the names alone would not show another content
             index = git('diff-index', '--cached', '--raw', '-z', '--no-ext-diff', '--ignore-submodules=all', 'HEAD', extra=off); top = git('rev-parse', '--show-toplevel'); dirty = contents(pathlib.Path(os.fsdecode(top.rstrip(b'\r\n'))), dirty) + index if index is not None and top else None
         return dict(branch=(git('symbolic-ref', '-q', '--short', 'HEAD') or b'no branch').decode('utf-8', 'replace').strip(), head=head.decode().strip(), dirty='unverified' if dirty is None else hashlib.sha256(dirty).hexdigest() if dirty else 'clean')
-    except (OSError, subprocess.SubprocessError, Refused): return dict(branch='unverified', head='unverified', dirty='unverified')
+    except (OSError, subprocess.SubprocessError, Refused):
+        if identity: return dict(branch='unverified', commit='unverified')
+        return dict(branch='unverified', head='unverified', dirty='unverified')
+
+
+def identity(root):
+    if not there(pathlib.Path(root) / '.git'): return dict(branch='NONE', commit='NONE')
+    return repo(root, identity=True)
+
+
+def project(s, run):
+    context = {kind: x['context'] for kind, data in s.all("select kind,data from events where kind in ('run_opened','run_status') order by seq")
+               for x in [json.loads(data)] if x['id'] == run and 'context' in x}
+    root = s.one('select tree from runs where id=?', run)['tree'] or s.root
+    base = context.get('run_opened')
+    current = identity(root)
+    drift = [f'{k} was {base[k]}, now {v}' for k, v in current.items() if base and (base[k] != v or v == 'unverified')]
+    return dict(base=base, current=current, drift=drift, plan_files=sorted(promised(s, run)),
+                closure=context.get('run_status'))
 
 
 def differences(s, run):
