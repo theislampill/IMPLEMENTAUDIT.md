@@ -35,7 +35,7 @@ def wants(r, a, head, what, ask='An order to do the work is no such wish.'):
     if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
     if r.who(a.by, head, since, 'PASS')[0] != 'HOST': raise Refused('the app log cannot be read, so nobody can see what the owner wants')
     told = hostlog.plain(r.log['agents'][a.by]['told']).casefold()
-    if whole.casefold() not in told or what.casefold() not in told: raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not hold all that the owner wrote and "{what}". Start a fresh one with the order as it is given now')
+    if whole.casefold() not in told or hostlog.plain(what).casefold() not in told: raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not hold all that the owner wrote and "{what}". Start a fresh one with the order as it is given now')
     if no := [x for x in r.said_no(head, since) if x != a.by]: raise Refused(f'helper {no[0]} read the same words and said FAIL. That stands: ask the owner')
     r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the words for ' + head, task='', andon=''); return line, said
 

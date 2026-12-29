@@ -814,6 +814,15 @@ def c_helper(r, a):
     if a.purpose == 'SIDE' and (m := re.search(r'\bDo task ([\w.-]*\w)', r.log['agents'][a.id].get('text', ''))) and r.s.one('select 1 from tasks where run=? and id=?', r.id, m[1]): r.s.event('item_added', run=r.id, id='side-' + a.id, kind='RESIDUAL', detail=f'helper {a.id} was sent to do task {m[1]} and is called a side matter: {a.reason}', source='helper ' + a.id, status='DONE', outcome='recorded', task='', owner='', tracker='')
 
 
+def uncut(text):
+    """Does the text hold an answer of "status" up to its end? An app may cut a long one off."""
+    for m in re.finditer(r'\{', text):
+        try: x = json.JSONDecoder().raw_decode(text, m.start())[0]
+        except ValueError: continue
+        if 'ready' in x and 'blocked' in x: return True
+    return False
+
+
 def c_resume(r, a):
     """Joins the thin audit-state. The text comes from the app's notice about the helper, not from the main agent."""
     r.owe('Stop'); owed = r.s.all("select * from compactions where run=? and status='OWED'", r.id)  # also what a former session still owed: this look comes after it
@@ -823,8 +832,9 @@ def c_resume(r, a):
     if who != 'HOST': raise Refused('the app log cannot be read, the audit-state cannot be joined')
     seen = r.helper_saw(a.helper)
     if seen == '': raise Refused(f'helper {a.helper} never got an answer from "status", start a fresh one')
-    missing = [t['id'] for t in r.s.all("select id from tasks where run=? and status in('OPEN','OUTDATED')", r.id) for x in [rf'(?<![\w.-]){re.escape(t["id"])}(?![\w-]|\.\w)'] if (seen is None or re.search(x, seen)) and not re.search(x, said)]
-    if missing: raise Refused('the answer of the helper does not mention ' + ', '.join(missing) + '. Start a fresh one')
+    cut = seen is None or not uncut(seen)
+    missing = [t['id'] for t in r.s.all("select id from tasks where run=? and status in('OPEN','OUTDATED')", r.id) for x in [rf'(?<![\w.-]){re.escape(t["id"])}(?![\w-]|\.\w)'] if (cut or re.search(x, seen)) and not re.search(x, said)]
+    if missing: raise Refused(('the helper got only a part of what "status" says, so its answer has to name every open task. It' if cut and seen else 'the answer of the helper') + ' does not mention ' + ', '.join(missing) + '. Start a fresh one')
     size = -1 if seen is None else len(seen.encode())
     for o in owed: r.s.event('compaction_joined', session=o['session'], mark=o['mark'], status='JOINED', helper=a.helper, summary=said, bytes_read=size, bytes_returned=len(said.encode()))
     return dict(bytes_read=size if size >= 0 else 'not measured', bytes_returned=len(said.encode()))

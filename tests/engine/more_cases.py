@@ -652,4 +652,20 @@ def c169_windows_hooks(b):
         assert fire(b / 'plain169', 'Stop', b / 'gone') == '' and 'NOTHING CHECKED' in fire(b / 'plain169', 'SessionStart', b / 'gone'), sh
 
 
+def c170_cut_status(b):
+    """a status answer that the app cut off hides no open task: then the helper has to name every one. One whole answer beside it is enough"""
+    p = P(b, 'c170'); p.open(); p.task('T1'); [p.task(f'T{i}', '--needs', 'T1') for i in range(2, 5)]; p.compact(); s = p.raw('status').stdout; k = '"blocked": ['; cut = s[:s.index(k) + len(k)]
+    p.agent('s1', 'audit-state for R1', done=True, says='T1 is ready'); p.saw('s1', cut); assert 'T2, T3, T4' in p.no('only a part of what "status" says', 'resume', '--helper', 's1')
+    p.agent('s2', 'audit-state for R1', done=True, says='T1 is ready'); p.saw('s2', 'Output:\n' + s + '\ndone'); assert 'only a part' not in p.no('does not mention T2, T3, T4', 'resume', '--helper', 's2')
+    p.agent('s3', 'audit-state for R1', done=True, says='T1 is ready, T2, T3 and T4 wait for it'); p.saw('s3', cut); p.ok('resume', '--helper', 's3')
+
+
+def c171_order_as_given(b):
+    """an order that holds the asked text word for word counts, whatever spaces, line breaks or brackets the text has. An order with another text does not"""
+    for n, (detail, outcome) in enumerate((('Which  name? (two spaces)', 'notes.md'), ('Line one\nline two', 'yes'), ('Use "tabs" or <spaces>?', 'spaces  only'))):
+        q = P(b, f'c171{n}'); q.plain = True; q.open(); q.task('T1'); q.ok('item', 'D1', '--kind', 'DECISION', '--detail', detail, '--source', 'the plan'); q.owner('Yes, do it that way please.')
+        D = ('item-close', 'D1', '--status', 'DONE', '--outcome', outcome, '--quote', 'Yes, do it that way please'); order = q.no('a fresh helper reads the words', *D).split('Its order:\n')[1]
+        q.agent('h1', order.replace(outcome, 'something else'), done=True, says='PASS'); q.no('does not hold all that the owner wrote', *D, '--by', 'h1'); q.agent('h2', order, done=True, says='PASS'); q.ok(*D, '--by', 'h2')
+
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})
