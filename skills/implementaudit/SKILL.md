@@ -1,19 +1,20 @@
 ---
 name: implementaudit
-description: "Execute audit-governed work to closure or an explicit handoff, with a record of every task, check, permission and open item. Activate for /implementaudit, an audit, handoff, checklist or plan that has to be closed, and to go on with an open run. After a compaction or takeover run audit-state first; running work goes on. One finding is enough for a run. Only a question, or a small fix that no audit, checklist, handoff or plan asks for, needs none. For scheduling, dispatch and resource limits read references/child-agents.md."
+description: "Execute audit-governed work to closure or an explicit handoff, with a record of every task, check, permission and open item. Activate for /implementaudit, an audit, handoff, checklist or plan that has to be closed, and to go on with an open run. After a compaction or takeover run audit-state first; running work goes on. One finding or question is enough for a run. Without such a call or audit, a question or small fix needs none. For scheduling, dispatch and resource limits read references/child-agents.md."
 metadata:
   version: "0.4.1"
 ---
 # /implementaudit
 **When a run is opened.** A call of `/implementaudit`, or an audit, checklist,
-handoff or plan that has to be closed, opens a run before the first change, also
-when the work is small or serial: `open`, one `task` for each finding or part, and
-at the end a look by a fresh helper that did none of the work. Small work saves
-helpers, depth and parallel parts. It never saves the record or that look.
-If you may start no helper here, open the run and record the work all the same.
+handoff or plan that has to be closed, opens a run before the first change or
+written answer, also when the work is small, serial or one question: `open`,
+one `task` for each finding or part, and at the end a look by a fresh helper
+that did none of the work. Small work saves helpers, depth and parallel parts,
+never the record or that look.
+If you may start no helper here, open the run and record the work.
 Then the last look stays open: say so, and ask the owner for leave to start that one helper.
-One finding in an audit file is an audit to close. Only a question, or a small fix
-that no audit, checklist, handoff or plan asks for, needs no run.
+One finding in an audit file is an audit to close. Without such a call,
+a question or small fix that no audit or plan asks for needs no run.
 
 The record of a run is a small database with one command, `scripts/engine/run.py`.
 Read `references/engine.md` before the first command of a run. What an answer holds
@@ -54,9 +55,9 @@ A diagnosis alone never closes the fault.
 If competing causes change checks or remedies, register L4 and hold affected work.
 Route to `audit-andon` before choosing checks even without new data.
 A shared hold never cancels L4.
-With maintainer admission `audit-implement` qualifies what an exact candidate
-realises, disputed or not, and judges material evidence disputes, even for
-reversible advice.
+Before you write what a candidate realises, or what evidence shows, for a
+maintainer to rely on: route `audit-implement`, disputed or not, even for
+reversible advice, unless a check settles it.
 Require VALID before Skill, Agent or Task.
 
 Run invariants:

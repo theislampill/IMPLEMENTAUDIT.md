@@ -225,7 +225,7 @@ class Run:
         """Where a task stands that has to be checked again: the list it belongs to and the words for it."""
         m, can, order, hold = self.again(t); why = ', '.join([*([why] if why else []), *(w for _, w in m)]); back = self.s.one("select 1 from attempts where run=? and task=? and status='RETURNED'", self.id, t)
         if hold: return 'blocked', f'{t}: {why}, but {hold[0]}. Checked again after that'
-        if m and not can: return 'ready', f'{t}: {why}. Its own result is another one now: ' + ('reject it, then a new attempt' if back else 'reopen it')
+        if m and not can: return 'ready', f'{t}: {why}. Its own result is another one now: ' + (f'take it back with reject {t} --by governor --reason .., then a new attempt' if back else 'reopen it')
         b = self.busy(order, 0)
         if b: return 'running', f'{t}: {b[-1]} checks it again'
         return 'ready', f'{t}: {why}. Have it checked again: a fresh helper whose order contains "{order}", then ' + ('accept' if back else 'confirm. Or reopen it')
@@ -659,8 +659,8 @@ def c_accept(r, a):
 
 
 def c_reject(r, a):
-    at = r.attempt(a.id, ('RETURNED', 'ACCEPTED'))
-    if a.by == at['worker']: raise Refused('nobody judges their own work')
+    at = r.attempt(a.id, ('RETURNED', 'ACCEPTED')); moved, check, *_ = r.again(a.id)  # a result that is another one now is taken back, not judged: whoever made it may do that
+    if a.by == at['worker'] and not (moved and not check): raise Refused('nobody judges their own work')
     who, said = r.who(a.by, 'check ' + a.id, r.after(at['line'], at['session']), 'FAIL')
     r.s.event('attempt_changed', run=r.id, task=a.id, no=at['no'], status='REJECTED', checker=a.by, checker_identity=who, answer=said, reason=a.reason)
     n = r.s.one("select count(*) n from attempts where run=? and task=? and status='REJECTED'", r.id, a.id)['n']

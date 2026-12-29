@@ -668,4 +668,12 @@ def c171_order_as_given(b):
         q.agent('h1', order.replace(outcome, 'something else'), done=True, says='PASS'); q.no('does not hold all that the owner wrote', *D, '--by', 'h1'); q.agent('h2', order, done=True, says='PASS'); q.ok(*D, '--by', 'h2')
 
 
+def c172_own_result_moved(b):
+    """the main agent did the work and changed the file after the check: it takes that result back itself, does it again and closes. Its own unchanged work it cannot judge"""
+    p = P(b, 'c172'); p.open(); p.task('T1'); p.ok('start', 'T1', '--worker', 'governor'); R = ('return', 'T1', '--result', 'made', '--check', 'read it', '--exit', 'none', '--file', p.file('n.md', 'one')); p.ok(*R)
+    p.no('own work', 'reject', 'T1', '--by', 'governor', '--reason', 'not good'); p.agent('k1', 'check T1', done=True, says='PASS'); p.file('n.md', 'two'); p.no('another one now', 'accept', 'T1', '--by', 'k1', '--reason', 'it passed')
+    assert 'reject T1 --by governor' in json.dumps(p.ok('status')['ready']); p.ok('helper', 'k1', '--purpose', 'CHECK', '--reason', 'read the older text'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'changed after the check')
+    p.ok('start', 'T1', '--worker', 'governor', '--class', 'late edit', '--because', 'the text was still changed after the check, it is final now'); p.ok(*R); p.agent('k2', 'check T1', done=True, says='PASS'); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'it passed'); p.ok('join', 'T1'); p.shut()
+
+
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:4].isdigit()})
