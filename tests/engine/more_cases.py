@@ -656,6 +656,18 @@ def c170_no_stands(b):
     s = two('c170c'); s.review('r1'); na(s); s.no('its order does not say', 'round', 'AUDIT', '--by', 'r1')  # a PASS covers only what its reviewer saw
 
 
+def c171_ground(b):
+    """what the former ground still owed is not lost when the ground changes. A backup that is put back knows nothing of a permission used since: each permission in force gets an effect of unknown outcome, which counts as used until somebody has looked. A session that takes over finds the helper that the former one left without a record"""
+    for n, end, word in (('c171', 'DONE', 'used up'), ('c171f', 'FAILED', '')):
+        p = P(b, n); p.owner('You may push main to origin exactly once.'); p.open(); p.owner('You may push main to origin exactly once.'); p.task('T1'); p.ok('grant', 'G1', '--action', 'push', '--target', 'main', '--place', 'origin', '--until', '2099-01-01', '--quote', 'You may push main to origin exactly once', '--limit', 'times=1'); p.hook('Stop')
+        E = lambda i: ('effect', i, '--grant', 'G1', '--before', 'main is at commit abc123 on origin', '--undo', 'push the old commit abc123 again'); p.ok(*E('E1')); p.no('used up', *E('E2')); os.replace(p.db, p.db.with_suffix('.parked')); u = p.ok('restore')['unknown']; assert len(u) == 1 and 'under G1' in u[0], u; i = u[0].split()[2]
+        p.no('used up', *E('E2')); assert any(i in x for x in p.ok('status')['ready']); p.file('seen.txt', 'git ls-remote'); p.ok('effect-end', i, '--status', end, '--after', 'looked at origin', '--witness', 'seen.txt')
+        if word: p.no(word, *E('E2'))
+        else: p.ok(*E('E2'))
+    a = P(b, 'c171t'); a.open(); a.task('T1'); a.agent('reader', 'look around the repo', done=True, says='I looked'); assert 'reader' in a.hook('Stop')['reason']
+    q = P(b, 'c171t', 'S2'); d = ' '.join(q.open()['differences']); assert 'helper reader of session' in d and 'has no record' in d, d; q.no('takeover-', 'close')
+
+
 def c168_owner_reads(b):
     """a ban is lifted, and a question decided, only when a fresh helper reads that in the words of the owner"""
     p = P(b, 'c168'); p.plain = True; p.owner('Never push main, that is forbidden'); p.open(); p.owner('Never push main, that is forbidden'); at = ('--action', 'push', '--target', 'main', '--place', 'o/r', '--until', '2099-01-01'); p.ok('grant', 'G1', *at, '--quote', 'Never push main', '--forbid'); p.owner('Pushing main is strictly forbidden, as I said'); R = ('revoke', 'G1', '--reason', 'said so', '--quote', 'is strictly forbidden')
@@ -680,7 +692,7 @@ def c169_windows_hooks(b):
         assert fire(b / 'plain169', 'Stop', b / 'gone') == '' and 'NOTHING CHECKED' in fire(b / 'plain169', 'SessionStart', b / 'gone'), sh
 
 
-def c170_cut_status(b):
+def c173_cut_status(b):
     """a status answer that the app cut off hides no open task: then the helper has to name every one. One whole answer beside it is enough"""
     p = P(b, 'c170'); p.open(); p.task('T1'); [p.task(f'T{i}', '--needs', 'T1') for i in range(2, 5)]; p.compact(); s = p.raw('status').stdout; k = '"blocked": ['; cut = s[:s.index(k) + len(k)]
     p.agent('s1', 'audit-state for R1', done=True, says='T1 is ready'); p.saw('s1', cut); assert 'T2, T3, T4' in p.no('only a part of what "status" says', 'resume', '--helper', 's1')
@@ -688,7 +700,7 @@ def c170_cut_status(b):
     p.agent('s3', 'audit-state for R1', done=True, says='T1 is ready, T2, T3 and T4 wait for it'); p.saw('s3', cut); p.ok('resume', '--helper', 's3')
 
 
-def c171_order_as_given(b):
+def c174_order_as_given(b):
     """an order that holds the asked text word for word counts, whatever spaces, line breaks or brackets the text has. An order with another text does not"""
     for n, (detail, outcome) in enumerate((('Which  name? (two spaces)', 'notes.md'), ('Line one\nline two', 'yes'), ('Use "tabs" or <spaces>?', 'spaces  only'))):
         q = P(b, f'c171{n}'); q.plain = True; q.open(); q.task('T1'); q.ok('item', 'D1', '--kind', 'DECISION', '--detail', detail, '--source', 'the plan'); q.owner('Yes, do it that way please.')
@@ -696,7 +708,7 @@ def c171_order_as_given(b):
         q.agent('h1', order.replace(outcome, 'something else'), done=True, says='PASS'); q.no('does not hold all that the owner wrote', *D, '--by', 'h1'); q.agent('h2', order, done=True, says='PASS'); q.ok(*D, '--by', 'h2')
 
 
-def c172_own_result_moved(b):
+def c175_own_result_moved(b):
     """the main agent did the work and changed the file after the check: it takes that result back itself, does it again and closes. Its own unchanged work it cannot judge"""
     p = P(b, 'c172'); p.open(); p.task('T1'); p.ok('start', 'T1', '--worker', 'governor'); R = ('return', 'T1', '--result', 'made', '--check', 'read it', '--exit', 'none', '--file', p.file('n.md', 'one')); p.ok(*R)
     p.no('own work', 'reject', 'T1', '--by', 'governor', '--reason', 'not good'); p.agent('k1', 'check T1', done=True, says='PASS'); p.file('n.md', 'two'); p.no('another one now', 'accept', 'T1', '--by', 'k1', '--reason', 'it passed')

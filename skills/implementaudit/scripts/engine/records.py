@@ -263,6 +263,15 @@ def permitted(r, action, target, place, given=None):
     return ok
 
 
+def unknown(s):
+    """After a backup was put back, nobody knows what was done since under a permission that is in force. That is said for each as an effect of unknown outcome: until somebody has looked, it counts as used and is not repeated."""
+    out = []
+    for g in s.all("select g.* from grants g join runs r on r.id=g.run where r.status<>'CLOSED' and g.allowed=1 and g.revoked='' and g.until>=? order by g.run,g.id", datetime.date.today().isoformat()):
+        i = f'backup-{s.one("select count(*) n from events")["n"]}'; out.append(f'{g["run"]}: effect {i} under {g["id"]}')
+        s.event('effect_intended', run=g['run'], undoes='', reader='', line=0, session=g['session'], id=i, grant_id=g['id'], action=g['action'], target=g['target'], before='not known: the record was put back from a backup, and what was done since is not in it', after='', status='UNKNOWN', witness='', given='{}', undo='')
+    return out
+
+
 def c_may(r, a):
     ok = permitted(r, a.action, a.target, a.place, a.given); return dict(allowed=ok, the_owner_wrote=[r.s.one('select quote from grants where run=? and id=?', r.id, g)['quote'] for g in ok])
 

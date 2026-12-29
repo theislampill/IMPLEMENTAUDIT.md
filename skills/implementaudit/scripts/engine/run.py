@@ -159,7 +159,7 @@ class Run:
     def leave(self):
         """Another session or run goes on. What this session's log still says is written down now; later words in it belong to something else."""
         self.s.event('session_handled', session=self.bound['session'], handled=max(self.bound['handled'], self.log['lines']) if self.log['known'] else 1 << 40)
-        return self.denied() if self.log['known'] else [f'the app log of session {self.bound["session"]} cannot be read. What its reviewers said is unverified']
+        return self.denied() + [f'helper {k} of session {self.bound["session"]} has no record' for k in self.view()['unrecorded']] if self.log['known'] else [f'the app log of session {self.bound["session"]} cannot be read. What its reviewers said is unverified']
 
     def after(self, line, session):
         """A line number means something only in the log of its own session. All that this session's log shows since it took the run comes after what others recorded."""
@@ -484,7 +484,11 @@ def do(a):
     here, home = store.trees(a.cwd or os.getcwd())
     store.BASE = a.cwd or ''; n = store.note('linked', a.session) if a.session and a.cmd != 'open' else None
     if n and os.path.isdir(n['root']): a.cwd = store.BASE = n['root']  # the agent may have changed its folder
-    if a.cmd == 'restore': return store.restore(a.cwd)
+    if a.cmd == 'restore':
+        out = store.restore(a.cwd); s = store.Store(a.cwd)
+        try:
+            with s.write(): return dict(out, unknown=records.unknown(s))
+        finally: s.close()
     if a.cmd == 'open':
         try: path, log = its_log(a)
         except Refused:
