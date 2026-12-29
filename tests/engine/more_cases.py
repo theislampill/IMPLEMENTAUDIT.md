@@ -421,6 +421,11 @@ def c146_locked_home(b):
     shutil.rmtree(lock); lock.write_text('locked again'); p.task('T3'); p.hook('Stop'); p.db.unlink(); r = p.run('status'); assert r.returncode == 2 and 'a copy exists' in r.stderr, r; p.ok('restore'); assert any('T3' in x for x in p.ok('status')['ready'])
 
 
+def c148_no_hooks(b):
+    """hooks that the app never started are reported when a run is opened, and not when they did start"""
+    p = P(b, 'c148'); assert 'UNPROTECTED' in p.open()['warning']; q = P(b, 'c148b'); q.hook('SessionStart', source='startup'); assert 'warning' not in q.open()
+
+
 def c136_old_runs(b):
     """unfinished runs of 0.4.0: start, status and open name them and leave every byte alone; finished ones, links and our own runs are not named; with a record of this version the start is silent"""
     p = P(b, 'c136'); d = p.cwd / '.IMPLEMENTAUDIT/runs'; page = lambda st: f'# IMPLEMENTAUDIT State\n\n| Field | Value |\n|---|---|\n| Status | {st} |\n'

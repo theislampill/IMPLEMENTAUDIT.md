@@ -55,7 +55,7 @@ The same commands, records and rules. Different is only what the app's log lets 
 - What an order had to hold word for word, such as the owner's message for a permission, the helper repeats in its answer. That is weaker than on Claude Code: nobody can see from the log how a question was put to a helper.
 - Give `--session <thread id>` if the command does not know it by itself.
 - A sandbox may lock your home folder. Then the second copy of the database lies inside the project and the answer to `open` and `close` warns of it: whoever deletes `.IMPLEMENTAUDIT` deletes both. The work goes on as usual.
-- If the app starts no hooks of this plugin, nothing holds you at the end of a turn: ask `status` yourself before you stop and after every compaction.
+- Codex starts the hooks of a plugin only after the user has allowed them under `/hooks`, once and again after each update, and otherwise skips them without a word. `open` says so when they did not start. Then nothing holds you at the end of a turn: tell the user, and ask `status` yourself before you stop and after every compaction.
 
 ## Before, during, after
 Three different things. Do not take one for the other.
