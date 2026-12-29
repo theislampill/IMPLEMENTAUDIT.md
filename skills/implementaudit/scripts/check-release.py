@@ -244,9 +244,10 @@ def c_anchored(a, bad):
     if len(set(found)) != 1: return bad(f'the evidence names {len(set(found))} commits, exactly one is needed. Examples, quotations and links do not count')
     paths = [x.strip().replace('\\', '/') for x in text(a.paths).splitlines() if x.strip() and not x.lstrip().startswith('#')] if a.paths else []
     if a.paths and (not paths or any(p.startswith('/') or '..' in p.split('/') or p[1:2] == ':' for p in paths)): return bad('--paths names no path, or one outside the project')
+    git(a.repo, 'cat-file', '-e', a.commit + '^{commit}')  # also where both ids are the same: a commit that is not here proves nothing
     if found[0] == a.commit: return
     if not a.paths: return bad(f'the evidence is about {found[0]}, not about {a.commit}: gather it again, or name the paths it depends on with --paths')
-    for c in (found[0], a.commit): git(a.repo, 'cat-file', '-e', c + '^{commit}')
+    git(a.repo, 'cat-file', '-e', found[0] + '^{commit}')
     changed = [x.decode('utf-8', 'surrogateescape') for x in git(a.repo, 'diff', '--no-renames', '--name-only', '-z', found[0], a.commit).split(b'\0') if x]
     if hit := [c for c in changed if any(c == p or fnmatch.fnmatchcase(c, p) or c.startswith(p.rstrip('/') + '/') for p in paths)]: bad('changed since the evidence was gathered: ' + ', '.join(hit[:20]))
 
@@ -296,15 +297,18 @@ def parts(url, host):
     return m[1], m[2], urllib.parse.unquote(m[3], errors='strict')
 
 
+def home(a, repo): return (f'https://api.{a.host}/' if a.host == 'github.com' else f'https://{a.host}/api/v3/') + f'repos/{repo}'
+
+
 def c_object(a, bad):
     repo, kind, ident = parts(a.url, a.host); place, key, _ = KIND[kind]; v = api(a, f'repos/{repo}/{place}/{urllib.parse.quote(ident, safe="")}')
     if str(v.get(key)) != ident: bad(f'the host answered with {key} {v.get(key)}, not {ident}')
-    if kind == 'labels': there = v.get('url', '').casefold() == (f'https://api.{a.host}/' if a.host == 'github.com' else f'https://{a.host}/api/v3/').casefold() + f'repos/{repo}/labels/{urllib.parse.quote(ident, safe="")}'.casefold()
+    if kind == 'labels': there = v.get('url', '').casefold() == f'{home(a, repo)}/labels/{urllib.parse.quote(ident, safe="")}'.casefold()
     else:
         try: r, k, i = parts(v.get('html_url', ''), a.host); there = (r.casefold(), k, i) == (repo.casefold(), kind, ident)
         except Unknown: there = False
-        home = (f'https://api.{a.host}/' if a.host == 'github.com' else f'https://{a.host}/api/v3/') + f'repos/{repo}'  # its own address and that of its repository, where the host gives them
-        there = there and all(not v.get(f) or str(v[f]).casefold().startswith((home + '/').casefold()) for f in ('url',)) and (not v.get('repository_url') or str(v['repository_url']).casefold() == home.casefold())
+        own = f'{home(a, repo)}/releases/{v.get("id")}' if kind == 'releases/tag' else f'{home(a, repo)}/{place}/{ident}'  # its own address and that of its repository, where the host gives them
+        there = there and all(not v.get(f) or str(v[f]).casefold() == w.casefold() for f, w in (('url', own), ('repository_url', home(a, repo))))
     if not there: bad(f'the host answered with another object: {v.get("html_url") or v.get("url")}')
     for want in a.values:
         name, eq, value = want.partition('='); x = v
@@ -329,9 +333,12 @@ def c_published(a, bad):
     if (o['type'], o['sha']) != ('commit', a.commit): bad(f'the tag {a.tag} is {o["type"]} {o["sha"]}, not {a.commit}')
     r = api(a, f'repos/{a.repository}/releases/tags/{tag}'); page = f'https://{a.host}/{a.repository}/releases/'
     if r.get('tag_name') != a.tag or str(r.get('html_url')).casefold() != (page + 'tag/' + a.tag).casefold(): bad(f'the host answered with another release: {r.get("html_url")}')
+    if r.get('url') and str(r['url']).casefold() != f'{home(a, a.repository)}/releases/{r.get("id")}'.casefold(): bad(f'the host answered with another release: {r["url"]}')
     if r.get('draft') is not False: bad('the release is a draft, nobody else sees it')
     there = {}
-    for y in r.get('assets') or []: there[y['name']] = y
+    for y in r.get('assets') or []:
+        if y['name'] in there: bad(f'the release holds {y["name"]} twice')
+        there[y['name']] = y
     mine = {pathlib.Path(f).name: f for f in a.asset}
     if len(mine) < len(a.asset): raise Unknown('two of the named files have the same name')
     for n in sorted(set(there) - set(mine)): bad(f'the release also holds {n}, which nobody named')

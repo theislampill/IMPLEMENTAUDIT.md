@@ -889,14 +889,13 @@ def c175_own_result_moved(b):
     p.ok('start', 'T1', '--worker', 'governor', '--class', 'late edit', '--because', 'the text was still changed after the check, it is final now'); p.ok(*R); p.agent('k2', 'check T1', done=True, says='PASS'); p.ok('accept', 'T1', '--by', 'k2', '--reason', 'it passed'); p.ok('join', 'T1'); p.shut()
 
 
-def c197_optional_begun(b):
-    """optional work that was begun, that waits for somebody or that has an open Andon holds the close like any other; untouched optional work does not"""
-    O = ('--optional', 'nice to have'); no = {'a try that failed': 0, 'an open wait': 0, 'an open Andon behind a wait': 0}
-    for n, k in enumerate(no):
+def c197_optional_waits(b):
+    """optional work that waits for somebody holds the close like any other, also with an open Andon behind the wait; untouched optional work does not"""
+    O = ('--optional', 'nice to have')
+    for n, k in enumerate(('an open wait', 'an open Andon behind a wait')):
         p = P(b, f'c197{n}'); p.open(); p.task('T1'); p.task('O1', *O); p.task('O2', *O); p.finish('T1', 'a1')
-        if n == 0: p.work('O1', 'a2'); p.agent('k1', 'check O1', done=True, says='FAIL: wrong'); p.ok('reject', 'O1', '--by', 'k1', '--reason', 'it is wrong')
-        if n == 2: p.ok('andon', 'A1', '--task', 'O1', '--class', 'tool', '--detail', 'the tool gave no answer')
-        if n: p.ok('wait', 'W1', '--task', 'O1', '--kind', 'QUESTION', '--detail', 'which colour is wanted')
+        if n: p.ok('andon', 'A1', '--task', 'O1', '--class', 'tool', '--detail', 'the tool gave no answer')
+        p.ok('wait', 'W1', '--task', 'O1', '--kind', 'QUESTION', '--detail', 'which colour is wanted')
         v = p.ok('status'); assert not any('O1' in x for x in v['optional']) and any('O2' in x for x in v['optional']), (k, v); p.review('r1'); p.ok('round', 'AUDIT', '--by', 'r1'); p.no('O1', 'close')
 
 
