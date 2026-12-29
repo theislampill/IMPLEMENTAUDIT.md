@@ -201,8 +201,11 @@ def c15_regions(b):
     for note in ('We cannot claim recurrence is prevented.','It will never recur.','Note: checked by hand'):
         yes(route+'\n## Notes\n'+note,'lesson'); assert faults('lesson',route.replace('reason:', 'why:')+'\n## Notes\n'+note)
     stamp='Verdict-stamp: 1 | all criteria met'; page='## Verdict\n'+stamp
-    for row in ('```\n'+stamp+'\n```',stamp+'\n'+stamp,stamp+'\nFAILED',stamp+' Task: x',stamp+' ## Goal',stamp+' AUDIT_COMPLETE',stamp+' [pass]',stamp.replace('1','2')): assert faults('report','## Verdict\n'+row)
+    for row in ('```\n'+stamp+'\n```',stamp+'\n'+stamp,stamp+'\nFAILED',stamp+' AUDIT_COMPLETE',stamp+' | 0',stamp+' Verdict-stamp: 0',stamp.replace('1','2')): assert faults('report','## Verdict\n'+row)
     assert faults('report',page.replace('Verdict\n','Verdict (final)\n')); yes(page+'\n## Notes\nFAILED','report')
+    for reason in ('Unverified claims: none. Everything is proven','no FAIL is left [see T1], ended 12:30','tests/a: all <3 s'): yes('## Verdict\nVerdict-stamp: 1 | '+reason,'report')  # the number decides, the reason is for a reader
+    for row in ('Verdict-stamp: 0 | two are open','AUDIT_COMPLETE','ANDON_HANDOFF'):  # a second answer under an open heading or before the first one
+        no('outside its region',page+'\n## Notes\n'+row,'report'); no('outside its region',row+'\n'+page,'report'); yes(page+'\n## Notes\n```\n'+row+'\n```\n> '+row,'report')
     for value,code in [('1',0),('0',3),('-1',3),('2',1)]:
         f=b/'report'; f.write_text(page.replace('1',value),encoding='utf8')
         r=subprocess.run([sys.executable,'-B','-X','utf8',str(TOOL),'report',str(f)],capture_output=True,text=True)

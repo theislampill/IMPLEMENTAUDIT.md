@@ -851,12 +851,12 @@ def c_resume(r, a):
     who, said = r.who(a.helper, 'audit-state for ' + r.id, r.owed_line(), '')
     if who != 'HOST': raise Refused('the app log cannot be read, the audit-state cannot be joined')
     seen = r.helper_saw(a.helper)
-    if seen == '': raise Refused(f'helper {a.helper} never got an answer from "status", start a fresh one')
+    if not seen: raise Refused(f'helper {a.helper} ' + ('has no log of its own, so nobody can tell whether it looked' if seen is None else 'never got an answer from "status"') + '. Start a fresh one')
     missing = [t['id'] for t in r.s.all("select id from tasks where run=? and status in('OPEN','OUTDATED')", r.id) if not re.search(rf'(?<![\w.-]){re.escape(t["id"])}(?![\w-]|\.\w)', said)]
     if missing: raise Refused('the answer of the helper does not mention ' + ', '.join(missing) + '. It has to name every open task, also one that came after its look or that the app cut off. Start a fresh one')
-    size = -1 if seen is None else len(seen.encode())
+    size = len(seen.encode())
     for o in owed: r.s.event('compaction_joined', session=o['session'], mark=o['mark'], status='JOINED', helper=a.helper, summary=said, bytes_read=size, bytes_returned=len(said.encode()))
-    return dict(bytes_read=size if size >= 0 else 'not measured', bytes_returned=len(said.encode()))
+    return dict(bytes_read=size, bytes_returned=len(said.encode()))
 
 
 def c_pause(r, a):

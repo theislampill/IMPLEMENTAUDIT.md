@@ -135,7 +135,7 @@ def c71_reading(b):
 def c72_compactions(b):
     """an audit-state from before the second compaction does not clear it; repeated hooks owe nothing twice; another session's or helper's marks do not count"""
     p = P(b, 'c72'); p.open(); p.task('T1'); p.compact(); [p.hook('SessionStart', source='compact') for _ in range(3)]; assert len(p.ok('status')['owed']) == 1; p.agent('h1', 'audit-state for R1', done=True, says='T1 is open, start it next'); p.compact(); assert len(p.ok('status')['owed']) == 2; p.no('too early', 'resume', '--helper', 'h1'); p.ok('helper', 'h1', '--purpose', 'AUDIT_STATE', '--reason', 'came too early')
-    p.agent('h2', 'audit-state for R1', done=True, says='T1 is open, start it next'); p.ok('resume', '--helper', 'h2'); assert not p.ok('status')['owed']; p.hook('SessionStart', source='compact'); assert not p.ok('status')['owed']; q = P(b, 'c72', 'S9'); q.compact(); assert not p.ok('status')['owed']; p.no('no audit-state is owed', 'resume', '--helper', 'h3')
+    p.agent('h2', 'audit-state for R1', done=True, says='T1 is open, start it next'); p.looked('h2'); p.ok('resume', '--helper', 'h2'); assert not p.ok('status')['owed']; p.hook('SessionStart', source='compact'); assert not p.ok('status')['owed']; q = P(b, 'c72', 'S9'); q.compact(); assert not p.ok('status')['owed']; p.no('no audit-state is owed', 'resume', '--helper', 'h3')
 
 
 def c73_returns(b):

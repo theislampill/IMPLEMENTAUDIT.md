@@ -330,14 +330,17 @@ def impact(d,bad):
 
 TABLES={'Findings Ledger':'#|Finding|Priority|Owner/source|Action|Status|Evidence|Follow-up','Smoke A / Smoke B':'Check|Smoke A result|Smoke B result|Evidence type|Delta|Remaining risk','Claim Rows (proof-level discipline)':'Claim|Scope|Proof level|Evidence basis|Freshness|Upgrade condition','Public Capability Projection (when activated)':'Topic|Audience/job|Authority and placements|Abstraction/route|Current-state transition|Evidence'}
 NOTES='Goal|Input Basis|Changed Files|Andon / Hansei|Commands Run|Evidence Boundary|Remaining Caveats|Authorization Boundary|Suggested Commit Message When No Commit Authorized|Notes'
+ENDS=('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE','AUDIT_HANDOFF','ANDON_HANDOFF')
 QUAL='AUDIT_START_ANCHOR|AUDIT_VERIFY_ANCHOR|equivalent_config_attempts|stochasticity_budget|terminal_qualification'
 def report(d,bad):
     r=d.regions(heads('Verdict|Open|Evidence|Terminal Marker Order|Qualification|'+NOTES+'|'+'|'.join(TABLES)),'Verdict',NOTES,follows=('Public Capability Projection (when activated)','AUDIT_START_ANCHOR:','Qualification'))
-    verdict=r.get('Verdict',[])
+    verdict=r.get('Verdict',[]); placed={n for k in ('Verdict','Terminal Marker Order') for n,_ in r.get(k,[])}
+    for n,x in enumerate(d.lines,1):  # the same exact line elsewhere would be a second answer that nobody reads
+        if n not in placed and (x.startswith('Verdict-stamp:') or x.strip() in ENDS): d.error(n,'stamp or end marker outside its region')
     if not verdict: bad('missing Verdict-stamp')
     for i,(n,x) in enumerate(verdict):
         m=re.fullmatch(r'Verdict-stamp: (-1|0|1) \| (.+)',x)
-        if i or not m or not filled(m[2]) or re.search(r'(^|\s)(?:#{1,6} |\w[\w/-]*:(?:\s|$))|[|\[\]<>]|={7}',m[2]) or set(m[2].split()).intersection(MARKERS+('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE','AUDIT_HANDOFF','ANDON_HANDOFF')): d.error(n,'one Verdict-stamp with a plain reason')
+        if i or not m or not filled(m[2]) or '|' in m[2] or 'Verdict-stamp:' in m[2] or set(m[2].split()).intersection(MARKERS+ENDS): d.error(n,'one Verdict-stamp with a plain reason')
         else: d.verdict=int(m[1])
     for k,h in TABLES.items():
         if k in r:

@@ -98,7 +98,7 @@ def c110_plan(b):
 def c111_long_log(b):
     """line numbers belong to one log: a long first session, a short second one. What the first left returned, outdated or revoked can be judged by helpers of the second, and a FAIL there stands"""
     p = P(b, 'c111'); p.owner('You may push main'); p.open(); [p.task(t) for t in ('T1', 'T2')]; p.task('T3', '--needs', 'T1'); p.finish('T1', 'a1'); p.finish('T3', 'a3'); [p.rec(type='assistant', message=dict(content=[])) for _ in range(400)]; p.work('T2', 'a2'); p.ok('reopen', 'T1', '--reason', 'found a fault'); p.finish('T1', 'a4')
-    q = P(b, 'c111', 'S2'); q.open(); q.agent('s1', 'audit-state for R1', done=True, says='Open: T1 done, T2 returned, T3 outdated'); q.ok('resume', '--helper', 's1', '--summary', 'T1 T2 T3'); q.agent('k1', 'check T2', done=True, says='FAIL: wrong'); q.agent('k2', 'check T2', done=True); q.no('k1 said FAIL about attempt 1 of T2', 'accept', 'T2', '--by', 'k2', '--reason', 'looks fine'); q.ok('reject', 'T2', '--by', 'k1', '--reason', 'it is wrong')
+    q = P(b, 'c111', 'S2'); q.open(); q.agent('s1', 'audit-state for R1', done=True, says='Open: T1 done, T2 returned, T3 outdated'); q.looked('s1'); q.ok('resume', '--helper', 's1', '--summary', 'T1 T2 T3'); q.agent('k1', 'check T2', done=True, says='FAIL: wrong'); q.agent('k2', 'check T2', done=True); q.no('k1 said FAIL about attempt 1 of T2', 'accept', 'T2', '--by', 'k2', '--reason', 'looks fine'); q.ok('reject', 'T2', '--by', 'k1', '--reason', 'it is wrong')
     q.agent('k3', 'check T3', done=True); q.ok('confirm', 'T3', '--by', 'k3', '--reason', 'still holds'); q.finish('T2', 'b2'); q.agent('k4', 'check T2', done=True, says='FAIL: after all'); q.no('k4 said FAIL', 'close')
 
 
@@ -489,7 +489,7 @@ def c155_plan_known(b):
 def c156_takeover(b):
     """a takeover owes its audit-state also without any task, shows that it is opened, and the one look settles what the former session still owed; the owner may have a run handed over while work is ready, and only the owner"""
     p = P(b, 'c156'); p.open(); p.compact(); p.hook('SessionStart', source='compact'); assert p.ok('status')['owed']; (b / 'c156b').mkdir(); q = P(b, 'c156b', 'S2', p.cwd); q.env['IA_DATA'] = p.env['IA_DATA']; o = q.open(); assert 'CHILD_SKILL_SELECTED=audit-state' in o['show_in_chat_now'] and q.ok('status')['owed'], o
-    q.agent('s1', 'audit-state for R1', done=True, says='nothing is open'); q.ok('resume', '--helper', 's1'); con = sqlite3.connect(p.db); left = con.execute("select count(*) from compactions where status='OWED'").fetchone()[0]; con.close(); assert not left and not q.ok('status')['owed']
+    q.agent('s1', 'audit-state for R1', done=True, says='nothing is open'); q.looked('s1'); q.ok('resume', '--helper', 's1'); con = sqlite3.connect(p.db); left = con.execute("select count(*) from compactions where status='OWED'").fetchone()[0]; con.close(); assert not left and not q.ok('status')['owed']
     q.task('T1'); q.no("--quote with the owner's words", 'handoff', '--reason', 'context is full'); q.no('did not write that', 'handoff', '--reason', 'context is full', '--quote', 'hand it over please'); q.owner('Hand it over to a new session now'); q.blocked('Ready work'); o = q.ok('handoff', '--reason', 'the owner wants it', '--quote', 'Hand it over to a new session'); assert o['open']['ready'], o; q.free('was handed over'); assert 'decision' not in (q.hook('Stop', last_assistant_message='done so far\n\nAUDIT_HANDOFF\n') or {}); q.task('T2'); q.blocked('Ready work')
 
 
@@ -698,7 +698,7 @@ def c173_cut_status(b):
     p.agent('s1', 'audit-state for R1', done=True, says='T1 is ready'); p.saw('s1', cut); p.no('does not mention T2, T3, T4', 'resume', '--helper', 's1')
     p.agent('s2', 'audit-state for R1', done=True, says='All in order'); p.saw('s2', '{"ready": [], "blocked": []}'); p.no('does not mention T1, T2, T3, T4', 'resume', '--helper', 's2')
     p.agent('s3', 'audit-state for R1', done=True, says='T1 is ready, T2, T3 and T4 wait for it'); p.saw('s3', s); p.task('T5'); p.no('does not mention T5', 'resume', '--helper', 's3')
-    p.agent('s4', 'audit-state for R1', done=True, says='nothing is open'); p.no('does not mention T1', 'resume', '--helper', 's4')
+    p.agent('s4', 'audit-state for R1', done=True, says='T1, T2, T3, T4 and T5 are open'); p.no('no log of its own', 'resume', '--helper', 's4')
     p.agent('s5', 'audit-state for R1', done=True, says='T1 and T5 are ready, T2, T3 and T4 wait'); p.saw('s5', cut); p.ok('resume', '--helper', 's5')
 
 

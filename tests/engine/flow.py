@@ -32,6 +32,8 @@ class P:
         f = self.log.with_suffix('') / 'subagents' / f'agent-{aid}.jsonl'; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps(dict(type='user', message=dict(role='user', content=[dict(type='tool_result', content=text)]))) + '\n', encoding='utf-8')
 
+    def looked(self, aid): self.saw(aid, self.raw('status').stdout)  # what every real helper leaves behind
+
     def raw(self, *a, **env):
         if a[0] == 'return' and '--exit' not in a: a += ('--exit', 'none')
         r = self.run(*a, **env); self.more = getattr(self, 'more', 0) + 1; h = f'auto{self.sid}{self.more}'  # what the engine asks for before it says yes is done here, unless a test looks at just that
@@ -122,7 +124,7 @@ def c02_compaction(b):
     o = p.hook('SessionStart', source='compact'); assert 'audit-state for R1' in o['hookSpecificOutput']['additionalContext']
     assert p.ok('status')['running'], 'the helper was touched'; p.blocked('audit-state')
     p.no('fresh helper', 'resume', '--helper', 'governor', '--summary', 'T1 T2'); p.agent('s0', 'audit-state for R10: read the state'); p.blocked('audit-state'); p.ok('helper', 's0', '--purpose', 'SIDE', '--reason', 'wrong run'); p.agent('s1', 'audit-state for R1: read the state'); p.free('join its answer'); p.no('not returned', 'resume', '--helper', 's1'); p.end('s1', 'T1 runs, all fine'); p.blocked('audit-state')
-    p.no('does not mention T2', 'resume', '--helper', 's1', '--summary', 'T1 and T2 are fine, says the main agent'); p.ok('helper', 's1', '--purpose', 'AUDIT_STATE', '--reason', 'left out a task')
+    p.no('no log of its own', 'resume', '--helper', 's1'); p.looked('s1'); p.no('does not mention T2', 'resume', '--helper', 's1', '--summary', 'T1 and T2 are fine, says the main agent'); p.ok('helper', 's1', '--purpose', 'AUDIT_STATE', '--reason', 'left out a task')
     p.agent('s2', 'audit-state for R1', done=True, says='T1 and T2 are open'); p.saw('s2', 'Exit code 2 usage: run.py'); p.no('never got an answer', 'resume', '--helper', 's2'); p.ok('helper', 's2', '--purpose', 'AUDIT_STATE', '--reason', 'its command failed')
     p.agent('s4', 'audit-state for R1'); p.end('s4', '', 'failed'); p.no('without an answer', 'resume', '--helper', 's4'); p.ok('helper', 's4', '--purpose', 'AUDIT_STATE', '--reason', 'it failed')
     p.agent('s3', 'audit-state for R1', done=True, says='T1 runs with a1. T2 waits for T1.'); shown = p.raw('status').stdout; p.saw('s3', shown); r = p.ok('resume', '--helper', 's3', '--summary', 'something else')
@@ -232,7 +234,7 @@ def c19_still_running(b):
 
 def c20_handover(b):
     """7: another session takes the run over: audit-state is owed; pause followed by a question; --session at the end; foreign log"""
-    p = P(b, 'c20'); p.open(); p.task('T1'); q = P(b, 'c20', sid='S9'); q.no('not the log', 'open', 'R1', '--title', 'the trial', '--log', str(p.log)); q.open(); q.blocked('audit-state'); q.agent('s1', 'audit-state for R1', done=True, says='T1 is open, start it'); q.ok('resume', '--helper', 's1'); q.blocked('T1: start')
+    p = P(b, 'c20'); p.open(); p.task('T1'); q = P(b, 'c20', sid='S9'); q.no('not the log', 'open', 'R1', '--title', 'the trial', '--log', str(p.log)); q.open(); q.blocked('audit-state'); q.agent('s1', 'audit-state for R1', done=True, says='T1 is open, start it'); q.looked('s1'); q.ok('resume', '--helper', 's1'); q.blocked('T1: start')
     q.owner('pause'); q.owner('what is open?'); q.free('paused by the owner'); q.free('not finished'); q.no('paused', 'start', 'T1', '--worker', 'governor'); q.ok('continue'); q.blocked('T1: start'); r = subprocess.run([sys.executable, '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(q.cwd), 'status', '--session', 'S9'], capture_output=True, text=True, env=q.env); assert r.returncode == 0 and '"ready"' in r.stdout, r.stderr
     t = q.hook('SessionStart', source='compact')['hookSpecificOutput']['additionalContext']; cmd = t.split('`')[1]; r = subprocess.run(cmd.replace('python ', f'"{sys.executable}" ', 1), shell=True, cwd=q.cwd, capture_output=True, text=True, env=q.env); assert r.returncode == 0 and '"ready"' in r.stdout, cmd + r.stderr
     p2 = P(b, 'c20w'); p2.open(); p2.task('T1'); p2.ok('andon', 'A1', '--task', 'T1', '--class', 'no login', '--detail', 'the account is missing'); p2.ok('wait', 'B1', '--kind', 'BLOCKER', '--probe', '2099-01-01T00:00:00Z', '--task', 'T1', '--detail', 'no login'); p2.no('still open', 'andon-close', 'A1', '--outcome', 'gave up on it')
