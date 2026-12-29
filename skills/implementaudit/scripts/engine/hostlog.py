@@ -36,7 +36,18 @@ def owner(out, c, n, marked):
 
 def ending_of(out, k, end):
     """A helper can be asked again and end twice. Its newest answer counts, but a FAIL it once gave stays beside it."""
-    was = out['finished'].get(k, {}); out['finished'][k] = {**end, 'no': was.get('no') or (end['answer'] if basic.first(end['answer']) == 'FAIL' else '')}
+    was = out['finished'].get(k, {})
+    no = was.get('no') or end.get('no') or (end['answer'] if basic.first(end['answer']) == 'FAIL' else '')
+    if was.get('status') in ('failed', 'killed') and not was.get('resumed'):
+        end = was
+    out['finished'][k] = {**end, 'no': no}
+
+
+def resumed(out, name, line):
+    if not isinstance(name, str): return
+    prior = out['finished'].get(name)
+    if prior and prior['status'] in ('failed', 'killed') and line > prior.get('line', 0):
+        prior['resumed'] = True
 
 
 def ended(out, note):
@@ -44,7 +55,7 @@ def ended(out, note):
     m = re.match(r'\s*<task-notification>\s*<task-id>([\w-]+)</task-id>(.*)', note, re.S)
     if not m: return
     head, _, rest = m[2].partition('<result>'); st = re.search(r'<status>(\w+)</status>', head)
-    ending_of(out, m[1], dict(status=st[1] if st else '', answer=rest.rpartition('</result>')[0].strip()))
+    ending_of(out, m[1], dict(line=out['lines'], status=st[1] if st else '', answer=rest.rpartition('</result>')[0].strip()))
 
 
 def parsed(line):
@@ -103,14 +114,17 @@ def codex_words(x):
 
 def ending(path):
     """How the last turn of a Codex helper ended, and its own last answer. None: it is still at work."""
-    end = None
+    end, no = None, ''
     with open(path, encoding='utf-8', errors='replace') as h:
         for line in h:
             if not re.search(r'"(task_started|task_complete|turn_aborted)"', line[:400]): continue
             p = parsed(line).get('payload'); k = p.get('type') if isinstance(p, dict) else None
             if k == 'task_started': end = None
-            if k == 'task_complete': end = dict(status='completed', answer=(p.get('last_agent_message') or '').strip())
-            if k == 'turn_aborted': end = dict(status='killed', answer='')
+            if k == 'task_complete' and (not end or end['status'] != 'killed'):
+                answer = (p.get('last_agent_message') or '').strip()
+                if not no and basic.first(answer) == 'FAIL': no = answer
+                end = dict(status='completed', answer=answer, no=no)
+            if k == 'turn_aborted': end = dict(status='killed', answer='', no=no)
     return end
 
 
@@ -123,6 +137,7 @@ def codex(path, me):
         if not line.startswith('{') or not line.rstrip().endswith('}'): out['problems'] += 1; continue
         if not (re.search(r'"(compacted|message|function_call|function_call_output)"', line[:400])): continue  # the big records are left unread, a log may hold more than 100 MB
         r = parsed(line); p = r.get('payload')
+        if r.get('sessionId', me['id']) != me['id']: continue
         if not isinstance(p, dict): out['problems'] += 1; continue
         k = p.get('type')
         if r.get('type') == 'compacted': out['compactions'][str(p.get('compaction_response_id') or f'line-{n}')] = n
@@ -189,8 +204,9 @@ def steps(path):
     return dict(models=models, asked=asked, got=got)
 
 
-def read(path):
+def read(path, session=None):
     me = meta(path)
+    if me and session is not None and me['id'] != session: return read(None)
     if me: return codex(path, me)
     out = dict(known=False, codex=False, lines=0, chat='', compactions={}, agents={}, calls={}, finished={}, human='', own=[], said=[], pauses=[], problems=0, odd=False)
     kinds = 0
@@ -202,6 +218,7 @@ def read(path):
             try: r = json.loads(line)
             except ValueError: out['problems'] += 1; continue
             if not isinstance(r, dict) or not isinstance(r.get('type'), str): out['problems'] += 1; continue
+            if session is not None and r.get('sessionId', session) != session: continue
             m = r.get('message') if isinstance(r.get('message'), dict) else {}
             c = m.get('content')
             if r['type'] in ('user', 'assistant') and isinstance(r.get('uuid'), str) and isinstance(c, (str, list)): kinds += 1
@@ -210,16 +227,23 @@ def read(path):
             if r['type'] == 'assistant' and isinstance(c, list):
                 for b in c:
                     if isinstance(b, dict) and b.get('type') == 'text' and '```ini' in str(b.get('text')): out['chat'] += ' ' + ' '.join(words([b]).split())
+                    if isinstance(b, dict) and b.get('type') == 'tool_use' and b.get('name') == 'SendMessage':
+                        i = b.get('input')
+                        if isinstance(i, dict) and (i.get('message') or i.get('content')):
+                            resumed(out, i.get('to') or i.get('recipient'), n)
                     if isinstance(b, dict) and b.get('type') == 'tool_use' and b.get('name') in ('Agent', 'Task'):
                         i = b.get('input') if isinstance(b.get('input'), dict) else {}
+                        if i.get('prompt'): resumed(out, i.get('resume'), n)
                         out['calls'][b.get('id')] = dict(line=n, text=f"{i.get('description', '')}\n{i.get('prompt', '')}", model=str(i.get('model') or ''))
             if r['type'] == 'user':
                 t = r.get('toolUseResult')
                 if isinstance(t, dict) and isinstance(t.get('agentId'), str) and isinstance(c, list):
                     for b in c:
                         if isinstance(b, dict) and b.get('tool_use_id') in out['calls']:
-                            out['agents'].setdefault(t['agentId'], out['calls'].pop(b['tool_use_id']))
-                    if t.get('status') in ('completed', 'failed', 'killed'): ending_of(out, t['agentId'], dict(status=t['status'], answer=words(t.get('content'))))
+                            call = out['calls'].pop(b['tool_use_id'])
+                            resumed(out, t['agentId'], call['line'])
+                            out['agents'].setdefault(t['agentId'], call)
+                    if t.get('status') in ('completed', 'failed', 'killed'): ending_of(out, t['agentId'], dict(line=n, status=t['status'], answer=words(t.get('content'))))
                 elif isinstance(c, list):
                     for b in c:  # a launch the app refused never became a helper
                         if isinstance(b, dict) and b.get('type') == 'tool_result' and b.get('is_error'): out['calls'].pop(b.get('tool_use_id'), None)

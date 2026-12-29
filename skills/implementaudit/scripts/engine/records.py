@@ -2,7 +2,7 @@
 Same rule as run.py: every change is an event, and a refusal says what to do instead."""
 import datetime, hashlib, json, os, pathlib, re, subprocess
 import blocks, export, hostlog
-from basic import one_name, first, ident, is_model, linked, member, names, now, now_at, text, when
+from basic import one_name, first, ident, is_model, linked, member, names, sha, now, now_at, text, when
 from store import Refused, is_link, there
 
 BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b|\|\s*(stop-process|kill|spps)\b|win32_process\b.*\bname\b.*\b(terminate|invoke-cimmethod|remove-ciminstance|remove-wmiobject|delete)\b', re.I)
@@ -123,7 +123,9 @@ def pin(r, kind='AUDIT'):
     A PASS holds for both halves. A FAIL stands for the first: only joined work answers it, no change in the record does (same)."""
     if kind == 'PLAN':
         q = ("select id,title,required,target,checker,consumer,capacity,coalesce(parent,''),goal,status='REPLACED' from tasks where run=? order by id", 'select task,id,detail from criteria where run=? order by 1,2', 'select task,path from writes where run=? order by 1,2', 'select task,needs,kind from edges where run=? order by 1,2,3')
-        return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q] + list(plan_files(r))).encode()).hexdigest()[:12]
+        reads = sorted((d['id'], paths) for row in r.s.all("select data from events where kind='task_added'")
+                       if (d := json.loads(row[0]))['run'] == r.id and (paths := d.get('context', {}).get('reads')))
+        return hashlib.sha256(json.dumps([[tuple(x) for x in r.s.all(y, r.id)] for y in q] + reads + list(plan_files(r))).encode()).hexdigest()[:12]
     rows = r.s.all("select e.task,e.no,e.path,e.sha256 from evidence e join attempts a on a.run=e.run and a.task=e.task and a.no=e.no where e.run=? and a.status='JOINED' order by 1,2,3", r.id)
     q = ("select id,status,required from tasks where run=? and status in('DONE','REPLACED') order by 1", "select * from claims where run=? and status<>'OPEN' order by id", "select * from items where run=? and status<>'OPEN' order by id", "select id,grant_id,status,after,witness from effects where run=? and status not in('INTENT','UNKNOWN') order by id")  # only what is settled: a finding that is written down changes nothing yet
     half = lambda *y: hashlib.sha256(json.dumps([[tuple(x) for x in z] for z in y]).encode()).hexdigest()[:6]
@@ -146,7 +148,11 @@ def round_order(r, kind):
 
 def assess(r, kind):
     """The whole order for a reviewer, with the skill that it works by."""
-    return f'a fresh helper whose order contains "{round_order(r, kind)[1]}", that it first reads {blocks.source("audit-assess")}, what exactly it reviews{" and what that round objected to (rounds in state.json)" if " after FAIL " in round_order(r, kind)[1] else ""}, and asks for PASS, FAIL or NONVERDICT (cannot judge) alone on the first line, then: round {kind} --by <agent id>'
+    prior = r.s.one('select no,verdict,pin from rounds where run=? and kind=? order by no desc limit 1', r.id, kind)
+    notes_from = ''
+    if prior and prior['verdict'] == 'NONVERDICT' and prior['pin'] == pin(r, kind):
+        notes_from = f'. Address the notes of {kind} round {prior["no"]} (NONVERDICT, rounds in state.json)'
+    return f'a fresh helper whose order contains "{round_order(r, kind)[1]}", that it first reads {blocks.source("audit-assess")}, what exactly it reviews{" and what that round objected to (rounds in state.json)" if " after FAIL " in round_order(r, kind)[1] else ""}, and asks for PASS, FAIL or NONVERDICT (cannot judge) alone on the first line, then: round {kind} --by <agent id>' + (f'. Can these jobs be checked? {notes}' if (notes := missing_witness(r)) else '') + notes_from
 
 
 def failed(r, kind, p): return [x['helper'] for x in r.s.all("select helper from rounds where run=? and kind=? and substr(pin,1,?)=? and verdict='FAIL' order by no", r.id, kind, *((12, p) if kind == 'PLAN' else (6, p[:6])))]
@@ -211,7 +217,7 @@ def c_round(r, a):
     if v[1].upper() == 'PASS' and behind(said): r.notes.append(f'the reviewer said PASS, but also: "{behind(said)}". Read the whole answer before you build on it')
     r.s.event('round_held', context=authority, run=r.id, kind=a.kind, no=no, max=limit, pin=p, helper=a.by, verdict=v[1].upper(), answer=said)
     if v[1].upper() == 'NONVERDICT': r.notes.append('the reviewer could not judge. That is no pass and no fail: give the next one what was missing')
-    return dict(verdict=v[1].upper(), left=limit - no if limit else 'no limit', model=m)
+    return dict(verdict=v[1].upper(), **(dict(next=assess(r, a.kind)) if v[1] == 'NONVERDICT' else {}), left=limit - no if limit else 'no limit', model=m)
 
 
 def behind(said):
@@ -227,12 +233,36 @@ def c_job(r, a):
     if until <= now(): raise Refused('--until lies in the past')
     if a.look < 1: raise Refused('--look is the number of minutes between two looks')
     if a.scarce and (not a.rehearsal or r.task(a.rehearsal)['status'] != 'DONE'): raise Refused('a job that uses up something scarce needs a finished small rehearsal: --rehearsal <task>')
-    r.s.event('job_started', run=r.id, id=ident(a.id), task=a.task, intent=a.intent, stop=a.stop, look=a.look, until=until, rehearsal=a.rehearsal or '', status='RUNNING', looked=now(), outcome='')
+    r.s.event('job_started', context=dict(max_looks=a.max_looks), run=r.id, id=ident(a.id), task=a.task, intent=a.intent, stop=a.stop, look=a.look, until=until, rehearsal=a.rehearsal or '', status='RUNNING', looked=now(), outcome='')
+
+
+def job_details(s, run, name):
+    start = s.details('job_started', run=run, id=name)[0]
+    steps = s.details('job_changed', run=run, id=name)
+    info = dict(max_looks=start.get('context', {}).get('max_looks'), looks=sum('looked' in d for d in steps),
+                closed_at='', witness='', sha256='', no_witness='')
+    if steps: info.update(steps[-1].get('context', {}))
+    return info
+
+
+def spent(s, run, name):
+    info = job_details(s, run, name)
+    return info['max_looks'] is not None and info['looks'] >= info['max_looks']
+
+
+def missing_witness(r, task=None):
+    notes = []
+    for j in r.s.all("select id,task from jobs where run=? and status<>'RUNNING' order by id", r.id):
+        if task and j['task'] != task: continue
+        why = job_details(r.s, r.id, j['id'])['no_witness']
+        if why: notes.append(f"Job {j['id']} has no witness: {why}")
+    return '. '.join(notes)
 
 
 def c_job_look(r, a):
     j = r.s.one("select * from jobs where run=? and id=? and status='RUNNING'", r.id, a.id)
     if not j: raise Refused(f'there is no running job {a.id}')
+    if spent(r.s, r.id, a.id): raise Refused(f'No looks left. When it ends, use job-end {a.id} with --witness or --no-witness')
     if not overdue(j): raise Refused(f'you said one look every {j["look"]} minutes, the last was at {j["looked"]}. Looking more often does not make it faster')
     x = dict(looked=now())
     if a.until:
@@ -243,7 +273,14 @@ def c_job_look(r, a):
 
 def c_job_end(r, a):
     if not r.s.one("select 1 from jobs where run=? and id=? and status='RUNNING'", r.id, a.id): raise Refused(f'there is no running job {a.id}')
-    r.s.event('job_changed', run=r.id, id=a.id, status=a.status, outcome=a.outcome)
+    if bool(a.witness) == bool(a.no_witness):
+        raise Refused('Give either --witness with the saved file or --no-witness with the reason there is no file')
+    proof = dict(closed_at=now(), no_witness=a.no_witness or '')
+    if a.witness:
+        p = member(r.root, a.witness)
+        proof.update(witness=p.relative_to(r.root.resolve()).as_posix(), sha256=sha(p))
+    r.s.event('job_changed', run=r.id, id=a.id, status=a.status, outcome=a.outcome, context=proof)
+    return proof
 
 
 def overdue(j):
@@ -312,14 +349,29 @@ def grant_history(r, since, whole, base, what, head, by):
     return ''.join(notes)
 
 
+def same_place(stored, key):
+    return (stored.lower() if '/' in stored else stored) == key
+
+
+def place_key(place):
+    """Keep local names exact. A repository address has three parts."""
+    place = place.strip()
+    if not any(c in place for c in ('/', '\\', '.', '|')): return place
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]*/[A-Za-z0-9][\w.-]*/[A-Za-z0-9_.-]+', place, re.A) or place.split('/')[-1] in ('.', '..'):
+        raise Refused('Give --place host/owner/repo, for example github.com/example/project')
+    return place.lower()
+
+
 def c_grant(r, a):
+    a.place = place_key(a.place)
     try:
         if not re.fullmatch(r'\d{4}-\d\d-\d\d', a.until, re.A): raise ValueError
         datetime.date.fromisoformat(a.until)
     except ValueError: raise Refused(f'{a.until} is not a real date, use YYYY-MM-DD') from None
     line, said = quoted(r, a.quote); lim = limits(a.limit)
     if a.forbid and lim: raise Refused('what is forbidden has no limits, it is forbidden')
-    for g in r.s.all('select * from grants where run=? and action=? and target=? and place=? and allowed=1', r.id, a.action, a.target.strip(), a.place.strip()) if not a.forbid else []:
+    for g in r.s.all('select * from grants where run=? and action=? and target=? and allowed=1', r.id, a.action, a.target.strip()) if not a.forbid else []:
+        if not same_place(g['place'], a.place): continue
         if (g['line'], g['session']) == (line, r.bound['session']) or g['revoked'] and line <= r.after(g['revoked_line'], g['revoked_in']): raise Refused(f'these words of the owner already stood behind {g["id"]}{", which was revoked" if g["revoked"] else ""}. A new permission needs new words')
     reader = ''
     if not a.forbid:  # what the words mean is no question for a program: somebody who did not ask for the permission reads them
@@ -330,7 +382,7 @@ def c_grant(r, a):
         whole = next(x for n, x in r.log['said'] if n == line)
         since = r.after(line, r.bound['session'])
         if not a.by: history = grant_history(r, since, whole, base, what, head, None)
-        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ("{what}"), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. Do they allow it only once, or a number of times, and no "times=" stands there? Then the answer is FAIL. PASS, FAIL or NONVERDICT (cannot judge) alone on the first line.{history}')
+        if not a.by: raise Refused(f'a fresh helper reads the words of the owner first, then the same command with --by <agent id>. Its order:\n{head}\nThe owner wrote: "{whole}"\nDo these words allow this action on this target at this place ("{what}"), and nothing in them forbids it? The permission ends at {a.until}; that date and conditions after "with" only narrow it and need not stand in the words. Do they allow it only once, or a number of times, and no "times=" stands there? Then the answer is FAIL. Say whether this action can be undone. If this action cannot be undone and --irreversible is not stated, answer FAIL. Flag stated: {"yes" if a.irreversible else "no"}. PASS, FAIL or NONVERDICT (cannot judge) alone on the first line.{history}')
         if a.by == 'governor': raise Refused('a fresh helper reads the words of the owner, not the main agent')
         reader, _ = r.who(a.by, head, since, 'PASS', grant=True)
         if reader != 'HOST': raise Refused('the app log cannot be read, a permission cannot be recorded')
@@ -339,7 +391,7 @@ def c_grant(r, a):
         if not exact_scope(hostlog.plain(prompt), hostlog.plain(what)): raise Refused(f'the {"answer" if r.log["codex"] else "order"} of helper {a.by} does not say "{what}", so nobody can see which permission it judged. Start a fresh one with the order as it was given')
         grant_history(r, since, whole, base, what, head, a.by)
         reader = a.by; r.s.event('helper_noted', run=r.id, id=a.by, purpose='CHECK', reason='checked the words for ' + a.id, task='', andon='')
-    r.s.event('grant_recorded', run=r.id, id=ident(a.id), action=a.action, target=a.target, place=a.place, allowed=0 if a.forbid else 1, until=a.until, quote=said, reader=reader, line=line, session=r.bound['session'], revoked='', revoked_line=0, revoked_in='', limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
+    r.s.event('grant_recorded', context=dict(irreversible=a.irreversible), run=r.id, id=ident(a.id), action=a.action, target=a.target, place=a.place, allowed=0 if a.forbid else 1, until=a.until, quote=said, reader=reader, line=line, session=r.bound['session'], revoked='', revoked_line=0, revoked_in='', limits=json.dumps(lim, sort_keys=True, ensure_ascii=False))
 
 
 def c_revoke(r, a):
@@ -360,7 +412,9 @@ def live_grant(r, name):
 
 
 def permitted(r, action, target, place, given=None, decision=False):
-    today = datetime.date.today().isoformat(); g = r.s.all('select * from grants where run=? and action=? and target=? and place=? and until>=? and revoked=\'\'', r.id, action, target, place, today)
+    place = place_key(place)
+    g = [x for x in r.s.all("select * from grants where run=? and action=? and target=? and until>=? and revoked=''",
+                            r.id, action, target, datetime.date.today().isoformat()) if same_place(x['place'], place)]
     if any(not x['allowed'] for x in g): raise Refused(f'{action} to {target} at {place} is forbidden')
     if not g: raise Refused(f'there is no permission to {action} to {target} at {place}')
     d, why = pairs(given, 'with'), []
@@ -390,13 +444,25 @@ def c_may(r, a):
 def c_effect(r, a):
     g = r.s.one('select * from grants where run=? and id=?', r.id, a.grant)
     if not g: raise Refused(f'there is no grant {a.grant}')
-    open_ = r.s.one("select e.id,e.status from effects e join grants x on x.run=e.run and x.id=e.grant_id where e.run=? and e.action=? and e.target=? and x.place=? and e.status in('INTENT','UNKNOWN')", r.id, g['action'], g['target'], g['place'])
+    open_ = r.s.one("select e.id,e.status from effects e join grants x on x.run=e.run and x.id=e.grant_id where e.run=? and e.action=? and e.target=? and (x.place=?4 or (instr(x.place,'/') and lower(x.place)=lower(?4))) and e.status in('INTENT','UNKNOWN')", r.id, g['action'], g['target'], g['place'])
     if open_: raise Refused(f'{open_["id"]} is still {open_["status"]}: look whether it happened and settle it first, never repeat blindly')
     if a.grant not in permitted(r, g['action'], g['target'], g['place'], a.given): raise Refused(f'grant {a.grant} is not in force or does not cover this')
+    grant = r.s.details('grant_recorded', run=r.id, id=a.grant)[0]
+    irreversible = a.irreversible or grant.get('context', {}).get('irreversible', False)
+    if g['action'] in ('publish', 'tag') or irreversible:
+        version = pin(r, 'REVIEW')
+        last = r.s.one("select verdict from rounds where run=? and kind='REVIEW' and pin=? order by no desc limit 1", r.id, version)
+        if why := standing(r, 'REVIEW', version): raise Refused(why)
+        if denied := r.denied(('review',)): raise Refused('; '.join(denied) + '. Record the answer and repair before REVIEW')
+        if not last or last['verdict'] != 'PASS':
+            raise Refused('A current whole REVIEW must pass first: ' + assess(r, 'REVIEW'))
+        for row in r.s.all("select task,no from attempts where run=? and status='JOINED'", r.id):
+            if changed := r.stale(row['task'], row['no']):
+                raise Refused('Evidence changed since REVIEW: ' + ', '.join(changed) + '. Restore it or reopen the task and repeat REVIEW')
     if a.undoes:
         u = r.s.one('select * from effects where run=? and id=?', r.id, a.undoes)
         if not u or u['status'] not in ('DONE', 'FAILED'): raise Refused(f'{a.undoes} is {u["status"] if u else "unknown here"}. Only a settled effect is undone: look first what is there')
-    r.s.event('effect_intended', run=r.id, undoes=a.undoes or '', reader='', line=r.log['lines'], session=r.bound['session'], id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=a.before, after='', status='INTENT', witness='', given=json.dumps(pairs(a.given, 'with'), sort_keys=True, ensure_ascii=False), undo=a.undo)
+    r.s.event('effect_intended', context=dict(irreversible=irreversible), run=r.id, undoes=a.undoes or '', reader='', line=r.log['lines'], session=r.bound['session'], id=ident(a.id), grant_id=a.grant, action=g['action'], target=g['target'], before=a.before, after='', status='INTENT', witness='', given=json.dumps(pairs(a.given, 'with'), sort_keys=True, ensure_ascii=False), undo=a.undo)
 
 
 def seen(r, a, order, since):
@@ -490,7 +556,7 @@ def identity(root):
 
 def project(s, run):
     context = {kind: x['context'] for kind, data in s.all("select kind,data from events where kind in ('run_opened','run_status') order by seq")
-               for x in [json.loads(data)] if x['id'] == run and 'context' in x}
+               for x in [json.loads(data)] if x['id'] == run and 'context' in x and 'generation' not in x['context']}
     root = s.one('select tree from runs where id=?', run)['tree'] or s.root
     base = context.get('run_opened')
     current = identity(root)

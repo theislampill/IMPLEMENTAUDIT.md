@@ -101,6 +101,8 @@ def one_name(p):
 
 def member(root, name):
     """A real, filled file inside the project. No part of the way to it may be a link."""
+    if '..' in pathlib.PurePath(name).parts:
+        raise Refused(f'{name}: parent steps may lead outside the project. Give the evidence path from the root without ..')
     root = root.resolve(); p = pathlib.Path(os.path.abspath(root / name))
     if not p.is_relative_to(root) or p == root: raise Refused(f'{name} is outside the project')
     if os.name == 'nt' and ':' in str(p.relative_to(root)): raise Refused(f'{name} is no plain file name')

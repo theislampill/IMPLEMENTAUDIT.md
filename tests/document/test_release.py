@@ -112,7 +112,10 @@ API = 'https://api.github.com/repos/o/r/'; WEB = 'https://github.com/o/r/'
 
 def c07_object(b):
     """an issue, pull request, release, label or milestone is read from the host itself; another object, a missing field or another value is a no, an odd address cannot be told"""
-    base = dict(number=7, html_url=WEB + 'issues/7', state='closed', user=dict(login='x'), locked=False, body=None); run = lambda v, *k, u='issues/7', a='issues/7': (tool({API + a: v}), 'object', WEB + u, *k)
+    base = dict(number=7, html_url=WEB + 'issues/7', state='closed', user=dict(login='x'), locked=False, body=None); run = lambda v, *k, u='issues/7', a='issues/7': (tool({API + a: v}), 'object', WEB + u, *(k or ('--exists-only',)))
+    missing = tool({API + 'issues/7': base})
+    cannot('--is', missing, 'object', WEB + 'issues/7')
+    assert not missing.asked
     yes(*run(base, '--is', 'state=closed', '--is', 'user.login=x', '--is', 'locked=false', '--is', 'body=null')); yes(*run(dict(base, html_url='https://github.com/O/R/issues/7')))
     for v, w in ((dict(base, number=8), 'number 8'), (dict(base, html_url=WEB + 'issues/8'), 'another object'), (dict(base, html_url=WEB + 'pull/7'), 'another object'), (dict(base, html_url='https://github.com/o/q/issues/7'), 'another object'), (dict(base, html_url='https://evil.com/o/r/issues/7'), 'another object'), ({k: v for k, v in base.items() if k != 'html_url'}, 'another object'), ({k: v for k, v in base.items() if k != 'number'}, 'number None')): no(w, *run(v))
     for x in (':0', ':', ':443', '/x', '?a=1', '#c'): no('another object', *run(dict(base, html_url=WEB.replace('.com', '.com' + x if x[0] == ':' else '.com') + 'issues/7' + ('' if x[0] == ':' else x))))
@@ -121,7 +124,7 @@ def c07_object(b):
     no('state is "closed"', *run(base, '--is', 'state=open')); no('no field', *run(base, '--is', 'merged=true')); no('locked is false', *run(base, '--is', 'locked=False'))
     yes(*run(dict(number=9, html_url=WEB + 'pull/9', merged=True), '--is', 'merged=true', u='pull/9', a='pulls/9')); yes(*run(dict(name='a/b', url=API + 'labels/a%2Fb'), u='labels/a%2Fb', a='labels/a%2Fb')); yes(*run(dict(tag_name='v1', html_url=WEB + 'releases/tag/v1'), u='releases/tag/v1', a='releases/tags/v1'))
     for u in ('http://github.com/o/r/issues/7', 'https://x@github.com/o/r/issues/7', 'https://github.com:443/o/r/issues/7', WEB + 'issues/7?x', WEB + 'issues/7#c', WEB + 'issues/7/', WEB + 'issues/07', WEB + 'wiki/7', 'https://ghe.x/o/r/issues/7', 'https://github.com/o/r/../q/issues/7'): cannot('plain address', tool(), 'object', u)
-    yes(tool({'https://ghe.x/api/v3/repos/o/r/issues/7': dict(base, html_url='https://ghe.x/o/r/issues/7')}), 'object', 'https://ghe.x/o/r/issues/7', '--host', 'ghe.x'); cannot('404', tool(), 'object', WEB + 'issues/7'); cannot('comes twice', tool({API + 'issues/7': b'{"number":7,"number":8}'}), 'object', WEB + 'issues/7'); cannot('single object', tool({API + 'issues/7': []}), 'object', WEB + 'issues/7')
+    yes(tool({'https://ghe.x/api/v3/repos/o/r/issues/7': dict(base, html_url='https://ghe.x/o/r/issues/7')}), 'object', 'https://ghe.x/o/r/issues/7', '--host', 'ghe.x', '--exists-only'); cannot('404', tool(), 'object', WEB + 'issues/7', '--exists-only'); cannot('comes twice', tool({API + 'issues/7': b'{"number":7,"number":8}'}), 'object', WEB + 'issues/7', '--exists-only'); cannot('single object', tool({API + 'issues/7': []}), 'object', WEB + 'issues/7', '--exists-only')
     spec = importlib.util.spec_from_file_location('real', TOOL); real = importlib.util.module_from_spec(spec); spec.loader.exec_module(real)
     for u in ('http://localhost/', 'file:///etc/passwd'):
         try: real.get(u); assert 0

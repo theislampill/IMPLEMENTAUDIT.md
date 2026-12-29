@@ -45,6 +45,7 @@ class P:
         return r
 
     def run(self, *a, **env):
+        if hasattr(self, 'generation') and a[0] != 'open' and '--generation' not in a: a += ('--generation', str(self.generation))
         return subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(self.cwd), '--session', self.sid, *a], capture_output=True, text=True, encoding='utf-8', env=dict(self.env, **env), timeout=50)
 
     def ok(self, *a):
@@ -54,6 +55,7 @@ class P:
         r = self.raw(*a); assert r.returncode == code and word.casefold() in r.stderr.casefold(), f'expected refusal "{word}" for {a}, got rc={r.returncode} {r.stderr or r.stdout}'; return r.stderr
 
     def hook(self, name, sid=None, **x):
+        if hasattr(self, 'generation'): x.setdefault('generation', self.generation)
         i = dict(session_id=sid or self.sid, transcript_path=str(self.log), cwd=str(self.cwd), hook_event_name=name, **x)
         r = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE / 'hooks.py')], input=json.dumps(i), capture_output=True, text=True, encoding='utf-8', env=self.env, timeout=50)
         assert r.returncode == 0, r.stderr; return json.loads(r.stdout) if r.stdout.strip() else None
@@ -68,11 +70,16 @@ class P:
 
     def open(self, run='R1'): return self.ok('open', run, '--title', 'the trial', '--log', str(self.log))
 
+    def takeover(self, run='R1'):
+        out = self.ok('open', run, '--title', 'the trial', '--log', str(self.log), '--force-takeover', 'old session ended')
+        self.generation = out['generation']
+        return out
+
     def task(self, i, *a): return self.ok('task', i, '--title', 'work on ' + i, '--target', i + '.txt', '--checker', 'read the file', '--consumer', 'the owner', '--capacity', 'one helper', *([] if '--goal' in a else ['--goal', 'the trial']), *([] if '--writes' in a or '--reads-only' in a else ['--writes', i + '.txt']), *a)
 
-    def work(self, i, aid, check='test -f README', file=None):
+    def work(self, i, aid, check='test -f README', file=None, same_file=None):
         self.agent(aid, f'Do task {i}: write the file'); self.ok('start', i, '--worker', aid); self.end(aid)
-        return self.ok('return', i, '--result', 'the file is written', '--check', check, '--file', self.file(file or i + '.txt'))
+        return self.ok('return', i, '--result', 'the file is written', '--check', check, '--file', self.file(file or i + '.txt'), *(['--same-file', same_file] if same_file else []))
 
     def finish(self, i, aid, **k): self.work(i, aid, **k); self.ok('accept', i, '--by', 'governor', '--reason', 'read it, the content is right'); self.ok('join', i)
 
@@ -104,7 +111,7 @@ def c01_flow(b):
     p.task('T1'); p.task('T2'); p.task('T3', '--needs', 'T1', 'T2'); p.blocked('T1: start')
     p.no('needs T1', 'start', 'T3', '--worker', 'governor')
     p.work('T1', 'a1'); p.no('own work', 'accept', 'T1', '--by', 'a1', '--reason', 'looks right to me'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'the second line is wrong'); p.blocked('T1: try again')
-    p.finish('T1', 'a2')
+    p.finish('T1', 'a2', same_file='reran the check on the same file')
     p.agent('a3', 'Do task T2 now'); p.ok('start', 'T2', '--worker', 'a3'); p.free('a3 is under way'); p.end('a3'); p.blocked('has ended'); p.ok('lost', 'T2', '--reason', 'ended without a file')
     p.ok('andon', 'AN1', '--task', 'T2', '--class', 'impossible-criterion', '--detail', 'the task is two tasks'); p.task('T4'); p.task('T5'); p.agent('k0', 'check T2: is it wrong?', done=True); p.no('does not name T4, T5', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'k0'); p.no('already served', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'a3'); p.ok('helper', 'k0', '--purpose', 'CHECK', '--reason', 'asked too little')
     p.agent('kf', 'check T2 into T4 and T5', done=True, says='FAIL: T5 is missing a part'); p.no('does not begin with PASS', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'kf'); p.ok('helper', 'kf', '--purpose', 'CHECK', '--reason', 'said no'); p.agent('kz', 'check T2: do T4 and T5 cover it?', done=True); p.no('said FAIL about replacing T2', 'replace', 'T2', '--into', 'T4', 'T5', '--reason', 'one file per task', '--by', 'kz'); p.ok('helper', 'kz', '--purpose', 'SIDE', '--reason', 'asked once more'); p.task('T9'); p.agent('k1', 'check T2: do T4, T5 and T9 cover it?', done=True)
@@ -112,7 +119,7 @@ def c01_flow(b):
     v = p.ok('status'); assert any('T3: needs' in x and 'T4' in x for x in v['blocked']), v
     p.no('is REPLACED', 'start', 'T2', '--worker', 'governor'); p.no('only out of an open Andon', 'replace', 'T3', '--into', 'T4', '--reason', 'better plan', '--by', 'k1')
     p.no('was replaced', 'task', 'T6', '--title', 'late one', '--target', 'x.txt', '--checker', 'read it', '--consumer', 'owner', '--capacity', 'one', '--goal', 'the trial', '--reads-only', '--needs', 'T2')
-    p.work('T4', 'a4'); p.agent('n4', 'check T4', done=True, says='FAIL: half of it'); p.no('said FAIL about attempt 1 of T4', 'accept', 'T4', '--by', 'governor', '--reason', 'I think it is fine'); p.ok('reject', 'T4', '--by', 'n4', '--reason', 'half of it'); p.finish('T4', 'a4b'); p.finish('T9', 'a9'); p.finish('T5', 'a5')
+    p.work('T4', 'a4'); p.agent('n4', 'check T4', done=True, says='FAIL: half of it'); p.no('said FAIL about attempt 1 of T4', 'accept', 'T4', '--by', 'governor', '--reason', 'I think it is fine'); p.ok('reject', 'T4', '--by', 'n4', '--reason', 'half of it'); p.finish('T4', 'a4b', same_file='reran the check on the same file'); p.finish('T9', 'a9'); p.finish('T5', 'a5')
     v = p.ok('status'); assert any('AN1' in x for x in v['ready']), v
     p.ok('andon-close', 'AN1', '--disposition', 'REPLACED', '--outcome', 'T4 and T5 took over')
     v = p.ok('status'); assert any(x.startswith('T3: start') for x in v['ready']), v
@@ -170,7 +177,7 @@ def c05_log_shape(b):
     keep = p.log.read_bytes(); p.log.write_text('{"kind":"entry","body":"pause"}\n' * 5, encoding='utf-8')
     assert p.ok('status')['log'] == 'unverified'; p.blocked('unverified'); assert p.ok('start', 'T1', '--worker', 'z9')['identity'] == 'UNVERIFIED'
     p.ok('return', 'T1', '--result', 'written', '--check', 'read it', '--file', p.file('T1.txt')); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which one'); p.ok('wait-close', 'W1'); p.ok('accept', 'T1', '--by', 'z8', '--reason', 'content is right'); p.ok('join', 'T1'); p.no('unverified', 'close')
-    p.log.write_bytes(keep); p.no('worker or checker is unverified', 'close'); p.ok('reopen', 'T1', '--reason', 'the worker was never verified'); p.finish('T1', 'a1'); p.shut()
+    p.log.write_bytes(keep); p.no('worker or checker is unverified', 'close'); p.ok('reopen', 'T1', '--reason', 'the worker was never verified'); p.finish('T1', 'a1', same_file='reran the check on the same file'); p.shut()
     p.log.unlink(); assert P(b, 'c05').ok('verify')
 
 
@@ -213,7 +220,7 @@ def c09_changed_check(b):
     p.agent('a1', 'task T1'); p.ok('start', 'T1', '--worker', 'a1'); p.end('a1'); p.no('does not exist', 'return', 'T1', '--result', 'written', '--check', 'bash ./checks/run.sh', '--file', 'nothing.txt'); p.no('outside the project', 'return', 'T1', '--result', 'written', '--check', 'x1', '--file', '../S1.jsonl')
     w = p.ok('return', 'T1', '--result', 'written', '--check', 'bash ./checks/run.sh', '--file', p.file('T1.txt'))['watched']; assert w == ['T1.txt', 'checks/deep.py', 'checks/helper.py', 'checks/lib.sh', 'checks/run.sh'], w
     p.file('checks/helper.py', 'A=2'); p.no('helper.py changed', 'accept', 'T1', '--by', 'governor', '--reason', 'ran the check'); p.file('checks/helper.py', 'A=1'); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'ran the check')
-    p.file('checks/lib.sh', 'false'); p.no('lib.sh changed', 'join', 'T1'); p.finish('T1', 'a2', check='bash checks/run.sh'); (p.cwd / 'T1.txt').unlink(); p.no('T1.txt is gone', 'close')
+    p.file('checks/lib.sh', 'false'); p.no('lib.sh changed', 'join', 'T1'); p.finish('T1', 'a2', check='bash checks/run.sh', same_file='reran the changed script'); (p.cwd / 'T1.txt').unlink(); p.no('T1.txt is gone', 'close')
 
 
 def c18_imports(b):
@@ -235,7 +242,7 @@ def c19_still_running(b):
 
 def c20_handover(b):
     """7: another session takes the run over: audit-state is owed; pause followed by a question; --session at the end; foreign log"""
-    p = P(b, 'c20'); p.open(); p.task('T1'); q = P(b, 'c20', sid='S9'); q.no('not the log', 'open', 'R1', '--title', 'the trial', '--log', str(p.log)); q.open(); q.blocked('audit-state'); q.agent('s1', 'audit-state for R1', done=True, says='T1 is open, start it'); q.looked('s1'); q.ok('resume', '--helper', 's1'); q.blocked('T1: start')
+    p = P(b, 'c20'); p.open(); p.task('T1'); q = P(b, 'c20', sid='S9'); q.no('not the log', 'open', 'R1', '--title', 'the trial', '--log', str(p.log)); q.takeover(); q.blocked('audit-state'); q.agent('s1', 'audit-state for R1', done=True, says='T1 is open, start it'); q.looked('s1'); q.ok('resume', '--helper', 's1'); q.blocked('T1: start')
     q.owner('pause'); q.owner('what is open?'); q.free('paused by the owner'); q.free('not finished'); q.no('paused', 'start', 'T1', '--worker', 'governor'); q.ok('continue'); q.blocked('T1: start'); r = subprocess.run([sys.executable, '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(q.cwd), 'status', '--session', 'S9'], capture_output=True, text=True, env=q.env); assert r.returncode == 0 and '"ready"' in r.stdout, r.stderr
     t = q.hook('SessionStart', source='compact')['hookSpecificOutput']['additionalContext']; cmd = t.split('`')[1]; r = subprocess.run(cmd.replace('python ', f'"{sys.executable}" ', 1), shell=True, cwd=q.cwd, capture_output=True, text=True, env=q.env); assert r.returncode == 0 and '"ready"' in r.stdout, cmd + r.stderr
     p2 = P(b, 'c20w'); p2.open(); p2.task('T1'); p2.ok('andon', 'A1', '--task', 'T1', '--class', 'transport-infrastructure', '--detail', 'the account is missing'); p2.ok('wait', 'B1', '--kind', 'BLOCKER', '--probe', '2099-01-01T00:00:00Z', '--task', 'T1', '--detail', 'no login'); p2.no('still open', 'andon-close', 'A1', '--outcome', 'gave up on it')

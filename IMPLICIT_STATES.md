@@ -3,21 +3,6 @@
 This registry describes source contracts and unresolved transitions. It does not
 establish current runtime state, grant authority, or certify a native episode.
 
-## ENGINE-RUN-CLOSURE
-
-- The active session changes a run through `skills/implementaudit/scripts/engine/run.py`
-  and `records.py`. `store.py` replays the event chain. Export files are copies.
-- A missing verdict holds a yes until the helper clarifies or a fresh reader
-  resolves the exact answer. A refusal stands. New limits carry prior answers.
-  An owed compaction needs a later reading. A joined mark cannot cover a new hook.
-- PLAN NONVERDICT blocks starts. Lost and rejected work needs a later check or
-  an explicit disposition to settle its Andon. A budget increase needs owner words.
-- Missing promised files block start and close. Git drift needs a fresh check
-  or a recorded remainder. The final log comparison can roll back close.
-  The host can append after that comparison. Older runs have no Git baseline.
-- See `skills/implementaudit/references/engine.md` and
-  `tests/engine/more_cases.py` (c126 and c310 through c332) for guards and recovery.
-
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
 - Owner: `check-lesson-lift.sh` receives recurrence rows from the explicitly

@@ -244,25 +244,40 @@ class Store:
         """Numbers of the events of this kind with these values, oldest first. The order of events decides, not the clock and not the log."""
         return [e['seq'] for e in self.all('select seq,data from events where kind=? order by seq', kind) if want.items() <= json.loads(e['data']).items()]
 
+    def details(self, kind, /, **want):
+        """Extra fields live in the event so earlier databases keep their shape."""
+        return [d for row in self.all('select data from events where kind=? order by seq', kind)
+                if want.items() <= (d := json.loads(row['data'])).items()]
+
     def event(self, kind, /, **data):
         """Only inside write(). Appends the event and applies it."""
         last = self.con.execute('select seq,hash from events order by seq desc limit 1').fetchone()
         seq, prev = (last['seq'] + 1, last['hash']) if last else (1, '')
         at = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        if not self.project_root(): data['project_root'] = str(self.root)
         text = json.dumps(data, sort_keys=True, ensure_ascii=False)
         self.con.execute('insert into events values(?,?,?,?,?,?)', (seq, at, kind, text, prev, _hash(prev, seq, at, kind, text)))
         apply(self.con, kind, data)
 
-    def verify(self):
+    def project_root(self):
+        row = self.one("select value from meta where key='root'")
+        return pathlib.Path(row[0]) if row else None
+
+    def check_root(self):
+        old = self.project_root()
+        if old and old != self.root:
+            raise Refused(f'This database belongs to {old}. If the project moved, run.py here --reason "project folder moved"')
+
+    def verify(self, moving=False):
         """Chain, then a replay of all events compared with every table, all seen at one moment: another command may be writing."""
-        if self.con.in_transaction: return self._verify()
+        if self.con.in_transaction: return self._verify(moving)
         try: self.con.execute('begin')
         except sqlite3.Error as e: raise Broken(f'the database cannot be checked: {e}') from e
-        try: return self._verify()
+        try: return self._verify(moving)
         finally:
             if self.con.in_transaction: self.con.execute('rollback')
 
-    def _verify(self):
+    def _verify(self, moving):
         prev, mem = '', sqlite3.connect(':memory:', isolation_level=None); mem.row_factory = sqlite3.Row; mem.execute('pragma foreign_keys=on')
         for s in _statements(SCHEMA): mem.execute(s)
         try:
@@ -274,6 +289,10 @@ class Store:
                 try: apply(mem, e['kind'], json.loads(e['data']))
                 except Refused as x: raise Broken(f'event {n} could never have been recorded: {x}') from x
                 prev = e['hash']
+            root = mem.execute("select value from meta where key='root'").fetchone()
+            if self.project_root() != (pathlib.Path(root[0]) if root else None):
+                raise Broken('project root changed without an event. Repair: run.py restore')
+            if not moving: self.check_root()
             for t in TABLES:
                 a, b = (sorted(tuple(r) for r in c.execute('select * from ' + t)) for c in (self.con, mem))
                 if a != b: raise Broken(f'table {t} was changed without an event')
@@ -325,6 +344,7 @@ def note(kind, session, value=None):
 
 
 def owner_of(path):
+    if not stat.S_ISREG(os.lstat(path).st_mode): raise Broken(f'{path} must be a regular file. Move the special entry aside before restore')
     with open(path, 'rb') as h: head = h.read(72)
     return next((k for k, v in MARK.items() if head[68:72] == v.to_bytes(4, 'big')), None)
 
@@ -353,7 +373,7 @@ def restore(cwd):
                 src, dst = sqlite3.connect(c.as_uri() + '?mode=ro', uri=True), sqlite3.connect(tmp)
                 try: src.backup(dst)
                 finally: src.close(); dst.close()
-                s = Store.__new__(Store); s.con = _raw(tmp)
+                s = Store.__new__(Store); s.root = root; s.con = _raw(tmp)
                 try: _known(s.con); s.verify(); n = s.one('select count(*) n from events')['n']
                 finally: s.close()
                 break
@@ -385,10 +405,14 @@ CHANGE = dict(run_status=('runs', ('id',)), session_handled=('sessions', ('sessi
 
 def apply(con, kind, d):
     """The only code that fills the tables."""
+    if 'project_root' in d:
+        d = dict(d)
+        con.execute("insert or replace into meta values('root',?)", (d.pop('project_root'),))
+    if kind == 'project_moved': return
     if kind == 'plan_promised':
         if not con.execute('select 1 from runs where id=?', (d['run'],)).fetchone(): raise Refused('No run for this plan')
         return  # The paths live in the event.
-    if kind in ('run_opened', 'run_status', 'andon_opened', 'task_status', 'round_held') and 'context' in d:
+    if 'context' in d:
         d = dict(d)
         del d['context']
     if kind == 'answer_read':

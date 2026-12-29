@@ -21,7 +21,7 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py COMMAND`, one call at 
 | Finished work must be done again; what was built on it becomes outdated | `reopen`, then `confirm` for each outdated task that still holds, checked by a fresh helper |
 | A later task changed a file that a finished check rests on | `status` says so at once and gives the order for a fresh check of exactly this version, then `confirm` |
 | A first attempt failed and the cause is clear | `start T1 --worker .. --class <kind of fault> --because "<the cause, and what is different now>"`. The engine starts nothing without it. The same class a second time in a run, or an unclear cause, needs the next row |
-| A check failed or something is odd; after two failed attempts or reviews the engine insists | `andon N1 --task T1 --class failed-criterion --detail ..`, then a fresh helper whose order contains `audit-andon for N1` looks for the cause, `helper <id> --purpose AUDIT_ANDON --andon N1 --reason ..` records its answer, repair, `andon-close N1 --outcome ..`. The next attempt and the end of the Andon wait for that answer, so do they after two failures without an Andon; the third Andon of one class also needs `--mechanism` |
+| A check failed or something is odd; after two failed attempts or reviews the engine insists | `andon N1 --task T1 --class failed-criterion --detail ..`, then a fresh helper whose order contains `audit-andon for N1` looks for the cause, `helper <id> --purpose AUDIT_ANDON --andon N1 --reason ..` records its answer, repair, `andon-close N1 --outcome ..`. The next attempt and the end of the Andon wait for that answer, so do they after two failures without an Andon; from the third Andon of a class give `--decision` as described below |
 | The task was the wrong one | `replace T1 --into T2 T3 --by <checker> --reason ..`, only out of an open Andon |
 | The owner does not want a task, or not now | `replace T1 --quote "<words of the owner>" --reason ..`. A fresh helper reads the words, as for a permission. What is still to be done later goes into an `item` |
 | A question, an outside wait, a blocker | `wait W1 --kind QUESTION --task T1 --detail ..`, `wait-probe`, `wait-close`. It holds this task only |
@@ -43,6 +43,49 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py COMMAND`, one call at 
 | Copies and care | `export` writes the copies again, `verify` checks the chain, `restore` takes the last good backup |
 
 Every option: `COMMAND --help`. Every state, what it means and what it may change into: `scripts/engine/model.py`.
+
+## Ownership and evidence
+
+- `open` and `status` show the run generation. A takeover raises it.
+  Use the latest `handoff` state once. Without one, follow the printed
+  `open` command with `--force-takeover "reason"`. Check the owner first.
+  The old session can read status. It cannot export. The current owner
+  can rebuild copies with `export` even after close.
+- A session returning to the same run must give `--generation N` on writes.
+  Hooks can supply the same integer as `generation`. Old or ambiguous hooks
+  leave the record alone. If the app sends no generation, use a fresh session
+  for automatic checks. Read status and join any owed audit-state meanwhile.
+  Lines marked with a different `sessionId` do not count.
+- After moving the project run `here --reason "project moved"`. If the
+  original folder still exists, use `--replace-original` only to choose
+  this copy. It gets its own backup. The original stays intact. A new
+  session still needs `open`. An older database binds on its first new event.
+- Add `--reads src/a src/b` to a task to name its inputs. Readers share.
+  A writer waits for readers and readers wait for a writer, including for
+  paths inside a folder. A project path in `--target` also waits.
+  Use `--writes @deploy` for shared control of a deployment.
+  Start hashes the declared inputs. Return names changes for the checker.
+- Name each result once. Use a direct evidence path without `..`.
+  To return the same path and bytes as another task or a rejected attempt,
+  give `--same-file "why this proves the work"`. The checker sees the reason.
+  After a helper stops, send it a new message or launch it again before
+  taking its completion. A previous FAIL still stands.
+- `job --max-looks 3` allows three due looks. Omit the limit for no count cap.
+  End a job with `job-end J1 --status ENDED --outcome "tests ran" --witness log.txt`.
+  For a fileless job use `--no-witness "why no file exists"` instead.
+  The reason goes to the checker and the final report. STOPPED uses the same rule.
+- From the third Andon of one class choose `--decision REPLACE_MECHANISM`
+  with `--mechanism`, `ESCALATE_OWNER` to open a question, or
+  `CONTINUE_WITH_APPROVAL` with `--quote`. Explain the choice in `--outcome`.
+  A fresh reader checks approval. Use `--repair-by` for a separate repair check.
+  Settle waits and pending effects before replacing a task.
+- Use `--place host/owner/repo` for repositories. Case does not matter.
+  Local names such as `here` stay exact. Mark a permanent change with
+  `--irreversible` on the grant or effect. Describe compensation in `--undo`.
+  The latest REVIEW of the current work must say PASS before publish, tag
+  or a marked effect. A reversible delete needs the usual permission.
+  For remote objects, `check-release.py object` needs a field check
+  or an explicit request to verify identity alone.
 
 ## Checks that hold a run open
 

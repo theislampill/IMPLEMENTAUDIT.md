@@ -5,7 +5,7 @@ python -I -B -X utf8 <skill>/scripts/check-release.py COMMAND ..
   push ROOT BRANCH [--plan FILE]          what a push of this branch starts by itself. With --plan: the plan holds exactly this line
   ready STATE.json FILE ..                these exact files are accepted work of the run, and a REVIEW of exactly this work passed
   published OWNER/REPO TAG --commit ID --asset FILE ..   the tag, the commit and every file are public, byte for byte
-  object URL [--is field=value ..]        an issue, pull request, release, label or milestone, read back: it is this one and has these values
+  object URL (--is field=value .. | --exists-only)        an issue, pull request, release, label or milestone, read back: it is this one and has these values
   anchored FILE COMMIT [--repo DIR] [--paths FILE]       the evidence is about this commit, or no listed path has changed since
   message FILE STATE.json                 every claim in a commit text has a verified claim of the run behind it
   same A B                                two built packages hold the same files
@@ -301,7 +301,10 @@ def home(a, repo): return (f'https://api.{a.host}/' if a.host == 'github.com' el
 
 
 def c_object(a, bad):
-    repo, kind, ident = parts(a.url, a.host); place, key, _ = KIND[kind]; v = api(a, f'repos/{repo}/{place}/{urllib.parse.quote(ident, safe="")}')
+    repo, kind, ident = parts(a.url, a.host)
+    if bool(a.values) == a.exists_only: raise Unknown('Use --is field=value or --exists-only for identity alone')
+    if any('=' not in v or not v.partition('=')[0].strip() for v in a.values): raise Unknown('Use --is field=value')
+    place, key, _ = KIND[kind]; v = api(a, f'repos/{repo}/{place}/{urllib.parse.quote(ident, safe="")}')
     if str(v.get(key)) != ident: bad(f'the host answered with {key} {v.get(key)}, not {ident}')
     if kind == 'labels': there = v.get('url', '').casefold() == f'{home(a, repo)}/labels/{urllib.parse.quote(ident, safe="")}'.casefold()
     else:
@@ -375,7 +378,7 @@ def main(argv=None):
         return q
     host = dict(host=dict(default='github.com'), gh=dict(action='store_true'))
     add('push', 'root', 'branch', plan={}); add('ready', 'state', file=dict(nargs='+'), open_task=dict(action='append', default=[])); add('message', 'file', 'state'); add('same', 'a', 'b'); add('anchored', 'file', 'commit', repo=dict(default='.'), paths={})
-    add('published', 'repository', 'tag', commit=dict(required=True), asset=dict(action='append', required=True), **host); add('object', 'url', **{'is': dict(action='append', default=[], dest='values')}, **host)
+    add('published', 'repository', 'tag', commit=dict(required=True), asset=dict(action='append', required=True), **host); add('object', 'url', exists_only=dict(action='store_true'), **{'is': dict(action='append', default=[], dest='values')}, **host)
     a = p.parse_args(argv); bad = document.Faults()
     try: globals()['c_' + a.cmd](a, bad)
     except (Unknown, OSError, KeyError, TypeError, UnicodeError, subprocess.TimeoutExpired) as e: print(f'CANNOT BE TOLD: {type(e).__name__ + ": " if not isinstance(e, Unknown) else ""}{e}', file=sys.stderr); return 2

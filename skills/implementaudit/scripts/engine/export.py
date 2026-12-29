@@ -16,6 +16,12 @@ def render(s, run, project=None):
     data = dict(project=project)
     for t in TABLES:
         rows = [dict(r) for r in s.all(f'select * from {t} where {"id" if t == "runs" else "run"}=? order by rowid', run)]
+        if t == 'jobs':
+            for row in rows: row.update(records.job_details(s, run, row['id']))
+        if t == 'tasks':
+            reads = {d['id']: d.get('context', {}).get('reads', []) for d in s.details('task_added', run=run)}
+            if any(reads.values()):
+                for row in rows: row['reads'] = reads[row['id']]
         data[t] = rows
         if not rows: continue
         cols = [c for c in rows[0] if c != 'run']; cell = lambda v: str(v).replace('\\', '\\\\').replace('|', '\\|').replace('\n', ' ')

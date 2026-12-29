@@ -63,10 +63,10 @@ def c62_changing(b):
 
 def c63_taken(b):
     """D3: after a takeover the older session writes nothing, its Stop is free, it can take back; two takeovers at once leave one owner"""
-    p = P(b, 'c63'); p.open(); p.task('T1'); q = P(b, 'c63', 'S2'); q.open(); was = files(p)
+    p = P(b, 'c63'); p.open(); p.task('T1'); q = P(b, 'c63', 'S2'); q.takeover(); was = files(p)
     for a in (('task', 'T2', *T, '--reads-only'), ('start', 'T1', '--worker', 'governor'), ('grant', 'G', '--action', 'push', '--target', 'main', '--place', 'x/y', '--until', '2099-01-01', '--quote', 'Please do the work'), ('close',)): same_after(p, was, *a, word='took this run over')
-    p.free('taken over by session S2'); assert p.ok('status')['taken_over_by'] == 'S2'; assert 'taken over' in p.hook('SessionStart', source='resume')['hookSpecificOutput']['additionalContext']; q.blocked('audit-state'); p.open(); q.no('took this run over', 'task', 'T2', *T, '--reads-only'); p.blocked('audit-state')
-    s = [P(b, 'c63', f'X{n}') for n in range(3)]; t = [threading.Thread(target=x.raw, args=('open', 'R1', '--title', 'the trial', '--log', str(x.log))) for x in s]; [x.start() for x in t]; [x.join() for x in t]; assert sum('taken_over_by' not in x.ok('status') for x in s) == 1
+    p.free('taken over by session S2'); assert p.ok('status')['taken_over_by'] == 'S2'; assert 'taken over' in p.hook('SessionStart', source='resume')['hookSpecificOutput']['additionalContext']; q.blocked('audit-state'); p.takeover(); q.no('took this run over', 'task', 'T2', *T, '--reads-only'); p.blocked('audit-state')
+    s = [P(b, 'c63', f'X{n}') for n in range(3)]; t = [threading.Thread(target=x.raw, args=('open', 'R1', '--title', 'the trial', '--log', str(x.log), '--force-takeover', 'previous session ended')) for x in s]; [x.start() for x in t]; [x.join() for x in t]; assert sum('taken_over_by' not in x.ok('status') for x in s) == 1
 
 
 def c64_handover(b):
@@ -76,8 +76,8 @@ def c64_handover(b):
     p.open(); p.task('T1'); p.task('T2'); p.finish('T1', 'a1'); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T2', '--detail', 'which colour'); p.file('a.txt', 'changed'); i = (p.cwd / '.git/index').read_bytes(); p.env['GIT_DIR'] = str(b / 'nowhere'); h = p.ok('handoff', '--reason', 'context is full'); assert (p.cwd / '.git/index').read_bytes() == i and not bad.exists()
     q = P(b, 'c64', 'S2'); assert 'differences' not in q.ok('open', 'R1', '--title', 'the trial', '--log', str(q.log), '--state', h['state']); assert not bad.exists()
     for k in ('core.fsmonitor', 'filter.evil.clean', 'filter.evil.process'): git(p, 'config', '--unset', k)
-    git(p, 'checkout', '-qb', 'other'); git(p, 'add', 'a.txt'); git(p, 'commit', '-qm', 'two'); p.file('T1.txt', 'other'); d = P(b, 'c64', 'S3').open()['differences']; assert [x.split(':')[0] for x in d] == ['branch', 'commit', 'uncommitted files', 'T1'], d; s = P(b, 'c64', 'S3').ok('status'); assert any('FINDING takeover-' in x for x in s['open']), s
-    n = P(b, 'c64n'); n.open(); n.task('T1'); n.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); n.ok('handoff', '--reason', 'context is full'); assert 'unverified' in P(b, 'c64n', 'S2').open()['differences'][0]
+    git(p, 'checkout', '-qb', 'other'); git(p, 'add', 'a.txt'); git(p, 'commit', '-qm', 'two'); p.file('T1.txt', 'other'); d = P(b, 'c64', 'S3').takeover()['differences']; assert [x.split(':')[0] for x in d] == ['branch', 'commit', 'uncommitted files', 'T1'], d; s = P(b, 'c64', 'S3').ok('status'); assert any('FINDING takeover-' in x for x in s['open']), s
+    n = P(b, 'c64n'); n.open(); n.task('T1'); n.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); n.ok('handoff', '--reason', 'context is full'); assert 'unverified' in P(b, 'c64n', 'S2').takeover()['differences'][0]
 
 
 def c65_exit(b):
@@ -85,15 +85,15 @@ def c65_exit(b):
     p = P(b, 'c65'); p.open(); p.task('T1')
     for n, x in enumerate(('1', '-9', 'timeout', '137')):
         if n in (2,): p.agent('ax', 'Do task T1'); p.no('two attempts failed', 'start', 'T1', '--worker', 'ax'); p.ok('helper', 'ax', '--purpose', 'SIDE', '--reason', 'started too soon'); p.ok('andon', 'N1', '--task', 'T1', '--class', 'failed-criterion', '--detail', 'the check fails'); p.ok('andon-close', 'N1', '--disposition', 'DIAGNOSED_ONLY', '--outcome', 'the check was repaired')
-        begin(p, 'T1', f'a{n}'); p.ok(*ret('T1', p.file('T1.txt', 'all good, 0 failed'), '--exit', x)); p.no('That is no pass', 'accept', 'T1', '--by', 'governor', '--reason', 'looks good'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'check failed')
+        begin(p, 'T1', f'a{n}'); p.ok(*ret('T1', p.file('T1.txt', 'all good, 0 failed'), '--exit', x, '--same-file', 'same output with a different exit')); p.no('That is no pass', 'accept', 'T1', '--by', 'governor', '--reason', 'looks good'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'check failed')
     p.ok('andon', 'N2', '--task', 'T1', '--class', 'hung-command', '--detail', 'fails again'); p.ok('andon-close', 'N2', '--disposition', 'DIAGNOSED_ONLY', '--outcome', 'repaired once more'); begin(p, 'T1', 'b1'); p.no('exit', *ret('T1', 'T1.txt', '--exit', 'fine'), code=2); p.no('does not stand', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.no('does not exist', *ret('T1', 'T1.txt', '--exit', '0', '--expect', 'other.txt=12')); p.file('T1.txt', 'x\n12 passed\n'); p.ok(*ret('T1', 'T1.txt', '--exit', '0', '--expect', 'T1.txt=12 passed')); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work')
 
 
 def c66_grants(b):
     """D6: revoked grant, the other one stays; only the owner lifts what is forbidden; an unknown effect blocks the same target under any id"""
-    p = P(b, 'c66'); p.owner(' '.join(f'Yes, you may do {i} for me.' for i in ('G1', 'G2', 'G3'))); p.open(); g = lambda i, *a: p.ok('grant', i, '--action', 'push', '--target', i, '--place', 'o/r', '--until', '2099-01-01', '--quote', f'you may do {i} for me', *a); may = lambda t: ('may', 'push', '--target', t, '--place', 'o/r')
+    p = P(b, 'c66'); p.owner(' '.join(f'Yes, you may do {i} for me.' for i in ('G1', 'G2', 'G3'))); p.open(); g = lambda i, *a: p.ok('grant', i, '--action', 'push', '--target', i, '--place', 'github.com/o/r', '--until', '2099-01-01', '--quote', f'you may do {i} for me', *a); may = lambda t: ('may', 'push', '--target', t, '--place', 'github.com/o/r')
     g('G1'); g('G2'); p.ok('revoke', 'G1', '--reason', 'not needed any more'); p.no('no permission', *may('G1')); p.ok(*may('G2')); p.no('no grant G1 in force', 'revoke', 'G1', '--reason', 'once more'); p.no('no permission', 'effect', 'E0', '--grant', 'G1', '--undo', 'put the old commit back', '--before', 'main is abc'); g('G3', '--forbid'); p.no('only the owner', 'revoke', 'G3', '--reason', 'it is in the way'); p.owner('G3 is allowed again from now on'); p.ok('revoke', 'G3', '--reason', 'owner said so', '--quote', 'G3 is allowed again')
-    p.ok('effect', 'E1', '--grant', 'G2', '--undo', 'put the old commit back', '--before', 'main is abc'); p.no('E1 is still INTENT', 'effect', 'E2', '--grant', 'G2', '--undo', 'put the old commit back', '--before', 'main is abc'); p.no('unique', 'grant', 'G2', '--action', 'push', '--target', 'x1', '--place', 'o/r', '--until', '2099-01-01', '--quote', 'G3 is allowed again')
+    p.ok('effect', 'E1', '--grant', 'G2', '--undo', 'put the old commit back', '--before', 'main is abc'); p.no('E1 is still INTENT', 'effect', 'E2', '--grant', 'G2', '--undo', 'put the old commit back', '--before', 'main is abc'); p.no('unique', 'grant', 'G2', '--action', 'push', '--target', 'x1', '--place', 'github.com/o/r', '--until', '2099-01-01', '--quote', 'G3 is allowed again')
 
 
 def c67_shared(b):
@@ -101,7 +101,7 @@ def c67_shared(b):
     p = P(b, 'c67'); p.open(); p.task('T1', '--writes', '@port-80'); p.task('T2', '--writes', '@Port-80'); p.task('T3', '--writes', '@db', 'src'); p.work('T1', 'a1'); v = p.ok('status'); assert any('T2: waits for T1' in x for x in v['blocked']) and any('T3: start' in x for x in v['ready']), v
     p.ok('andon', 'N1', '--task', 'T1', '--class', 'misplacement', '--detail', 'odd result'); p.ok('accept', 'T1', '--by', 'governor', '--reason', 'fine work'); p.no('Andon N1 of T1 is still open', 'join', 'T1'); p.ok('andon-close', 'N1', '--outcome', 'the port was right'); p.ok('join', 'T1'); p.ok('start', 'T3', '--worker', 'governor')
     for n in (2, 3): p.ok('andon', f'N{n}', '--task', 'T2', '--class', 'misplacement', '--detail', 'odd result')
-    p.no('happened 3 times', 'andon-close', 'N2', '--outcome', 'patched it'); p.ok('andon-close', 'N2', '--outcome', 'patched it', '--mechanism', 'one port table for all')
+    p.no('happened 3 times', 'andon-close', 'N2', '--outcome', 'patched it'); p.ok('andon-close', 'N2', '--outcome', 'patched it', '--decision', 'REPLACE_MECHANISM', '--mechanism', 'one port table for all')
 
 
 def c68_input(b):
@@ -160,7 +160,10 @@ def c75_places(b):
     """one project under other spellings, from inside, without git; a moved project keeps its proof"""
     p = P(b, 'c75'); p.open(); p.task('T1'); p.finish('T1', 'a1'); (p.cwd / 'sub/deep').mkdir(parents=True); at = lambda c: subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(HERE / 'run.py'), '--cwd', str(c), '--session', 'S1', 'verify'], capture_output=True, text=True, env=p.env, cwd=b)
     first = at(p.cwd).stdout; ways = [p.cwd / 'sub/deep', p.cwd / 'sub/..', os.path.relpath(p.cwd, b), *([str(p.cwd).upper(), str(p.cwd).replace('\\', '/')] if os.name == 'nt' else [])]; assert '"events"' in first and all(at(w).stdout == first for w in ways), [at(w) for w in ways]
-    new = p.base / 'moved'; p.cwd.rename(new); p.cwd = new; import shutil; shutil.rmtree(p.base / 'data/linked'); p.shut()
+    new = p.base / 'moved'; p.cwd.rename(new); p.cwd = new; import shutil; shutil.rmtree(p.base / 'data/linked')
+    p.no('here', 'verify')
+    p.ok('here', '--reason', 'the project moved')
+    p.ok('verify'); p.shut()
 
 
 if __name__ == '__main__': flow.main({k: v for k, v in globals().items() if k[:1] == 'c' and k[1:3].isdigit()})

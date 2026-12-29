@@ -131,7 +131,7 @@ def c54_audit(b):
     p = make(b, 7); p.open(); p.task('T1'); p.task('T2', '--needs', 'T1'); p.finish('T1', 'a1'); p.finish('T2', 'a2'); old = time.time() - 60; say(p, 'CHILD_TASK=T2 STATUS=OPEN', old); say(p, 'CHILD_TASK=T2 STATUS=RETURNED ACCEPTED=YES JOINED=YES', old); assert '≠' not in look(p)[1]
     p.ok('reopen', 'T1', '--reason', 'found a fault'); assert '≠ T2: block says JOINED, store says OUTDATED' in look(p)[1]; p.compact(); p.hook('SessionStart', source='compact'); m = 'audit-state after the compaction'; assert m in look(p)[1]
     say(p, 'CHILD_TASK=post_compaction_capture CHILD_TASK_KIND=GOVERNED_CHILD_SKILL CHILD_SKILL_SELECTED=audit-state STATUS=OPEN'); p.agent('s1', 'audit-state for R1', done=True, says='T1 is open again, T2 is outdated and waits for T1'); p.looked('s1'); p.ok('resume', '--helper', 's1'); assert m not in look(p)[1]; assert 'taken over' not in look(p)[1]
-    P(p.base.parent, 'x', SID + '9').open(); th = look(p)[0]; assert 'taken over by session 11111111' in '\n'.join(o.ANSI.sub('', x) for x in o.screen(th, 160, 40, time.time())[0])
+    P(p.base.parent, 'x', SID + '9').takeover(); th = look(p)[0]; assert 'taken over by session 11111111' in '\n'.join(o.ANSI.sub('', x) for x in o.screen(th, 160, 40, time.time())[0])
 
 
 def c56_replaced(b):

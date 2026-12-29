@@ -29,6 +29,8 @@ def given(raw):
 def linked(i):
     """The run of this session, or None for an ordinary chat."""
     n = store.note('linked', i['session_id']); cwd = n['root'] if n else i.get('cwd') or os.getcwd()
+    local = i.get('cwd') or os.getcwd()
+    if store.there(store.root_of(local) / '.IMPLEMENTAUDIT' / 'run.db'): cwd = local
     try: s = store.Store(cwd)
     except FileNotFoundError:
         if n: raise Broken('the database is gone and there is no copy') from None
@@ -36,6 +38,10 @@ def linked(i):
     except Broken:
         if n: raise
         return None
+    try: s.check_root()
+    except Refused as e:
+        s.close()
+        raise Broken(str(e)) from e
     try: r = run.Run(s, i['session_id'])
     except Refused:
         try:
@@ -43,22 +49,28 @@ def linked(i):
         finally: s.close()
         return None
     except BaseException: s.close(); raise
+    r.hook_generation = i.get('generation')
     if i.get('transcript_path'): r.bound = dict(r.bound, log=i['transcript_path'])
-    if not n: store.note('linked', i['session_id'], dict(root=str(s.root)))
+    if not n and not r.taken() and not r.stale_binding(r.hook_generation):
+        store.note('linked', i['session_id'], dict(root=str(s.root)))
     return r
 
 
 def start(i):
-    log = i.get('transcript_path') or (store.note('sessions', i['session_id']) or {}).get('log', ''); store.note('sessions', i['session_id'], dict(log=log))  # also without a log: it shows that the hooks started
+    log = i.get('transcript_path') or (store.note('sessions', i['session_id']) or {}).get('log', '')
     try: r = linked(i)
     except Broken as e: return say(f'IMPLEMENTAUDIT CANNOT CHECK its run: {e}')
-    if not r: return old_runs(i)
+    if not r:
+        store.note('sessions', i['session_id'], dict(log=log))
+        return old_runs(i)
     s = r.s
     try:
         if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN': return None
         if r.taken(): return say(f'Run {r.id} was taken over by session {r.taken()}. Change nothing in it from here.')
         with s.write():
             if s.one('select status from runs where id=?', r.id)['status'] != 'OPEN' or r.taken(): return None  # it ended, or went to another session, while this start waited for the database
+            if r.stale_binding(r.hook_generation): return say('Old or missing generation. Check run.py status before working.')
+            store.note('sessions', i['session_id'], dict(log=log))
             r.owe('SessionStart')
             if i.get('source') == 'compact' and not r.view()['owed']:  # the app says so and its log does not yet, or never
                 s.event('compaction_owed', run=r.id, session=i['session_id'], mark=f"hook-compact-{s.one('select count(*) n from events')['n']}-{r.log['lines']}", found_by='SessionStart', status='OWED', helper='', summary='', bytes_read=0, bytes_returned=0)
@@ -94,13 +106,15 @@ def stop(i):
         r = linked(i)
         if not r: return None
         try:
-            out = decide(r, i.get('last_assistant_message')); seen = blocks.unseen(sid, r.log)
+            out = decide(r, i.get('last_assistant_message'))
+            if r.taken() or r.stale_binding(r.hook_generation): return out
+            seen = blocks.unseen(sid, r.log)
             if r.bound['host'] == 'codex' and out: out = hostlog.codex_words(out)
             if seen: out = dict(out or {}, systemMessage='\n\n'.join(filter(None, ((out or {}).get('systemMessage'), seen))))
         finally: r.s.close()
         store.note('refused', sid, False); return out
     except Exception as e:  # nothing here may turn into a silent pass
-        log = hostlog.read(i.get('transcript_path'))
+        log = hostlog.read(i.get('transcript_path'), sid)
         seen = (store.note('pause-seen', sid) or {}).get('line', 0)
         if any(n > seen for n in log['pauses']) or hostlog.is_pause(log['human']): store.note('pause-seen', sid, dict(line=log['lines'])); return dict(systemMessage=f'Paused by the owner. IMPLEMENTAUDIT could not check its run: {e}')
         if store.note('refused', sid) or not store.note('refused', sid, dict(why=str(e))): return dict(systemMessage=f'IMPLEMENTAUDIT: UNPROTECTED, NOTHING CLOSED. The run could not be checked: {e}')
@@ -124,6 +138,12 @@ def decide(r, said=None):
     if r.taken(): return dict(systemMessage=f'Run {r.id} was taken over by session {r.taken()}. This session no longer works on it.')
     if st == 'PAUSED': false = claimed(r, said); return dict(systemMessage=f'Run {r.id} is paused, not finished.' + (f' The last message says {false}, that is not true.' if false else ''))
     with s.write():
+        if r.taken() or s.one('select status from runs where id=?', r.id)['status'] != 'OPEN': return None
+        if r.stale_binding(r.hook_generation):
+            note = f'Old or missing generation. Check run.py status. Use --generation {r.generation} on commands or hand off to a fresh session.'
+            if r.hook_generation is None and r.view()['owed'] and not r.pause():
+                return dict(decision='block', reason=note + ' Join the audit-state with resume first.')
+            return dict(systemMessage=note)
         drift = export.drift(s, r.id); r.owe('Stop'); pause = r.pause()
         if pause: r.set_pause()
         export.write(s, r.id, r)

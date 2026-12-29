@@ -55,7 +55,7 @@ def c33_a3(b):
 def c34_a5_a9(b):
     """A5, A9: rounds have a limit, a review holds for one version, a FAIL stands, budget of attempts, model, other runs"""
     p = P(b, 'c34'); p.open(); p.task('T1', '--budget', '2'); p.task('T2'); p.finish('T2', 'x1')
-    for n in (1, 2): p.work('T1', f'a{n}'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'wrong again')
+    for n in (1, 2): p.work('T1', f'a{n}', same_file='reran the check on the same file'); p.ok('reject', 'T1', '--by', 'governor', '--reason', 'wrong again')
     p.blocked('all 2 attempts are used'); p.agent('a3', 'Do task T1'); p.no('attempts are used', 'start', 'T1', '--worker', 'a3'); p.end('a3'); p.ok('helper', 'a3', '--purpose', 'SIDE', '--reason', 'too many')
     p.ok('andon', 'N1', '--task', 'T1', '--class', 'impossible-criterion', '--detail', 'task is wrong'); p.task('T3'); p.agent('k1', 'check T1: does T3 cover it?', done=True); p.ok('replace', 'T1', '--into', 'T3', '--reason', 'clearer', '--by', 'k1'); p.ok('andon-close', 'N1', '--disposition', 'REPLACED', '--outcome', 'replaced by T3'); p.finish('T3', 'a4')
     p.no('last independent review', 'close'); order = p.review('r1', 'FAIL: title missing'); p.no('fresh helper', 'round', 'AUDIT', '--by', 'governor'); assert p.ok('round', 'AUDIT', '--by', 'r1', '--max', '2')['verdict'] == 'FAIL'
@@ -73,7 +73,7 @@ def c35_a6(b):
     """A6: background jobs, next look, rehearsal; waits with a time"""
     p = P(b, 'c35'); p.open(); p.task('T1'); p.task('T0'); j = lambda i, *a, stop='kill pid 77', until=FAR, look='30': ('job', i, '--task', 'T1', '--intent', 'long test', '--stop', stop, '--look', look, '--until', until, *a)
     p.no('programs of others', *j('J1', stop='taskkill /IM python.exe')); p.no('programs of others', *j('J1', stop='pkill python')); p.no('in the past', *j('J1', until='2020-01-01T00:00:00Z')); p.no('not a time', *j('J1', until='tomorrow')); p.no('small rehearsal', *j('J1', '--scarce', '--rehearsal', 'T0')); p.finish('T0', 'a0')
-    p.ok(*j('J1', '--scarce', '--rehearsal', 'T0')); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); p.free('job J1'); end = soon(8); p.ok(*j('J2', until=end)); p.no('when to look again', 'wait', 'W2', '--kind', 'OUTSIDE', '--task', 'T0', '--detail', 'quota'); past(end); p.blocked('job J2: its time is over'); p.ok('job-look', 'J2', '--until', FAR); p.free('job J2'); p.no('job J1', 'close'); p.ok('job-end', 'J1', '--status', 'ENDED', '--outcome', 'green'); p.ok('job-end', 'J2', '--status', 'STOPPED', '--outcome', 'not needed any more'); p.no('no running job', 'job-end', 'J2', '--status', 'ENDED', '--outcome', 'twice')
+    p.ok(*j('J1', '--scarce', '--rehearsal', 'T0')); p.ok('wait', 'W1', '--kind', 'QUESTION', '--task', 'T1', '--detail', 'which colour'); p.free('job J1'); end = soon(8); p.ok(*j('J2', until=end)); p.no('when to look again', 'wait', 'W2', '--kind', 'OUTSIDE', '--task', 'T0', '--detail', 'quota'); past(end); p.blocked('job J2: its time is over'); p.ok('job-look', 'J2', '--until', FAR); p.free('job J2'); p.no('job J1', 'close'); p.ok('job-end', 'J1', '--status', 'ENDED', '--outcome', 'green', '--no-witness', 'no file kept'); p.ok('job-end', 'J2', '--status', 'STOPPED', '--outcome', 'not needed any more', '--no-witness', 'no file kept'); p.no('no running job', 'job-end', 'J2', '--status', 'ENDED', '--outcome', 'twice')
     p.ok('wait-close', 'W1'); p.ok('wait', 'W3', '--kind', 'OUTSIDE', '--task', 'T1', '--detail', 'quota', '--probe', (end := soon(8))); p.free('quota'); past(end); p.blocked('look again at W3'); p.ok('wait-probe', 'W3', '--probe', FAR); p.free('quota')
 
 
@@ -144,7 +144,7 @@ def c46_schema(b):
 
 def c40_order(b):
     """A10: finish first; a new goal gives a warning, never a refusal"""
-    p = P(b, 'c40'); p.open(); p.task('A1'); p.task('A2'); p.task('B1', '--goal', 'second goal'); p.task('B0', '--goal', 'third goal'); p.work('A1', 'a1'); v = p.ok('status')['ready']; assert [x[:2] for x in v] == ['A1', 'A2', 'B1', 'B0'], v; p.agent('b1', 'Do task B1'); assert 'A1' in p.ok('start', 'B1', '--worker', 'b1')['warning']; p.ok('accept', 'A1', '--by', 'governor', '--reason', 'fine work'); assert p.ok('status')['ready'][0].startswith('A1: join'); p.ok('join', 'A1'); p.agent('a2', 'Do task A2'); assert 'warning' not in p.ok('start', 'A2', '--worker', 'a2')
+    p = P(b, 'c40'); p.open(); p.task('A1'); p.task('A2'); p.task('B1', '--goal', 'second goal'); p.task('B0', '--goal', 'third goal'); p.work('A1', 'a1'); v = p.ok('status')['ready']; assert [x[:2] for x in v] == ['A1', 'A2', 'B0', 'B1'], v; p.agent('b1', 'Do task B1'); assert 'A1' in p.ok('start', 'B1', '--worker', 'b1')['warning']; p.ok('accept', 'A1', '--by', 'governor', '--reason', 'fine work'); assert p.ok('status')['ready'][0].startswith('A1: join'); p.ok('join', 'A1'); p.agent('a2', 'Do task A2'); assert 'warning' not in p.ok('start', 'A2', '--worker', 'a2')
 
 
 def c41_outdated(b):
