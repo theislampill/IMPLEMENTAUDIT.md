@@ -191,6 +191,12 @@ def c40_cited(b):
     (b / 'reports').mkdir(exist_ok=True); far = b / 'reports/report.md'; far.write_text(page('coverage: full; capture: ok.txt'), encoding='utf-8'); assert not m.main(['report', str(far), '--repo-root', str(b)]); far.write_text(page('coverage: full; capture: cut.txt'), encoding='utf-8'); assert m.main(['report', str(far), '--repo-root', str(b)]) == 1
 
 
+def c42_inline_warning(b):
+    """a line that claims full coverage and itself says that the output was cut off"""
+    row = '# Final report\n\n## Verdict\n\nProven.\n\n## Evidence\n\n| claim: census | coverage: full | evidence: '; at = b / 'report.md'
+    yes(row + 'all output retained |\n', 'report', at); no('was cut off', row + 'Warning: truncated output (original token count: 10024) |\n', 'report', at)
+
+
 def c41_outside(b):
     """a cited log outside the project proves nothing; the names of environment keys carry no values and the hash of a rehearsed command is one"""
     (b / 'in').mkdir(parents=True, exist_ok=True); (b / 'secret.log').write_text('all 7 pass'); at = b / 'in/report.md'; at.write_text('# Final report\n\n## Verdict\n\nProven.\n\n| claim: x; coverage: full; capture: ../secret.log |\n', encoding='utf-8')

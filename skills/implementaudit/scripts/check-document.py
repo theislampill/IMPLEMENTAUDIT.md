@@ -364,6 +364,7 @@ def cited(d, bad):
     """A saved log that a row cites as complete is opened: it has to be there and not cut off."""
     for row in d.lines:
         if not re.search(r'\bcoverage:\s*full\b', row, re.I): continue
+        if re.search(r'warning:\s*truncated output', row, re.I): bad('`coverage: full`, but the same line says that the output was cut off')
         for name, f in re.findall(r'\b(capture|evidence):\s*(`[^`]+`|[^;|]+)', row, re.I):
             f = f.strip().strip('`'); there = cut = False
             for p in (pathlib.Path(d.path or '.').parent / f, getattr(d, 'root', pathlib.Path('.')) / f):  # beside the report, or from the top of the project
