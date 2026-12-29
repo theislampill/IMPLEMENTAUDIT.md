@@ -17,11 +17,11 @@ STANDING_CONSTRAINT_ROLE=DO_NOT_PROMOTE_WITHOUT_LIVE_STATE
 4. When the helper has returned, read its answer, compare it with `status` and record it: `resume --helper <agent id>`. Correct with `item`, `reopen` or `reject` what does not fit.
 5. Your first substantive message says what the run is, what is running, ready and blocked, and every difference you found.
 
-Every boundary needs its own audit-state. One for the first does not cover a later one, not even with the same state and the same words. A start, a failed return, an equal text or a later right answer is no audit-state. Stop, `handoff` and `close` wait until it is joined. If it cannot be done, say so visibly; do not call the run finished.
+Every boundary needs its own audit-state. One that began before a later boundary does not cover it, not even with the same state and the same words. One that began after the last boundary covers those before it too. A start, a failed return, an equal text or a later right answer is no audit-state. Stop, `handoff` and `close` wait until it is joined. If it cannot be done, say so visibly; do not call the run finished.
 
 `audit-state` is cognition. It grants no permission, closes nothing and makes no state current. The record does that.
 
-A new session takes the run over with `open <run>` under its own session id. The engine compares the files with the record and opens a finding for each difference. A shared folder or a quoted text does not make a session the owner of a run, and an unrelated chat stays free.
+A new session takes the run over with `open <run>` under its own session id. It owes an audit-state too, also when all tasks are done. The engine compares the files with the record and opens a finding for each difference. A shared folder or a quoted text does not make a session the owner of a run, and an unrelated chat stays free.
 
 ## What was already done
 Refuse to repeat a satisfied one-shot: `Target already satisfied at <evidence>; no duplicate action taken. Current open state is <state>.` An identical new message of the owner is fresh authority, but does not undo what is there: a repetition needs a reopened task, a changed target or evidence that the first no longer holds.

@@ -955,6 +955,11 @@ class Store:
                 db = sqlite3.connect((top / 'run.db').resolve().as_uri() + '?mode=ro', uri=True, timeout=0.1)
             except sqlite3.Error:
                 s.shut = 'the database cannot be read'
+        if db:
+            try:
+                names = sorted({*names, *(str(x[0]) for x in db.execute('select id from runs'))})
+            except sqlite3.Error:
+                pass
         s.runs = []
         for n in names:
             if n == mine:
@@ -1920,9 +1925,11 @@ def main():
         if not m:
             return (None, 'That is not a thread link: ' + clean(link)[:40])
         i = m[0].lower()
+        if link[:m.start()].endswith('local_'):
+            return (None, f'{i[:8]}: that is a Claude app ID, please paste the session ID.')
         p = find(i)
         if not p:
-            return (None, f'{i[:8]}: that thread is archived. Open it from the archive in Codex first.' if archived(i) else f'{i[:8]}: no log found on this computer.' + (' That is a Claude app ID, please paste the session ID.' if 'local_' in link else ''))
+            return (None, f'{i[:8]}: that thread is archived. Open it from the archive in Codex first.' if archived(i) else f'{i[:8]}: no log found on this computer.')
         th = recent.th.get(i) or Thread(p)
         th.busy = True
         try:

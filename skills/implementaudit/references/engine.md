@@ -25,11 +25,11 @@ Call: `python -I -B -X utf8 <skill>/scripts/engine/run.py COMMAND`, one call at 
 | After a compaction, a takeover or a new session | a helper whose order contains `audit-state for R1`, then `resume --helper <agent id>`. Running work goes on meanwhile |
 | Any other helper | `helper <id> --purpose SIDE --reason ..`. Unrecorded helpers block the end |
 | Instructions, decisions, findings, what remains | `item`, `item-close`. Putting off needs `--owner` and `--tracker`, declining needs the owner's words |
-| A claim such as "all files were read" | `claim`, `claim-close --seen <n> --total <n>` |
+| A claim such as "all files were read" | `claim`, `claim-close --status VERIFIED --task <id> --seen <n> --total <n>` |
 | Review of the plan or of a part | `round PLAN` or `round REVIEW`. After a PLAN that failed nothing new starts until the plan changed and passed |
 | A checker or reviewer says NONVERDICT | neither yes nor no. Nothing is accepted and nothing is held against the work. Give a fresh helper what was missing. After two rounds in a row like that the cause comes first: an Andon |
 | A reviewer said FAIL and was plainly wrong | not a second opinion. `round` says what to do: an Andon, a fresh helper that judges the objection (`UNFOUNDED` or `FOUNDED`), then a new review. Once for each version |
-| A long job outside | `job J1 --intent .. --stop .. --look <minutes> --until ..`, `job-look`, `job-end` |
+| A long job outside | `job J1 --task T1 --intent .. --stop .. --look <minutes> --until ..`, `job-look`, `job-end` |
 | Permission of the owner | `grant G1 --action push --target .. --place .. --until .. --quote "<exact words>"`, with `--limit` for conditions. It answers with the order for a fresh helper that reads the whole message; then the same command with `--by <agent id>`. A ban (`--forbid`) needs no helper. `may` asks, `revoke` ends it |
 | An outside effect | `effect E1 --grant G1 --before .. --undo ..` first, then do it, then `effect-end E1 --status DONE --after .. --witness <file>`. If you do not know whether it happened: `UNKNOWN`, look, never repeat blindly |
 | Take an outside effect back | An undo plan is no undo. `effect E2 --grant G2 --undoes E1 --before .. --undo ..` (the undo needs its own permission), undo it, then `effect-end E2 --status DONE --after .. --witness <file>`: it answers with the order for a fresh helper that looks whether the old state is back; repeat it with `--by <agent id>`. Only then E1 is `REVERTED`. A failed undo stays open as a finding |

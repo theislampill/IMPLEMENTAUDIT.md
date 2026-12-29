@@ -302,6 +302,7 @@ class Run:
             elif self.tired(t['id']): item = ('ready', f"{t['id']}: two attempts failed. Open an Andon for it and have the cause found before the next one")
             elif self.abroad(t['id']): item = ('waiting', f"{t['id']}: {self.abroad(t['id'])}")
             elif self.held(t['id'], busy, room): item = ('blocked', f"{t['id']}: {self.held(t['id'], busy, room)}")
+            elif self.plan_no(): item = ('blocked', f"{t['id']}: PLAN round {self.plan_no()} said FAIL, the plan has to change and pass first")
             else: item = ('ready', f"{t['id']}: {'try again after ' + st if st in ('REJECTED', 'LOST') else 'start'}: {t['title']}")
             order = 0 if st == 'ACCEPTED' else 1 if st == 'RETURNED' else 2 if st == 'RUNNING' else 3 if t['goal'] in begun else 4
             late.append((order, t, *item))
@@ -480,7 +481,7 @@ def do(a):
                 for m in log['compactions']:
                     if not s.one('select 1 from compactions where session=? and mark=?', a.session, m):  # before this run: nothing owed
                         s.event('compaction_owed', run=a.run, session=a.session, mark=m, found_by='SessionStart', status='JOINED', helper='', summary='before this run was opened', bytes_read=0, bytes_returned=0)
-                if old and s.one("select 1 from tasks where run=? and status in('OPEN','OUTDATED')", a.run): s.event('compaction_owed', run=a.run, session=a.session, mark=f"handover-{a.session}-{log['lines']}", found_by='open', status='OWED', helper='', summary='', bytes_read=0, bytes_returned=0)
+                if old and s.one('select 1 from tasks where run=?', a.run): s.event('compaction_owed', run=a.run, session=a.session, mark=f"handover-{a.session}-{log['lines']}", found_by='open', status='OWED', helper='', summary='', bytes_read=0, bytes_returned=0)
             store.note('linked', a.session, dict(root=str(s.root))); far = s.backup()
             if not store.note('sessions', a.session): far = '. '.join(filter(None, ('UNPROTECTED: the hooks of this plugin did not start in this session, so nothing holds you at the end of a turn and nobody reports a compaction. Tell the user. ' + ('Codex starts them only after the user has allowed them under /hooks, once and again after each update' if log['codex'] else 'A session that began before the plugin was installed has none: start a new one, or look under /hooks') + '. Until then ask status yourself before you stop', far)))
             with s.write(): export.write(s, a.run, Run(s, a.session))

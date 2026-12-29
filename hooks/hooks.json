@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"${CLAUDE_PLUGIN_ROOT}/skills/implementaudit/scripts/engine/hooks.py\"; [ -f \"$f\" ] || { echo '{\"systemMessage\":\"IMPLEMENTAUDIT: UNPROTECTED, NOTHING CHECKED. Its files are not where the app looks for them. Start a new session\"}'; exit 0; }; for p in python python3; do \"$p\" -c \"import sys, sqlite3; sys.exit(sys.version_info < (3, 11) or sqlite3.sqlite_version_info < (3, 37))\" >/dev/null 2>&1 && exec \"$p\" -I -B -X utf8 \"$f\"; done; echo '{\"systemMessage\":\"IMPLEMENTAUDIT: UNPROTECTED, NOTHING CHECKED. Its hooks need Python 3.11 with SQLite 3.37 or newer\"}'",
+            "command": "f=\"${CLAUDE_PLUGIN_ROOT}/skills/implementaudit/scripts/engine/hooks.py\"; [ -f \"$f\" ] || { [ ! -e .IMPLEMENTAUDIT/run.db ] || echo '{\"systemMessage\":\"IMPLEMENTAUDIT: UNPROTECTED, NOTHING CHECKED. Its files are not where the app looks for them. Start a new session\"}'; exit 0; }; for p in python python3; do \"$p\" -c \"import sys, sqlite3; sys.exit(sys.version_info < (3, 11) or sqlite3.sqlite_version_info < (3, 37))\" >/dev/null 2>&1 && exec \"$p\" -I -B -X utf8 \"$f\"; done; [ ! -e .IMPLEMENTAUDIT/run.db ] || echo '{\"systemMessage\":\"IMPLEMENTAUDIT: UNPROTECTED, NOTHING CHECKED. Its hooks need Python 3.11 with SQLite 3.37 or newer\"}'",
             "timeout": 60
           }
         ]

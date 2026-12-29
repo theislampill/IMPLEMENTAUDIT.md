@@ -141,8 +141,8 @@ def c115_no_lasts(b):
 def c116_hooks(b):
     """the hooks of the plugin start with the shell line as shipped: silent in an ordinary project, blocking where work is ready, a clear word where no Python or no plugin is found; never an exit code that blocks"""
     root = flow.HERE.parents[3]; h = json.loads((root / 'hooks/hooks.json').read_text(encoding='utf-8'))['hooks']; assert set(h) == {'SessionStart', 'Stop'}; line = {k: v[0]['hooks'][0]['command'] for k, v in h.items()}; sh = shutil.which('bash') if os.name != 'nt' else str(next(x for q in pathlib.Path(shutil.which('git')).resolve().parents for x in [q / 'bin/bash.exe'] if x.is_file()))
-    def fire(cwd, ev, **env): r = subprocess.run([sh, '-c', line[ev]], input=json.dumps(dict(session_id='S1', cwd=str(cwd), transcript_path=str(p.log), hook_event_name=ev)), capture_output=True, text=True, encoding='utf-8', env={**os.environ, 'CLAUDE_PLUGIN_ROOT': root.as_posix(), 'IA_DATA': str(p.base / 'data'), **env}); assert not r.returncode, r.stderr; return r.stdout
-    p = P(b, 'c116'); (b / 'plain').mkdir(); assert fire(b / 'plain', 'Stop') == '' and fire(b / 'plain', 'SessionStart') == ''; p.open(); p.task('T1'); assert json.loads(fire(p.cwd, 'Stop'))['decision'] == 'block'; assert all('NOTHING CHECKED' in fire(p.cwd, e, **x) for e in h for x in (dict(PATH='/nowhere'), dict(CLAUDE_PLUGIN_ROOT=''), dict(CLAUDE_PLUGIN_ROOT='/gone'))); assert 'Run R1 is open' in fire(p.cwd, 'SessionStart')
+    def fire(cwd, ev, **env): r = subprocess.run([sh, '-c', line[ev]], cwd=cwd, input=json.dumps(dict(session_id='S1', cwd=str(cwd), transcript_path=str(p.log), hook_event_name=ev)), capture_output=True, text=True, encoding='utf-8', env={**os.environ, 'CLAUDE_PLUGIN_ROOT': root.as_posix(), 'IA_DATA': str(p.base / 'data'), **env}); assert not r.returncode, r.stderr; return r.stdout
+    p = P(b, 'c116'); (b / 'plain').mkdir(); assert fire(b / 'plain', 'Stop') == '' and fire(b / 'plain', 'SessionStart') == ''; p.open(); p.task('T1'); assert json.loads(fire(p.cwd, 'Stop'))['decision'] == 'block'; assert all('NOTHING CHECKED' in fire(p.cwd, e, **x) for e in h for x in (dict(PATH='/nowhere'), dict(CLAUDE_PLUGIN_ROOT=''), dict(CLAUDE_PLUGIN_ROOT='/gone'))); assert 'Run R1 is open' in fire(p.cwd, 'SessionStart'); assert all(fire(b / 'plain', 'Stop', **x) == '' and 'NOTHING CHECKED' in fire(b / 'plain', 'SessionStart', **x) for x in (dict(PATH='/nowhere'), dict(CLAUDE_PLUGIN_ROOT='/gone')))  # an ordinary chat hears it once, not after every answer
 
 
 def c117_again(b):
@@ -434,6 +434,13 @@ def c149_copies(b):
     raw = bytearray(near.read_bytes()); near.write_bytes(raw); con = sqlite3.connect(near); con.execute('pragma writable_schema=on'); con.execute("delete from meta where key='owner_os'") if not con.execute("select 1 from sqlite_master where type='trigger' and tbl_name='meta'").fetchone() else None; con.commit(); left = con.execute("select 1 from meta where key='owner_os'").fetchone(); con.close()
     if left: near.write_bytes(raw[:len(raw) // 2])
     p.db.write_bytes(b''); assert 'left out' in p.ok('restore')['warning']; assert len(p.ok('status')['ready']) == 1
+
+
+def c151_said_right(b):
+    """status names no work that start refuses after a failed plan; a takeover owes an audit-state also when all tasks are done; of several board messages none counts as read when one does not exist"""
+    p = P(b, 'c151'); p.open(); p.task('T1'); p.review('p1', 'FAIL: no test', 'PLAN'); p.ok('round', 'PLAN', '--by', 'p1'); v = p.ok('status'); assert not any(x.startswith('T1') for x in v['ready']) and any('PLAN round' in x for x in v['blocked']), v
+    q = P(b, 'c151b'); q.open(); q.task('T1'); q.finish('T1', 'a1'); (b / 'c151c').mkdir(); r = P(b, 'c151c', sid='S2', cwd=q.cwd); r.env['IA_DATA'] = q.env['IA_DATA']; r.open(); assert any('audit-state' in x for x in r.ok('status')['owed']); r.no('audit-state', 'close')
+    x = talk(p, 'amy', 'post', '--kind', 'NOTE', '--subject', 'hello', '--body', 'the text'); assert not x.returncode, x; x = talk(p, 'bob', 'read', '1', '2'); assert x.returncode and 'no message #2' in x.stderr + x.stdout, x; assert 'hello' in talk(p, 'bob', 'inbox').stdout
 
 
 def c136_old_runs(b):

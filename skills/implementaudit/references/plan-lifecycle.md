@@ -189,8 +189,9 @@ action without separation does not satisfy the gate. The gate binds to
 executor-facing artifacts and materially risky phase plans, not to every
 trivial direct-governance edit, and it never requires a "review" keyword.
 In a run the review of the plan is `round PLAN --by <agent id>`. `status` gives
-the order for the fresh reviewer and the exact version. PASS goes on. GAP-REVISE
-and BLOCKED are its FAIL: nothing new starts until the plan changed and passed.
+the order for the fresh reviewer and the exact version. The first word of the
+answer is PASS, FAIL or NONVERDICT. For GAP-REVISE and BLOCKED it is FAIL, with
+that word after it: nothing new starts until the plan changed and passed.
 OWNER DECISION is a `wait --kind QUESTION`. NONVERDICT leaves the gate open.
 Who the reviewer was, which model really ran and whether it was fresh comes from
 the app's log, not from what the report says of itself; a review by another model

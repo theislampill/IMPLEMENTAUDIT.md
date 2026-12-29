@@ -1,5 +1,5 @@
 """The run store in Obeya. usage: python -X utf8 tests/obeya/test_store.py SCRATCH [name ...]"""
-import hashlib, json, os, pathlib, re, sqlite3, subprocess, sys, threading, time
+import hashlib, json, os, pathlib, re, shutil, sqlite3, subprocess, sys, threading, time
 HERE = pathlib.Path(__file__).resolve(); sys.path[:0] = [str(HERE.parents[1] / 'engine'), str(HERE.parents[2] / 'skills/implementaudit/scripts')]
 import flow, obeya as o
 from flow import P
@@ -42,6 +42,12 @@ def c57_printed(b):
     do('helper', 'j1', '--purpose', 'AUDIT_ANDON', '--andon', 'N1', '--reason', 'find the cause'); p.agent('k3', 'check T2 replaced by T3', done=True); do('replace', 'T2', '--into', 'T3', '--reason', 'better cut', '--by', 'k3'); do('andon-close', 'N1', '--outcome', 'cut anew')
     th, _ = look(p); got = {f'{k.name}/{k.attempt}': (k.verdict, k.bad, bool(k.closed), k.clash) for k in th.tasks}
     assert got['T1/2'][:2] == ('joined', ''), got; assert got['N1/1'][0] == 'joined', got; assert [v for k, v in got.items() if k.startswith('T2')][-1][2], got; assert not any(v[3] or v[0] in ('wrong', 'gap') for v in got.values()), got
+
+
+def c152_no_folder(b):
+    """an open run whose folder is gone is still named; the ID of the Claude app is told apart from a session ID"""
+    p = make(b, 'e'); p.open(); q = P(p.base.parent, 'x', SID + 'f'); q.ok('open', 'R2', '--title', 'the other', '--log', str(q.log)); t = look(p)[1]; assert 'R2 OPEN' in t, t; shutil.rmtree(p.cwd / '.IMPLEMENTAUDIT/runs/R2'); t = look(p)[1]; assert 'R2: its status.json is missing' in t, t
+    r = subprocess.run([sys.executable, '-X', 'utf8', str(pathlib.Path(o.__file__)), 'local_01a20000-0000-7000-8000-0000000000aa', '--once'], capture_output=True, text=True, encoding='utf-8'); assert 'Claude app ID' in r.stdout + r.stderr, r
 
 
 def c145_by_hook(b):

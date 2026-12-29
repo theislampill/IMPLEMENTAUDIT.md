@@ -177,11 +177,12 @@ def do(o):
         if o.cmd == 'post': return post(c, root, o)
         if o.cmd == 'inbox': return heads(rows(c, "name<>? and towards in('',?) and not exists(select 1 from seen where message=m.id and seen.name=?)", o.me, o.me, o.me), 'nothing unread', o.me)
         if o.cmd == 'read':
-            out = []
+            out, got = [], []
             for n in o.id:
                 r = rows(c, 'root=(select root from message where id=?)' if o.thread else 'id=?', n, most=-1)[0]
                 if not r: raise Refused(f'there is no message #{n}')
-                out += [full(m, o.me) for m in r]; c.executemany('insert or ignore into seen values(?,?)', [(m['id'], o.me) for m in r if m['name'] != o.me])
+                out += [full(m, o.me) for m in r]; got += [(m['id'], o.me) for m in r if m['name'] != o.me]
+            c.executemany('insert or ignore into seen values(?,?)', got)  # only when all of them can be shown
             return '\n'.join(out)
         if o.cmd == 'list':
             if o.names: return '\n'.join(f"{x['name']} ({x['app']}{' ' + x['session'][:8] if x['session'] else ''}): {x['n']} messages, last {x['l']}" for x in c.execute('select name,app,session,count(*) n,max(at) l from message group by name,app,session order by l desc limit 100')) or 'nobody yet'

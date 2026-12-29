@@ -311,7 +311,8 @@ the templates. They explain the work; what is done and open stands in the record
    decision, local git trace, and Capability Ledger if configured.
 8. Final audit: verify changed files, generated artifacts, package contents,
    claims, marker order, and unresolved gaps against the complete working tree.
-   A fresh reviewer looks at exactly this version (`round AUDIT`). `close` comes
+   A fresh reviewer looks at exactly this version (`round AUDIT`); for a single task
+   that a fresh helper has checked, that check is the look. `close` comes
    immediately before `AUDIT_COMPLETE`; its refusal is Andon and forbids closure.
 
 A failed check, also a hung, timed-out or substituted one, is an Andon (`andon`)
