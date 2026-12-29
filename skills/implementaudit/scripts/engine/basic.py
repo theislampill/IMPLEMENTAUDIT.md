@@ -133,8 +133,8 @@ def now(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%
 
 
 def is_model(asked, shown):
-    """Whole parts of the name: opus is claude-opus-5-6, small-1 is not small-10."""
-    return all(re.search(rf'(?<![a-z0-9]){re.escape(asked)}(?![a-z0-9])', x, re.I) for x in shown.split(', '))
+    """Whole parts of the name, and behind it only numbers: opus is claude-opus-5-6, small-1 is not small-10, gpt-5.4 is not gpt-5.4-mini."""
+    return all(re.search(rf'(?<![a-z0-9]){re.escape(asked)}(?:[-.@:]v?\d+)*(?:\[\w+\])?$', x, re.I) for x in shown.split(', '))
 
 
 def names(word, body):
