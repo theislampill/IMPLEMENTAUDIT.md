@@ -1,18 +1,23 @@
-# Phase spec template — write to {{RUN_ROOT}}/phases/phase-N.md
-#
-# {{RUN_ROOT}} is this run's namespaced dir, e.g.
-#   .IMPLEMENTAUDIT/runs/add-dark-mode-Ab3Kx9
-# Substitute the concrete path along with all {{...}} placeholders below.
-#
-# This is a free-form work spec the executing agent reads from disk.
-# No character-budget limit: the agent reads this file in full from disk,
-# not from chat context.
-#
-# The agent follows {{RUN_ROOT}}/PROTOCOL.md for the execution loop,
-# Andon escalation, final audit, and continuity writeback.
-#
-# Replace all {{...}} placeholders. Keep the IMPLEMENTAUDIT_PHASE_START block
-# verbatim so validate-phase.sh and the runtime can anchor on it.
+# Save as {{RUN_ROOT}}/phases/phase-N.md. Fill the slots, choose one option per field,
+# and omit unused rehearsal lines. Use the engine for task state. Check the form with
+# check-document.py phase <file>. Follow templates/PROTOCOL.md for execution.
+# Keep these instructions above START. After START put prose in Why, Rollback or Notes.
+# Use a positive count and unit or none for the budget. Pick independent or ordered(reason).
+# Replace sample choices, counts and exits. Use [pass] or [fail] and a status of done, changed, blocked, deferred or unverified.
+# Use a different log per command. Add acceptance: non-textual to other behavioral commands
+# when one uses free-text. Use one result per criterion and one exit per captured command.
+
+Each step names an exact target and any material symbol, a change, a check and the expected result. Keep the tree healthy between steps. Check the target before and after editing. Investigate if the requested state already holds.
+
+Stop and raise Andon on any listed risk.
+
+Boilerplate STOP conditions and vague instructions fail fresh review. Tie each stop to this phase.
+
+Each command declares property (structural, behavioral or provenance), scope and expected result. Authorization is separate. Only claim properties exercised. Capture full output before displaying an excerpt. Use partial captures only for diagnostics, with range and omission.
+
+A command about an external change needs separate readback with vantage and expected value. Check file size, time and active writers again at the end. List different digests separately.
+
+The census group describes the population and how to enumerate it. The checker compares counts and explicit-list(a, b) members. A fresh reader judges whether the claim needs a census. A complete capture of a sample still covers only that sample.
 
 IMPLEMENTAUDIT_PHASE_START
 Phase: {{N}} of {{TOTAL}} — {{PHASE_NAME}}
@@ -21,11 +26,11 @@ Type: {{TAGS}}
 Run root: {{RUN_ROOT}}
 Baseline ref: {{BASELINE_REF}}
 Owner/source: {{PRIMARY_OWNER_SOURCE_PATH}}
-Audit object: {{RUN_ROOT}}/ROADMAP.md  (the tdqyq-audit-object for this run)
+Audit object: {{RUN_ID_AND_TASK_IDS}}  (the tdqyq-audit-object for this run)
 Auditing operation: {{WHAT_ydqyq-audit-action_THIS_PHASE_PERFORMS}}
 Terminal object state to prove: {{WHAT_MUST_BE_TRUE_WHEN_DONE}}
-Thinking ref: <run-root>/THINKING.md
-Mandatory commands: {{COMMANDS_CSV}}
+Thinking ref: {{RUN_ROOT}}/THINKING.md
+Mandatory commands: {{COMMAND_1}}, {{COMMAND_2}}, {{TEXTUAL_BEHAVIORAL_COMMAND}}
 Scarce resource budget: {{N <resource> | none}}
 Rehearsal receipt: {{PATH | none}}
 Rehearsal launch: {{PATH | none}}
@@ -33,10 +38,10 @@ Rehearsal producer stub: {{PATH | none}}
 Rehearsal command hash: {{SHA-256 | none}}
 Rehearsal terminal artifact: {{PATH | none}}
 Rehearsal environment keys: {{COMMA_SEPARATED_UPPERCASE_KEYS | none}}
-Acceptance criteria: {{CRIT_COUNT}}
+Acceptance criteria: 2
 Evidence required: {{EVIDENCE_CSV}}
 Depends on phases: {{DEPS}}
-unit_independence: independent | ordered({{REASON}})
+unit_independence: independent
 change_class: {{APPROVED_CHANGE_CLASS}}
 Quality route: DMAIC / DMADV / PDCA / 5S / mixed / not applicable
 Audit categories: correctness / security / performance / tests / architecture / dependencies / DX / docs / direction / scoped / not applicable
@@ -51,7 +56,7 @@ Security pressure: applied / scoped / not applicable
 Branch/diff scope: base ref + changed files + introduced-vs-pre-existing / not applicable
 Plan lifecycle: self-contained / review-plan / execute-dispatch-review / reconcile / not applicable
 Execute isolation: isolated worktree / fallback risk recorded / not applicable
-Reconciliation status: DONE / BLOCKED / IN PROGRESS / TODO / STALE / DRIFTED / FIXED INDEPENDENTLY / not applicable
+Reconciliation status: not applicable
 Issue publication: deferred / not applicable
 
 ## Why
@@ -70,17 +75,6 @@ Issue publication: deferred / not applicable
 
 ## Implementation steps (ordered)
 
-Each step names its exact target — file path, plus symbol when symbol
-precision is material — states the change precisely, and carries its own
-verify command with expected success shape. Order steps so the tree stays
-healthy between steps when possible. Vague step language fails validation.
-Step granularity stays proportional to dependency, risk, and executor needs.
-An edit step may append `landed: occurrences:<n>:<literal>|anchor:<literal>|hunk:<line>:<literal>`;
-when present, execute the exact edit command through `--mutation-window`, which
-captures the target before the command and verifies its false-before/true-after
-transition before returning; invalid grammar and a pre-existing post-condition
-are rejected before the command is launched.
-
 - Step 1: {{STEP_1_TITLE}} — target: {{EXACT_FILE_AND_SYMBOL_1}}; change: {{PRECISE_CHANGE_1}}; verify: {{STEP_1_COMMAND}}; expected: {{STEP_1_EXPECTED}}
 - Step 2: {{STEP_2_TITLE}} — target: {{EXACT_FILE_AND_SYMBOL_2}}; change: {{PRECISE_CHANGE_2}}; verify: {{STEP_2_COMMAND}}; expected: {{STEP_2_EXPECTED}}
 
@@ -92,14 +86,8 @@ Impact set: {{RUN_ROOT}}/respec-impact-set.md | not applicable
 
 ## STOP conditions (plan-specific)
 
-Stop and raise Andon instead of improvising when:
-
 - {{STOP_CONDITION_TIED_TO_THIS_PHASE_ACTUAL_RISK_1}}
 - {{STOP_CONDITION_TIED_TO_THIS_PHASE_ACTUAL_RISK_2}}
-
-Boilerplate STOP conditions that do not reflect this phase's actual risks
-fail validation; tie each STOP to a concrete file, command, marker, or
-assumption of this phase.
 
 ## Acceptance criteria (all must pass — verify each in transcript)
 
@@ -108,30 +96,8 @@ assumption of this phase.
 
 ## Mandatory commands (run each; capture whole output to the run root, then surface an excerpt + producer exit code)
 
-Each command declares the evidence property it exercises —
-`property: structural` (shape/presence/config), `property: behavioral`
-(the system observed doing the claimed thing), or `property: provenance`
-(who/what produced the artifact and from which state) — plus a
-plain-language scope, and explicit non-claims where confusion is
-plausible. The final audit may not claim a property class no command
-exercised. Authorization is NOT an evidence property; it stays a
-separate gate. Newly authored rows also declare `coverage: full|partial` and a
-capture file. Mandatory commands require `coverage: full`; partial evidence is
-diagnostic only and records both `range:` and `omission:`.
-
-New external-state rows use the canonical prefixes `external-kind`,
-`external-mutation-record`, `artifact-identity`, `collision-receipt`, and
-`external-evidence`; legacy rows without these prefixes remain valid. A
-verified external mutation records its runner, target kind and ID, distinct
-mutation/read-back commands, zero exits, separate evidence IDs, and a bare
-contained JSON witness whose recomputed `readback-sha256` and top-level
-`readback-field` prove `expected-value = observed-value = parsed value`.
-Out-of-repo evidence records `bytes`, `mtime`, `liveness`, `still-producing`,
-`use`, `closure-bytes`, and `closure-mtime`. Same-name distinct-hash artifacts
-record the complete set in one `collision-receipt`.
-
-- {{COMMAND_1}} > {{RUN_ROOT}}/evidence/{{COMMAND_1_LOG}} 2>&1 — property: {{structural|behavioral|provenance}}; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_1_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_1}}
-- {{COMMAND_2}} > {{RUN_ROOT}}/evidence/{{COMMAND_2_LOG}} 2>&1 — property: {{structural|behavioral|provenance}}; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_2_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_2}}
+- {{COMMAND_1}} > {{RUN_ROOT}}/evidence/{{COMMAND_1_LOG}} 2>&1 — property: structural; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_1_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_1}}
+- {{COMMAND_2}} > {{RUN_ROOT}}/evidence/{{COMMAND_2_LOG}} 2>&1 — property: structural; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_2_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_2}}
 - {{TEXTUAL_BEHAVIORAL_COMMAND}} > {{RUN_ROOT}}/evidence/{{TEXTUAL_COMMAND_LOG}} 2>&1 — property: behavioral; acceptance: free-text; scope: {{WHAT_TEXT_THIS_PREDICATE_SCORES}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{TEXTUAL_COMMAND_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE}}; paraphrase_control: {{MUST_PASS}}; inversion_control: {{MUST_FAIL}}; forbidden_instruction_phrases: {{FORBIDDEN_PHRASES}}
 
 ## Evidence required in transcript
@@ -140,35 +106,27 @@ record the complete set in one `collision-receipt`.
 - {{EVIDENCE_2}}
 - claim: {{CENSUS_CLAIM_WHEN_WARRANTED}}; evidence: {{CLAIM_EVIDENCE}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{CLAIM_LOG}}; population_definition: {{WHAT_SET_THE_CLAIM_RANGES_OVER}}; population_size: {{N}}; examined_count: {{N}}; enumeration_source: {{MECHANICAL_COMMAND_OR_EXPLICIT_LIST}}
 
-The census group is required only on `claim:` evidence rows that say all,
-every, complete, no remaining, none remaining, N of N, or N/N. Such rows also
-require `coverage: full` and a concrete capture. `coverage: partial` records
-both `range:` and `omission:` and cannot establish a complete denominator.
-Labelled samples and honest M-of-N statements remain legal; even with a full
-capture and census fields, M < N stays partial corpus coverage. Ordinary
-findings and evidence rows do not carry the census group.
-
 ## Rollback / defer path
 
 {{DESCRIBE_HOW_TO_REVERT_OR_DEFER_IF_THIS_PHASE_FAILS}}
 
 ## Graphify / ActiveGraph / Markdown fallback status
 
-Graphify: scoped-fresh / legacy-fresh (executed SHA match) / stale-sidecar / absent / skipped / unauthorized / anti-triggered
-Graphify trigger and terrain use: all triggers + <terrain-shaped query/result> / anti-trigger + <ordinary method> / no
-Graphify freshness evidence: <catalog/scope/fingerprint/command + exit> / legacy <built_at_commit> vs <git rev-parse HEAD>
-Graphify broadening/failure class: none / one declared parent + reason / deterministic fallback for relation omission
+Graphify: absent
+Graphify trigger and terrain use: {{TERRAIN_OR_ORDINARY_METHOD}}
+Graphify freshness evidence: absent
+Graphify broadening/failure class: none
 Graphify live-file confirmation: required before any mutation or criterion closure
-ActiveGraph: configured-and-authorized / configured-not-authorized / absent / skipped
-ActiveGraph checkpoint/mirror used: fork / diff / optional non-authoritative mirror / no
-ActiveGraph evidence boundary: run root remains lifecycle authority; not correctness proof
-Sidecar outputs in tracked source: no (must remain no)
-Sidecar outputs in .skill package: no (must remain no)
-Markdown fallback: yes / no
+ActiveGraph: absent
+ActiveGraph checkpoint/mirror used: no
+ActiveGraph evidence boundary: the record of the run remains authority; not correctness proof
+Sidecar outputs in tracked source: no
+Sidecar outputs in the package: no
+Markdown fallback: yes
 
 ## Cleanliness override, if any
 
-(leave blank unless this phase legitimately ships debug output or temporary markers)
+(leave empty unless this phase legitimately ships debug output or temporary markers)
 
 ## Maintenance notes
 
@@ -183,46 +141,48 @@ Markdown fallback: yes / no
 IMPLEMENTAUDIT_PHASE_VERIFY
 
 Phase {{N}} acceptance criteria:
-- [pass|fail] {{CRITERION_1}}: <evidence>
-- [pass|fail] {{CRITERION_2}}: <evidence>
+- [pass] {{CRITERION_1}}: {{RESULT_1}}
+- [pass] {{CRITERION_2}}: {{RESULT_2}}
 
 Mandatory commands:
-- {{COMMAND_1}} producer exit 0; coverage: full; capture: <run-root evidence path>; excerpt: <about 10 lines or summary read from capture>
+- {{COMMAND_1}} producer exit 0; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_1_LOG}}; excerpt: {{EXCERPT_1}}
+- {{COMMAND_2}} producer exit 0; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_2_LOG}}; excerpt: {{EXCERPT_2}}
+- {{TEXTUAL_BEHAVIORAL_COMMAND}} producer exit 0; coverage: full; capture: {{RUN_ROOT}}/evidence/{{TEXTUAL_COMMAND_LOG}}; excerpt: {{EXCERPT_3}}
 
-Cleanliness (bash {{RUN_ROOT}}/repo-state.sh added-lines {{BASELINE_REF}}):
-- Debug prints added: N
-- Session debug-markers added (todo/fixme/xxx): N
-- Dead imports added: N
+Cleanliness (repo-state.sh added-lines {{BASELINE_REF}}):
+- Debug prints added: 0
+- Session debug-markers added (todo/fixme/xxx): 0
+- Dead imports added: 0
 
-Sidecar: Graphify first-contact/anti-triggered/stale/skipped; ActiveGraph fork-diff/mirror/skipped; Markdown fallback yes/no
+Sidecar: Graphify skipped; ActiveGraph skipped; Markdown fallback yes
 Audit category coverage: covered / deferred / out of scope / unverified with reason
-Reconciliation: DONE / BLOCKED / IN PROGRESS / TODO / STALE / DRIFTED / FIXED INDEPENDENTLY / not applicable
+Reconciliation: not applicable
 Authorization boundary: no hidden commit, push, merge, release, publication, provenance, install, index, export, or issue creation
-Remaining risk: <brief or none>
-Trust-prior count: N
-Re-verified count: N
+Remaining risk: {{RISK_OR_NONE}}
+Trust-prior count: 0
+Re-verified count: 2
 
 AGENTS_UPDATE_DECISION
 
-Decision: updated / not warranted / OWNER DECISION
-Reason:
-Scope:
-Evidence location:
-Conflict or owner-decision note:
+Decision: not warranted
+Reason: {{REASON}}
+Scope: {{SCOPE}}
+Evidence location: {{EVIDENCE_LOCATION}}
+Conflict or owner-decision note: {{CONFLICT_OR_OWNER-DECISION_NOTE}}
 
 CONTINUITY_DECISION
 
-Decision: none / AGENTS.md / memory note / OWNER DECISION
-Reason:
-Evidence boundary:
+Decision: none
+Reason: {{REASON}}
+Evidence boundary: {{EVIDENCE_BOUNDARY}}
 
 IMPLEMENTAUDIT_PHASE_DONE
 
-Status: done / changed / blocked / deferred / unverified
-Evidence:
-Follow-up:
+Status: done
+Evidence: {{EVIDENCE}}
+Follow-up: {{FOLLOW-UP}}
 
-# ---------------------------------------------------------------------------
+<!--
 # Polish & Harden variant
 # For an optional terminal Polish & Harden phase (Rule P4-8 in phase-design.md),
 # use the template above with the following overrides:
@@ -240,9 +200,10 @@ Follow-up:
 #
 # Acceptance criteria:
 #   - All smoke checks pass
-#   - check-added-lines-clean.sh passes (no debug debris added)
+#   - repo-state.sh added-lines shows no debug debris
 #   - No extra command branding in any tracked surface
 #   - No new feature scope introduced in this phase
 #
 # Skippable only with explicit rationale in final audit ledger.
 # ---------------------------------------------------------------------------
+-->

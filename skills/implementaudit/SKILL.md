@@ -1,18 +1,32 @@
 ---
 name: implementaudit
-description: "Host-reported compaction STOP: before any response or repo inspection, use only the host-supplied skill path; do not search or inspect the target first. Through Bash: --current-controller; separate command --invalidate-continuity <controller> --boundary host-reported-compaction --event <opaque-event>. Read STATE.md then ROADMAP.md; --resume-controller <controller> --boundary host-reported-compaction --epoch <next-epoch>, --verify-resume-receipt <receipt>, --require-current-continuity <controller>. No response until the verified receipt; only then emit the first message. Execute audit-governed work to closure or handoff. Activate for /implementaudit and audit closure. For scheduling/dispatch/resource ceilings, read references/child-agents.md."
+description: "Execute audit-governed work to closure or an explicit handoff, with a record of every task, check, permission and open item. Activate for /implementaudit, an audit, handoff, checklist or plan that has to be closed, and to go on with an open run. After a compaction or takeover run audit-state first; running work goes on. One finding or question is enough for a run. Without such a call or audit, a question or small fix needs none. For scheduling, dispatch and resource limits read references/child-agents.md."
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 # /implementaudit
-Runtime bootloader. Detail lives in packaged references, templates and scripts.
-Read the spine once; use progressive disclosure only for the current owner/source.
+**When a run is opened.** A call of `/implementaudit`, or an audit, checklist,
+handoff or plan that has to be closed, opens a run before the first change or
+written answer, also when the work is small, serial or one question: `open`,
+one `task` for each finding or part, and at the end a look by a fresh helper
+that did none of the work. Small work saves helpers, depth and parallel parts,
+never the record or that look.
+If you may start no helper here, open the run and record the work.
+Then the last look stays open: say so, and ask the owner for leave to start that one helper.
+One finding in an audit file is an audit to close. Without such a call,
+a question or small fix that no audit or plan asks for needs no run.
 
-Source checkout layout is conventional and name-matched:
-`skills/implementaudit/SKILL.md` with sibling `references/`, `scripts/`, and
-`templates/`. Release archives flatten that directory only as a build artifact:
-installed runtime paths are `SKILL.md`, `references/`, `scripts/`, and
-`templates/` under the active skill directory.
+The record of a run is a small database with one command, `scripts/engine/run.py`.
+Read `references/engine.md` before the first command of a run. What an answer holds
+under `show_in_chat_now` goes into your next message as it stands: the user follows
+the run by these blocks.
+After a compaction or takeover read `references/continuity.md` and run audit-state first.
+Read the spine once. Before dispatch or skill use, read visible events in
+`references/transcript-contract.md`. Use progressive disclosure for the current owner only.
+
+Source checkout layout is conventional and name-matched: this folder with
+`references/`, `scripts/` and `templates/`, the four child skills beside it.
+The installed plugin has the same.
 
 Every finding closes. No orphan items. No unsafe actions. No proof claim
 without evidence. Continue until every item is terminally `done`, `changed`,
@@ -21,7 +35,7 @@ without evidence. Continue until every item is terminally `done`, `changed`,
 ---
 
 ## Execution Spine
-Treat each row as a gate. Pass it, or stop with Andon/handoff evidence.
+Pass each gate or stop with Andon/handoff evidence.
 
 | Gate | Required action |
 |---|---|
@@ -34,11 +48,16 @@ Treat each row as a gate. Pass it, or stop with Andon/handoff evidence.
 | Trace | Update ledger/docs, boundaries, Capability Ledger if configured, and proposed commit text. |
 | Self-check | Verify all items terminal; no proof claim exceeds evidence. |
 
+When diagnosis or judgment about a remedy can change the response,
+register the non-trivial fault at L4 and route to `audit-andon` before
+choosing a remedy. Show a known mechanical fault with its class and reason.
+A diagnosis alone never closes the fault.
 If competing causes change checks or remedies, register L4 and hold affected work.
 Route to `audit-andon` before choosing checks even without new data.
 A shared hold never cancels L4.
-Material evidence disputes with maintainer admission need `audit-implement`
-even for reversible advice. Read §E before bypass.
+Before you write what a candidate realises, or what evidence shows, for a
+maintainer to rely on: route `audit-implement`, disputed or not, even for
+reversible advice, unless a check settles it.
 Require VALID before Skill, Agent or Task.
 
 Run invariants:
@@ -49,14 +68,14 @@ Run invariants:
 - No secret reproduction. Redact or omit secrets, bearer tokens, auth files,
   credentials, private diagnostics, and unrelated local paths.
 - No commit. No push. No tag. No release. No publication. No provenance. Each
-  action—and issue creation, licence choice, marketplace claim, or real-home
-  install—needs separate explicit authorization and evidence.
+  action—and issue creation, licence choice, marketplace claim, real-home install,
+  changed credential or setting, rewritten history, deleted data—needs separate
+  explicit authorization and evidence.
 - Smoke A happens before mutation; Smoke B happens after implementation.
 - Verify mutations in post-state; tool success is not proof. Generated artifacts stay generator-first.
-- If local commit is not authorized, provide a proposed commit message.
 - Graphify output is orientation evidence, not proof. ActiveGraph custody is not correctness proof. Sidecars are optional unless a repo says otherwise; their presence authorizes no install, indexing, setup, config, export, or sidecar mutation.
-- Capability Ledger entries, when configured, are derived from recorded gate
-  passages only. Do not claim general competence from one run.
+- Capability Ledger entries, when configured, are
+  derived from recorded gate passages only. Do not claim general competence from one run.
 
 ## State-derived RC self-dogfood route
 `SELF_DOGFOOD_TRIGGER` applies only when the audit object is the exact
@@ -68,13 +87,12 @@ It is not a user-selected mode. Full installed-payload readback is non-evidence.
 
 `ORDINARY_IMPLEMENTAUDIT_CONTROL` keeps the Execution Spine above as the whole
 route: do not load or activate the dogfood reference, broker, or event schema.
-Ordinary cheap work remains inspect -> act -> verify -> done.
-For fewer than three material units in the whole task, work serially without the graph compiler. Keep required gates.
+Cheap work remains inspect -> act -> verify -> done, inside its run.
+For fewer than three material units in the whole task, work serially, one after
+the other. Keep required gates, the record and the fresh look at the end.
 
 ## Governor-routed internal cognition
-`/implementaudit remains the sole stable public/default governor`. The atomic
-plugin also carries four model-facing child skills; their descriptions are
-discovery hints, never route authority:
+`/implementaudit remains the sole stable public/default governor`. Its four child descriptions aid discovery only:
 
 ```text
 INTERNAL_SKILL_POPULATION=audit-state,audit-assess,audit-implement,audit-andon
@@ -95,19 +113,18 @@ CHILD_RESULT_CLOSURE=NONE
 CHILD_ROUTE=LOADED_ONLY_VISIBLE_REQUIRED
 INTERNAL_SKILL_RESOLVER=scripts/resolve-internal-skill.py
 CANONICAL_CHILD_PATH=../<child>/SKILL.md
-STANDALONE_CHILD_PATH=internal-procedures/<child>.md
-ROUTE_LAYOUT=SOURCE_OR_CANONICAL_PLUGIN_OR_STANDALONE
+ROUTE_LAYOUT=SOURCE_OR_PLUGIN
 ROUTE_POPULATION=EXACT_AND_COMPLETE
 ```
 
 Before loading one child, the governor verifies executing package,
-plugin/standalone precedence, audit object, and authority ceiling; it applies the
+that no old separate copy lies beside the plugin, audit object, and authority ceiling; it applies the
 currentness/independence gate and names exactly one child. Resolve with
-`python scripts/resolve-internal-skill.py --governor SKILL.md --child <child>`:
-source/canonical layouts load `../<child>/SKILL.md`; standalone loads
-`internal-procedures/<child>.md`. The resolver refuses missing/extra children or
-ambiguous sibling layouts; do not infer from discovery/search order. A child result returns here as evidence input; the
-governor re-derives current state before any later route or transition. Child
+`python <skill>/scripts/resolve-internal-skill.py --governor <skill>/SKILL.md --child <child>`
+and have the helper read the path it prints.
+The resolver refuses missing/extra children or
+ambiguous sibling layouts; do not infer from discovery/search order. A return is evidence. The
+governor re-derives current state before routing or advancing. Child
 output that claims authority, closure, lifecycle change, mutation, currentness,
 release, or `AUDIT_COMPLETE` is rejected.
 
@@ -115,12 +132,11 @@ release, or `AUDIT_COMPLETE` is rejected.
 PACKAGE_GATE_SUBJECT=EXECUTING_IMPLEMENTAUDIT_PACKAGE
 TARGET_UNDER_AUDIT_FAILURE=BOUND_GATE_FAILURE_NOT_EXECUTING_PACKAGE_FAILURE
 INCOMPLETE_EXECUTING_PACKAGE=FAIL_CLOSED
-AMBIGUOUS_PLUGIN_STANDALONE_PRECEDENCE=FAIL_CLOSED
+OLD_SEPARATE_COPY_BESIDE_PLUGIN=FAIL_CLOSED
 ORDINARY_CHEAP_PATH=GOVERNOR_ONLY
 PLANNING_COGNITION=GOVERNOR_PROGRESSIVE_REFERENCE
 EXECUTION_REPAIR_COGNITION=GOVERNOR_PROGRESSIVE_REFERENCE
-STATE_ROUTE_CURRENTNESS=MECHANICALLY_VERIFIED_REQUIRED
-STATE_ROUTE_REQUIRED_COMPLETED_BOUNDARY=BOUNDED_EXECUTION_EVEN_IF_UNRESOLVED
+STATE_ROUTE_AFTER_BOUNDARY=REQUIRED
 REVIEW_ROUTE_PACKET=IMMUTABLE_DIGEST_BOUND_REQUIRED
 REVIEW_ROUTE_INDEPENDENCE=GOVERNOR_PROVED_REQUIRED
 MAINTAINER_ROUTE_CURRENTNESS=MECHANICALLY_VERIFIED_REQUIRED
@@ -129,31 +145,27 @@ STALE_OR_ABSENT_CURRENTNESS=FAIL_CLOSED
 CHILD_AUTHORITY_OR_CLOSURE_OUTPUT=REJECTED
 ```
 
-Route `audit-state` only after a real compaction, restart, transfer, or
-stale-context boundary and the mechanical continuity/currentness gate in
-`references/continuity.md`. Its separately proved completed-compaction/resume
-obligation still requires bounded audit-state execution with unresolved
-currentness/epoch recorded; it grants no authority or ordinary execution.
-Route `audit-assess` only for a digest-bound
-immutable packet under the independence contract in
-`references/plan-lifecycle.md`. For `audit-implement`, read
-`references/transcript-contract.md` §E first.
+Route `audit-state` after every real compaction, takeover or stale-context
+boundary, as `references/continuity.md` says. Running work goes on meanwhile;
+Stop, `handoff` and `close` wait until its answer is joined.
+Route `audit-assess` for every `round`: its reviewer reads that skill, and the
+packet is the exact version its order names, under the independence contract in
+`references/plan-lifecycle.md`. For `audit-implement`, read "Evidential-support
+contract" in `references/transcript-contract.md` first.
 Both branches require package maintainer admission. Release claims require
 release currentness; non-release claims bind subject currentness. Mixed subjects
-stop; ordinary or mechanically settled work bypasses.
-Run `python3 scripts/validate-audit-implement-return.py --envelope <envelope>`
+stop; ordinary or mechanically settled work bypasses `audit-implement`.
+Run `python <skill>/scripts/validate-audit-implement-return.py --envelope <envelope>`
 before load: `VALID` permits remaining route gates; `BYPASS` means zero loads.
-After return, re-establish current facts, then run
-`python3 scripts/validate-audit-implement-return.py --envelope <original> --result <return> --current-envelope <current>`.
+After return, re-establish current facts, then run it with
+`--envelope <original> --result <return> --current-envelope <current>`.
 Drift/refusal returns here; no authority. From non-trivial L4, `audit-andon`
-returns bounded decision-changing diagnosis to the governor. Cheap deterministic
-Andons: read §E before bypass. Direct cord-pulls return to the caller without lifecycle,
+returns bounded decision-changing diagnosis to the governor. Every Andon of a run
+gets that look, a plain one a short one. Direct cord-pulls return to the caller without lifecycle,
 currentness, mutation, RXX or closure authority.
 
-Missing package or authority bars loading. Missing currentness bars loading
-except for continuity’s required completed-boundary route.
-
-Read §E pre-dispatch.
+Missing package or authority bars loading.
+Before dispatch read "Child-skill routing observability" there.
 On Claude Code, Skill loads instructions. A launch or load proves no return.
 For governed diagnosis use a registered Agent there unless a distinct inline
 return is available. Bind the substantive return to caller and occurrence
@@ -201,7 +213,7 @@ Final `ydqyq-audit-action` -> terminal verified closure is required before
 ---
 
 ## Reference Load Map
-Load references only when the current gate needs them:
+Load only for the current gate:
 
 - `references/routing.md`: repo/content routing and governed casual-build intake.
 - `references/planning-depth.md`: read for material choices or goal/depth.
@@ -211,15 +223,13 @@ Load references only when the current gate needs them:
 - `references/goal-format.md`: `/goal`, response, and marker shape.
 - `references/transcript-contract.md`: marker order, handoff exclusivity, and
   the state-derived RC self-dogfood evidence contract when triggered.
-- `references/continuity.md`: pointer-aware separate reads, epochs, replay
-  refusal, receiver receipts, pending completed-boundary cognition and STOPs.
-- `references/canonical-state-rotation.md`: zero-model pair/archive projection
-  and claim-owned publication; load only for rotation or typed retrieval.
-- `references/repo-state-comparison.md`: baseline/final and helper dispatch.
-- `references/work-graph-contract.md`: optional graph source/JOIN diagnostics;
-  native producer and executor admission remain separately qualified.
-- `references/host-session-binding.md`: selected portable host/session
-  attribution, owner-store custody, and explicit host-activation limits.
+- `references/engine.md`: the record of a run, all commands, hooks and limits.
+- `scripts/board.py --help`: talk with agents of other runs, sessions or apps.
+  Messages inform; they never permit, accept or close.
+- `references/continuity.md`: compaction, takeover, instructions, one-shots.
+- `references/repo-state-comparison.md`: baseline and final state, what a push
+  starts, what is public (`check-release.py`), and which helper answers what.
+- `references/obeya.md`: the window in which a person watches runs and messages.
 - `references/sidecars.md`: optional Graphify/ActiveGraph and tooling bounds.
 - `references/lean-operating-discipline.md`: PDCA, Andon, Hansei, 5 Whys,
   Poka-yoke, and no arbitrary try/revision caps.
@@ -227,7 +237,8 @@ Load references only when the current gate needs them:
 - `references/audit-playbook.md`: detailed audit heuristics.
 - `references/plan-lifecycle.md`: self-contained plans, execution, and review.
 - `references/issue-ready-work-orders.md`: material issues or continuation loss.
-- `references/child-agents.md`: bounded fanout, ready cells, and serial fallback.
+- `references/child-agents.md`: how work is cut, admitted, checked and joined;
+  bounded fanout and serial fallback.
 - `references/terminology-integration.md`: thin terminology precedence.
   Use FMEA-lite fields when risk is material, STRIDE/trust-boundary notes when
   a material security surface exists, SOLID/GRASP generic-advice guard, and a
@@ -238,19 +249,19 @@ Load references only when the current gate needs them:
 
 Required helper/template anchors:
 
-- `scripts/claim-run.sh`
-- `templates/PROTOCOL.md`
+- `scripts/engine/run.py`
+- `scripts/check-document.py`: a phase spec, audit spec, final report, impact set
+  or lesson, before you rely on it
+- `scripts/check-release.py`: a push, a package, a commit text, what is public
+- `templates/PROTOCOL.md`: how a phase is worked, Andon and final audit
+- `templates/phase-goal.txt`, `templates/THINKING.md`, `templates/context.md`
 - `templates/final-report.md`
 - `templates/read-only-plan.md`
-- `IMPLEMENTAUDIT_BASE`
-- `IMPLEMENTAUDIT_RUN_ROOT`
-- `IMPLEMENTAUDIT_BASELINE_REF`
-- `.IMPLEMENTAUDIT/THINKING.md`
-- `.IMPLEMENTAUDIT/runs/<task-slug>-<id>/`
+- `.IMPLEMENTAUDIT/runs/<run>/`
 
 LANE-ENTRY TRIGGER: audit, plan, review, or direction requests with no
-implementation authorization use the read-only `plans/` output lane; governed
-implementation continues to use `.IMPLEMENTAUDIT/runs/`.
+implementation authorization use the read-only `plans/` output lane: a run whose
+task writes only `plans/<slug>.md`.
 
 ---
 
@@ -270,27 +281,20 @@ not print a second `/goal`. Require independent cold review before preflight,
 dispatch, or handoff. Missing, unshipped, wrong-version or mixed-owner stage
 content refuses those actions. Verify selected-source/package/inventory identity
 before using the progressive owner. Untriggered work stays on the Execution
-Spine without a new reference read, model call, graph, or worksheet.
+Spine without these stage reads or worksheets.
 
-Run `scripts/claim-run.sh <task>`, initialize from canonical templates, then
-`scripts/validate-run-root.sh <root>`; invalid roots are Andon, not dispatchable.
-For `--controller`, follow pending activation in `references/continuity.md`.
+Open the run (`open`), admit each piece of the plan (`task`) and have the plan
+reviewed (`round PLAN`). Written plans go to `.IMPLEMENTAUDIT/runs/<run>/` from
+the templates. They explain the work; what is done and open stands in the record only.
 
 ---
 
 ## Runtime Loop
-0. Continuity boundary (when resuming): STOP narration/effects at
-   host-reported-compaction/new-session/handoff-resume/manual-resume/inferred-context-gap.
-   `--current-controller`; separate `--invalidate-continuity`; pre-boundary wait/contain only.
-   After migration use `--resolve-resume-generation` and `--read-resume-state`
-   with the exact prior pointer and fresh invalidation tokens; these are
-   PRE_RESUME_EVIDENCE, not currentness. Read STATE.md then ROADMAP.md
-   through the native boundary contract (`references/continuity.md`), each
-   in its own completed host action; evidence reads must not use ';', '&&', pipelines, multi-stage shell composition, or batching.
-   Live state wins; record the epoch row; refuse: "Target already satisfied at <evidence>; no duplicate action taken."
-   `--resume-controller` with those tokens when migrated; `--verify-resume-receipt`; `--require-current-continuity`; first message: receipt/frontier/discrepancies.
-   `POST_BOUNDARY_NEW_EXECUTION=REFUSE_UNTIL_CURRENT`; `PREBOUNDARY_PROCESS=WAIT_OR_TERMINATE_ONLY`;
-   `STANDING_CONSTRAINT_ROLE=DO_NOT_PROMOTE_WITHOUT_LIVE_STATE`; `POST_BOUNDARY_FIRST_SUBSTANTIVE_MESSAGE=VERIFIED_CONTINUITY_RECEIPT`.
+0. Going on after a boundary: `references/continuity.md`. Show the required
+   recovery events, start audit-state, decide by `status` and never by the
+   summary. Refuse a repetition: "Target already satisfied at <evidence>; no
+   duplicate action taken." First substantive message: running, ready, blocked,
+   differences.
 1. Safety read: `AGENTS.md`, README/CONTRIBUTING/docs/workflows, existing audit
    docs, generator/source ownership, and authorization chain.
 2. Input gate: stop on empty, malformed, unsafe, unsupported, or non-audit
@@ -298,20 +302,24 @@ For `--controller`, follow pending activation in `references/continuity.md`.
 3. Plan: map each finding to owner/source, priority, risk, smallest safe
    change, evidence command, rollback, and terminal status.
 4. Smoke A: run and record baseline checks before mutation.
-5. Do: patch owner/source only; preserve notation/schema/paths.
-   On transitions, reacquire a closed DONE/ACTIVE/READY/BLOCKED census; dispatch min(READY,capacity-ACTIVE) or serialise (`references/child-agents.md`).
-6. Check: run Smoke B, compare to Smoke A, classify regressions, and rerun only
-   meaningful checks.
+5. Do: `start`, patch owner/source only, `return`; preserve notation/schema/paths.
+   Before each start ask `status`: finish and join before new goals, start only
+   what is ready and has room (`references/child-agents.md`).
+   The hooks do not block a start; asking first is your part. A helper recorded
+   afterwards is not thereby admitted.
+6. Check: run Smoke B, compare to Smoke A, classify regressions, rerun only
+   meaningful checks; a fresh helper checks, then `accept` and `join`.
 7. Act: update audit ledger, handoff/docs, AGENTS_UPDATE_DECISION, continuity
    decision, local git trace, and Capability Ledger if configured.
 8. Final audit: verify changed files, generated artifacts, package contents,
    claims, marker order, and unresolved gaps against the complete working tree.
-   For a phased run, run `scripts/validate-run-root.sh` immediately before
-   `AUDIT_COMPLETE`; structural failure is Andon and forbids closure.
+   A fresh reviewer looks at exactly this version (`round AUDIT`). Only where one
+   task was all there ever was is its check by a fresh helper that look. `close` comes immediately
+   before `AUDIT_COMPLETE`; its refusal is Andon and forbids closure.
 
-Before signaling a failed check, invoke `scripts/repo-state.sh
-interrupt-after-check <loop> <observed-exit>`. `L4` requires Andon. Invalid
-routing blocks. The helper grants no effects.
+A failed check, also a hung, timed-out or substituted one, is an Andon (`andon`)
+before a rerun or a substitute counts as evidence. Then return to the step
+that was interrupted (`templates/PROTOCOL.md`).
 
 Andon:
 
@@ -331,14 +339,15 @@ generated-artifact-mismatch, stale-sidecar, policy-conflict,
 impossible-criterion, evidence-mismatch, transport-infrastructure,
 misplacement, or false-closure. Same-class recurrence drives
 escalation; there are no arbitrary try caps, retry caps, strike ladders, or
-fixed audit-count ceilings.
+fixed audit-count ceilings. After two failed attempts or reviews the next one
+waits until an `audit-andon` helper has looked for the cause.
 
 Hansei records gap, cause, countermeasure and follow-up evidence. Use 5 Whys
 for root cause. Poka-yoke uses checkers, fixtures, templates or AGENTS rules to prevent recurrence.
 
 Follow PROTOCOL's "Long-running and background commands" beyond host tool
-timeouts: detach, record chain-status.txt and chain.done, contain owned-tree
-aborts, and report terminal-state-unverified without chain.done.
+timeouts: detach, register it (`job`), stop only what this run started, and
+report terminal-state-unverified while its closing file is missing.
 
 ---
 
@@ -371,9 +380,9 @@ Local git trace:
 
 - Commit only with explicit authority after inspecting status, staged stat
   and staged check output.
-- Push, tag, release, publication, licensing, issue creation and provenance
-  need separate explicit authorization.
-- If not committing, report changed files and suggested commit message only.
+- Every other outside effect needs its own `grant`; ask `may`. Record it (`effect`)
+  before and after. An undo counts when a fresh helper saw the old state again.
+- Without leave to commit, report changed files and a proposed commit message only.
 
 AGENTS.md standardization:
 
@@ -385,16 +394,12 @@ AGENTS.md standardization:
 Capability Ledger:
 
 - Use ActiveGraph only when configured/authorized; Markdown fallback is valid.
-- Capability Ledger entries are derived from recorded gate passages, not broad
-  competence claims.
 - ActiveGraph policy does not automatically authorize shell commands, git,
   release, publication, or provenance actions.
 
 Quality bar before final:
 
 - Every item terminal; deferred/owner decisions explicit.
-- Owner/source patched; generated-source policy respected.
-- Smoke A/B and final audit evidence recorded.
 - Complete working-tree deliverable/cleanliness checked.
 - Graphify/ActiveGraph evidence boundaries stated.
 - No proof, release, install, marketplace, issue, license, or provenance claim

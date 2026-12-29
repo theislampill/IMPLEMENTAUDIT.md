@@ -4,16 +4,15 @@
 from __future__ import annotations
 
 import argparse
-import ast
 import hashlib
 import json
 import os
-import posixpath
 import re
 import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 import zlib
@@ -24,36 +23,6 @@ from typing import Any
 
 
 CONTRACT_PATH = Path("package/implementaudit-package.json")
-C02_SOURCE_GROUPS = {
-    "native-runtime": (
-        "bounded_file_custody.py",
-        "bounded_native_reader.py",
-        "bounded_source_owner.py",
-        "codex-recovery-native-reader.py",
-        "compaction-audit-pending.py",
-        "compaction-prior-mcp.py",
-        "compaction-prior-protocol.py",
-        "compaction-result-observation.py",
-        "compaction-source-owner-codex-app.py",
-        "owned_stdio_capture.py",
-        "owned_stdio_loop.py",
-        "route-obligations.md",
-    ),
-    "route-graph": ("route-transaction.py", "route_request_policy.py"),
-}
-C02_CORE_SCRIPTS = (
-    "canonical_custody.py", "canonical_hot_projection.py", "canonical_rotation_inputs.py",
-    "claim-run.sh", "claim-run-rotation.py", "compile-work-graph.py", "host-session-binding.py",
-    "read-canonical-pair.py", "rotate-canonical-state.py", "validate-run-root.sh",
-)
-PROSPECTIVE_OR_PEERS = {
-    "compaction-source-owner-codex-app.py": (
-        189440, "3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd",
-    ),
-    "owned_stdio_loop.py": (
-        18733, "6b69bf799489cbb73b575cb1c932e81a8431f3542bc5758bdf33b6a043a72ebf",
-    ),
-}
 EXPECTED_REQUIRED_SKILLS = [
     "implementaudit",
     "audit-state",
@@ -76,10 +45,16 @@ EXPECTED_MANIFESTS = {
     "codex": ".codex-plugin/plugin.json",
     "claude": ".claude-plugin/plugin.json",
 }
+HOOK_MANIFEST = "hooks/hooks.json"
+REPOSITORY_URL = "https://github.com/theislampill/IMPLEMENTAUDIT.md.git"
+PLUGIN_REF = "refs/heads/plugin"
+EOL_GUARD = (".gitattributes", b"* -text\n", 0o644)  # Git on Windows must not rewrite line endings
 REQUIRED_METADATA = (
     CONTRACT_PATH.as_posix(),
     *EXPECTED_MANIFESTS.values(),
     ".claude-plugin/marketplace.json",
+    ".agents/plugins/marketplace.json",
+    HOOK_MANIFEST,
 )
 EXPECTED_PUBLISHER = {"name": "theislampill"}
 EXPECTED_MARKETPLACE = {
@@ -91,82 +66,13 @@ EXPECTED_PROJECTIONS = {
         "artifact": "IMPLEMENTAUDIT.plugin.zip",
         "layout": "plugin-root",
     },
-    "standalone_compatibility": {
-        "artifact": "IMPLEMENTAUDIT.skill",
-        "layout": "flattened-skill",
-    },
 }
-# Retain the R0021 declaration exactly. A prospective amendment does not
-# relabel measurements or failures evaluated against that historical budget.
-HISTORICAL_BUDGETS = {
-    "canonical_plugin": {
-        "artifact_role": "canonical_plugin",
-        "measurement": "final_deterministic_compressed_bytes",
-        "p0_baseline_bytes": 257985,
-        "prototype_added_raw_bytes": 11263,
-        "zip_path_header_allowance_bytes": 2504,
-        "rounding_unit_bytes": 65536,
-        "cap_bytes": 327680,
-        "owner": "R0021",
-        "reviewed_work_order_sha256": (
-            "a79eecd328da14874f4dd305ac35541f77ef3153a1d36cd814a457c4cd821db1"
-        ),
-        "locked_before_builder_change": True,
-    },
-    "standalone_compatibility": {
-        "artifact_role": "standalone_compatibility",
-        "measurement": "final_deterministic_compressed_bytes",
-        "p0_baseline_bytes": 257985,
-        "prototype_added_raw_bytes": 9465,
-        "zip_path_header_allowance_bytes": 222,
-        "rounding_unit_bytes": 65536,
-        "cap_bytes": 327680,
-        "owner": "R0021",
-        "reviewed_work_order_sha256": (
-            "a79eecd328da14874f4dd305ac35541f77ef3153a1d36cd814a457c4cd821db1"
-        ),
-        "locked_before_builder_change": True,
-    },
-}
-R0039_BUDGETS = {
-    role: {
-        "artifact_role": role,
-        "measurement": "final_deterministic_compressed_bytes",
-        "rounding_unit_bytes": 65536,
-        "cap_bytes": 393216,
-        "reserve_bytes": 2000,
-        "owner": "R0039",
-    }
+# Set by the owner on 28 December 2026: 500 KB, measured on the whole packaged plugin.
+EXPECTED_BUDGETS = {
+    role: {"measurement": "final_deterministic_compressed_bytes", "cap_bytes": 512000}
     for role in EXPECTED_PROJECTIONS
 }
-R003A_BUDGETS = {
-    role: {**budget, "cap_bytes": 458752, "owner": "R003A"}
-    for role, budget in R0039_BUDGETS.items()
-}
-EXPECTED_BUDGET_REVISION = {
-    "revision": 6,
-    "applicability": "prospective",
-    "owner": "PR255_COMPOSITE",
-    "supersedes_revision": 5,
-    "owner_approval": {
-        "path": "package/budgets/pr255-v6-owner-approval.md",
-        "sha256": "473e69644d4ff99d125c9569971c87cc8c90d0510a6991eed35ef00bf7e80b86"
-    }
-}
-PR255_V4_BUDGETS = {
-    role: {**budget, "cap_bytes": 589824, "owner": "PR255_COMPOSITE"}
-    for role, budget in R003A_BUDGETS.items()
-}
-# The canonical reserve exception was specific to revision 5.
-PR255_V5_BUDGETS = {
-    **PR255_V4_BUDGETS,
-    "canonical_plugin": {**PR255_V4_BUDGETS["canonical_plugin"], "reserve_bytes": 1240},
-}
-EXPECTED_BUDGETS = {
-    role: {**budget, "cap_bytes": 655360}
-    for role, budget in PR255_V4_BUDGETS.items()
-}
-TEXT_SUFFIXES = {".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
+TEXT_SUFFIXES = {".py", ".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
 INVENTORY_NAME = "IMPLEMENTAUDIT_INVENTORY.json"
 PACKAGE_NAME = "IMPLEMENTAUDIT_PACKAGE.json"
 BLOCKED_PARTS = {
@@ -248,8 +154,9 @@ def validate_contract(root: Path) -> dict[str, Any]:
     require_equal("package_name", contract.get("package_name"), "implementaudit")
     require_equal("publisher", contract.get("publisher"), EXPECTED_PUBLISHER)
     require_equal("marketplace", contract.get("marketplace"), EXPECTED_MARKETPLACE)
-    require_equal("runtime_version", contract.get("runtime_version"), "0.4.0")
-    require_equal("release_family", contract.get("release_family"), "v0.4.0.0")
+    # The version stands in the contract alone. Everything else is compared with it.
+    numeric_version(contract.get("runtime_version"))
+    require_equal("release_family", contract.get("release_family"), f"v{contract['runtime_version']}.0")
     require_equal("public_governor", contract.get("public_governor"), "implementaudit")
     require_equal("public_entrypoint", contract.get("public_entrypoint"), "/implementaudit")
     require_equal("required_skills", contract.get("required_skills"), EXPECTED_REQUIRED_SKILLS)
@@ -265,12 +172,6 @@ def validate_contract(root: Path) -> dict[str, Any]:
         contract.get("generated_projections"),
         EXPECTED_PROJECTIONS,
     )
-    require_equal(
-        "budget_revision", contract.get("budget_revision"), EXPECTED_BUDGET_REVISION
-    )
-    require_equal("budget_history", contract.get("budget_history"),
-                  {"1": HISTORICAL_BUDGETS, "2": R0039_BUDGETS, "3": R003A_BUDGETS,
-                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS})
     require_equal("budgets", contract.get("budgets"), EXPECTED_BUDGETS)
     require_equal(
         "generic_activegraph_dependency",
@@ -299,6 +200,12 @@ def validate_contract(root: Path) -> dict[str, Any]:
     for manifest_path in EXPECTED_MANIFESTS.values():
         validate_manifest(root, manifest_path, contract)
     marketplace = load_json(root / ".claude-plugin/marketplace.json")
+    plugins = marketplace.get("plugins")
+    source = plugins[0].get("source") if isinstance(plugins, list) and len(plugins) == 1 else None
+    if source != "./":  # "./" copies the whole repository to the user. A release names the plugin commit instead.
+        if (not isinstance(source, dict) or set(source) != {"source", "url", "sha"} or source["source"] != "url"
+                or source["url"] != REPOSITORY_URL or not re.fullmatch(r"[0-9a-f]{40}", str(source["sha"]))):
+            raise ContractError(".claude-plugin/marketplace.json names no plugin commit of this repository")
     require_equal(
         ".claude-plugin/marketplace.json content",
         marketplace,
@@ -306,15 +213,17 @@ def validate_contract(root: Path) -> dict[str, Any]:
             "name": contract["marketplace"]["name"],
             "owner": contract["marketplace"]["owner"],
             "description": contract["description"],
-            "plugins": [
-                {
-                    "name": contract["package_name"],
-                    "description": contract["description"],
-                    "source": "./",
-                }
-            ],
+            "plugins": [{"name": contract["package_name"], "description": contract["description"], "source": source}],
         },
     )
+    codex = load_json(root / ".agents/plugins/marketplace.json")
+    offered = codex.get("plugins")
+    named = offered[0].get("source") if isinstance(offered, list) and len(offered) == 1 and isinstance(offered[0], dict) else None
+    if (codex.get("name") != contract["marketplace"]["name"] or not isinstance(named, dict) or offered[0].get("name") != contract["package_name"]
+            or named.get("source") != "url" or named.get("url") != REPOSITORY_URL or not re.fullmatch(r"[0-9a-f]{40}", str(named.get("sha")))):
+        raise ContractError(".agents/plugins/marketplace.json names no commit of this repository")
+    if source != "./":
+        require_equal("the commit that both marketplaces name", named["sha"], source["sha"])
     for shared_root in EXPECTED_SHARED_ROOTS:
         if not (root / shared_root).is_dir():
             raise ContractError(f"missing shared resource root: {shared_root}")
@@ -373,103 +282,6 @@ def require_metadata_sources(root: Path) -> None:
             raise ContractError(f"required package metadata must not be a symlink: {relative}")
         if not stat.S_ISREG(mode):
             raise ContractError(f"required package metadata is missing or non-regular: {relative}")
-
-
-def materialize_c02_source(root: Path, target: Path, *, prospective_or: bool = False) -> None:
-    """Place only the pinned, unselected C02 peer dependencies in a fresh checkout."""
-    target = target.absolute()
-    if target != target.resolve(strict=True) or target == root or root in target.parents:
-        raise ContractError("C02 source target must be a separate physical checkout")
-    scripts = target / "skills/implementaudit/scripts"
-    for path in (target, target / ".git", scripts.parent.parent, scripts.parent, scripts,
-                 scripts.parent / "references"):
-        info = path.lstat()
-        if not stat.S_ISDIR(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
-            raise ContractError(f"C02 source directory is aliased or unavailable: {path.name}")
-    if Path(git_output(target, "rev-parse", "--show-toplevel")) != target:
-        raise ContractError("C02 source target is not its checkout root")
-    source = source_identity(root)
-    expected = dict(source, worktree_state="clean")
-    require_equal("C02 source target", source_identity(target), expected)
-
-    def committed(path: str) -> bytes:
-        return subprocess.check_output(
-            ["git", "-C", str(root), "cat-file", "blob", f"{source['commit']}:{path}"],
-            stderr=subprocess.DEVNULL,
-        )
-
-    for name in C02_CORE_SCRIPTS:
-        if (scripts / name).read_bytes() != committed(f"skills/implementaudit/scripts/{name}"):
-            raise ContractError(f"C02 target core bytes differ from the candidate: {name}")
-    selected = []
-    for group, names in C02_SOURCE_GROUPS.items():
-        prefix = f"source-peers/{group}/"
-        manifest = json.loads(committed(prefix + "SOURCE_MANIFEST.json"))
-        require_equal("C02 peer manifest schema", manifest["schema"],
-                      "implementaudit.repository-source-peer-manifest.v1")
-        for name in names:
-            folder = "references" if name == "route-obligations.md" else "scripts"
-            relative = f"skills/implementaudit/{folder}/{name}"
-            matches = [row for row in manifest["files"] if row["materialized_path"] == relative]
-            if len(matches) != 1 or matches[0]["path"] != prefix + relative:
-                raise ContractError(f"C02 peer member is missing or ambiguous: {name}")
-            row = matches[0]
-            source_path = row["path"]
-            member_pin = (row["bytes"], row["sha256"])
-            if prospective_or and group == "native-runtime" and name in PROSPECTIVE_OR_PEERS:
-                source_path = f"{prefix}prospective-or/{name}"
-                member_pin = PROSPECTIVE_OR_PEERS[name]
-            body = committed(source_path)
-            if (len(body), hashlib.sha256(body).hexdigest()) != member_pin:
-                raise ContractError(f"C02 peer member differs from its manifest: {name}")
-            if row["mode"] not in {"100644", "100755"}:
-                raise ContractError(f"C02 peer member mode is invalid: {name}")
-            pins = {"compaction-source-owner-codex-app.py": {
-                        "OWNED_STDIO_SELECTION_PIN", "NONPROTECTED_SELECTION_PIN",
-                        "ORDINARY_SELECTION_PIN", "MECHANICAL_SELECTION_PIN"},
-                    "owned_stdio_capture.py": {"C02_CAPTURE_GRANT_PIN"}}.get(name)
-            if pins:
-                for declaration in ast.parse(body).body:
-                    if (isinstance(declaration, ast.Assign) and len(declaration.targets) == 1
-                            and isinstance(declaration.targets[0], ast.Name)
-                            and declaration.targets[0].id in pins):
-                        if not isinstance(declaration.value, ast.Constant) or declaration.value.value is not None:
-                            raise ContractError("C02 source template includes a live selection")
-                        pins.remove(declaration.targets[0].id)
-                if pins:
-                    raise ContractError("C02 source template lacks a fixed selection slot")
-            path = target / relative
-            if os.path.lexists(path):
-                raise ContractError(f"C02 peer member destination already exists: {name}")
-            selected.append((path, body, int(row["mode"], 8) & 0o777))
-    require_equal("C02 source target before materialization", source_identity(target), expected)
-    written = []
-    try:
-        for path, body, mode in selected:
-            with path.open("xb") as output:
-                item = os.fstat(output.fileno())
-                written.append((path, (item.st_dev, item.st_ino)))
-                output.write(body)
-                if os.name != "nt":
-                    os.fchmod(output.fileno(), mode)
-        for path, body, _ in selected:
-            info = path.lstat()
-            if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
-                    or getattr(info, "st_file_attributes", 0) & 0x400 or path.read_bytes() != body):
-                raise ContractError(f"C02 peer readback differs: {path.name}")
-        require_equal("C02 source head after materialization", git_output(target, "rev-parse", "HEAD"),
-                      source["commit"])
-    except BaseException:
-        for path, identity in reversed(written):
-            try:
-                info = path.lstat()
-            except FileNotFoundError:
-                continue
-            if (info.st_dev, info.st_ino) == identity and stat.S_ISREG(info.st_mode):
-                path.unlink()
-        raise
-    selection = "prospective OR" if prospective_or else "C02"
-    print(f"package-contract: materialized {len(selected)} unselected {selection} source members at {source['commit']}")
 
 
 def inventory_bytes(
@@ -655,7 +467,7 @@ def source_skill_entries(root: Path) -> list[tuple[Path, bytes, int]]:
             raise ContractError(
                 f"package source member must not be a symlink: {path.relative_to(root).as_posix()}"
             )
-        if not path.is_file():
+        if not path.is_file() or "__pycache__" in path.parts:
             continue
         relative = PurePosixPath(path.relative_to(skill_root).as_posix())
         repo_relative = f"skills/implementaudit/{relative.as_posix()}"
@@ -690,27 +502,6 @@ def internal_skill_entries(root: Path) -> list[tuple[str, bytes, int]]:
     return entries
 
 
-def standalone_internal_procedure_entries(
-    plugin_child_entries: list[tuple[str, bytes, int]],
-) -> list[tuple[str, bytes, int]]:
-    """Project child cognition without exposing standalone child SKILL.md files."""
-    projections: list[tuple[str, bytes, int]] = []
-    for source_name, source_data, _mode in plugin_child_entries:
-        skill_name = PurePosixPath(source_name).parts[1]
-        text = source_data.decode("utf-8")
-        projected, count = re.subn(r"\A---\n.*?\n---\n+", "", text, count=1, flags=re.S)
-        if count != 1:
-            raise ContractError(f"internal skill frontmatter cannot be projected: {source_name}")
-        projected = re.sub(
-            r"\.\.[\\/]+implementaudit[\\/]+"
-            r"((?:references|scripts|templates)[\\/]+[^`\r\n]+)",
-            lambda match: "../" + match.group(1).replace("\\", "/"),
-            projected,
-        )
-        projections.append((f"internal-procedures/{skill_name}.md", projected.encode("utf-8"), 0o644))
-    return projections
-
-
 def artifact_payload_entries(
     root: Path,
     role: str,
@@ -733,11 +524,8 @@ def artifact_payload_entries(
                 normalized_bytes(root / ".claude-plugin/plugin.json"),
                 0o644,
             ),
-            (
-                ".claude-plugin/marketplace.json",
-                normalized_bytes(root / ".claude-plugin/marketplace.json"),
-                0o644,
-            ),
+            # Not the marketplace file: it names the plugin commit, which cannot name itself.
+            (HOOK_MANIFEST, normalized_bytes(root / HOOK_MANIFEST), 0o644),
             (PACKAGE_NAME, package_data, 0o644),
         ]
         entries.extend(
@@ -745,13 +533,6 @@ def artifact_payload_entries(
             for relative, data, mode in skill_entries
         )
         entries.extend(child_entries)
-        return entries
-    if role == "standalone_compatibility":
-        entries = [(PACKAGE_NAME, package_data, 0o644)]
-        entries.extend(
-            (relative.as_posix(), data, mode) for relative, data, mode in skill_entries
-        )
-        entries.extend(standalone_internal_procedure_entries(child_entries))
         return entries
     raise ContractError(f"unknown artifact role: {role}")
 
@@ -762,23 +543,92 @@ def build_artifacts(root: Path, output_dir: Path, contract: dict[str, Any]) -> l
     plugin_inventory = inventory_bytes("canonical_plugin", contract, identity, plugin_entries)
     plugin_entries.append((INVENTORY_NAME, plugin_inventory, 0o644))
 
-    standalone_entries = artifact_payload_entries(root, "standalone_compatibility", contract)
-    standalone_inventory = inventory_bytes(
-        "standalone_compatibility", contract, identity, standalone_entries
-    )
-    standalone_entries.append((INVENTORY_NAME, standalone_inventory, 0o644))
-
     zopfli_module = _BuildLocalZopfli(require_zopfli())
     plugin_path = output_dir / contract["generated_projections"]["canonical_plugin"]["artifact"]
-    standalone_path = output_dir / contract["generated_projections"]["standalone_compatibility"]["artifact"]
     try:
         write_archive(plugin_path, plugin_entries, zopfli_module)
-        write_archive(standalone_path, standalone_entries, zopfli_module)
     finally:
         zopfli_module.clear()
     verify_artifact(root, "canonical_plugin", plugin_path, contract)
-    verify_artifact(root, "standalone_compatibility", standalone_path, contract)
-    return [plugin_path, standalone_path]
+    return [plugin_path]
+
+
+def plugin_commit(root: Path, contract: dict[str, Any]) -> str:
+    """Commit exactly the members of the plugin archive, and nothing else of the
+    repository, under PLUGIN_REF. Both marketplaces name this commit. The same
+    source gives the same commit."""
+    identity = source_identity(root)
+    if identity["worktree_state"] != "clean":
+        raise ContractError("the plugin commit is made from a clean checkout only")
+    entries = artifact_payload_entries(root, "canonical_plugin", contract)
+    entries.append((INVENTORY_NAME, inventory_bytes("canonical_plugin", contract, identity, entries), 0o644))
+    with tempfile.TemporaryDirectory() as folder:
+        env = {**os.environ, "GIT_INDEX_FILE": str(Path(folder) / "index")}
+
+        def git(*args: str, data: bytes | None = None) -> str:
+            done = subprocess.run(["git", "-C", str(root), *args], input=data, env=env, capture_output=True)
+            if done.returncode:
+                raise ContractError(f"cannot make the plugin commit: git {args[0]}: {done.stderr.decode(errors='replace').strip()}")
+            return done.stdout.decode().strip()
+
+        rows = [f"{'100755' if mode == 0o755 else '100644'} {git('hash-object', '-w', '--stdin', data=data)}\t{path}\n"
+                for path, data, mode in [*entries, EOL_GUARD]]
+        git("update-index", "--add", "--index-info", data="".join(rows).encode("utf-8"))
+        who = contract["publisher"]["name"]
+        date = git("show", "-s", "--format=%ct +0000", identity["commit"])
+        for role in ("AUTHOR", "COMMITTER"):
+            env.update({f"GIT_{role}_NAME": who, f"GIT_{role}_EMAIL": f"{who}@users.noreply.github.com", f"GIT_{role}_DATE": date})
+        made = git("commit-tree", git("write-tree"), "-m",
+                   f"IMPLEMENTAUDIT plugin {contract['runtime_version']}\n\nMade from {identity['commit']}")
+        git("update-ref", PLUGIN_REF, made)
+    return made
+
+
+def verify_source_binding(root: Path, source: dict[str, Any], contract: dict[str, Any], require_clean: bool) -> None:
+    """The one rule for where a zip or a plugin commit comes from. Tests, documents
+    and pins may be committed after the payload, so an older commit of this history
+    is good, but only if no member of the payload has changed since."""
+    if source.get("worktree_state") not in {"clean", "dirty"}:
+        raise ContractError("inventory worktree_state must be clean or dirty")
+    if not all(re.fullmatch(r"[0-9a-f]{40}", str(source.get(key))) for key in ("commit", "tree")):
+        raise ContractError("inventory commit/tree identity is malformed")
+    here = source_identity(root)
+    if require_clean and "dirty" in (source["worktree_state"], here["worktree_state"]):
+        raise ContractError("release/install artifact source binding is dirty")
+    if source["commit"] == here["commit"]:
+        require_equal("inventory source binding", source, here)
+        return
+    require_equal("inventory source tree", source["tree"],
+                  git_output(root, "show", "-s", "--format=%T", source["commit"]).strip())
+    git_output(root, "merge-base", "--is-ancestor", source["commit"], here["commit"])
+    paths = [CONTRACT_PATH.as_posix(), "skills", *(name for name, _data, _mode in artifact_payload_entries(root, "canonical_plugin", contract))]
+    changed = git_output(root, "diff", "--name-only", source["commit"], here["commit"], "--", *sorted(set(paths))).split()
+    if changed:
+        raise ContractError(f"the payload changed after its named source commit: {', '.join(changed[:5])}")
+
+
+def verify_plugin_commit(root: Path, contract: dict[str, Any], commit: str) -> None:
+    """The commit holds the present payload byte for byte, and no other file."""
+    listed = {}
+    for row in git_output(root, "ls-tree", "-r", "--full-tree", commit).splitlines():
+        meta, path = row.split("\t", 1)
+        mode, _kind, blob = meta.split()
+        listed[path] = (mode, blob)
+    inventory = listed.pop(INVENTORY_NAME, None)
+    if not inventory:
+        raise ContractError("the plugin commit has no inventory")
+    entries = artifact_payload_entries(root, "canonical_plugin", contract)
+
+    def blob(data: bytes) -> str:
+        return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+    require_equal("plugin commit members", listed,
+                  {path: ("100755" if mode == 0o755 else "100644", blob(data)) for path, data, mode in [*entries, EOL_GUARD]})
+    source = json.loads(git_output(root, "cat-file", "blob", inventory[1]))["source"]
+    verify_source_binding(root, source, contract, require_clean=True)
+    if git_output(root, "show", "-s", "--format=%P", commit).strip():
+        raise ContractError("the plugin commit has a parent, so an install would fetch the whole repository")
+    require_equal("plugin commit inventory", inventory[1], blob(inventory_bytes("canonical_plugin", contract, source, entries)))
 
 
 def verify_artifact(
@@ -817,10 +667,7 @@ def verify_artifact(
             observed_type = stat.S_IFMT(info.external_attr >> 16)
             if observed_type != stat.S_IFREG:
                 raise ContractError(f"archive member is not a regular file: {info.filename}")
-            expected_mode = 0o755 if (
-                info.filename.startswith("scripts/")
-                or info.filename.startswith("skills/implementaudit/scripts/")
-            ) else 0o644
+            expected_mode = 0o755 if info.filename.startswith("skills/implementaudit/scripts/") else 0o644
             if observed_mode != expected_mode:
                 raise ContractError(f"mode mismatch for {info.filename}")
             if info.filename.endswith(".sh") and b"\r\n" in zf.read(info.filename):
@@ -846,15 +693,7 @@ def verify_artifact(
         source = inventory.get("source")
         if not isinstance(source, dict) or set(source) != {"commit", "tree", "worktree_state"}:
             raise ContractError("inventory source binding is incomplete")
-        if source["worktree_state"] not in {"clean", "dirty"}:
-            raise ContractError("inventory worktree_state must be clean or dirty")
-        if require_clean_source and source["worktree_state"] != "clean":
-            raise ContractError("release/install artifact source binding is dirty")
-        if not re.fullmatch(r"[0-9a-f]{40}", str(source["commit"])) or not re.fullmatch(
-            r"[0-9a-f]{40}", str(source["tree"])
-        ):
-            raise ContractError("inventory commit/tree identity is malformed")
-        require_equal("inventory source binding", source, source_identity(root))
+        verify_source_binding(root, source, contract, require_clean_source)
 
         observed_members = []
         for name in names:
@@ -886,11 +725,11 @@ def verify_artifact(
             required = {
                 ".codex-plugin/plugin.json",
                 ".claude-plugin/plugin.json",
-                ".claude-plugin/marketplace.json",
+                HOOK_MANIFEST,
                 "skills/implementaudit/SKILL.md",
             }
             if not required.issubset(names):
-                raise ContractError("canonical plugin is missing a host manifest or governor")
+                raise ContractError("canonical plugin is missing a host manifest, hook registration or governor")
             skill_names = sorted(
                 PurePosixPath(name).parts[1]
                 for name in names
@@ -920,56 +759,6 @@ def verify_artifact(
                     zf.read(name),
                     expected_data,
                 )
-        else:
-            if "SKILL.md" not in names or any(name.startswith("skills/") for name in names):
-                raise ContractError("standalone projection must flatten the governor to archive root")
-            if any(name.startswith(".codex-plugin/") or name.startswith(".claude-plugin/") for name in names):
-                raise ContractError("standalone projection must exclude host plugin manifests")
-            expected_procedures = sorted(
-                f"internal-procedures/{name}.md" for name in EXPECTED_REQUIRED_SKILLS[1:]
-            )
-            observed_procedures = sorted(
-                name for name in names if name.startswith("internal-procedures/")
-            )
-            require_equal(
-                "standalone internal procedure population",
-                observed_procedures,
-                expected_procedures,
-            )
-            for name in observed_procedures:
-                procedure = zf.read(name)
-                if procedure.startswith(b"---\n"):
-                    raise ContractError(
-                        f"standalone internal procedure retains discoverable frontmatter: {name}"
-                    )
-                if re.search(rb"\.\.[\\/]+implementaudit[\\/]+", procedure):
-                    raise ContractError(
-                        f"standalone internal procedure retains plugin-relative owner path: {name}"
-                    )
-                for relative in re.findall(
-                    r"`(\.\./(?:references|scripts|templates)/[^`]+)`",
-                    procedure.decode("utf-8"),
-                ):
-                    resolved = posixpath.normpath(
-                        posixpath.join(PurePosixPath(name).parent.as_posix(), relative)
-                    )
-                    if resolved not in names:
-                        raise ContractError(
-                            "standalone internal procedure reference is unreachable: "
-                            f"{name} -> {relative}"
-                        )
-            expected_projection_entries = standalone_internal_procedure_entries(
-                internal_skill_entries(root)
-            )
-            expected_projection_data = {
-                name: data for name, data, _mode in expected_projection_entries
-            }
-            for name, expected_data in expected_projection_data.items():
-                require_equal(
-                    f"standalone internal procedure source parity for {name}",
-                    zf.read(name),
-                    expected_data,
-                )
 
     enforce_budget_size(contract, role, asset.stat().st_size)
 
@@ -983,13 +772,6 @@ def enforce_budget_size(contract: dict[str, Any], role: str, size: int) -> None:
     cap = budgets[role]["cap_bytes"]
     if size > cap:
         raise ContractError(f"{role} artifact exceeds reviewed cap: {size} > {cap} bytes")
-    reserve = budgets[role]["reserve_bytes"]
-    headroom = cap - size
-    if headroom < reserve:
-        raise ContractError(
-            f"{role} artifact violates required reserve: {headroom} < {reserve} bytes "
-            f"({size} bytes; reviewed cap {cap})"
-        )
 
 
 def installed_member_mode_matches(path: Path, expected_mode: int) -> bool:
@@ -1013,7 +795,7 @@ def installed_member_mode_matches(path: Path, expected_mode: int) -> bool:
     )
 
 
-def read_installed_inventory(target: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+def read_installed_inventory(target: Path, *, predecessor: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
     if target.is_symlink() or not target.is_dir():
         raise ContractError("installed plugin target must be a real directory")
     inventory = load_json(target / INVENTORY_NAME)
@@ -1060,8 +842,51 @@ def read_installed_inventory(target: Path) -> tuple[dict[str, Any], dict[str, An
         raise ContractError(
             f"installed plugin population mismatch: missing={missing} extra={extra}"
         )
+    if predecessor:
+        # Agreement between two local records alone cannot identify a plugin.
+        # Check the common 0.4.0 and current layout without pinning newer helpers.
+        if (package.get("logical_package") != "IMPLEMENTAUDIT_PLUGIN"
+                or package.get("package_name") != "implementaudit"
+                or package.get("public_governor") != "implementaudit"
+                or package.get("host_manifests") != EXPECTED_MANIFESTS
+                or package.get("publisher") != EXPECTED_PUBLISHER
+                or not isinstance(package.get("description"), str)
+                or not isinstance(package.get("runtime_version"), str)
+                or package.get("required_skills") != EXPECTED_REQUIRED_SKILLS
+                or package.get("internal_skills") != EXPECTED_INTERNAL_SKILLS):
+            raise ContractError("installed plugin predecessor identity is invalid")
+        required = {PACKAGE_NAME, *EXPECTED_MANIFESTS.values()}
+        required.update(f"skills/{name}/SKILL.md" for name in EXPECTED_REQUIRED_SKILLS)
+        missing = sorted(required - expected_paths)
+        if missing:
+            raise ContractError(f"installed plugin predecessor missing required members: {missing}")
+        source = inventory.get("source")
+        if (not isinstance(source, dict)
+                or set(source) != {"commit", "tree", "worktree_state"}
+                or source["worktree_state"] not in ("clean", "dirty")
+                or any(not isinstance(source[key], str) or not re.fullmatch(r"[0-9a-f]{40}", source[key])
+                       for key in ("commit", "tree"))):
+            raise ContractError("installed plugin predecessor source binding is invalid")
+        for manifest_path in EXPECTED_MANIFESTS.values():
+            validate_manifest(target, manifest_path, package)
+    # The published 0.4.0 installer used ZipFile.extractall. It created
+    # ordinary files with the process umask and did not apply ZIP modes.
+    # Accept that layout only on upgrade from the exact published inventory.
+    legacy_mode = None
+    if predecessor and os.name == "posix" and package.get("runtime_version") == "0.4.0":
+        raw = (target / INVENTORY_NAME).read_bytes()
+        if (hashlib.sha256(raw).hexdigest() ==
+                "c63b9869d9587bfb18e1508f550d0349f808b49b89fa46446bc7df266479e55f"
+                and inventory == json.loads(raw)):
+            modes = {stat.S_IMODE((target / name).lstat().st_mode) for name in expected_paths}
+            if len(modes) == 1:
+                mode = modes.pop()
+                if mode & ~0o666 == 0:
+                    legacy_mode = mode
     for name in expected_paths:
         expected_mode = 0o755 if name.startswith("skills/implementaudit/scripts/") else 0o644
+        if legacy_mode is not None:
+            expected_mode = legacy_mode
         if not installed_member_mode_matches(target / name, expected_mode):
             raise ContractError(f"installed plugin member mode mismatch: {name}")
     return package, inventory
@@ -1124,7 +949,7 @@ def install_plugin(
 
     predecessor: tuple[dict[str, Any], dict[str, Any]] | None = None
     if target.exists() or target.is_symlink():
-        predecessor = read_installed_inventory(target)
+        predecessor = read_installed_inventory(target, predecessor=True)
         prior_package, prior_inventory = predecessor
         prior_version = numeric_version(prior_package.get("runtime_version"))
         next_version = numeric_version(incoming_package.get("runtime_version"))
@@ -1206,8 +1031,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--repo-root", default=".")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--build", metavar="OUTPUT_DIR")
-    actions.add_argument("--materialize-c02-source", metavar="FRESH_CHECKOUT")
-    actions.add_argument("--materialize-or-source", metavar="FRESH_CHECKOUT")
+    actions.add_argument("--plugin-commit", action="store_true", help="make the commit that both marketplaces name")
+    actions.add_argument("--verify-plugin-commit", metavar="COMMIT")
     actions.add_argument(
         "--check-budget-size",
         nargs=2,
@@ -1239,13 +1064,12 @@ def main(argv: list[str]) -> int:
             paths = build_artifacts(root, Path(args.build).resolve(), contract)
             for path in paths:
                 print(f"package-contract: wrote {path}")
-        elif args.materialize_c02_source or args.materialize_or_source:
-            try:
-                destination = args.materialize_c02_source or args.materialize_or_source
-                materialize_c02_source(root, Path(destination), prospective_or=bool(args.materialize_or_source))
-            except (OSError, subprocess.CalledProcessError) as exc:
-                selection = "Prospective OR" if args.materialize_or_source else "C02"
-                raise ContractError(f"{selection} source materialization could not be completed") from exc
+        elif args.plugin_commit:
+            made = plugin_commit(root, contract)
+            verify_plugin_commit(root, contract, made)
+            print(f"package-contract: {PLUGIN_REF} is {made}")
+        elif args.verify_plugin_commit:
+            verify_plugin_commit(root, contract, args.verify_plugin_commit)
         elif args.verify_artifact:
             role, raw_path = args.verify_artifact
             verify_artifact(

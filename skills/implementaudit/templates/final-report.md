@@ -1,10 +1,14 @@
 # Final Report Template
 
-Use for a terminal response or tracked handoff; never outrun evidence.
+Use for a terminal response or tracked handoff; never outrun evidence. Check it
+with `scripts/check-document.py report <file>`. Keep just one stamp. Use 1 for
+proven (including deferrals), 0 for unverified or -1 for blocked. Exit 3 means
+a valid nonpositive report. Only exit 0 passes the form check. Put other text in Goal.
+Use plain reasons without records, markup or markers. Omit unused optional sections.
 
 ## Verdict
 
-State one verdict: proven, proven with deferrals, blocked, or unverified.
+Verdict-stamp: 0 | {{REASON}}
 
 ## Goal
 
@@ -44,56 +48,32 @@ publication, licence, issue creation, and provenance.
 
 ## Claim Rows (proof-level discipline)
 
-Give every capability/parity/surpass claim a PL1-PL7 proof level and evidence
-basis (`docs/audits/RETENTION.md` in the source repo). Command properties are
-`structural` / `behavioral` / `provenance`; verdict wording below PL6 states its
-limit. Full/N-of-N claims add `coverage: full`, `capture`,
-`population_definition`, `population_size`, `examined_count`, and mechanical or
-explicit-list `enumeration_source`; partial capture cannot set the denominator.
-
 | Claim | Scope | Proof level | Evidence basis | Freshness | Upgrade condition |
 |---|---|---|---|---|---|
 
 ## Public Capability Projection (when activated)
 
-When activated, reuse `references/audit-playbook.md` §Public capability
-projection:
-
 | Topic | Audience/job | Authority and placements | Abstraction/route | Current-state transition | Evidence |
 |---|---|---|---|---|---|
 
-Private source-only changes need no row.
+## Qualification
 
-For new verified `api`, `user-visible`, or `publication` claims, use the exact
-`external-kind`, `external-mutation-record`, `readback-sha256`, `readback-field`,
-`expected-value`, `observed-value`, `artifact-identity`, `collision-receipt`, and
-`external-evidence` (`closure-bytes`, `closure-mtime`) grammar in
-`references/repo-state-comparison.md` and
-`templates/PROTOCOL.md`; readback, not mutation output, establishes state.
-
-For a terminal qualification, record the closure-time identity block:
-
-```text
-AUDIT_START_ANCHOR: <full-40-hex-sha>
-AUDIT_VERIFY_ANCHOR: <full-40-hex-sha>
-REANCHOR_DISPOSITION: unchanged|per-finding
-REANCHOR_EVIDENCE: none|structured-rows
-reanchor-finding: <claim-id> | disposition: reanchored | evidence-file: <relative-file> | evidence-sha256: <64-lowercase-hex>
-residual: <claim-id> | consequential: yes | disposition: SUPERSEDED_BY_CONCURRENT_MUTATION | evidence-file: <relative-file> | evidence-sha256: <64-lowercase-hex>
-equivalent_config_attempts: <N_total>/<N_passing>
-stochasticity_budget: <N>|none
-stochasticity_budget_anchor: <full-start-sha>
-stochasticity_budget_path: <tracked-file>
-terminal_qualification: QUALIFIED|PROVISIONAL
-```
-
-Use `templates/PROTOCOL.md` for reanchor/residual row grammar. Numeric budgets
-must exist in the tracked start-anchor file; otherwise repeated equivalent draws
-are `PROVISIONAL`; ordinary `1/1` is `QUALIFIED`.
+AUDIT_START_ANCHOR: {{FULL_START_COMMIT}}
+AUDIT_VERIFY_ANCHOR: {{FULL_VERIFY_COMMIT}}
+equivalent_config_attempts: 1/1
+stochasticity_budget: none
+terminal_qualification: QUALIFIED
 
 ## Remaining Caveats
 
 List deferrals, owner decisions, unverified lanes, and invalidation conditions.
+Use PL1 through PL7 for claims and explain their limits. For complete claims include capture and census fields.
+Follow the public capability projection in references/audit-playbook.md when active.
+For external claims give vantage, expected and observed state, and digest from a separate readback.
+Recheck findings when anchors differ and retain SUPERSEDED_BY_CONCURRENT_MUTATION as a remainder.
+Count total/passing attempts. Several tries without a prior budget are PROVISIONAL.
+Omit Qualification when unused. Only include Terminal Marker Order after engine closure.
+Keep handoffs separate. A handoff section holds only AUDIT_HANDOFF or ANDON_HANDOFF.
 
 ## Authorization Boundary
 
@@ -108,14 +88,18 @@ Class: B | M
 Finding: <finding>
 Countermeasure: <change>
 Evidence: <checks>
-Evidence anchor: claim:<Claim-ID>
+Evidence anchor: claim:<id of a verified claim of the run>
 Linkage: #<issue> | ledger-row:<id> | Andon:<id> | not-applicable
 Boundaries: No commit, push, tag, release, publication, issue creation, license
 choice, real-home install, marketplace claim, or provenance unless authorised.
 ```
 
-## Terminal Marker Order
+Check it with `scripts/check-release.py message <file> <state.json>`.
 
-For skill-governed runtime sessions, `AUDIT_COMPLETE` must appear before
-`IMPLEMENTAUDIT_RUN_COMPLETE`. Do not print completion markers with
-`AUDIT_HANDOFF` or `ANDON_HANDOFF`.
+After closure and a positive stamp, append this section outside the fence.
+
+```text
+## Terminal Marker Order
+AUDIT_COMPLETE
+IMPLEMENTAUDIT_RUN_COMPLETE
+```

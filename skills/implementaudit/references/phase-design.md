@@ -10,7 +10,7 @@ boundary unless the handoff is explicit and recorded.
 
 Phase design supports native audit-object integration by preserving read-only audit-object
 closure boundaries, repo-content-as-data security handling,
-branch/diff classification, execute/review isolation, and reconciliation inside the run root. The primary
+branch/diff classification, execute/review isolation, and reconciliation in the record of the run. The primary
 behavioral contracts live in `audit-category-matrix.md` and
 `plan-lifecycle.md`; `terminology-integration.md` supplies only route/field/checker
 terms that strengthen those native contracts. Phases carry those contracts into
@@ -32,12 +32,11 @@ executable specs.
   fixture/checker or justified non-mechanical boundary, and final-audit check.
 - Stage 4 derives the phase count from dependencies, risk, and evidence shape;
   do not merge unrelated work to fit an artificial count.
-- Stage 5 writes a namespaced run root under
-  `.IMPLEMENTAUDIT/runs/<task-slug>-<id>/` when phase planning is selected:
-  `ROADMAP.md`, `STATE.md`, `THINKING.md`, `PROTOCOL.md`, `context.md`,
-  `tools.md`, `sidecars.md`, `applied-context.md` or
-  `applied-memories.md`, `repo-map.md` for brownfield work, and one
-  `phases/phase-N.md` file per phase.
+- Stage 5 writes `phases/phase-N.md` for each phase that needs more than its task
+  lines, and a roadmap only if a reader needs one. Each phase, or each part of it that can be checked by itself,
+  becomes a task of the run (`references/engine.md`). Order, state, attempts and
+  results stand in the record only; a phase file says what is to be done and
+  how it is judged. Check it with `check-document.py phase <file>`.
 - Final audit and cleanliness checks use complete working-tree comparison
   against the phase baseline when available.
 - `P0` work precedes `P1`; `P1` precedes `P2` unless a dependency demands a
@@ -47,11 +46,11 @@ executable specs.
 - A blocked dependency defers dependents; it does not license guesswork.
 - There is no artificial phase-count cap. Use as many phases as evidence and
   rollback safety require.
-- Namespaced planning artifacts prevent run artifact clobbering. They do not
-  make simultaneous source edits safe; use separate git worktrees for true
+- Separate runs and separate planning files do not make simultaneous source
+  edits safe; use separate git worktrees for true
   parallel implementation, nor do they make source edits safe while a
-  verification is reading the same tree; see the verification-window rule in
-  `templates/PROTOCOL.md`.
+  verification is reading the same tree. The record sees changes from `return`
+  on; keeping the tree still before that is your own duty (`templates/PROTOCOL.md`).
 
 ## Owner/source discipline
 
@@ -73,7 +72,8 @@ Rule phrase: more than one logical unit not named in the audit.
 
 The Broad Rewrite Threshold limits what a patch may touch; a named constant,
 range, identifier scheme, or path change has the reciprocal risk of reaching
-too few carriers. Before propagation, record `<run-root>/respec-impact-set.md`.
+too few carriers. Before propagation, write a `respec-impact-set.md` for the run
+and check it with `check-document.py impact <file>`.
 Use the two-method census in `repo-state-comparison.md`: preserve separate
 literal and stem/dirname outputs and counts, deduplicate them, then disposition
 every repo, generated, run-root, continuity, external, and distribution
@@ -90,37 +90,11 @@ the broader work is not necessary to close the current audit item.
 
 ## Phase closure markers
 
-Every executing phase must emit:
-
-```text
-IMPLEMENTAUDIT_PHASE_START
-IMPLEMENTAUDIT_PHASE_VERIFY
-AGENTS_UPDATE_DECISION
-IMPLEMENTAUDIT_PHASE_DONE
-```
-
-Andon escalation uses:
-
-```text
-ANDON_PROBE
-ANDON_ESCALATE
-ANDON_HANDOFF
-```
-
-Final audit uses:
-
-```text
-AUDIT_START
-AUDIT_VERIFY
-AUDIT_GAPS
-AUDIT_COMPLETE
-IMPLEMENTAUDIT_RUN_COMPLETE
-```
-
-`AUDIT_COMPLETE` means the audit object reached terminal verified closure, not
-merely that an auditing operation was attempted. `IMPLEMENTAUDIT_RUN_COMPLETE`
-may appear only after `AUDIT_COMPLETE`.
-`AUDIT_HANDOFF` is a handoff path only when gaps, blockers, or handoff-required caveats remain; do not print it with `IMPLEMENTAUDIT_RUN_COMPLETE`.
+An executing phase shows `IMPLEMENTAUDIT_PHASE_START`,
+`IMPLEMENTAUDIT_PHASE_VERIFY`, `AGENTS_UPDATE_DECISION` and
+`IMPLEMENTAUDIT_PHASE_DONE`. The Andon and final-audit markers and what each one
+may claim stand in `transcript-contract.md`. A marker proves nothing: a phase is
+done when its tasks are joined in the record.
 
 Use `"${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/repo-state.sh` for deliverable and added-line checks when a
 baseline is available. If the baseline is missing or invalid, mark the evidence
@@ -243,20 +217,19 @@ stays proportional to dependency, risk, and executor needs — a single-owner
 hotfix keeps one step; structural completeness never substitutes for
 operational specificity. The read-only handoff lane
 (`templates/read-only-plan.md`) and the executing phase bar align on this
-requirement where their contexts overlap. `validate-phase.sh` enforces the
+requirement where their contexts overlap. `check-document.py phase` enforces the
 mechanical parts; cold review owns materiality judgments.
 
 **Rule P4-11 — Scarce-resource launch rehearsal (#84).**
 Before a scarce or irreversible resource is spent, rehearse the exact production
 wrapper, argv, environment-key names, transport, and terminal path with the
-producer stubbed and zero metered calls; a strict receipt/hash binds them.
-Environment values are never captured or inherited.
-`IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB` gives the wrapper only a checker-owned
-mediator bridge, never producer/proof/terminal; its zero substitute exit lets
-the checker publish the terminal. Interposed stubs yield `PASS_WITH_SCOPE_GAP`
-and `Residual risk:` names each. A second apparatus remains a cold review
-judgment. Failure blocks launch: manual repair and re-run only; no automatic
-retry may consume the resource.
+producer stubbed and zero metered calls. The rehearsal is a task of its own with
+its own checker, and its receipt holds the hash of the command that will be
+launched. Environment values are never captured. Then start the real one with
+`job <id> --scarce --rehearsal <task>`; it is refused until that task is joined.
+What the stub could not show is named under `Residual risk:`. A second apparatus
+remains a cold review judgment. Failure blocks launch: manual repair and re-run
+only; no automatic retry may consume the resource.
 
 **Rule P4-12 — Paired controls on free-text acceptance.**
 Any acceptance criterion that matches free text ships with two named controls
@@ -545,6 +518,6 @@ ready-to-paste handoff until Start now is explicitly selected.
 Deduplicate mandatory commands across phase specs and run the safe baseline set
 once before Stage 7 handoff or phase-plan mutation. Print `PREFLIGHT_GREEN` or
 `PREFLIGHT_RED`. Red pre-flight must classify failures as target, unrelated, or
-unclear; unrelated or unclear failures require Andon or OWNER DECISION. Failed,
-timed-out, hung, or substituted commands must be recorded as Andons before any
-rerun/substitute is used as evidence.
+unclear; unrelated or unclear failures require Andon or OWNER DECISION. Record a
+failed, timed-out, hung, or substituted command with `andon` before any
+rerun or substitute is used as evidence.

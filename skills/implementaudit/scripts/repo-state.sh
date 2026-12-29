@@ -19,16 +19,17 @@ cmd_deliverable() {
   local path="$2"
 
   if in_git_repo && baseline_ok "$baseline"; then
-    local untracked
-    untracked="$(git ls-files --others --exclude-standard -- "$path" 2>/dev/null | head -1 || true)"
-    if [ -n "$untracked" ]; then
-      printf 'present - untracked new file (%s)\n' "$untracked"
-      return 0
-    fi
-
+    # Git can collapse a missing intermediate directory in the pathspec.
     if [ -e "$path" ]; then
+      local untracked
+      untracked="$(git --literal-pathspecs ls-files --others --exclude-standard -- "$path" 2>/dev/null | head -1 || true)"
+      if [ -n "$untracked" ]; then
+        printf 'present - untracked new file (%s)\n' "$untracked"
+        return 0
+      fi
+
       local stat
-      stat="$(git diff --stat "$baseline" -- "$path" 2>/dev/null || true)"
+      stat="$(git --literal-pathspecs diff --stat "$baseline" -- "$path" 2>/dev/null || true)"
       if [ -n "$stat" ]; then
         printf 'present - changed vs baseline (%s)\n' \
           "$(printf '%s' "$stat" | tail -1 | sed 's/^[[:space:]]*//')"
@@ -39,14 +40,14 @@ cmd_deliverable() {
     fi
 
     local deleted
-    deleted="$(git ls-files --deleted -- "$path" 2>/dev/null | head -1 || true)"
+    deleted="$(git --literal-pathspecs ls-files --deleted -- "$path" 2>/dev/null | head -1 || true)"
     if [ -n "$deleted" ]; then
       printf 'missing - tracked file deleted since baseline (%s)\n' "$deleted"
       return 1
     fi
 
     local tracked
-    tracked="$(git ls-files -- "$path" 2>/dev/null | head -1 || true)"
+    tracked="$(git --literal-pathspecs ls-files -- "$path" 2>/dev/null | head -1 || true)"
     if [ -n "$tracked" ]; then
       printf 'missing - tracked path not present on disk (%s)\n' "$tracked"
       return 1
@@ -58,10 +59,6 @@ cmd_deliverable() {
 
   if [ -e "$path" ]; then
     printf 'present - exists on disk (baseline unavailable)\n'
-    return 0
-  fi
-  if in_git_repo && [ -n "$(git ls-files -- "$path" 2>/dev/null | head -1 || true)" ]; then
-    printf 'present - tracked (baseline unavailable)\n'
     return 0
   fi
   printf 'missing\n'
@@ -83,8 +80,12 @@ census_baseline() {
   return 1
 }
 
-cmd_changed_files() {
+# Git lists new files only below the folder it is called in. The census is about the whole tree, so it starts at the top.
+at_top() { local top; top="$(git rev-parse --show-toplevel)" && cd -- "$top"; }
+
+cmd_changed_files() (
   local baseline="$1" paths excluded=0 file
+  at_top || return $?
   census_baseline changed-files "$baseline" || return $?
   paths="$(
     {
@@ -107,218 +108,11 @@ cmd_changed_files() {
     esac
   done <<< "$paths"
   note_excluded "$excluded"
-}
-
-cmd_window_changed_files() {
-  local format="$1" baseline="$2"
-  [ "$format" = "--null" ] || {
-    printf 'usage: repo-state.sh window-changed-files --null <baseline>\n' >&2
-    return 2
-  }
-  if in_git_repo && baseline_ok "$baseline"; then
-    # Verification windows include ignored paths.
-    git diff --name-only -z "$baseline" || return $?
-    git ls-files --others --exclude-standard -z || return $?
-    git ls-files --others --ignored --exclude-standard -z || return $?
-  fi
-}
-
-cmd_window_identities() {
-  local format="$1"
-  shift
-  case "$format" in
-    --null)
-      [ "$#" -eq 0 ] || {
-        printf 'usage: repo-state.sh window-identities --null\n' >&2
-        return 2
-      }
-      if in_git_repo; then
-        git ls-files -z || return $?
-        git ls-files --others --exclude-standard -z || return $?
-        git ls-files --others --ignored --exclude-standard -z || return $?
-      fi
-      ;;
-    --records)
-      local surfaces=()
-      while [ "$#" -gt 0 ]; do
-        case "$1" in
-          --surface)
-            [ "$#" -ge 2 ] || {
-              printf 'usage: repo-state.sh window-identities --records [--surface <directory-surface>]...\n' >&2
-              return 2
-            }
-            surfaces+=("$2")
-            shift 2
-            ;;
-          --surfaces-env)
-            [ "$#" -eq 1 ] || {
-              printf 'usage: repo-state.sh window-identities --records [--surface <directory-surface>]...\n' >&2
-              return 2
-            }
-            surfaces+=("$1")
-            shift
-            ;;
-          *)
-            printf 'usage: repo-state.sh window-identities --records [--surface <directory-surface>]...\n' >&2
-            return 2
-            ;;
-        esac
-      done
-      if command -v python >/dev/null 2>&1; then
-        local py_cmd=(python)
-      elif command -v python3 >/dev/null 2>&1; then
-        local py_cmd=(python3)
-      elif command -v py >/dev/null 2>&1; then
-        local py_cmd=(py -3)
-      else
-        printf 'repo-state: python, python3, or py -3 is required for window identity records\n' >&2
-        return 127
-      fi
-      "${py_cmd[@]}" - "${surfaces[@]}" <<'PY'
-import hashlib
-import fnmatch
-import json
-import os
-import stat
-import subprocess
-import sys
-from pathlib import PurePosixPath
-
-
-def git(*args):
-    result = subprocess.run(["git", *args], capture_output=True, check=False)
-    if result.returncode != 0:
-        sys.stderr.buffer.write(result.stderr)
-        raise SystemExit(result.returncode)
-    return result.stdout
-
-
-root = git("rev-parse", "--show-toplevel").decode("utf-8").strip()
-arguments = sys.argv[1:]
-if arguments == ["--surfaces-env"]:
-    try:
-        arguments = json.loads(os.environ["IMPLEMENTAUDIT_WINDOW_SURFACES_JSON"])
-    except (KeyError, json.JSONDecodeError):
-        print("repo-state: window identity records have invalid declared surfaces", file=sys.stderr)
-        raise SystemExit(2)
-    if not isinstance(arguments, list) or any(not isinstance(surface, str) for surface in arguments):
-        print("repo-state: window identity records have invalid declared surfaces", file=sys.stderr)
-        raise SystemExit(2)
-elif "--surfaces-env" in arguments:
-    print("repo-state: --surfaces-env cannot be combined with --surface", file=sys.stderr)
-    raise SystemExit(2)
-explicit_directories = {}
-declared_surfaces = []
-if not arguments:
-    print("repo-state: window identity receipt requires at least one declared surface", file=sys.stderr)
-    raise SystemExit(2)
-for surface in arguments:
-    normalized = surface.replace("\\", "/")
-    pure = PurePosixPath(normalized)
-    if (not normalized or pure.is_absolute() or ".." in pure.parts
-            or normalized.startswith("/")
-            or (len(normalized) > 1 and normalized[1] == ":")):
-        print(f"repo-state: unsafe declared window surface: {surface}", file=sys.stderr)
-        raise SystemExit(2)
-    path = str(pure)
-    if path in {"", "."}:
-        print(f"repo-state: unsafe declared window surface: {surface}", file=sys.stderr)
-        raise SystemExit(2)
-    normalized = path + "/" if normalized.endswith("/") else path
-    declared_surfaces.append(normalized)
-    if normalized.endswith("/"):
-        if any(char in path for char in "*?[]"):
-            print(f"repo-state: unsupported declared directory surface: {surface}", file=sys.stderr)
-            raise SystemExit(2)
-        explicit_directories[path] = normalized
-if len(set(declared_surfaces)) != len(declared_surfaces):
-    print("repo-state: declared window surfaces must be unique", file=sys.stderr)
-    raise SystemExit(2)
-candidates = set()
-for args in (
-    ("ls-files", "--full-name", "-z"),
-    ("ls-files", "--full-name", "--others", "--exclude-standard", "-z"),
-    ("ls-files", "--full-name", "--others", "--ignored", "--exclude-standard", "-z"),
-):
-    for raw in git(*args).split(b"\0"):
-        if not raw:
-            continue
-        path = raw.decode("utf-8")
-        if not path or os.path.isabs(path) or ".." in path.split("/"):
-            raise SystemExit(f"repo-state: unsafe window identity path: {path}")
-        candidates.add(path)
-candidates.update(explicit_directories)
-
-
-def surface_matches(path, surface):
-    if surface.endswith("/"):
-        return path == surface[:-1] or path.startswith(surface)
-    return fnmatch.fnmatchcase(path, surface)
-
-
-candidates = {
-    path for path in candidates
-    if any(surface_matches(path, surface) for surface in declared_surfaces)
-}
-
-
-def digest_file(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
-
-
-def record(path, display=None):
-    full = os.path.join(root, path)
-    if not os.path.lexists(full):
-        return None
-    shown = path if display is None else display
-    mode = os.lstat(full).st_mode
-    if stat.S_ISREG(mode):
-        return {"path": shown, "type": "regular", "extent": os.lstat(full).st_size, "sha256": digest_file(full)}
-    if stat.S_ISLNK(mode):
-        target = os.readlink(full).encode("utf-8", "surrogateescape")
-        return {"path": shown, "type": "symlink", "extent": len(target), "sha256": hashlib.sha256(target).hexdigest()}
-    if stat.S_ISDIR(mode):
-        children = []
-        for base, dirs, files in os.walk(full, followlinks=False):
-            dirs.sort()
-            files.sort()
-            for name in dirs + files:
-                child = os.path.join(base, name)
-                relative = os.path.relpath(child, full).replace(os.sep, "/")
-                child_record = record(os.path.relpath(child, root).replace(os.sep, "/"), relative)
-                if child_record is not None:
-                    children.append(child_record)
-        payload = json.dumps(children, sort_keys=True, separators=(",", ":")).encode("utf-8")
-        return {"path": shown, "type": "directory", "extent": len(children), "sha256": hashlib.sha256(payload).hexdigest()}
-    raise SystemExit(f"repo-state: unsupported window identity type: {path}")
-
-
-records = [
-    item for item in (
-        record(path, explicit_directories.get(path))
-        for path in sorted(candidates)
-    )
-    if item is not None
-]
-header = {"schema": "verification-window-identity-receipt-v1", "surfaces": sorted(declared_surfaces)}
-sys.stdout.buffer.write(json.dumps(header, sort_keys=True, separators=(",", ":")).encode("utf-8") + b"\0")
-for item in records:
-    sys.stdout.buffer.write(json.dumps(item, sort_keys=True, separators=(",", ":")).encode("utf-8") + b"\0")
-PY
-      ;;
-    *)
-      printf 'usage: repo-state.sh window-identities --null|--records [--surface <directory-surface>]...\n' >&2
-      return 2
-      ;;
-  esac
-}
+)
 
 cmd_added_lines() (
   local baseline="$1"
+  at_top || return $?
   census_baseline added-lines "$baseline" || return $?
   local scratch physical here excluded=0 file code
   local committed_paths=() index_paths=()
@@ -498,6 +292,7 @@ cmd_commit_message() {
   "${py_cmd[@]}" - "$message_file" "$ledger_linked" <<'PY'
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 message = Path(sys.argv[1]).read_text(encoding="utf-8")
@@ -537,20 +332,89 @@ has_test_path = re.search(
     body,
 ) is not None
 sentinels = {"tbd", "todo", "none", "n/a", "na", "not-applicable", "unknown", "pending"}
-command_text = re.sub(r"(?im)^[ \t]*Evidence:[ \t]*", "", body)
-command_text = re.sub(r"<[^>\n]*>", " TBD ", command_text)
-command_text = re.sub(r"\b[A-Za-z][A-Za-z0-9+.-]*://\S+", " TBD ", command_text)
-command_text = re.sub(r"(?<![A-Za-z0-9_./:-])-\S+", " TBD ", command_text)
-command_names = re.findall(
+# Use a second spelling only to veto placeholders, never to supply evidence.
+reserved_gap = re.compile('[\u2065\ufff0-\ufff8\U000e0000\U000e0002-\U000e001f'
+                           '\U000e0080-\U000e00ff\U000e01f0-\U000e0fff]').fullmatch
+def wording(text):
+    return "".join(c for c in unicodedata.normalize("NFKD", text)
+                   if not reserved_gap(c) and unicodedata.category(c) not in ("Mn", "Me", "Cf")
+                   and not unicodedata.combining(c)
+                   and c not in "\u115f\u1160\u3164\uffa0")
+
+url = re.compile(r"\b[A-Za-z][A-Za-z0-9+.-]*://\S+")
+
+def command_text(line):
+    line = re.sub(r"(?im)^[ \t]*Evidence:[ \t]*", "", line)
+    line = re.sub(r"<[^>\n]*>", " TBD ", line)
+    line = url.sub(" TBD ", line)
+    return re.sub(r"(?<![A-Za-z0-9_./:-])-\S+", " TBD ", line)
+
+command_name = re.compile(
     r"(?im)(?<![A-Za-z0-9_./:<-])"
     r"((?!-)(?:/?[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]*[A-Za-z_][A-Za-z0-9_.-]*)"
-    r"(?![A-Za-z0-9_./-]|:/)[^\n]*\bexit(?:[ \t]+|:[ \t]*)[0-9]+(?=\s|$|[),;]|\.(?![0-9]))",
-    command_text,
+    r"(?![A-Za-z0-9_./-]|:/)"
 )
-has_command_exit = any(
-    name.lower() not in sentinels and name.rsplit("/", 1)[-1].lower() not in sentinels
-    for name in command_names
+command_anchor = re.compile(
+    command_name.pattern + r"[^\n]*\b(exit)(?:[ \t]+|:[ \t]*)[0-9]+(?=\s|$|[),;]|\.(?![0-9]))"
 )
+
+def excluded_command(name):
+    key = name.lower()
+    return key in sentinels or key.rsplit("/", 1)[-1] in sentinels
+
+def compared_line(raw):
+    # Mask URL spans in the comparison only. Preserve literal text outside
+    # them so folding adjacent prose cannot supply a command.
+    if url.search(wording(raw)):
+        offsets = [i for i, char in enumerate(raw) for _ in wording(char)]
+        pieces, start = [], 0
+        for match in url.finditer(wording(raw)):
+            pieces.extend((raw[start:offsets[match.start()]], " TBD "))
+            start = offsets[match.end() - 1] + 1
+        raw = "".join(pieces) + raw[start:]
+
+    # Use command-name boundaries even where a label, option or punctuation
+    # touches a word. Fold only the label and excluded names. Turning other
+    # prose into ASCII could manufacture a command ahead of a placeholder.
+    out, token = [], []
+    for char in raw + " ":
+        view = wording(char)
+        if not view or re.fullmatch(r"[A-Za-z0-9_./-]+", view):
+            token.append(char)
+            continue
+        original = "".join(token)
+        token.clear()
+        word = wording(original)
+        if not word: original = ""  # A standalone mark cannot shield the Evidence label.
+        if view == ":" and word.lower() == "evidence":
+            out.append("Evidence:")
+        else:
+            out.append(word if excluded_command(word) else original)
+            out.append(char)
+    return "".join(out)
+
+def named_command(raw):
+    line = command_text(raw)
+    match = command_anchor.search(line)
+    if not match:
+        return False
+    names = [match[1]]
+    # A mark may split TBD after T. Preserve the literal exit boundary.
+    if not line.isascii():
+        compared = command_name.search(wording(line[:match.start(2)]))
+        if compared:
+            names.append(compared[1])
+    if not raw.isascii():
+        # Compare before stripping Evidence or masking an option that
+        # may be the end of not-applicable. Keep the exit boundary.
+        spaced = re.sub(r"(?i)\b(?=exit(?:[ \t]+|:[ \t]*)[0-9])", " ", raw)
+        compared = command_anchor.search(command_text(compared_line(spaced)))
+        if not compared:
+            return False
+        names.append(compared[1])
+    return not any(excluded_command(name) for name in names)
+
+has_command_exit = any(named_command(line) for line in body.split("\n"))
 has_occurrences = re.search(
     r"(?im)\boccurrences:\s*[0-9]+(?=\s|$|[),;]|\.(?![0-9]))",
     body,
@@ -559,7 +423,12 @@ landed_values = re.findall(
     r"(?im)\b(?:anchor|hunk):\s*([^\s<]+)(?=\s|$)",
     body,
 )
-has_landed = any(value.lower().rstrip(".,;") not in sentinels for value in landed_values)
+has_landed = any(
+    value.lower().rstrip(".,;") not in sentinels
+    and wording(value).strip()
+    and wording(value).lower().rstrip(".,;") not in sentinels
+    for value in landed_values
+)
 has_anchor = has_sha or has_path_line or has_test_path or has_command_exit or has_occurrences or has_landed
 if class_b and not has_anchor:
     print("repo-state: commit-message Class B requires an evidence anchor", file=sys.stderr)
@@ -567,18 +436,21 @@ if class_b and not has_anchor:
 
 has_issue = re.search(r"(?<![A-Za-z0-9])#[1-9][0-9]*\b", body) is not None
 direct_row_values = re.findall(
-    r"(?im)^\s*(?:finding|ledger-row|andon-row|andon):\s*([A-Za-z0-9][A-Za-z0-9._-]*)",
+    r"(?im)^\s*(?:finding|ledger-row|andon-row|andon):\s*([A-Za-z0-9][A-Za-z0-9._-]*)(\S*)",
     body,
 )
 linkage_row_values = re.findall(
-    r"(?im)^\s*linkage:\s*(?:ledger-row|andon):\s*([A-Za-z0-9][A-Za-z0-9._-]*)",
+    r"(?im)^\s*linkage:\s*(?:ledger-row|andon):\s*([A-Za-z0-9][A-Za-z0-9._-]*)(\S*)",
     body,
 )
 row_values = direct_row_values + linkage_row_values
 has_row = any(
     value.lower() not in sentinels
     and (any(ch.isdigit() for ch in value) or "-" in value)
-    for value in row_values
+    # Check the entire spelling up to the same row boundary after folding.
+    # Only the original match can supply a row identifier.
+    and re.split(r"[^a-z0-9._-]", wording(value + tail).lower(), 1)[0] not in sentinels
+    for value, tail in row_values
 )
 if ledger_linked and not (has_issue or has_row):
     print(
@@ -602,18 +474,6 @@ subcommand="${1:-}"
 shift 2>/dev/null || true
 
 case "$subcommand" in
-  interrupt-after-check)
-    if [ "$#" -ne 2 ] || ! [[ "$2" =~ ^(0|[1-9][0-9]{0,2})$ ]] || [ "$2" -gt 255 ]; then
-      printf 'usage: repo-state.sh interrupt-after-check <L1|L2|L3|L5> <observed-exit>\n' >&2
-      exit 2
-    fi
-    case "$1" in
-      L1|L2|L3|L5) route=L4 ;;
-      *) printf 'repo-state.sh: invalid governing loop\n' >&2; exit 2 ;;
-    esac
-    [ "$2" -ne 0 ] || route="$1"
-    printf '%s\n' "$route"
-    ;;
   commit-message)
     [ "$#" -ge 1 ] && [ "$#" -le 2 ] || {
       printf 'usage: repo-state.sh commit-message <message-file> [--ledger-linked]\n' >&2
@@ -650,20 +510,6 @@ case "$subcommand" in
     }
     cmd_changed_files "$1"
     ;;
-  window-changed-files)
-    [ "$#" -eq 2 ] || {
-      printf 'usage: repo-state.sh window-changed-files --null <baseline>\n' >&2
-      exit 2
-    }
-    cmd_window_changed_files "$1" "$2"
-    ;;
-  window-identities)
-    [ "$#" -ge 1 ] || {
-      printf 'usage: repo-state.sh window-identities --null|--records [--surface <directory-surface>]...\n' >&2
-      exit 2
-    }
-    cmd_window_identities "$@"
-    ;;
   added-lines)
     [ "$#" -ge 1 ] || {
       printf 'usage: repo-state.sh added-lines <baseline>\n' >&2
@@ -676,10 +522,7 @@ case "$subcommand" in
 repo-state.sh - evaluate complete working-tree state vs a baseline commit.
 
   repo-state.sh deliverable   <baseline> <path>
-  repo-state.sh interrupt-after-check <L1|L2|L3|L5> <observed-exit>
   repo-state.sh changed-files <baseline>
-  repo-state.sh window-changed-files --null <baseline>
-  repo-state.sh window-identities --null|--records [--surface <directory-surface>]...
   repo-state.sh added-lines   <baseline>
   repo-state.sh commit-message <message-file> [--ledger-linked]
   repo-state.sh ignored-artifact <source|package|release> <artifact> <published-digest-record> <authority-baseline>

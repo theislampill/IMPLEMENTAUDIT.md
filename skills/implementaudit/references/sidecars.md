@@ -14,30 +14,23 @@ representation-specific exception; keep it untracked, non-packaged and
 retention/cleanup-disclosed. ActiveGraph custody stays in the governed run root
 or an authorised temporary path.
 
-A strict outside-repo `schema: 1` catalogue binds graph/digest, parent, canonical
-scan root, rules/files/config, build and `llm: false`. `--graph-scope <catalog>
-<repo> <path> [path...]` selects smallest fresh; `--graph-parent <catalog> <repo>
-<scope> <reason>` revalidates then broadens once. `relation-omission` routes an
-extractor/relation-model omission to live census. `stale-sidecar`, symlinks and
-info/global excludes fail closed. Legacy `built_at_commit` uses
-`--graph-freshness <graph.json> <repo-root>` against `git rev-parse HEAD`.
+Note with every graph: tool and version, scan root (canonical repo-relative path),
+include and exclude rules, the commit it was built at (`built_at_commit`),
+`llm: false`, and the SHA-256 of the graph file. Use the smallest graph whose scope
+holds the question. It is fresh only when all of this holds:
 
-After authorised extraction, Graphify 0.8.37 `manifest.json` is an object of
-scan-root-relative keys and exact `mtime,ast_hash,semantic_hash`/32-hex rows.
-Prefix keys by canonical repo-relative `root` (`.` = repo); sorted `files` maps
-live SHA-256, with `file_count` its length. Root-prefix each relative
-`source_file`; its unique set equals `files`. Sorted unique `include`/`exclude`
-define scope; sorted `config` maps `.graphifyignore`, `.gitignore`,
-`.graphifyinclude` from repo through root to SHA-256/`null`. Active nested
-ignore/any include is `unsupported-config`.
+```bash
+git diff --quiet <built_at_commit> -- <scope>            # exit 0: no tracked file changed
+git status --short --ignored -- <scope>                  # empty: nothing added or ignored there
+git rev-parse HEAD                                       # equal to built_at_commit
+```
 
-Exact keys: top `schema,scopes`; row `name,parent,root,include,exclude,file_count,
-files,config,graph,graph_sha256,build`; build `commit,tool,version,mode,llm,
-rules_sha256,scope_sha256`; unknown/duplicate keys fail. Canonical UTF-8 JSON is
-`json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=True)`.
-`rules_sha256` hashes sorted rules; `scope_sha256` the row minus graph fields/
-itself. Inject at `graph.implementaudit_scope_sha256`; serialise; set
-`graph_sha256`.
+Anything else, an unknown commit, a link in the scope or a changed graph file is
+`stale-sidecar` and routes to ordinary search. Broaden once at most, to the
+declared parent graph, and give the reason: miss, ambiguity or cross-scope. An
+extractor/relation-model omission (`relation-omission`) is not cured by a larger
+graph or a model: use a live census. Log scope, nodes, links and result of each
+query as orientation only.
 
 ## Privacy and spend
 
@@ -47,9 +40,8 @@ auto-detection authorises nothing. Content may leave; a filename heuristic
 filters it, and zero may mean unmeasurable spend.
 Ollama is explicitly unauthorized: "owner said Codex, not Ollama".
 
-Dogfood-only (Windows/graphifyy 0.8.37, 2026-08-09): release beat root once;
-both missed a variable-bound call. Luna/partitions remain unproved; an
-unfamiliar third-party repo gates broadening. The missed-use-detection goal is retired.
+A known miss: in our own repository both graph sizes overlooked a call through a
+variable. An empty answer is no proof that nothing is there.
 
 TokenSave is optional code navigation, not another terrain or custody authority.
 Use it only when a supported code-relation question makes a repeated or
@@ -84,5 +76,9 @@ local integrity or quiescence. External effect, observation completeness,
 semantic correctness, independence, owner authority, host security, engineering
 closure and distributed correctness require independent evidence at that owner.
 With no durable causal/counterfactual need, use no ActiveGraph.
-Never ship sidecar/run-root output, `custody.db`, graphs/caches/JSONL. Prove
-manifest equality, checksums, install-copy smoke.
+Keep it in `custody.db` below the folder of the run or in an authorized temporary
+place. Events added later are marked `historical_backfill`. A Capability Ledger
+holds recorded gate passages only and is no claim of broad competence.
+
+Never ship sidecar/run-root output, `custody.db`, graphs/caches/JSONL. No sidecar
+output enters source, commits or the package.

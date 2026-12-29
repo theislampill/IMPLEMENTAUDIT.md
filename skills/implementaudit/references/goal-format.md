@@ -33,7 +33,7 @@ does not bypass owner/source discovery, Smoke A/B, or the final audit.
 ## IMPLEMENTAUDIT_CONTINUITY_SAVED format
 
 When a bounded continuity writeback is performed (see `CONTINUITY_DECISION`
-in the run-root `PROTOCOL.md`), emit:
+in `templates/PROTOCOL.md`), emit:
 
 ```text
 IMPLEMENTAUDIT_CONTINUITY_SAVED
@@ -85,6 +85,11 @@ public claims, generated artifacts, or unresolved gaps are in scope.
 ```text
 /goal Using /implementaudit, in <repo path>, implement <bounded target>.
 
+If this is a handover, the new thread's first action is audit-state.
+Use the full visible ini events and matching sentences in the transcript
+contract. Reconcile each open cell, its parent, evidence and remaining work.
+If that cannot be done, visibly stop before ordinary work.
+
 Input basis:
 - <audit/handoff/checklist/review/gap source>
 
@@ -122,38 +127,34 @@ handoff for the user to paste, not automatic dispatch.
 
 ## Full phased handoff condition
 
-Use this fuller form when Stage 5 produced a namespaced `.IMPLEMENTAUDIT`
-runtime root:
+Use this fuller form when a run with admitted tasks and phase files already
+exists. `handoff` in the old session prints the exact `open` line for the new one:
 
 ```text
-/goal Using /implementaudit, in <repo path>, execute the phased audit plan in
-.IMPLEMENTAUDIT/runs/<task-slug>-<id>/ROADMAP.md.
+/goal Using /implementaudit, in <repo path>, take over run <run> and finish it.
 
-First read the run-root PROTOCOL.md, STATE.md, ROADMAP.md, THINKING.md,
-sidecars.md, and the applicable phases/phase-N.md files. Execute phases
-sequentially. For each phase, print
-IMPLEMENTAUDIT_PHASE_START, then do the work, then print
-IMPLEMENTAUDIT_PHASE_VERIFY with acceptance criteria, Smoke B, evidence type,
-complete repo-state comparison, and remaining risk. Print AGENTS_UPDATE_DECISION
-and optional CONTINUITY_DECISION, then IMPLEMENTAUDIT_PHASE_DONE before moving
-to the next phase.
+First action: <the open line that handoff printed>. Then audit-state in a fresh
+helper, and `status`. Read .IMPLEMENTAUDIT/runs/<run>/phases/ only for the tasks
+that are ready. The record says what is done, open and next; this text does not.
 
-If a phase criterion fails, follow the Andon escalation protocol in the
-run-root PROTOCOL.md and use ANDON_PROBE, ANDON_ESCALATE, or
-ANDON_HANDOFF as required. Do not print IMPLEMENTAUDIT_RUN_COMPLETE after
-ANDON_HANDOFF.
+Work by references/engine.md: start what is ready, let a fresh helper check it,
+join it. Show the visible events as the engine prints them. For each phase print
+IMPLEMENTAUDIT_PHASE_START, IMPLEMENTAUDIT_PHASE_VERIFY with acceptance criteria,
+Smoke B, evidence type, complete repo-state comparison and remaining risk, then
+AGENTS_UPDATE_DECISION, optional CONTINUITY_DECISION and IMPLEMENTAUDIT_PHASE_DONE.
 
-After the last phase, run the final audit in the run-root PROTOCOL.md:
-re-read ROADMAP.md, re-run deduplicated mandatory checks, spot-check
-acceptance criteria, check deliverables against the baseline with complete
-working-tree evidence, and write an audit-fix phase if gaps are found. Print
-AUDIT_COMPLETE before IMPLEMENTAUDIT_RUN_COMPLETE. Print AUDIT_HANDOFF only
-when gaps, blockers, or handoff-required caveats remain; never print it with
-IMPLEMENTAUDIT_RUN_COMPLETE.
+If a criterion fails, or something is odd, open an andon and let a fresh
+helper look for the cause. Go on with everything that does not depend on it.
+Do not print IMPLEMENTAUDIT_RUN_COMPLETE after ANDON_HANDOFF.
 
-Done only when IMPLEMENTAUDIT_RUN_COMPLETE appears after AUDIT_COMPLETE, every
-phase has IMPLEMENTAUDIT_PHASE_DONE, every ledger item is terminally closed, and
-no ANDON_HANDOFF or AUDIT_HANDOFF appears in this run.
+At the end: re-run deduplicated mandatory checks, compare the complete working
+tree with the baseline, add a task for each gap, have a fresh reviewer look at
+exactly this version, and close. Print AUDIT_COMPLETE before
+IMPLEMENTAUDIT_RUN_COMPLETE. Print AUDIT_HANDOFF only when gaps, blockers, or
+handoff-required caveats remain; never print it with IMPLEMENTAUDIT_RUN_COMPLETE.
+
+Done only when `close` succeeded, IMPLEMENTAUDIT_RUN_COMPLETE appears after
+AUDIT_COMPLETE, and no ANDON_HANDOFF or AUDIT_HANDOFF appears in this run.
 ```
 
 This is still an audit-governed handoff. It does not authorize commit, push,

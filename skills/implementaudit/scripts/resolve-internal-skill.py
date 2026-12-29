@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 from pathlib import Path
 
@@ -13,20 +14,6 @@ CHILDREN = ("audit-state", "audit-assess", "audit-implement", "audit-andon")
 
 def fail(message: str) -> "NoReturn":
     raise SystemExit(f"resolve-internal-skill: {message}")
-
-
-def exact_files(directory: Path, suffix: str) -> dict[str, Path]:
-    if directory.is_symlink() or not directory.is_dir():
-        return {}
-    result: dict[str, Path] = {}
-    for path in directory.iterdir():
-        if path.suffix != suffix:
-            continue
-        if path.is_symlink():
-            fail(f"standalone child entry must not be a symlink: {path.name}")
-        if path.is_file():
-            result[path.stem] = path
-    return result
 
 
 def canonical_children(governor: Path) -> dict[str, Path]:
@@ -57,19 +44,6 @@ def canonical_children(governor: Path) -> dict[str, Path]:
             f"expected={list(CHILDREN)} observed={sorted(observed)}"
         )
     return result
-
-
-def standalone_children(governor: Path) -> dict[str, Path]:
-    directory = governor.parent / "internal-procedures"
-    observed = exact_files(directory, ".md")
-    if not observed and not directory.exists() and not directory.is_symlink():
-        return {}
-    if set(observed) != set(CHILDREN):
-        fail(
-            "standalone child population is not exact: "
-            f"expected={list(CHILDREN)} observed={sorted(observed)}"
-        )
-    return observed
 
 
 def ambiguous_host_peer(governor: Path) -> Path | None:
@@ -104,23 +78,16 @@ def resolve(governor: Path, child: str) -> Path:
         fail("governor directory identity is not implementaudit")
     peer = ambiguous_host_peer(governor)
     if peer is not None:
-        fail(f"ambiguous plugin/standalone precedence: {peer}")
+        fail(f"an old separate copy lies beside the plugin, remove one of them: {peer}")
 
-    standalone = standalone_children(governor)
-    if standalone and governor.parent.parent.name == "skills":
-        # A standalone host may have unrelated user skills. Reserved child
-        # siblings, including incomplete or dangling peers, are competing
-        # IMPLEMENTAUDIT populations and cannot silently lose precedence.
-        siblings = [governor.parent.parent / name for name in CHILDREN]
-        if any(path.exists() or path.is_symlink() for path in siblings):
-            fail("ambiguous canonical/standalone child populations")
-    selected = standalone if standalone else canonical_children(governor)
+    if (governor.parent / "internal-procedures").exists():
+        fail("this is the retired separate form of the skill; install the plugin")
+    selected = canonical_children(governor)
     if not selected:
         fail("executing package layout is missing or incomplete")
     path = selected[child].resolve(strict=True)
     if path != selected[child]:
         fail("selected child escaped the exact package-local path")
-    print(path)
     return path
 
 
@@ -128,8 +95,23 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--governor", required=True)
     parser.add_argument("--child", required=True, choices=CHILDREN)
+    parser.add_argument("--recovery-sha256", help="deliver audit-state bytes matching the selected package")
     args = parser.parse_args(argv)
-    resolve(Path(args.governor), args.child)
+    path = resolve(Path(args.governor), args.child)
+    if args.recovery_sha256 is None:
+        print(path)
+        return 0
+    if args.child != "audit-state":
+        fail("recovery requires audit-state")
+    # Check one buffer and deliver that same buffer. This supplies source,
+    # never evidence that the host presented it or that the child ran.
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != args.recovery_sha256:
+        fail("recovery child differs from the package inventory")
+    header = [b"---", b"name: audit-state"]
+    if data.splitlines()[:len(header)] != header:
+        fail("wrong recovery child identity")
+    sys.stdout.buffer.write(data)
     return 0
 
 

@@ -82,7 +82,8 @@ def invalid_constant(value):
 
 def file_signature(value):
     return tuple(getattr(value, field) for field in
-                 ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns"))
+                 ("st_dev", "st_ino", "st_size", "st_mtime_ns") +
+                 (("st_ctime_ns",) if os.name != "nt" else ()))  # Python 3.12 on Windows gives two answers for it
 
 
 def recheck_inputs(read_set):
@@ -208,6 +209,7 @@ def result(value, packet, packet_digest):
     if release:
         require(value["support_state"] == LEGACY[legacy], "legacy support mapping mismatch")
     sequence(value["claims"], "result.claims", nonempty=True)
+    evidence = {claim["claim_id"]: claim["evidence_ids"] for claim in packet["claims"]}
     seen, states = set(), []
     for claim in value["claims"]:
         keys(claim, "claim_id support_state rationale limitations gaps conditions defeaters", "result claim")
@@ -216,6 +218,8 @@ def result(value, packet, packet_digest):
         seen.add(claim["claim_id"])
         choice(claim["support_state"], STATES, "claim.support_state")
         states.append(claim["support_state"])
+        require(claim["support_state"] != "SUPPORTED" or evidence.get(claim["claim_id"]),
+                "SUPPORTED requires evidence that the envelope names for this claim")
         string(claim["rationale"], "claim.rationale")
         for key in ("limitations", "gaps", "conditions", "defeaters"):
             strings(claim[key], "claim." + key)

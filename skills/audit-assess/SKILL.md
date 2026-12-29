@@ -2,10 +2,15 @@
 name: audit-assess
 description: Internal independent/adversarial assessment routed by the /implementaudit governor for an immutable digest-bound packet; returns findings without readiness or closure authority.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # audit-assess
+
+For governed work, follow `../implementaudit/references/transcript-contract.md`
+before reading a supporting skill, even to decide whether it applies.
+Wait until you receive the parent's visible selection and bounded purpose.
+Receive the immutable packet in a fresh context before choosing methods.
 
 Internal package-relative cognition only. It is not a public/default entrypoint.
 
@@ -34,12 +39,20 @@ requested claims, evidence/read boundary, disposition vocabulary, and a proved
 fresh-context independence contract. A prose summary or self-review context is
 insufficient; refuse and return to `/implementaudit`.
 
+In a governed run your order says `plan round`, `review round` or `audit round`
+with the run and a version. That version is the packet and its digest. Look at the
+thing itself; `run.py status` and `.IMPLEMENTAUDIT/runs/<run>/state.json` show the
+record. The first line of your answer is the disposition alone, and
+only that word counts. If you could not check something that the disposition
+needs, it is NONVERDICT, not PASS with a remark below.
+
 Within the packet only, adversarially test each claim for missing semantic
 owners, omitted counterexamples, correlated evidence, unsupported identity or
 currentness, authority leakage, and false closure. Reconcile contrary evidence
 without repairing the work or broadening the packet. Return claim-level
-findings and a bounded `PASS / NEEDS_REVISION / NONVERDICT` disposition with
-the exact evidence gaps and next governor-owned decision.
+findings and a bounded `PASS / FAIL / NONVERDICT` disposition with
+the exact evidence gaps and next governor-owned decision. What needs revision or
+is blocked is FAIL, with that word after it. NONVERDICT: you could not judge.
 
 The shared review owner is
 `../implementaudit/references/plan-lifecycle.md`, with category heuristics in

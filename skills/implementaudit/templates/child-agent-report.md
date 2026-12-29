@@ -1,6 +1,7 @@
 # Child-Agent Report
 
 Role:
+Task / parent chain:
 
 Reviewer attestation:
 - reviewer_identity: <host-visible reviewer or task identity>
@@ -28,43 +29,18 @@ Owned resources:
 - On interruption, preserve an enumerable present / absent / partial / cleaned
   / unknown residue classification.
 
-Successor review (when a predecessor returned no verdict):
+Successor review (when a predecessor ended without a verdict):
 
-- attempt: <positive integer within this failure origin>
-- predecessor_failure_origin: <existing Andon class>
-- failure_determinism: content-deterministic | transient
-- origin_detail: <provider-policy | schema-rejection | rate-limit | interruption | other detail>
-- predecessor_occurrence: <resolved transport-infrastructure Andon occurrence, oN>
-- predecessor_packet_scope_file: <contained refused packet file>
-- predecessor_packet_scope_sha256: <lowercase 64-hex digest of refused packet>
-- packet_scope_file: <run-root-relative reviewer-visible packet file>
-- packet_scope_sha256: <lowercase 64-hex digest of reviewer-visible scope>
-- packet_alteration: <scope-narrowed[+technique-reworded][+evidence-by-reference] | technique-reworded[+evidence-by-reference] | evidence-by-reference | none>
-- provisional_findings_carried: <safe-file.md#heading refs | none>
+- predecessor and why it ended (for example interruption, rate limit, refusal of
+  the provider), and whether the same packet would end the same way again:
+- what this packet has changed: narrower scope / other technique / evidence by
+  reference / nothing. The same packet is not sent twice after a refusal that
+  comes from its content.
+- provisional findings carried over, each marked `provisional` until it was
+  reproduced here. The predecessor's missing verdict is never read as one.
 
-Each provisional finding heading starts with the exact record:
-
-```text
-finding-record: id: <heading> | status: provisional
-```
-
-Each packet scope file carries exactly one inspectable row:
-
-```text
-review-packet-scope: scope: <comma-separated lowercase tokens> | technique: <lowercase token> | evidence_mode: <inline|reference>
-```
-
-Normalize those fields for the repo-side run-root check as one exact row:
-
-```text
-successor-review: attempt: <N> | predecessor_failure_origin: <class> | failure_determinism: <content-deterministic|transient> | origin_detail: <detail> | predecessor_occurrence: <oN> | predecessor_packet_scope_file: <relative-file> | predecessor_packet_scope_sha256: <64-hex> | packet_scope_file: <relative-file> | packet_scope_sha256: <64-hex> | packet_alteration: <record|none> | andon_class: transport-infrastructure | provisional_findings_carried: <safe-file.md#heading refs|none>
-```
-
-For a runtime non-verdict, also record:
-
-```text
-lane-status: status: REVIEWER_RUNTIME_NON_VERDICT | predecessor_failure_origin: <class> | failure_determinism: <content-deterministic|transient> | origin_detail: <detail> | predecessor_occurrence: <oN> | provisional_findings: <safe-file.md#heading refs> | substantive_verdict_consumed: no
-```
+First line of the answer to the governor, one word alone: PASS, FAIL or NONVERDICT (cannot judge),
+then one line for each criterion.
 
 Files inspected:
 
@@ -73,7 +49,7 @@ Commands run:
 Andon registration check:
 
 - Required gate failures, hangs, timeouts, shell errors, substitute reruns, and
-  replaced evidence were checked for Andon records before closure.
+  replaced evidence were checked for Andons in the record before closure.
 - If this verifier previously missed that invariant, the prior report is marked
   superseded for release proof and this report is the rerun evidence.
 
@@ -112,8 +88,8 @@ verdict.
 - This report is review evidence only.
 - It does not authorize edits, commits, pushes, installs, indexing, exports,
   releases, publication, provenance, or AGENTS.md changes.
-- The main `/implementaudit` agent must inspect live files and normalize
-  actionable gaps into the ledger before patching.
+- The main `/implementaudit` agent must inspect live files and record actionable
+  gaps as an `item` or a `task` before patching.
 
 ## AGENTS_UPDATE_DECISION input
 

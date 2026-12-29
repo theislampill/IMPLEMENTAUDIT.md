@@ -107,7 +107,7 @@ Retain purpose, identity, trigger/nontrigger, owner/mechanism, exact provenance,
 current versus future scope, long-horizon acceptance, RED and positive controls,
 nonclosure/transfer conditions, failure modes, strongest counterarguments and
 falsifiers. Reuse existing topology and child-task owners for lawful independent
-preparation, serial shared writers, Auto-LOOM opportunities and partial JOIN;
+preparation, serial shared writers, [Auto-LOOM opportunities](child-agents.md) and partial JOIN;
 these opportunities earn no dispatch or acceptance authority. Bind actually
 available inputs and preserve unresolved guards and the next consumer.
 

@@ -1,6 +1,7 @@
 # Read-Only Plan Template
 
-Use this template for audit, plan, review, or direction requests when source
+The file goes to `plans/`. Open a run, admit it as a task with `--writes plans/<slug>.md`
+and name it in `return --file`: a fresh helper checks a plan like any other result. Use this template for audit, plan, review, or direction requests when source
 mutation has not been authorized. A plan is still a `tdqyq-audit-object`, but
 it never reaches a mutating `ydqyq-audit-action`.
 
