@@ -747,6 +747,14 @@ def c181_exact_value(b):
 
 
 
+def c183_model_name(b):
+    """the model that was asked for is compared by whole parts of its name: small-1 is not small-10, opus is claude-opus-5-6; at the acceptance of a task and at a review"""
+    sys.path.insert(0, str(HERE)); import basic
+    for a, m, w in (('small-1', 'small-10', 0), ('small-1', 'small-1', 1), ('opus', 'claude-opus-5-6', 1), ('Fable', 'claude-fable-5-2', 1), ('opus-5', 'claude-opus-55', 0), ('5.1', 'gpt-501', 0), ('small-1', 'small-1, small-10', 0), ('small-1', '', 0)): assert bool(basic.is_model(a, m)) == bool(w), (a, m)
+    p = P(b, 'c183'); p.open(); p.task('T1'); d = p.log.with_suffix('') / 'subagents'; d.mkdir(parents=True); say = lambda a, m: (d / f'agent-{a}.jsonl').write_text(json.dumps(dict(type='assistant', message=dict(model=m, content=[]))) + '\n')
+    say('a1', 'small-10'); p.agent('a1', 'Do task T1: write the file'); p.ok('start', 'T1', '--worker', 'a1', '--model', 'small-1'); p.end('a1'); p.ok('return', 'T1', '--result', 'written', '--check', 'test -f README', '--file', p.file('T1.txt')); p.agent('k1', 'check T1', done=True); p.no('was to be done by small-1', 'accept', 'T1', '--by', 'k1', '--reason', 'read')
+
+
 def c182_state_of_nobody(b):
     """a handover mark opens only the run that it belongs to: a mistyped run name does not begin an empty run beside the real one, and leaves nothing behind"""
     p = P(b, 'c182'); p.open(); p.task('T1')

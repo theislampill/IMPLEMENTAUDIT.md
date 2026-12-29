@@ -4,7 +4,7 @@ import argparse, ast, datetime, hashlib, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import blocks, export, hostlog, records, store
 from model import COMMANDS, Line
-from basic import digest, first, ident, linked, member, one_name, names, now, ordinary, safe, sha, text, when, whole
+from basic import digest, first, ident, is_model, linked, member, one_name, names, now, ordinary, safe, sha, text, when, whole
 from store import Broken, Refused
 
 def imports(rel, body):
@@ -677,7 +677,7 @@ def c_accept(r, a):
     if moved and (hold or not can or a.by == 'governor' or order.casefold() not in r.log['agents'].get(a.by, {}).get('text', '').casefold()): raise Refused('CHANGED since the return: ' + r.recheck(a.id, '')[1])
     who, said = r.who(a.by, order, r.after(at['line'], at['session']), 'PASS')
     if r.noes(a.id): raise Refused('; '.join(r.noes(a.id)))
-    if at['asked_model'] and not all(at['asked_model'].casefold() in m.casefold() for m in at['model'].split(', ')):
+    if at['asked_model'] and not is_model(at['asked_model'], at['model']):
         begun = r.s.seqs('attempt_started', run=r.id, task=a.id, no=at['no'])[-1]; about = [n['id'] for n in r.s.all('select id,class from andon where run=? and task=?', r.id, a.id) if 'model' in n['class'].casefold()]
         if not any(q > begun for n in about for q in r.s.seqs('andon_opened', run=r.id, id=n)): raise Refused(f'{a.id} was to be done by {at["asked_model"]}, the app says {at["model"]}. Open an Andon with --class model for this attempt first')
     if a.by == 'governor' and at['worker'] != 'governor' and records.no(r.log['finished'].get(at['worker'], {}).get('answer')): raise Refused(f'the worker itself said "{r.log["finished"][at["worker"]]["answer"][:120]}". Only a fresh helper can say otherwise')

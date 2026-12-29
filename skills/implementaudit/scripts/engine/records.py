@@ -2,7 +2,7 @@
 Same rule as run.py: every change is an event, and a refusal says what to do instead."""
 import datetime, hashlib, json, os, pathlib, re, subprocess
 import blocks, export, hostlog
-from basic import first, ident, linked, member, names, now, now_at, text, when
+from basic import first, ident, is_model, linked, member, names, now, now_at, text, when
 from store import Refused, is_link, there
 
 BROAD = re.compile(r'\b(pkill|killall)\b|taskkill\b.*\s/im\b|stop-process\b.*-name\b|kill\s+-9\s+-1\b|\|\s*(stop-process|kill|spps)\b|win32_process\b.*\bname\b.*\b(terminate|invoke-cimmethod|remove-ciminstance|remove-wmiobject|delete)\b', re.I)
@@ -139,7 +139,7 @@ def c_round(r, a):
     if no_: raise Refused(f'helper {no_[0]} said FAIL about exactly this version. That stands: record it with round {a.kind} --by {no_[0]}, repair, and have the new version reviewed')
     if who != 'HOST': raise Refused('the app log cannot be read, a review cannot be recorded')
     m = r.model(a.by)
-    if a.model and not all(a.model.casefold() in x.casefold() for x in m.split(', ')): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
+    if a.model and not is_model(a.model, m): raise Refused(f'the review was asked of {a.model}, the app says {m}. It does not count: record the helper (helper {a.by} --purpose SIDE) and ask a new one')
     v = (said, first(said))
     if not v[1]: raise Refused(f'the answer of helper {a.by} does not begin with PASS, FAIL or NONVERDICT, in capitals and alone')
     if v[1].upper() == 'PASS' and doubt(said): r.notes.append(f'the reviewer said PASS, but also: "{doubt(said)}". Read the whole answer before you build on it')

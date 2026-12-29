@@ -132,6 +132,11 @@ def whole(least):
 def now(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def is_model(asked, shown):
+    """Whole parts of the name: opus is claude-opus-5-6, small-1 is not small-10."""
+    return all(re.search(rf'(?<![a-z0-9]){re.escape(asked)}(?![a-z0-9])', x, re.I) for x in shown.split(', '))
+
+
 def names(word, body):
     """The id stands in the text as a word of its own."""
     return re.search(rf'(?<![\w.-]){re.escape(word)}(?![\w-]|\.\w)', body, re.I)
